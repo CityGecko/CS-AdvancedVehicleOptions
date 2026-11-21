@@ -1,0 +1,34 @@
+# AVO 1.10.0 – Plan Oberflächen-Umbau
+
+Branch `dev/1.10.0` (abgezweigt von master = 1.9.16 Beta 10). 1.9.16 bleibt auf master und
+erscheint nach dem DLC „Mansions & Manors“; Fixes aus 1.9.16 kommen per Merge von master
+nach `dev/1.10.0`.
+
+## Grundsätze
+
+- Fenster nur **verschiebbar**, nicht größenänderbar; Position wird gemerkt.
+- Options-Feld als **eine Seite mit Gruppen**, Platz für lange Übersetzungen.
+- Bausteine aus **AlgernonCommons** (MIT, Git-Submodul `AlgernonCommons/`, gepinnt auf
+  `3197277` vom 04.10.2025), eingebunden als Shared Project
+  (`AlgernonCommonsShared.projitems`, ohne Patching-Teil – AVO behält seinen eigenen
+  Harmony-Patcher). AlgernonCommons-Übersetzungen werden nach `Translations/Core` deployt.
+- Bestehende Dateien bleiben kompatibel: `AdvancedVehicleOptions_Settings.xml`
+  (inkl. `ToggleKey`), `AdvancedVehicleOptions_VehicleData.xml`, AVO-Daten im Spielstand
+  (`SerializableDataExtension`, ID unverändert), die 14 CSV-Sprachdateien (Keys bleiben).
+- Toolbar-Integration (AVO-Button, `Patches/MainToolbarPatch.cs`, Hotkey-Sync `TogglePanel`,
+  „Hide GUI button“) und Fenster-Lebenszyklus bleiben, wie sie sind.
+
+## Phasen
+
+| Phase | Inhalt | Status |
+|---|---|---|
+| P0 | Branch/Worktree, AlgernonCommons-Submodul + Shared Project, Version 1.10.0 beta1, dieser Plan | erledigt |
+| P1 | Logik von der Oberfläche trennen: Wertänderungen (Prefab setzen, `UpdateTransfertVehicles`, `UpdateCapacityUnits`, `UpdateBackEngines`, Autosave/Export, Rückfrage leere Fahrzeugklasse) aus `GUI/UIOptionPanel.cs` in eigene Klasse. Keine sichtbare Änderung. | offen |
+| P2 | Hauptfenster `GUI/UIMainPanel.cs`: ca. 860 hoch (max. ~900), links 560, rechts 460; Kategorie-Dropdown aus freier Breite; größere Vorschau; verschiebbar + Position merken; Fahrzeugliste auf AlgernonCommons `UIList`/`UIListRow` (ersetzt `UIFastList`/`UIVehicleItem`). | offen |
+| P3 | Options-Feld `GUI/UIOptionPanel.cs` neu: eine Seite mit Gruppen (Fahrverhalten, Kapazität, Farben, Erscheinen/Kompatibilität), abgeleitete Konstanten bzw. `UILayout.PositionUnder/RightOf`. Alle Sonderfälle erhalten (Fahrzeugtyp, DLC, IPT/TLM/VCX/ACX, Anhänger-Sync, Stand-Type, Kapazitätsfelder). | offen |
+| P4 | Dialoge: `UIConfirmModal` beibehalten oder auf AlgernonCommons-Notifications umstellen; neues „What's New“-Fenster. | offen |
+| P5 | Konsolidierung: Übersetzung, Hotkey und Logging auf AlgernonCommons; Dateikompatibilität (s. o.) Pflicht. | offen |
+| P6 | Testmatrix (Kategorien, DLC-Felder, IPT/TLM/VCX, Hide-Button/Hotkey, Sprachen, Auflösungen/UI-Skalierung), README-Eintrag 1.10.0. | offen |
+
+Nach jeder Phase: bauen (0 Fehler/Warnungen), lokal auf `dev/1.10.0` committen, Test im Spiel
+durch den User. Kein Push.

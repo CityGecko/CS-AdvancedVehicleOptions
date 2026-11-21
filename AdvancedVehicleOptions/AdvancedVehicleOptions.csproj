@@ -5,7 +5,7 @@
 	<Deterministic>false</Deterministic>
 	<AssemblyTitle>AdvancedVehicleOptions</AssemblyTitle>
 	<!-- Single source of truth for the mod's version, in x.x.x format - AssemblyVersion/FileVersion/InformationalVersion are all derived from this by the SDK, so it only ever needs to be updated here. -->
-	<Version>1.9.16</Version>
+	<Version>1.10.0</Version>
 	<GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
 	<LangVersion>preview</LangVersion>
 	<AssemblyName>AdvancedVehicleOptions</AssemblyName>
@@ -94,6 +94,8 @@
 	  <ItemGroup>
 		  <!-- Grab everything inside your source Translations folder -->
 		  <TranslationSourceFiles Include="$(ProjectDir)Translation\Translations\**\*.*" />
+		  <!-- AlgernonCommons' own translations (shared UI texts), loaded from Translations\Core -->
+		  <TranslationCoreFiles Include="$(ProjectDir)..\AlgernonCommons\Translations\*.csv" />
 	  </ItemGroup>
 	<ItemGroup>
 		<ModFiles Include="$(TargetDir)*.*" />
@@ -103,5 +105,9 @@
 	<Copy SourceFiles="@(TranslationSourceFiles)"
         DestinationFiles="@(TranslationSourceFiles->'$(ModDirectory)Translations\%(RecursiveDir)%(Filename)%(Extension)')"
         SkipUnchangedFiles="true" />
+	<Copy SourceFiles="@(TranslationCoreFiles)" DestinationFolder="$(ModDirectory)Translations\Core" SkipUnchangedFiles="true" />
   </Target>
+  <!-- AlgernonCommons (MIT, git submodule at ..\AlgernonCommons) as shared project.
+       The non-patching variant: AVO keeps its own Harmony patcher (Patcher.cs). -->
+  <Import Project="..\AlgernonCommons\AlgernonCommonsShared.projitems" Label="Shared" />
 </Project>
