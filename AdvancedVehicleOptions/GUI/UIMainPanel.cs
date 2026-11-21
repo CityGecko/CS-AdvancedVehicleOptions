@@ -64,8 +64,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float MIN_CATEGORY_WIDTH = 150f;
 
         // Camera distance of the preview, relative to the vehicle size (larger = vehicle appears smaller).
-        // 1.10.0: 3.3 instead of 3 - the vehicle filled the larger preview too much.
-        private const float DEFAULT_PREVIEW_ZOOM = 3.3f;
+        // 1.10.0: 4 instead of 3 (vehicle at 75 % of its former size) - it filled the larger preview too much.
+        private const float DEFAULT_PREVIEW_ZOOM = 4f;
 
         // Stored window position (AdvancedVehicleOptions_Settings.xml, PanelX / PanelY); negative = centre.
         internal static float SavedPositionX = -1f;
@@ -123,12 +123,18 @@ namespace AdvancedVehicleOptionsUID.GUI
                 isInteractive = true;
                 width = WIDTHLEFT + WIDTHRIGHT;
                 height = HEIGHT;
+                // Real UI area (aspect ratio and UI scaling included) - fixedWidth is always 1920, which put the
+                // window left of the centre on 21:9 screens and pushed it back when moved further right.
+                Vector2 screen = view.GetScreenResolution();
                 if (SavedPositionX >= 0f && SavedPositionY >= 0f)
                     relativePosition = new Vector3(SavedPositionX, SavedPositionY);
                 else
-                    relativePosition = new Vector3(Mathf.Floor((view.fixedWidth - width) / 2), Mathf.Floor((view.fixedHeight - height) / 2));
+                    relativePosition = new Vector3(Mathf.Floor((screen.x - width) / 2), Mathf.Floor((screen.y - height) / 2));
                 KeepOnScreen();
                 m_positionReady = true;
+                Logging.KeyMessage("window placed at ", relativePosition.x.ToString(), "/", relativePosition.y.ToString(),
+                    " (stored ", SavedPositionX.ToString(), "/", SavedPositionY.ToString(), ", UI area ", screen.x.ToString(), "x", screen.y.ToString(),
+                    ", fixed ", view.fixedWidth.ToString(), "x", view.fixedHeight.ToString(), ")");
 
                 // Get camera controller
                 GameObject go = GameObject.FindGameObjectWithTag("MainCamera");
@@ -403,8 +409,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             UIView view = GetUIView();
             if (view == null) return;
 
-            float maxX = Mathf.Max(0f, view.fixedWidth - width);
-            float maxY = Mathf.Max(0f, view.fixedHeight - height);
+            Vector2 screen = view.GetScreenResolution();
+            float maxX = Mathf.Max(0f, screen.x - width);
+            float maxY = Mathf.Max(0f, screen.y - height);
             relativePosition = new Vector3(Mathf.Floor(Mathf.Clamp(relativePosition.x, 0f, maxX)), Mathf.Floor(Mathf.Clamp(relativePosition.y, 0f, maxY)));
         }
 
@@ -412,8 +419,12 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             if (!m_positionReady) return;   // not placed yet (Start() hides the window before placing it)
 
+            float beforeX = relativePosition.x, beforeY = relativePosition.y;
             if (clamp) KeepOnScreen();
             float x = relativePosition.x, y = relativePosition.y;
+            Logging.KeyMessage("window closed at ", beforeX.ToString(), "/", beforeY.ToString(),
+                clamp ? " -> kept on screen " + x + "/" + y : " (no check, teardown)",
+                x == SavedPositionX && y == SavedPositionY ? ", unchanged" : ", stored");
             if (x == SavedPositionX && y == SavedPositionY) return;
 
             SavedPositionX = x;
