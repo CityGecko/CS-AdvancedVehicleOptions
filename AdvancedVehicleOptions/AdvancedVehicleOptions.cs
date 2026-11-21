@@ -582,17 +582,7 @@ namespace AdvancedVehicleOptionsUID
                     m_mainPanel.m_autosave.isVisible = AutoSaveVehicleConfig;
                 }
 
-                if (AdvancedVehicleOptions.SpeedUnitOption == false)
-                {
-                    UIOptionPanel.m_maxSpeed.text = Mathf.RoundToInt(m_mainPanel.m_optionPanel.m_options.maxSpeed * UIOptionPanel.maxSpeedToKmhConversionFactor).ToString();
-                    m_mainPanel.m_optionPanel.kmhLabel.text = Translations.Translate("AVO_MOD_OP01");
-                }   
-                
-                if (AdvancedVehicleOptions.SpeedUnitOption == true)
-                {
-                    UIOptionPanel.m_maxSpeed.text = Mathf.RoundToInt((m_mainPanel.m_optionPanel.m_options.maxSpeed / UIOptionPanel.mphFactor) * UIOptionPanel.maxSpeedToKmhConversionFactor).ToString();
-                    m_mainPanel.m_optionPanel.kmhLabel.text = Translations.Translate("AVO_MOD_OP02");
-                }
+                m_mainPanel.m_optionPanel.RefreshSpeedUnit();
             }
         }
 

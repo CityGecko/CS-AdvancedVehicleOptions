@@ -1,0 +1,377 @@
+using System;
+using System.Globalization;
+using UnityEngine;
+
+using AdvancedVehicleOptionsUID.GUI;
+
+namespace AdvancedVehicleOptionsUID
+{
+    /// <summary>
+    /// What happens when a vehicle value is changed in AVO's window: setting the prefab values,
+    /// follow-up updates (transfer vehicles, capacity units, back engines, trailers), autosave/export
+    /// and the question when the last vehicle of a class is disabled.
+    /// Kept apart from the window (GUI/UIOptionPanel.cs) so the window only reads and shows values.
+    /// </summary>
+    internal static class VehicleOptionsEditor
+    {
+        /// <summary>Game speed units to km/h.</summary>
+        internal const float MaxSpeedToKmhConversionFactor = 6.25f;
+
+        /// <summary>km per mile.</summary>
+        internal const float MphFactor = 1.609344f;
+
+        // ---------------------------------------------------------------------------------------
+        // Conversion / parsing
+        // ---------------------------------------------------------------------------------------
+
+        /// <summary>Max speed as shown in the window (km/h or mph, depending on the AVO setting).</summary>
+        internal static int MaxSpeedForDisplay(VehicleOptions options)
+        {
+            if (!AdvancedVehicleOptions.SpeedUnitOption)
+                return Mathf.RoundToInt(options.maxSpeed * MaxSpeedToKmhConversionFactor);
+
+            return Mathf.RoundToInt((options.maxSpeed / MphFactor) * MaxSpeedToKmhConversionFactor);
+        }
+
+        /// <summary>Translation key of the speed unit label (km/h or mph).</summary>
+        internal static string SpeedUnitKey => AdvancedVehicleOptions.SpeedUnitOption ? "AVO_MOD_OP02" : "AVO_MOD_OP01";
+
+        /// <summary>
+        /// Parses a user-entered decimal number, accepting both '.' and ',' as the decimal separator
+        /// regardless of the player's Windows regional settings (float.Parse alone only accepts
+        /// whichever separator the current system culture expects, silently failing for the other).
+        /// </summary>
+        internal static bool TryParseUserFloat(string text, out float result)
+        {
+            return float.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out result);
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Driving values
+        // ---------------------------------------------------------------------------------------
+
+        /// <summary>Sets max speed from the value shown in the window (km/h or mph).</summary>
+        internal static void SetMaxSpeedFromDisplay(VehicleOptions options, float displayValue, bool syncTrailers)
+        {
+            SetDrivingValue(options, o =>
+            {
+                if (!AdvancedVehicleOptions.SpeedUnitOption)
+                    o.maxSpeed = displayValue / MaxSpeedToKmhConversionFactor;
+                else
+                    o.maxSpeed = (displayValue * MphFactor) / MaxSpeedToKmhConversionFactor;
+            }, syncTrailers);
+        }
+
+        /// <summary>
+        /// Sets one driving value (acceleration, braking, turning, springs, dampers, lean, nod),
+        /// saves and, if wanted, copies the engine's driving values to its trailers.
+        /// </summary>
+        internal static void SetDrivingValue(VehicleOptions options, Action<VehicleOptions> setter, bool syncTrailers)
+        {
+            setter(options);
+            Save();
+            if (syncTrailers) SyncTrailersToEngine(options);
+        }
+
+        /// <summary>
+        /// Copies the engine's driving values to all its trailers (passenger, cargo and metro trains only).
+        /// </summary>
+        internal static void SyncTrailersToEngine(VehicleOptions options)
+        {
+            if ((options.prefab.m_vehicleType == VehicleInfo.VehicleType.Train) && IsTrailerSyncLevel(options.prefab.m_class.m_level))
+            {
+                if ((options.engine != null) && (options.hasTrailer))
+                {
+                    for (uint i = 0; i < options.prefab.m_trailers.Length; i++)
+                    {
+                        VehicleInfo trailer = options.prefab.m_trailers[i].m_info;
+                        if (trailer == null) continue;
+                        trailer.m_maxSpeed = options.prefab.m_maxSpeed;
+                        trailer.m_acceleration = options.prefab.m_acceleration;
+                        trailer.m_braking = options.prefab.m_braking;
+                        trailer.m_turning = options.prefab.m_turning;
+                        trailer.m_springs = options.prefab.m_springs;
+                        trailer.m_dampers = options.prefab.m_dampers;
+                        trailer.m_leanMultiplier = options.prefab.m_leanMultiplier;
+                        trailer.m_nodMultiplier = options.prefab.m_nodMultiplier;
+                    }
+                }
+            }
+        }
+
+        /// <summary>Whether the "sync trailers" option applies to this vehicle.</summary>
+        internal static bool CanSyncTrailers(VehicleOptions options)
+        {
+            return options.isTrain && IsTrailerSyncLevel(options.prefab.m_class.m_level);
+        }
+
+        private static bool IsTrailerSyncLevel(ItemClass.Level level)
+        {
+            return level == ItemClass.Level.Level1 || level == ItemClass.Level.Level2 || level == ItemClass.Level.Level4;
+        }
+
+        /// <summary>Stores the state of the "sync trailers" checkbox, if AVO is set to remember it.</summary>
+        internal static void SetSyncTrailersSetting(VehicleOptions options, bool state)
+        {
+            if (state)
+            {
+                SyncTrailersToEngine(options);
+            }
+
+            if (AdvancedVehicleOptions.RememberSyncTrailerSetting)
+            {
+                AdvancedVehicleOptions.LastSyncTrailerSetting = state;
+                ModSettings.Save();
+            }
+
+            Save();
+        }
+
+        /// <summary>State the "sync trailers" checkbox starts with when a vehicle is shown.</summary>
+        internal static bool InitialSyncTrailersSetting()
+        {
+            if (AdvancedVehicleOptions.RememberSyncTrailerSetting)
+                return AdvancedVehicleOptions.LastSyncTrailerSetting;
+
+            AdvancedVehicleOptions.LastSyncTrailerSetting = false;
+            return false;
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Capacity
+        // ---------------------------------------------------------------------------------------
+
+        internal static void SetCapacity(VehicleOptions options, int value)
+        {
+            options.capacity = value;
+            QueueCapacityUpdate(options);
+            Save();
+        }
+
+        internal static void SetSpecialCapacity(VehicleOptions options, int value)
+        {
+            options.specialcapacity = value;
+            QueueCapacityUpdate(options);
+            Save();
+        }
+
+        private static void QueueCapacityUpdate(VehicleOptions options)
+        {
+            VehicleInfo prefab = options.prefab;
+            SimulationManager.instance.AddAction(() => VehicleOptions.UpdateCapacityUnits(prefab));
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Colours
+        // ---------------------------------------------------------------------------------------
+
+        internal static void SetUseColorVariations(VehicleOptions options, bool state)
+        {
+            options.useColorVariations = state;
+            Save();
+        }
+
+        internal static void SetColors(VehicleOptions options, Color color0, Color color1, Color color2, Color color3)
+        {
+            options.color0 = color0;
+            options.color1 = color1;
+            options.color2 = color2;
+            options.color3 = color3;
+            Save();
+        }
+
+        /// <summary>
+        /// Sets the four colours from hex texts. Returns false (and changes nothing) if
+        /// <paramref name="enteredText"/> is not a valid colour.
+        /// </summary>
+        internal static bool TrySetHexColors(VehicleOptions options, string enteredText, string hex0, string hex1, string hex2, string hex3)
+        {
+            if (enteredText != "000000" && new HexaColor(enteredText).ToString() == "000000")
+                return false;
+
+            options.color0 = new HexaColor(hex0);
+            options.color1 = new HexaColor(hex1);
+            options.color2 = new HexaColor(hex2);
+            options.color3 = new HexaColor(hex3);
+            Save();
+            return true;
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Spawning / engines / large vehicle
+        // ---------------------------------------------------------------------------------------
+
+        internal static void SetAddBackEngine(VehicleOptions options, bool state)
+        {
+            if (options.addBackEngine != state)
+            {
+                options.addBackEngine = state;
+                VehicleInfo enginePrefab = options.prefab;
+                SimulationManager.instance.AddAction(() => VehicleOptions.UpdateBackEngines(enginePrefab));
+            }
+
+            Save();
+        }
+
+        internal static void SetLargeVehicle(VehicleOptions options, bool state)
+        {
+            options.isLargeVehicle = state;
+            Save();
+        }
+
+        /// <summary>
+        /// Allows or forbids spawning. A trailer is switched together with its engine.
+        /// When the last vehicle of its AVO category or of its game vehicle class is disabled, asks first
+        /// and takes the change back on "No".
+        /// </summary>
+        /// <param name="options">The vehicle shown in the window.</param>
+        /// <param name="state">New state.</param>
+        /// <param name="enabledChanged">Called with the changed vehicle and its new state (also after taking it back).</param>
+        internal static void SetEnabled(VehicleOptions options, bool state, Action<VehicleOptions, bool> enabledChanged)
+        {
+            VehicleOptions changed = options.isTrailer ? options.engine : options;
+
+            if (changed != null && changed.enabled != state)
+            {
+                changed.enabled = state;
+                VehicleOptions.UpdateTransfertVehicles();
+                enabledChanged(changed, state);
+
+                if (!state)
+                {
+                    string problem = BuildLastVehicleMessage(options, changed);
+                    if (problem != null)
+                    {
+                        UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_OP55"), problem + "\n\n" + Translations.Translate("AVO_MOD_OP54"), yes =>
+                        {
+                            if (yes) return;   // "Yes": keep the vehicle disabled
+
+                            changed.enabled = true;
+                            VehicleOptions.UpdateTransfertVehicles();
+                            enabledChanged(changed, true);
+                            AdvancedVehicleOptions.ExportVehicleDataConfig(false);
+                        });
+                    }
+                }
+            }
+
+            Save();
+        }
+
+        /// <summary>
+        /// Text for disabling the last vehicle of an AVO category and/or of a game vehicle class, or null if neither.
+        /// </summary>
+        internal static string BuildLastVehicleMessage(VehicleOptions shown, VehicleOptions changed)
+        {
+            string message = null;
+
+            if (!AdvancedVehicleOptions.CheckServiceValidity(shown.category))
+            {
+                message = UIMainPanel.categoryList[(int)shown.category + 1] + Translations.Translate("AVO_MOD_OP42");
+            }
+
+            // The AVO category may still have vehicles while the game's vehicle class of this vehicle is empty -
+            // the game picks vehicles by class (Service / SubService / Level) and, for some services, vehicle type.
+            ItemClass itemClass = changed.prefab?.m_class;
+            if (itemClass != null && !VehicleClassCheck.HasUsableVehicle(itemClass, changed.prefab.m_vehicleType))
+            {
+                VehicleClassKey key = new VehicleClassKey(itemClass, changed.prefab.m_vehicleType);
+                Logging.KeyMessage("vehicle class ", VehicleClassCheck.GetClassLabel(itemClass), " / ", key.vehicleType.ToString(), " has no enabled vehicle anymore");
+                string classMessage = VehicleClassCheck.GetEmptyClassMessage(key);
+                message = message == null ? classMessage : message + "\n\n" + classMessage;
+            }
+
+            return message;
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Airport stand size (Airports DLC)
+        // ---------------------------------------------------------------------------------------
+
+        /// <summary>Whether the stand size selection applies to this vehicle.</summary>
+        internal static bool HasStandSize(VehicleOptions options)
+        {
+            return AdvancedVehicleOptions.hasAirportDLC
+                && options.prefab.m_vehicleType == VehicleInfo.VehicleType.Plane
+                && options.prefab.m_class.m_level != ItemClass.Level.Level4
+                && options.prefab.m_class.m_level != ItemClass.Level.Level5;
+        }
+
+        /// <summary>Index in the stand size dropdown for the vehicle's current class, or -1 if none matches.</summary>
+        internal static int GetStandSizeIndex(VehicleOptions options)
+        {
+            switch (options.prefab.m_class.name)
+            {
+                case "Airplane Vehicle Small": return 0;
+                case "Airplane Vehicle": return 1;
+                case "Airplane Vehicle Large": return 2;
+                case "Airplane Cargo Vehicle": return 3;
+                default: return -1;
+            }
+        }
+
+        private static readonly string[] StandSizeClasses = { "Airplane Vehicle Small", "Airplane Vehicle", "Airplane Vehicle Large" };
+
+        /// <summary>Translation keys of the stand sizes, same order as <see cref="StandSizeClasses"/>.</summary>
+        internal static readonly string[] StandSizeKeys = { "AVO_MOD_OP44", "AVO_MOD_OP45", "AVO_MOD_OP46" };
+
+        /// <summary>
+        /// Changes the airplane's item class to the chosen stand size. Returns false if the index is not a stand size.
+        /// </summary>
+        internal static bool SetStandSize(VehicleOptions options, int index)
+        {
+            bool changed = false;
+
+            if (AdvancedVehicleOptions.hasAirportDLC)
+            {
+                Logging.Message("Current ItemClass: " + options.prefab.m_class.name);
+
+                if (index >= 0 && index < StandSizeClasses.Length)
+                {
+                    string className = StandSizeClasses[index];
+                    options.prefab.m_class = ItemClassCollection.FindClass(className);
+                    Logging.Message("Found the required template ItemClass: " + ItemClassCollection.FindClass(className));
+                    VehicleOptions.UpdateTransfertVehicles();
+                    changed = true;
+                }
+
+                Logging.Message("Active Airplane ItemClass: " + options.prefab.m_class.name + " for " + options.prefab.name + " on " + options.prefab.m_class.m_level);
+            }
+
+            Save();
+            return changed;
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Restore / remove
+        // ---------------------------------------------------------------------------------------
+
+        /// <summary>Restores the vehicle's default values. Returns true if its spawn state changed.</summary>
+        internal static bool RestoreDefaults(VehicleOptions options)
+        {
+            bool isEnabled = options.enabled;
+            DefaultOptions.Restore(options.prefab);
+            VehicleOptions.UpdateTransfertVehicles();
+
+            VehicleInfo restoredPrefab = options.prefab;
+            SimulationManager.instance.AddAction(() => VehicleOptions.UpdateBackEngines(restoredPrefab));
+            SimulationManager.instance.AddAction(() => VehicleOptions.UpdateCapacityUnits(restoredPrefab));
+
+            return options.enabled != isEnabled;
+        }
+
+        /// <summary>Removes the vehicle's (or, with <paramref name="allVehicles"/>, all) driving or parked vehicles.</summary>
+        internal static void RemoveVehicles(VehicleOptions options, bool parked, bool allVehicles)
+        {
+            AdvancedVehicleOptions.ClearVehicles(allVehicles ? null : options, parked);
+        }
+
+        // ---------------------------------------------------------------------------------------
+
+        /// <summary>Autosave of the vehicle data file (if switched on in the AVO settings).</summary>
+        private static void Save()
+        {
+            AdvancedVehicleOptions.ExportVehicleDataConfig(false);
+        }
+    }
+}

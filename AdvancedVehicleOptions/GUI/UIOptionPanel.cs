@@ -12,9 +12,6 @@ namespace AdvancedVehicleOptionsUID.GUI
 {
     public class UIOptionPanel : UIPanel
     {
-        public static float maxSpeedToKmhConversionFactor = 6.25f;
-        public static float mphFactor = 1.609344f;
-
         public static UITextField m_maxSpeed;
         private UITextField m_acceleration;
         private UITextField m_braking;
@@ -99,16 +96,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_color2.relativePosition = new Vector3(182, 135);
             m_color3.relativePosition = new Vector3(182, 160);
 
-            if (!AdvancedVehicleOptions.SpeedUnitOption)
-            {
-                m_maxSpeed.text = Mathf.RoundToInt(options.maxSpeed * maxSpeedToKmhConversionFactor).ToString();
-                kmhLabel.text = Translations.Translate("AVO_MOD_OP01");
-            }
-            else
-            {
-                m_maxSpeed.text = Mathf.RoundToInt((options.maxSpeed / mphFactor) * maxSpeedToKmhConversionFactor).ToString();
-                kmhLabel.text = Translations.Translate("AVO_MOD_OP02");
-            }
+            RefreshSpeedUnit();
 
             m_acceleration.text = options.acceleration.ToString();     
             m_braking.text = options.braking.ToString();
@@ -182,17 +170,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
 
             //Configure SyncTrailer Settings
-            if (AdvancedVehicleOptions.RememberSyncTrailerSetting)
-            {
-                m_syncTrailers.isChecked = AdvancedVehicleOptions.LastSyncTrailerSetting;
-            }
-            else
-            {
-                AdvancedVehicleOptions.LastSyncTrailerSetting = false;
-                m_syncTrailers.isChecked = false;
-            }
-
-            m_syncTrailers.isVisible = ((options.isTrain) && (m_options.prefab.m_class.m_level == ItemClass.Level.Level1 || m_options.prefab.m_class.m_level == ItemClass.Level.Level2 || m_options.prefab.m_class.m_level == ItemClass.Level.Level4));
+            m_syncTrailers.isChecked = VehicleOptionsEditor.InitialSyncTrailersSetting();
+            m_syncTrailers.isVisible = VehicleOptionsEditor.CanSyncTrailers(options);
 
             //Compatibility Patch for Vehicle Color Expander - hide all controls, if mod is active. Not relating to PublicTransport only, but all vehicles
             if (VCXCompatibilityPatch.IsVCXActive())
@@ -270,36 +249,15 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             if (AdvancedVehicleOptions.hasAirportDLC)
             {
-                if ((options.prefab.m_vehicleType == VehicleInfo.VehicleType.Plane && options.prefab.m_class.m_level != ItemClass.Level.Level4 && options.prefab.m_class.m_level != ItemClass.Level.Level5))
+                bool hasStandSize = VehicleOptionsEditor.HasStandSize(options);
+                if (hasStandSize)
                 {
-                    if (m_options.prefab.m_class.name == "Airplane Vehicle Small")
-                    {
-                        m_parkposition_size.selectedIndex = 0;
-                    }
-
-                    if (m_options.prefab.m_class.name == "Airplane Vehicle")
-                    {
-                        m_parkposition_size.selectedIndex = 1;
-                    }
-
-                    if (m_options.prefab.m_class.name == "Airplane Vehicle Large")
-                    {
-                        m_parkposition_size.selectedIndex = 2;
-                    }
-
-                    if (m_options.prefab.m_class.name == "Airplane Cargo Vehicle")
-                    {
-                        m_parkposition_size.selectedIndex = 3;
-                    }
-
-                    m_parkpositionLabel.isVisible = true;
-                    m_parkposition_size.isVisible = true;
+                    int standSizeIndex = VehicleOptionsEditor.GetStandSizeIndex(options);
+                    if (standSizeIndex >= 0) m_parkposition_size.selectedIndex = standSizeIndex;
                 }
-                else
-                {
-                    m_parkpositionLabel.isVisible = false;
-                    m_parkposition_size.isVisible = false;
-                }
+
+                m_parkpositionLabel.isVisible = hasStandSize;
+                m_parkposition_size.isVisible = hasStandSize;
             }
 
             string name = options.localizedName;
@@ -312,6 +270,20 @@ namespace AdvancedVehicleOptionsUID.GUI
             specialcapacityLabel.text = options.SpecialCapacityString;
 
             m_initialized = true;
+        }
+
+        /// <summary>
+        /// Shows max speed and its unit label (km/h or mph) for the current vehicle, e.g. after the unit setting changed.
+        /// </summary>
+        internal void RefreshSpeedUnit()
+        {
+            if (m_options == null || m_maxSpeed == null) return;
+
+            bool wasInitialized = m_initialized;
+            m_initialized = false;
+            m_maxSpeed.text = VehicleOptionsEditor.MaxSpeedForDisplay(m_options).ToString();
+            kmhLabel.text = Translations.Translate(VehicleOptionsEditor.SpeedUnitKey);
+            m_initialized = wasInitialized;
         }
 
         private void SetupControls()
@@ -655,63 +627,28 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_restore.eventClick += (c, p) =>
             {
                 m_initialized = false;
-                bool isEnabled = m_options.enabled;
-                DefaultOptions.Restore(m_options.prefab);
-                VehicleOptions.UpdateTransfertVehicles();
-
-                VehicleInfo restoredPrefab = m_options.prefab;
-                SimulationManager.instance.AddAction(() => VehicleOptions.UpdateBackEngines(restoredPrefab));
-                SimulationManager.instance.AddAction(() => VehicleOptions.UpdateCapacityUnits(restoredPrefab));
+                bool enabledChanged = VehicleOptionsEditor.RestoreDefaults(m_options);
 
                 Show(m_options);
 
-                if (m_options.enabled != isEnabled)
+                if (enabledChanged)
                     eventEnableCheckChanged(this, m_options.enabled);
             };
 
-            m_parkposition_size.eventSelectedIndexChanged += (c, t) => 
+            m_parkposition_size.eventSelectedIndexChanged += (c, t) =>
             {
+                if (!m_initialized || m_options == null) return;
+                m_initialized = false;
+
                 if (AdvancedVehicleOptions.hasAirportDLC)
                 {
-
-                    if (!m_initialized || m_options == null) return;
-                    m_initialized = false;
-
-                    m_parkposition_size.enabled = false;
+                    int index = m_parkposition_size.selectedIndex;
                     m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + ' ' + m_parkposition_size.selectedValue;
-                    m_parkposition_size.enabled = true;
-
-                    Logging.Message("Current ItemClass: " + m_options.prefab.m_class.name);
-
-                    if (m_parkposition_size.selectedIndex == 0)
-                    {
-                        m_options.prefab.m_class = ItemClassCollection.FindClass("Airplane Vehicle Small");
-                        m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + Translations.Translate("AVO_MOD_OP44");
-                        Logging.Message("Found the required template ItemClass: " + ItemClassCollection.FindClass("Airplane Vehicle Small"));
-                        VehicleOptions.UpdateTransfertVehicles();
-                    }
-
-                    if (m_parkposition_size.selectedIndex == 1)
-                    {
-                        m_options.prefab.m_class = ItemClassCollection.FindClass("Airplane Vehicle");
-                        m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + Translations.Translate("AVO_MOD_OP45");
-                        Logging.Message("Found the required template ItemClass: " + ItemClassCollection.FindClass("Airplane Vehicle"));
-                        VehicleOptions.UpdateTransfertVehicles();
-                    }
-
-                    if (m_parkposition_size.selectedIndex == 2)
-                    {
-                        m_options.prefab.m_class = ItemClassCollection.FindClass("Airplane Vehicle Large");
-                        m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + Translations.Translate("AVO_MOD_OP46");
-                        Logging.Message("Found the required template ItemClass: " + ItemClassCollection.FindClass("Airplane Vehicle Large"));
-                        VehicleOptions.UpdateTransfertVehicles();
-                    }
-
-                    Logging.Message("Active Airplane ItemClass: " + m_options.prefab.m_class.name + " for " + m_options.prefab.name + " on " + m_options.prefab.m_class.m_level);
-
+                    if (index >= 0 && index < VehicleOptionsEditor.StandSizeKeys.Length)
+                        m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + Translations.Translate(VehicleOptionsEditor.StandSizeKeys[index]);
                 }
 
-                AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
+                VehicleOptionsEditor.SetStandSize(m_options, m_parkposition_size.selectedIndex);
                 m_initialized = true;
             };
 
@@ -723,32 +660,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_userguidebuilding.eventClick += OnUserGuideBuildingClicked;
         }
 
-        /// <summary>
-        /// Text for disabling the last vehicle of an AVO category and/or of a game vehicle class, or null if neither.
-        /// </summary>
-        private string BuildLastVehicleMessage(VehicleOptions changed)
-        {
-            string message = null;
-
-            if (!AdvancedVehicleOptions.CheckServiceValidity(m_options.category))
-            {
-                message = UIMainPanel.categoryList[(int)m_options.category + 1] + Translations.Translate("AVO_MOD_OP42");
-            }
-
-            // The AVO category may still have vehicles while the game's vehicle class of this vehicle is empty -
-            // the game picks vehicles by class (Service / SubService / Level) and, for some services, vehicle type.
-            ItemClass itemClass = changed.prefab?.m_class;
-            if (itemClass != null && !VehicleClassCheck.HasUsableVehicle(itemClass, changed.prefab.m_vehicleType))
-            {
-                VehicleClassKey key = new VehicleClassKey(itemClass, changed.prefab.m_vehicleType);
-                Logging.KeyMessage("vehicle class ", VehicleClassCheck.GetClassLabel(itemClass), " / ", key.vehicleType.ToString(), " has no enabled vehicle anymore");
-                string classMessage = VehicleClassCheck.GetEmptyClassMessage(key);
-                message = message == null ? classMessage : message + "\n\n" + classMessage;
-            }
-
-            return message;
-        }
-
         protected void OnCheckChanged(UIComponent component, bool state)
         {
             if (!m_initialized || m_options == null) return;
@@ -756,208 +667,90 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             if (component == m_enabled)
             {
-                // A trailer is switched together with its engine
-                VehicleOptions changed = m_options.isTrailer ? m_options.engine : m_options;
-
-                if (changed != null && changed.enabled != state)
-                {
-                    changed.enabled = state;
-                    VehicleOptions.UpdateTransfertVehicles();
-                    eventEnableCheckChanged(this, state);
-
-                    // Disabling the last vehicle of its AVO category or of its game vehicle class: ask first and
-                    // take the change back on "No" (same text as the check on game load).
-                    if (!state)
-                    {
-                        string problem = BuildLastVehicleMessage(changed);
-                        if (problem != null)
-                        {
-                            UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_OP55"), problem + "\n\n" + Translations.Translate("AVO_MOD_OP54"), yes =>
-                            {
-                                if (yes) return;   // "Yes": keep the vehicle disabled
-
-                                changed.enabled = true;
-                                VehicleOptions.UpdateTransfertVehicles();
-
-                                if (m_options != null && (m_options == changed || m_options.engine == changed))
-                                {
-                                    bool wasInitialized = m_initialized;
-                                    m_initialized = false;
-                                    m_enabled.isChecked = true;
-                                    m_initialized = wasInitialized;
-                                }
-                                eventEnableCheckChanged(this, true);
-                                AdvancedVehicleOptions.ExportVehicleDataConfig(false);
-                            });
-                        }
-                    }
-                }
+                VehicleOptionsEditor.SetEnabled(m_options, state, OnEnabledChanged);
             }
-            else if (component == m_addBackEngine && m_options.addBackEngine != state)
+            else if (component == m_addBackEngine)
             {
-                m_options.addBackEngine = state;
-                if (m_options.addBackEngine == state)
-                {
-                    VehicleInfo enginePrefab = m_options.prefab;
-                    SimulationManager.instance.AddAction(() => VehicleOptions.UpdateBackEngines(enginePrefab));
-                }
+                VehicleOptionsEditor.SetAddBackEngine(m_options, state);
             }
-            else if (component == m_useColors && m_options.useColorVariations != state)
+            else if (component == m_useColors)
             {
-                m_options.useColorVariations = state;
-                (parent as UIMainPanel).ChangePreviewColor(m_color0.selectedColor);
+                bool changed = m_options.useColorVariations != state;
+                VehicleOptionsEditor.SetUseColorVariations(m_options, state);
+                if (changed) (parent as UIMainPanel).ChangePreviewColor(m_color0.selectedColor);
             }
             else if (component == m_isLargeVehicle)
             {
-                m_options.isLargeVehicle = state;
+                VehicleOptionsEditor.SetLargeVehicle(m_options, state);
             }
             else if (component == m_syncTrailers)
             {
-                if (m_syncTrailers.isChecked)
-                {
-                    SyncTrailerDataToEngine();
-                }
-
-                if (AdvancedVehicleOptions.RememberSyncTrailerSetting)
-                {
-                    AdvancedVehicleOptions.LastSyncTrailerSetting = state;
-                    ModSettings.Save();
-                }
+                VehicleOptionsEditor.SetSyncTrailersSetting(m_options, m_syncTrailers.isChecked);
             }
 
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
             m_initialized = true;
         }
 
         /// <summary>
-        /// Parses a user-entered decimal number, accepting both '.' and ',' as the decimal separator
-        /// regardless of the player's Windows regional settings (float.Parse alone only accepts
-        /// whichever separator the current system culture expects, silently failing for the other).
+        /// Spawn state of a vehicle changed (also when it was taken back after the "last vehicle" question):
+        /// update the checkbox if that vehicle is shown, and tell the main panel (vehicle list).
         /// </summary>
-        private static bool TryParseUserFloat(string text, out float result)
+        private void OnEnabledChanged(VehicleOptions changed, bool state)
         {
-            return float.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out result);
+            if (m_options != null && (m_options == changed || m_options.engine == changed) && m_enabled.isChecked != state)
+            {
+                bool wasInitialized = m_initialized;
+                m_initialized = false;
+                m_enabled.isChecked = state;
+                m_initialized = wasInitialized;
+            }
+
+            eventEnableCheckChanged(this, state);
         }
 
         protected void OnMaxSpeedSubmitted(UIComponent component, string text)
         {
             if (!m_initialized || m_options == null) return;
-            if (!TryParseUserFloat(text, out float value)) return;
+            if (!VehicleOptionsEditor.TryParseUserFloat(text, out float value)) return;
             m_initialized = false;
 
-            if (!AdvancedVehicleOptions.SpeedUnitOption)
-            {
-                m_options.maxSpeed = value / maxSpeedToKmhConversionFactor;
-            }
-            else
-                m_options.maxSpeed = (value * mphFactor) / maxSpeedToKmhConversionFactor;
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
-            if (m_syncTrailers.isChecked) { SyncTrailerDataToEngine(); }
+            VehicleOptionsEditor.SetMaxSpeedFromDisplay(m_options, value, m_syncTrailers.isChecked);
             m_initialized = true;
         }
 
-        protected void OnAccelerationSubmitted(UIComponent component, string text)
+        /// <summary>
+        /// Common handler for the driving value text fields (acceleration, braking, turning, springs, dampers, lean, nod).
+        /// </summary>
+        private void OnDrivingValueSubmitted(string text, Action<VehicleOptions, float> setter)
         {
             if (!m_initialized || m_options == null) return;
-            if (!TryParseUserFloat(text, out float value)) return;
+            if (!VehicleOptionsEditor.TryParseUserFloat(text, out float value)) return;
             m_initialized = false;
 
-            m_options.acceleration = value;
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
-            if (m_syncTrailers.isChecked) { SyncTrailerDataToEngine(); }
+            VehicleOptionsEditor.SetDrivingValue(m_options, o => setter(o, value), m_syncTrailers.isChecked);
             m_initialized = true;
         }
 
-        protected void OnBrakingSubmitted(UIComponent component, string text)
-        {
-            if (!m_initialized || m_options == null) return;
-            if (!TryParseUserFloat(text, out float value)) return;
-            m_initialized = false;
+        protected void OnAccelerationSubmitted(UIComponent component, string text) => OnDrivingValueSubmitted(text, (o, v) => o.acceleration = v);
 
-            m_options.braking = value;
+        protected void OnBrakingSubmitted(UIComponent component, string text) => OnDrivingValueSubmitted(text, (o, v) => o.braking = v);
 
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
-            if (m_syncTrailers.isChecked) { SyncTrailerDataToEngine(); }
-            m_initialized = true;
-        }
+        protected void OnTurningSubmitted(UIComponent component, string text) => OnDrivingValueSubmitted(text, (o, v) => o.turning = v);
 
-        protected void OnTurningSubmitted(UIComponent component, string text)
-        {
-            if (!m_initialized || m_options == null) return;
-            if (!TryParseUserFloat(text, out float value)) return;
-            m_initialized = false;
+        protected void OnSpringsSubmitted(UIComponent component, string text) => OnDrivingValueSubmitted(text, (o, v) => o.springs = v);
 
-            m_options.turning = value;
+        protected void OnDampersSubmitted(UIComponent component, string text) => OnDrivingValueSubmitted(text, (o, v) => o.dampers = v);
 
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
-            if (m_syncTrailers.isChecked) { SyncTrailerDataToEngine(); }
-            m_initialized = true;
-        }
+        protected void OnleanMultiplierSubmitted(UIComponent component, string text) => OnDrivingValueSubmitted(text, (o, v) => o.leanMultiplier = v);
 
-        protected void OnSpringsSubmitted(UIComponent component, string text)
-        {
-            if (!m_initialized || m_options == null) return;
-            if (!TryParseUserFloat(text, out float value)) return;
-            m_initialized = false;
-
-            m_options.springs = value;
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
-            if (m_syncTrailers.isChecked) { SyncTrailerDataToEngine(); }
-            m_initialized = true;
-        }
-
-        protected void OnDampersSubmitted(UIComponent component, string text)
-        {
-            if (!m_initialized || m_options == null) return;
-            if (!TryParseUserFloat(text, out float value)) return;
-            m_initialized = false;
-
-            m_options.dampers = value;
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
-            if (m_syncTrailers.isChecked) { SyncTrailerDataToEngine(); }
-            m_initialized = true;
-        }
-
-        protected void OnleanMultiplierSubmitted(UIComponent component, string text)
-        {
-            if (!m_initialized || m_options == null) return;
-            if (!TryParseUserFloat(text, out float value)) return;
-            m_initialized = false;
-
-            m_options.leanMultiplier = value;
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
-            if (m_syncTrailers.isChecked) { SyncTrailerDataToEngine(); }
-            m_initialized = true;
-        }
-
-        protected void OnnodMultiplierSubmitted(UIComponent component, string text)
-        {
-            if (!m_initialized || m_options == null) return;
-            if (!TryParseUserFloat(text, out float value)) return;
-            m_initialized = false;
-
-            m_options.nodMultiplier = value;
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
-            if (m_syncTrailers.isChecked) { SyncTrailerDataToEngine(); }
-            m_initialized = true;
-        }
+        protected void OnnodMultiplierSubmitted(UIComponent component, string text) => OnDrivingValueSubmitted(text, (o, v) => o.nodMultiplier = v);
 
         protected void OnCapacitySubmitted(UIComponent component, string text)
         {
             if (!m_initialized || m_options == null) return;
             m_initialized = false;
 
-            m_options.capacity = int.Parse(text);
-            VehicleInfo capacityPrefab = m_options.prefab;
-            SimulationManager.instance.AddAction(() => VehicleOptions.UpdateCapacityUnits(capacityPrefab));
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
+            VehicleOptionsEditor.SetCapacity(m_options, int.Parse(text));
             m_initialized = true;
         }
 
@@ -966,11 +759,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (!m_initialized || m_options == null) return;
             m_initialized = false;
 
-            m_options.specialcapacity = int.Parse(text);
-            VehicleInfo specialCapacityPrefab = m_options.prefab;
-            SimulationManager.instance.AddAction(() => VehicleOptions.UpdateCapacityUnits(specialCapacityPrefab));
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
+            VehicleOptionsEditor.SetSpecialCapacity(m_options, int.Parse(text));
             m_initialized = true;
         }
 
@@ -981,17 +770,9 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             (parent as UIMainPanel).ChangePreviewColor(color);
 
-            m_options.color0 = m_color0.selectedColor;
-            m_options.color1 = m_color1.selectedColor;
-            m_options.color2 = m_color2.selectedColor;
-            m_options.color3 = m_color3.selectedColor;
+            VehicleOptionsEditor.SetColors(m_options, m_color0.selectedColor, m_color1.selectedColor, m_color2.selectedColor, m_color3.selectedColor);
+            ShowHexColors();
 
-            m_color0_hex.text = m_options.color0.ToString();
-            m_color1_hex.text = m_options.color1.ToString();
-            m_color2_hex.text = m_options.color2.ToString();
-            m_color3_hex.text = m_options.color3.ToString();
-
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
             m_initialized = true;
         }
 
@@ -1000,27 +781,15 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (!m_initialized || m_options == null) return;
             m_initialized = false;
 
-            // Is text a valid color?
-            if(text != "000000" && new HexaColor(text).ToString() == "000000")
+            // Invalid colour: show the stored values again
+            if (!VehicleOptionsEditor.TrySetHexColors(m_options, text, m_color0_hex.text, m_color1_hex.text, m_color2_hex.text, m_color3_hex.text))
             {
-                m_color0_hex.text = m_options.color0.ToString();
-                m_color1_hex.text = m_options.color1.ToString();
-                m_color2_hex.text = m_options.color2.ToString();
-                m_color3_hex.text = m_options.color3.ToString();
-
+                ShowHexColors();
                 m_initialized = true;
                 return;
             }
 
-            m_options.color0 = new HexaColor(m_color0_hex.text);
-            m_options.color1 = new HexaColor(m_color1_hex.text);
-            m_options.color2 = new HexaColor(m_color2_hex.text);
-            m_options.color3 = new HexaColor(m_color3_hex.text);
-
-            m_color0_hex.text = m_options.color0.ToString();
-            m_color1_hex.text = m_options.color1.ToString();
-            m_color2_hex.text = m_options.color2.ToString();
-            m_color3_hex.text = m_options.color3.ToString();
+            ShowHexColors();
 
             m_color0.selectedColor = m_options.color0;
             m_color1.selectedColor = m_options.color1;
@@ -1031,18 +800,23 @@ namespace AdvancedVehicleOptionsUID.GUI
             UIColorField edited = component == m_color1_hex ? m_color1 : component == m_color2_hex ? m_color2 : component == m_color3_hex ? m_color3 : m_color0;
             (parent as UIMainPanel).ChangePreviewColor(edited.selectedColor);
 
-            AdvancedVehicleOptions.ExportVehicleDataConfig(m_initialized);
             m_initialized = true;
+        }
+
+        private void ShowHexColors()
+        {
+            m_color0_hex.text = m_options.color0.ToString();
+            m_color1_hex.text = m_options.color1.ToString();
+            m_color2_hex.text = m_options.color2.ToString();
+            m_color3_hex.text = m_options.color3.ToString();
         }
 
         protected void OnClearVehicleClicked(UIComponent component, UIMouseEventParameter p)
         {
             if (m_options == null) return;
 
-            if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
-                AdvancedVehicleOptions.ClearVehicles(null, component == m_clearParked);
-            else
-                AdvancedVehicleOptions.ClearVehicles(m_options, component == m_clearParked);
+            bool allVehicles = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            VehicleOptionsEditor.RemoveVehicles(m_options, component == m_clearParked, allVehicles);
         }
 
         protected void OnlineoverviewClicked(UIComponent component, UIMouseEventParameter p)
@@ -1077,30 +851,6 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             SimulationManager.instance.SimulationPaused = true;
             Application.OpenURL("https://github.com/CityGecko/CS-AdvancedVehicleOptions/wiki/00-FAQ-and-Troubleshooting#04-city-service-buildings-only-spawn-vanilla-vehicles");
-        }
-
-        private void SyncTrailerDataToEngine()
-        {
-            if ((m_options.prefab.m_vehicleType == VehicleInfo.VehicleType.Train) && (m_options.prefab.m_class.m_level == ItemClass.Level.Level1 || m_options.prefab.m_class.m_level == ItemClass.Level.Level2 || m_options.prefab.m_class.m_level == ItemClass.Level.Level4))
-            { 
-                    if ((m_options.engine != null) && (m_options.hasTrailer))
-                    {
-                    for (uint i = 0; i < m_options.prefab.m_trailers.Length; i++)
-                    {
-                        if (m_options.prefab.m_trailers[i].m_info == null) continue;
-                        m_options.prefab.m_trailers[i].m_info.m_maxSpeed = m_options.prefab.m_maxSpeed;
-                        m_options.prefab.m_trailers[i].m_info.m_acceleration = m_options.prefab.m_acceleration;
-                        m_options.prefab.m_trailers[i].m_info.m_braking = m_options.prefab.m_braking;
-                        m_options.prefab.m_trailers[i].m_info.m_turning = m_options.prefab.m_turning;
-                        m_options.prefab.m_trailers[i].m_info.m_springs = m_options.prefab.m_springs;
-                        m_options.prefab.m_trailers[i].m_info.m_dampers = m_options.prefab.m_dampers;
-                        m_options.prefab.m_trailers[i].m_info.m_leanMultiplier = m_options.prefab.m_leanMultiplier;
-                        m_options.prefab.m_trailers[i].m_info.m_nodMultiplier = m_options.prefab.m_nodMultiplier;
-                    }
-                }
-            }
-
-           // hier der code fürs trailer syncen übernehmen
         }
     }
 
