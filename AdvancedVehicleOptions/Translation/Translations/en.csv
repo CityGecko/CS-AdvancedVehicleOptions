@@ -219,3 +219,7 @@ AVO_MOD_WM01,Warning
 AVO_OPT_SYNC,Remember Engine/Trailer Synchronization setting
 AVO_OPT_SYNC_TT,"If enabled, the setting for synchronization between Engine/Trailer will be
 remembered, else each synchronization is onetime only. (default: disabled)"
+AVO_MOD_GRP01,Driving
+AVO_MOD_GRP02,Capacity
+AVO_MOD_GRP03,Colors
+AVO_MOD_GRP04,Spawning & Compatibility

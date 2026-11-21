@@ -673,7 +673,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_removeVehicle.eventClick += (c, p) => RemoveThisVehicle();
             }
 
-            // Option panel (centred in the right column until it is rebuilt in phase 3)
+            // Option panel (fills the right column; centred if it is ever narrower)
             m_optionPanel = AddUIComponent<UIOptionPanel>();
             m_optionPanel.relativePosition = new Vector3(WIDTHLEFT + Mathf.Floor((WIDTHRIGHT - UIOptionPanel.PanelWidth) / 2), optionPanelY);
 

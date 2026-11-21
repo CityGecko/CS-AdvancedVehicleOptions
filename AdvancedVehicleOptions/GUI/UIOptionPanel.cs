@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 using System;
-using System.Globalization;
+using System.Collections.Generic;
 using ColossalFramework.UI;
-using ColossalFramework.Threading;
+using AlgernonCommons.UI;
 
 using UIUtils = SamsamTS.UIUtils;
 
@@ -10,11 +10,54 @@ using AdvancedVehicleOptionsUID.Compatibility;
 
 namespace AdvancedVehicleOptionsUID.GUI
 {
+    /// <summary>
+    /// Options area of the AVO window (bottom right): one page with groups (driving, capacity, colours,
+    /// spawning/compatibility) and the vehicle actions below. 1.10.0: rebuilt from 53 fixed pixel positions to
+    /// rows that are stacked at runtime - rows that do not apply to the shown vehicle take no space.
+    /// What happens when a value changes is in VehicleOptionsEditor.
+    /// </summary>
     public class UIOptionPanel : UIPanel
     {
-        // Size of the options area (rebuilt in phase 3 of 1.10.0).
-        internal const float PanelWidth = 390f;
-        internal const float PanelHeight = 370f;
+        // Size of the options area (right column of the main window).
+        internal const float PanelWidth = 460f;
+        internal const float PanelHeight = 490f;
+
+        // Layout - everything below is derived from these values.
+        private const float MARGIN = 5f;                 // outer margin of the background panel
+        private const float PADDING = 15f;               // inner margin of the background panel
+        private const float ACTION_HEIGHT = 70f;         // vehicle actions below the background panel
+        private const float COLUMN_GAP = 20f;
+        private const float TOP = 8f;                    // first group header
+        private const float GROUP_GAP = 6f;              // space after each group
+        private const float HEADER_HEIGHT = 22f;
+        private const float LABEL_HEIGHT = 18f;          // field label above its text field / dropdown
+        private const float FIELD_HEIGHT = 20f;          // SamsamTS text field
+        private const float DROPDOWN_HEIGHT = 30f;       // SamsamTS dropdown
+        private const float CHECKBOX_HEIGHT = 22f;
+        private const float COLOR_ROW_HEIGHT = 26f;      // SamsamTS colour field
+        private const float FIELD_GAP = 8f;              // between fields in one row
+        private const float SMALL_FIELD = 60f;           // acceleration, braking, ...
+        private const float SPEED_FIELD = 75f;
+        private const float CAPACITY_FIELD = 100f;
+        private const float STAND_DROPDOWN = 140f;
+        private const float HEX_FIELD = 80f;
+        private const float GUIDE_SIZE = 16f;            // "?" user guide buttons
+        private const float BUILDING_GUIDE_SIZE = 22f;
+        private const float COLOR_INDENT = 20f;          // colour fields under their checkbox
+        private const float LABEL_SCALE = 0.8f;
+        private const float MIN_LABEL_SCALE = 0.6f;      // long translations are shrunk down to this scale
+
+        private const float BACKGROUND_WIDTH = PanelWidth - 2 * MARGIN;
+        private const float BACKGROUND_HEIGHT = PanelHeight - ACTION_HEIGHT;
+        private const float CONTENT_WIDTH = BACKGROUND_WIDTH - 2 * PADDING;
+        private const float COLUMN_WIDTH = (CONTENT_WIDTH - COLUMN_GAP) / 2;
+        private const float COLUMN2_X = COLUMN_WIDTH + COLUMN_GAP;
+        private const float FIELD_ROW_HEIGHT = LABEL_HEIGHT + FIELD_HEIGHT + 6f;
+        private const float DROPDOWN_ROW_HEIGHT = LABEL_HEIGHT + DROPDOWN_HEIGHT + 4f;
+
+        private static readonly Color32 HeaderColor = new Color32(185, 221, 254, 255);
+        private static readonly Color32 WarningFieldColor = new Color32(240, 130, 130, 255);
+        private static readonly Color32 WarningTextColor = new Color32(255, 230, 130, 255);
 
         public static UITextField m_maxSpeed;
         private UITextField m_acceleration;
@@ -59,6 +102,21 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal UILabel kmhLabel;
         private UIButton m_userguidebuilding;
 
+        // Groups and rows (stacked by Relayout)
+        private UIPanel m_background;
+        private readonly List<Group> m_groups = new List<Group>();
+        private UIPanel m_rowDriving1;
+        private UIPanel m_rowDriving2;
+        private UIPanel m_rowCapacity;
+        private UIPanel m_rowStandSize;
+        private UIPanel m_rowSyncTrailers;
+        private UIPanel m_rowUseColors;
+        private UIPanel m_rowColors1;
+        private UIPanel m_rowColors2;
+        private UIPanel m_rowSpawn;
+        private UIPanel m_rowBackEngine;
+        private UIPanel m_rowLargeVehicle;
+
         public VehicleOptions m_options = null;
 
         internal bool m_initialized = false;
@@ -70,6 +128,13 @@ namespace AdvancedVehicleOptionsUID.GUI
         private string OldSpecialCapacityTooltip;
 
         public event PropertyChangedEventHandler<bool> eventEnableCheckChanged;
+
+        /// <summary>A group header with its rows.</summary>
+        private sealed class Group
+        {
+            internal UILabel Header;
+            internal readonly List<UIPanel> Rows = new List<UIPanel>();
+        }
 
         public override void Start()
         {
@@ -97,14 +162,9 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             if (m_color0 == null) return;
 
-            m_color0.relativePosition = new Vector3(35, 135);
-            m_color1.relativePosition = new Vector3(35, 160);
-            m_color2.relativePosition = new Vector3(182, 135);
-            m_color3.relativePosition = new Vector3(182, 160);
-
             RefreshSpeedUnit();
 
-            m_acceleration.text = options.acceleration.ToString();     
+            m_acceleration.text = options.acceleration.ToString();
             m_braking.text = options.braking.ToString();
             m_turning.text = options.turning.ToString();
             m_springs.text = options.springs.ToString();
@@ -124,24 +184,18 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_isLargeVehicle.isChecked = options.isLargeVehicle;
 
             m_enabled.isChecked = options.enabled;
-            m_enabled.Show();
-            m_enabled.isVisible = !options.isTrailer;
 
             m_addBackEngine.isChecked = options.addBackEngine;
-            m_addBackEngine.isVisible = options.isTrain;
             m_maxSpeed.isInteractive = true;
 
-            m_lineoverview.Hide();
-            m_isLargeVehicle.Hide();
-            m_useColorsLabel.Hide();
+            // ----- Capacity group -----
+            // Cargo vehicles that are not passenger/cargo transport only show capacity with "show more vehicle options".
+            bool capacityAllowed = !(options.isNonPaxCargo && options.hasCapacity && !AdvancedVehicleOptions.ShowMoreVehicleOptions);
 
-            m_capacity.parent.isVisible = true;
             m_capacity.isInteractive = true;
             m_capacity.text = options.capacity.ToString();
             m_capacity.isVisible = options.hasCapacity;
             capacityLabel.isVisible = options.hasCapacity;
-            trailerLabel.isVisible = false;
-            
             m_userguidecapacity.isVisible = (!options.isPublicTransportGame && options.hasCapacity);
             m_specialcapacity.text = options.specialcapacity.ToString();
             m_specialcapacity.isVisible = options.hasSpecialCapacity;
@@ -151,64 +205,50 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_capacity.color = OldColorTextField;
             m_capacity.textColor = OldColorText;
             m_capacity.tooltip = OldCapacityTooltip;
+            m_specialcapacity.color = OldColorTextField;
+            m_specialcapacity.textColor = OldColorText;
             m_specialcapacity.tooltip = OldSpecialCapacityTooltip;
             m_maxSpeed.color = OldColorTextField;
             m_maxSpeed.textColor = OldColorText;
             m_maxSpeed.tooltip = OldMaxSpeedTooltip;
 
-            //Show User Info Button for Building Setting
-            m_userguidebuilding.isVisible = m_options.prefab.m_class.m_service == ItemClass.Service.PoliceDepartment ||
-                                            m_options.prefab.m_class.m_service == ItemClass.Service.FireDepartment ||
-                                            m_options.prefab.m_class.m_service == ItemClass.Service.HealthCare ||
-                                            m_options.prefab.m_class.m_service == ItemClass.Service.Garbage ||
-                                            m_options.prefab.m_class.m_service == ItemClass.Service.Road ||
-                                            m_options.prefab.m_class.m_service == ItemClass.Service.Water;
+            capacityLabel.text = options.CapacityString;
+            specialcapacityLabel.text = options.SpecialCapacityString;
+            FitLabel(capacityLabel, COLUMN_WIDTH);
+            FitLabel(specialcapacityLabel, COLUMN_WIDTH);
 
-            //Only display Cargo Capacity or Passenger Capacity - not any other values
-            if (options.isNonPaxCargo == true && options.hasCapacity == true && AdvancedVehicleOptions.ShowMoreVehicleOptions == true)
-            {
-                m_capacity.parent.isVisible = true;
-            }
-            else
-                if (options.isNonPaxCargo == true && options.hasCapacity == true && AdvancedVehicleOptions.ShowMoreVehicleOptions == false)
-            {
-                m_capacity.parent.isVisible = false;
-            }
+            m_rowCapacity.isVisible = capacityAllowed && (options.hasCapacity || options.hasSpecialCapacity);
 
-            //Configure SyncTrailer Settings
+            // Sync trailers (passenger, cargo and metro trains)
             m_syncTrailers.isChecked = VehicleOptionsEditor.InitialSyncTrailersSetting();
-            m_syncTrailers.isVisible = VehicleOptionsEditor.CanSyncTrailers(options);
+            m_rowSyncTrailers.isVisible = capacityAllowed && VehicleOptionsEditor.CanSyncTrailers(options);
 
-            //Compatibility Patch for Vehicle Color Expander - hide all controls, if mod is active. Not relating to PublicTransport only, but all vehicles
-            if (VCXCompatibilityPatch.IsVCXActive())
+            // Stand size (Airports DLC)
+            bool hasStandSize = AdvancedVehicleOptions.hasAirportDLC && VehicleOptionsEditor.HasStandSize(options);
+            if (hasStandSize)
             {
-                m_useColors.enabled = false;
-                m_color0.Hide();
-                m_color0_hex.Hide();
-                m_color1.Hide();
-                m_color1_hex.Hide();
-                m_color2.Hide();
-                m_color2_hex.Hide();
-                m_color3.Hide();
-                m_color3_hex.Hide();
-                m_useColorsLabel.Show();
+                int standSizeIndex = VehicleOptionsEditor.GetStandSizeIndex(options);
+                if (standSizeIndex >= 0) m_parkposition_size.selectedIndex = standSizeIndex;
             }
+            m_rowStandSize.isVisible = capacityAllowed && hasStandSize;
 
-            // Compatibility Patch for IPT, TLM and Cities Skylines Vehicle Spawning, Vehicle values. Instead of Spawn Allowed buttons for the Vehicles the Line Overview Window will be shown.
+            // ----- Colour group -----
+            // Vehicle Color Expander manages colours of all vehicles: no colour controls, only a note.
+            bool vcxActive = VCXCompatibilityPatch.IsVCXActive();
+            m_useColors.enabled = !vcxActive;
+            m_useColors.isVisible = !vcxActive;
+            m_useColorsLabel.isVisible = vcxActive;
+            m_rowColors1.isVisible = !vcxActive;
+            m_rowColors2.isVisible = !vcxActive;
+
+            // ----- Spawning / compatibility group -----
+            // IPT, TLM and the game control spawning of public transport: the Line Overview button replaces "allow spawn".
             if (options.isPublicTransportGame == true)
             {
                 m_enabled.Hide();
                 m_userguidespawn.Show();
-                if (options.isTrailer)
-                {
-                    trailerLabel.Show();
-                    m_lineoverview.Hide();
-                }
-                else
-                {
-                    trailerLabel.Hide();
-                    m_lineoverview.Show();
-                }
+                trailerLabel.isVisible = options.isTrailer;
+                m_lineoverview.isVisible = !options.isTrailer;
 
                 LineOverviewType = options.ReturnLineOverviewType;
             }
@@ -220,60 +260,54 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_userguidespawn.Hide();
             }
 
+            // User guide for city service buildings that only spawn vanilla vehicles
+            ItemClass.Service service = m_options.prefab.m_class.m_service;
+            m_userguidebuilding.isVisible = service == ItemClass.Service.PoliceDepartment ||
+                                            service == ItemClass.Service.FireDepartment ||
+                                            service == ItemClass.Service.HealthCare ||
+                                            service == ItemClass.Service.Garbage ||
+                                            service == ItemClass.Service.Road ||
+                                            service == ItemClass.Service.Water;
+
+            // The trailer note has several lines (translations differ) - the row grows with it.
+            m_rowSpawn.height = trailerLabel.isVisible
+                ? Mathf.Max(CHECKBOX_HEIGHT, trailerLabel.relativePosition.y + trailerLabel.height + 4f)
+                : CHECKBOX_HEIGHT;
+
+            m_rowBackEngine.isVisible = options.isTrain;
+
+            // Large Vehicle flag for No Big Truck
+            bool largeVehicle = NoBigTruckCompatibilityPatch.IsNBTActive() == true && AdvancedVehicleOptions.ControlTruckDelivery == true && options.isDelivery == true && options.hasTrailer == true;
+            m_rowLargeVehicle.isVisible = largeVehicle;
+            if (largeVehicle)
+            {
+                Logging.Message("Vehicle " + options.localizedName + " is flagged as Large Vehicle.");
+            }
+
+            // IPT / TLM may override speed and capacity of public transport: warn with colours and tooltip
             if (AdvancedVehicleOptions.OverrideCompatibilityWarnings == true && options.isPublicTransport == true && !options.isNotPublicTransportMod == true)
             {
                 if (IPTCompatibilityPatch.IsIPTActive() == true)
                 {
-                    m_maxSpeed.color = new Color32(240, 130, 130, 255);
-                    m_capacity.color = new Color32(240, 130, 130, 255);
-                    m_specialcapacity.color = new Color32(240, 130, 130, 255);
-                    m_maxSpeed.textColor = new Color32(255, 230, 130, 255);
-                    m_capacity.textColor = new Color32(255, 230, 130, 255);
-                    m_specialcapacity.textColor = new Color32(255, 230, 130, 255);
-                    m_maxSpeed.tooltip = m_maxSpeed.tooltip + Translations.Translate("AVO_MOD_OP03");
-                    m_capacity.tooltip = m_capacity.tooltip + Translations.Translate("AVO_MOD_OP03");
-                    m_specialcapacity.tooltip = m_specialcapacity.tooltip + Translations.Translate("AVO_MOD_OP03");
+                    MarkWarning(m_maxSpeed, "AVO_MOD_OP03");
+                    MarkWarning(m_capacity, "AVO_MOD_OP03");
+                    MarkWarning(m_specialcapacity, "AVO_MOD_OP03");
                 }
                 if (TLMCompatibilityPatch.IsTLMActive() == true)
                 {
-                    m_capacity.color = new Color32(240, 130, 130, 255);
-                    m_capacity.textColor = new Color32(255, 230, 130, 255);
-                    m_capacity.tooltip = m_capacity.tooltip + Translations.Translate("AVO_MOD_OP04");
+                    MarkWarning(m_capacity, "AVO_MOD_OP04");
                 }
             }
 
-            if (NoBigTruckCompatibilityPatch.IsNBTActive() == true && AdvancedVehicleOptions.ControlTruckDelivery == true && options.isDelivery == true && options.hasTrailer == true)
-            {
-                m_isLargeVehicle.Show();
-
-                Logging.Message("Vehicle " + options.localizedName + " is flagged as Large Vehicle.");
-            }
-
-            // Compatibility Patch section ends
-
-            // Flight Stand Info introduced in Airports DLC
-
-            if (AdvancedVehicleOptions.hasAirportDLC)
-            {
-                bool hasStandSize = VehicleOptionsEditor.HasStandSize(options);
-                if (hasStandSize)
-                {
-                    int standSizeIndex = VehicleOptionsEditor.GetStandSizeIndex(options);
-                    if (standSizeIndex >= 0) m_parkposition_size.selectedIndex = standSizeIndex;
-                }
-
-                m_parkpositionLabel.isVisible = hasStandSize;
-                m_parkposition_size.isVisible = hasStandSize;
-            }
-
+            // ----- Actions -----
             string name = options.localizedName;
             if (name.Length > 40) name = name.Substring(0, 38) + "...";
             m_removeLabel.text = Translations.Translate("AVO_MOD_OP05") + name;
+            FitLabel(m_removeLabel, BACKGROUND_WIDTH - 10f);
+
+            Relayout();
 
             (parent as UIMainPanel).ChangePreviewColor(m_color0.selectedColor);
-
-            capacityLabel.text = options.CapacityString;
-            specialcapacityLabel.text = options.SpecialCapacityString;
 
             m_initialized = true;
         }
@@ -292,301 +326,286 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_initialized = wasInitialized;
         }
 
+        private static void MarkWarning(UITextField field, string tooltipKey)
+        {
+            field.color = WarningFieldColor;
+            field.textColor = WarningTextColor;
+            field.tooltip = field.tooltip + Translations.Translate(tooltipKey);
+        }
+
+        /// <summary>
+        /// Shrinks a label (down to <see cref="MIN_LABEL_SCALE"/>) so long translations fit into the given width.
+        /// </summary>
+        private static void FitLabel(UILabel label, float maxWidth)
+        {
+            label.textScale = LABEL_SCALE;
+            UILabels.ResizeLabel(label, maxWidth, MIN_LABEL_SCALE);
+        }
+
+        /// <summary>
+        /// Stacks the visible rows of each group; a group whose rows are all hidden is hidden with its header.
+        /// </summary>
+        private void Relayout()
+        {
+            float y = TOP;
+            foreach (Group group in m_groups)
+            {
+                bool anyRow = false;
+                foreach (UIPanel row in group.Rows)
+                {
+                    if (row.isVisible) { anyRow = true; break; }
+                }
+
+                group.Header.isVisible = anyRow;
+                if (!anyRow) continue;
+
+                group.Header.relativePosition = new Vector3(PADDING, y);
+                y += HEADER_HEIGHT;
+
+                foreach (UIPanel row in group.Rows)
+                {
+                    if (!row.isVisible) continue;
+                    row.relativePosition = new Vector3(PADDING, y);
+                    y += row.height;
+                }
+
+                y += GROUP_GAP;
+            }
+
+            if (y > BACKGROUND_HEIGHT)
+            {
+                Logging.Error("options area content (", y.ToString(), ") is higher than the area (", BACKGROUND_HEIGHT.ToString(), ")");
+            }
+        }
+
+        private UIPanel AddRow(Group group, float rowHeight)
+        {
+            UIPanel row = m_background.AddUIComponent<UIPanel>();
+            row.size = new Vector2(CONTENT_WIDTH, rowHeight);
+            group.Rows.Add(row);
+            return row;
+        }
+
+        private Group AddGroup(string titleKey)
+        {
+            UILabel header = m_background.AddUIComponent<UILabel>();
+            header.text = Translations.Translate(titleKey);
+            header.textColor = HeaderColor;
+            FitLabel(header, CONTENT_WIDTH);
+
+            Group group = new Group { Header = header };
+            m_groups.Add(group);
+            return group;
+        }
+
+        private static UILabel AddFieldLabel(UIComponent row, string textKey, float x, float maxWidth)
+        {
+            UILabel label = row.AddUIComponent<UILabel>();
+            label.text = Translations.Translate(textKey);
+            label.relativePosition = new Vector3(x, 0f);
+            FitLabel(label, maxWidth);
+            return label;
+        }
+
+        private static UITextField AddTextField(UIComponent row, float x, float y, float fieldWidth, string tooltipKey, bool numericalOnly)
+        {
+            UITextField field = UIUtils.CreateTextField(row);
+            field.numericalOnly = numericalOnly;
+            field.width = fieldWidth;
+            if (tooltipKey != null) field.tooltip = Translations.Translate(tooltipKey);
+            field.relativePosition = new Vector3(x, y);
+            return field;
+        }
+
+        private static UICheckBox AddCheckBox(UIComponent row, string textKey, string tooltipKey, float maxWidth)
+        {
+            UICheckBox checkBox = UIUtils.CreateCheckBox(row);
+            checkBox.text = Translations.Translate(textKey);
+            checkBox.width = maxWidth;
+            checkBox.tooltip = Translations.Translate(tooltipKey);
+            checkBox.relativePosition = Vector3.zero;
+            FitLabel(checkBox.label, maxWidth - 22f);
+            return checkBox;
+        }
+
+        private static UIButton AddGuideButton(UIComponent row, string sprite, float size, string tooltipKey, float x, float y)
+        {
+            UIButton button = UIUtils.CreateButton(row);
+            button.Hide();
+            button.normalBgSprite = sprite;
+            button.hoveredBgSprite = sprite + "Hovered";
+            button.size = new Vector2(size, size);
+            button.tooltip = Translations.Translate(tooltipKey);
+            button.relativePosition = new Vector3(x, y);
+            return button;
+        }
+
+        private void AddColorPair(UIComponent row, float x, string name, out UIColorField colorField, out UITextField hexField)
+        {
+            colorField = UIUtils.CreateColorField(row);
+            colorField.name = name;
+            colorField.popupTopmostRoot = false;
+            colorField.relativePosition = new Vector3(x, 0f);
+
+            hexField = UIUtils.CreateTextField(row);
+            hexField.maxLength = 6;
+            hexField.width = HEX_FIELD;
+            hexField.relativePosition = new Vector3(x + colorField.width + FIELD_GAP, Mathf.Floor((COLOR_ROW_HEIGHT - FIELD_HEIGHT) / 2));
+        }
+
         private void SetupControls()
         {
-            UIPanel panel = AddUIComponent<UIPanel>();
-            panel.gameObject.AddComponent<UICustomControl>();
+            m_background = AddUIComponent<UIPanel>();
+            m_background.gameObject.AddComponent<UICustomControl>();
+            m_background.backgroundSprite = "UnlockingPanel";
+            m_background.size = new Vector2(BACKGROUND_WIDTH, BACKGROUND_HEIGHT);
+            m_background.relativePosition = new Vector3(MARGIN, 0f);
 
-            panel.backgroundSprite = "UnlockingPanel";
-            panel.width = width - 10;
-            panel.height = height - 75;
-            panel.relativePosition = new Vector3(5, 0);
+            float fieldY = LABEL_HEIGHT;
 
-            // Max Speed
-            UILabel maxSpeedLabel = panel.AddUIComponent<UILabel>();
-            maxSpeedLabel.text = Translations.Translate("AVO_MOD_OP06");
-            maxSpeedLabel.textScale = 0.8f;
-            maxSpeedLabel.relativePosition = new Vector3(15, 14);
+            // ===== Driving =====
+            Group driving = AddGroup("AVO_MOD_GRP01");
 
-            m_maxSpeed = UIUtils.CreateTextField(panel);
-            // Whole numbers only (no allowFloats) - no decimal separator involved, so no locale mismatch to worry about here.
-            m_maxSpeed.numericalOnly = true;
-            m_maxSpeed.width = 75;
-            m_maxSpeed.tooltip = Translations.Translate("AVO_MOD_OP07");
-            m_maxSpeed.relativePosition = new Vector3(15, 33);
+            m_rowDriving1 = AddRow(driving, FIELD_ROW_HEIGHT);
 
-            kmhLabel = panel.AddUIComponent<UILabel>();
+            // Max Speed (whole numbers only - no decimal separator involved, so no locale mismatch here)
+            AddFieldLabel(m_rowDriving1, "AVO_MOD_OP06", 0f, COLUMN_WIDTH);
+            m_maxSpeed = AddTextField(m_rowDriving1, 0f, fieldY, SPEED_FIELD, "AVO_MOD_OP07", true);
+
+            kmhLabel = m_rowDriving1.AddUIComponent<UILabel>();
             kmhLabel.text = "km/h";
-            kmhLabel.textScale = 0.8f;
-            kmhLabel.relativePosition = new Vector3(95, 38);
+            kmhLabel.textScale = LABEL_SCALE;
+            kmhLabel.relativePosition = new Vector3(SPEED_FIELD + FIELD_GAP, fieldY + 3f);
 
-            // Acceleration
-            UILabel accelerationLabel = panel.AddUIComponent<UILabel>();
-            accelerationLabel.text = Translations.Translate("AVO_MOD_OP08");
-            accelerationLabel.textScale = 0.8f;
-            accelerationLabel.relativePosition = new Vector3(160, 13);
+            // Acceleration / Braking / Turning
+            AddFieldLabel(m_rowDriving1, "AVO_MOD_OP08", COLUMN2_X, COLUMN_WIDTH);
+            m_acceleration = AddTextField(m_rowDriving1, COLUMN2_X, fieldY, SMALL_FIELD, "AVO_MOD_OP09", false);
+            m_braking = AddTextField(m_rowDriving1, COLUMN2_X + SMALL_FIELD + FIELD_GAP, fieldY, SMALL_FIELD, "AVO_MOD_OP10", false);
+            m_turning = AddTextField(m_rowDriving1, COLUMN2_X + 2 * (SMALL_FIELD + FIELD_GAP), fieldY, SMALL_FIELD, "AVO_MOD_OP11", false);
 
-            m_acceleration = UIUtils.CreateTextField(panel);
-            m_acceleration.numericalOnly = false;
-            m_acceleration.width = 60;
-            m_acceleration.tooltip = Translations.Translate("AVO_MOD_OP09");
-            m_acceleration.relativePosition = new Vector3(160, 33);
+            m_rowDriving2 = AddRow(driving, FIELD_ROW_HEIGHT);
 
-            // Braking
-            m_braking = UIUtils.CreateTextField(panel);
-            m_braking.numericalOnly = false;
-            m_braking.width = 60;
-            m_braking.tooltip = Translations.Translate("AVO_MOD_OP10");
-            m_braking.relativePosition = new Vector3(230, 33);
+            // Springs / Dampers
+            AddFieldLabel(m_rowDriving2, "AVO_MOD_OP12", 0f, COLUMN_WIDTH);
+            m_springs = AddTextField(m_rowDriving2, 0f, fieldY, SMALL_FIELD, "AVO_MOD_OP13", false);
+            m_dampers = AddTextField(m_rowDriving2, SMALL_FIELD + FIELD_GAP, fieldY, SMALL_FIELD, "AVO_MOD_OP14", false);
 
-            // Turning
-            m_turning = UIUtils.CreateTextField(panel);
-            m_turning.numericalOnly = false;
-            m_turning.width = 60;
-            m_turning.tooltip = Translations.Translate("AVO_MOD_OP11");
-            m_turning.relativePosition = new Vector3(300, 33);
+            // Lean / Nod Multiplier
+            AddFieldLabel(m_rowDriving2, "AVO_MOD_OP15", COLUMN2_X, COLUMN_WIDTH);
+            m_leanMultiplier = AddTextField(m_rowDriving2, COLUMN2_X, fieldY, SMALL_FIELD, "AVO_MOD_OP16", false);
+            m_nodMultiplier = AddTextField(m_rowDriving2, COLUMN2_X + SMALL_FIELD + FIELD_GAP, fieldY, SMALL_FIELD, "AVO_MOD_OP17", false);
 
-            // Springs
-            UILabel springsLabel = panel.AddUIComponent<UILabel>();
-            springsLabel.text = Translations.Translate("AVO_MOD_OP12");
-            springsLabel.textScale = 0.8f;
-            springsLabel.relativePosition = new Vector3(15, 66);
+            // ===== Capacity =====
+            Group capacity = AddGroup("AVO_MOD_GRP02");
 
-            m_springs = UIUtils.CreateTextField(panel);
-            m_springs.numericalOnly = false;
-            m_springs.width = 60;
-            m_springs.tooltip = Translations.Translate("AVO_MOD_OP13");
-            m_springs.relativePosition = new Vector3(15, 85);
+            m_rowCapacity = AddRow(capacity, FIELD_ROW_HEIGHT);
 
-            // Dampers
-            m_dampers = UIUtils.CreateTextField(panel);
-            m_dampers.numericalOnly = false;
-            m_dampers.width = 60;
-            m_dampers.tooltip = Translations.Translate("AVO_MOD_OP14");
-            m_dampers.relativePosition = new Vector3(85, 85);
-
-            // LeanMultiplier
-            UILabel leanMultiplierLabel = panel.AddUIComponent<UILabel>();
-            leanMultiplierLabel.text = Translations.Translate("AVO_MOD_OP15");
-            leanMultiplierLabel.textScale = 0.8f;
-            leanMultiplierLabel.relativePosition = new Vector3(160, 66);
-
-            m_leanMultiplier = UIUtils.CreateTextField(panel);
-            m_leanMultiplier.numericalOnly = false;
-            m_leanMultiplier.width = 60;
-            m_leanMultiplier.tooltip = Translations.Translate("AVO_MOD_OP16");
-            m_leanMultiplier.relativePosition = new Vector3(160, 85);
-
-            // NodMultiplier
-            m_nodMultiplier = UIUtils.CreateTextField(panel);
-            m_nodMultiplier.numericalOnly = false;
-            m_nodMultiplier.width = 60;
-            m_nodMultiplier.tooltip = Translations.Translate("AVO_MOD_OP17");
-            m_nodMultiplier.relativePosition = new Vector3(230, 85);
-
-            // Colors
-            m_useColors = UIUtils.CreateCheckBox(panel);
-            m_useColors.text = Translations.Translate("AVO_MOD_OP18");
-            m_useColors.isChecked = true;
-            m_useColors.width = width - 40;
-            m_useColors.tooltip = Translations.Translate("AVO_MOD_OP19");
-            m_useColors.relativePosition = new Vector3(15, 116);
-
-            m_color0 = UIUtils.CreateColorField(panel);
-            m_color0.name = "AVO-color0";
-            m_color0.popupTopmostRoot = false;
-            m_color0.relativePosition = new Vector3(35, 135);
-            m_color0_hex = UIUtils.CreateTextField(panel);
-            m_color0_hex.maxLength = 6;
-            m_color0_hex.relativePosition = new Vector3(80, 137);
-
-            m_color1 = UIUtils.CreateColorField(panel);
-            m_color1.name = "AVO-color1";
-            m_color1.popupTopmostRoot = false;
-            m_color1.relativePosition = new Vector3(35, 160);
-            m_color1_hex = UIUtils.CreateTextField(panel);
-            m_color1_hex.maxLength = 6;
-            m_color1_hex.relativePosition = new Vector3(80, 162);
-
-            m_color2 = UIUtils.CreateColorField(panel);
-            m_color2.name = "AVO-color2";
-            m_color2.popupTopmostRoot = false;
-            m_color2.relativePosition = new Vector3(182, 135);
-            m_color2_hex = UIUtils.CreateTextField(panel);
-            m_color2_hex.maxLength = 6;
-            m_color2_hex.relativePosition = new Vector3(225, 137);
-
-            m_color3 = UIUtils.CreateColorField(panel);
-            m_color3.name = "AVO-color3";
-            m_color3.popupTopmostRoot = false;
-            m_color3.relativePosition = new Vector3(182, 160);
-            m_color3_hex = UIUtils.CreateTextField(panel);
-            m_color3_hex.maxLength = 6;
-            m_color3_hex.relativePosition = new Vector3(225, 162);
-
-            m_useColorsLabel = panel.AddUIComponent<UILabel>();
-            m_useColorsLabel.Hide();
-            m_useColorsLabel.textScale = 0.8f;
-            m_useColorsLabel.text = Translations.Translate("AVO_MOD_OP20");
-            m_useColorsLabel.relativePosition = new Vector3(15, 116);
-
-            // Enable & SyncTrailer & BackEngine
-            m_enabled = UIUtils.CreateCheckBox(panel);
-            m_enabled.text = Translations.Translate("AVO_MOD_OP21");
-            m_enabled.width = 250;
-            m_enabled.isChecked = true;
-            m_enabled.tooltip = Translations.Translate("AVO_MOD_OP22");
-            m_enabled.relativePosition = new Vector3(15, 195);
-
-            m_addBackEngine = UIUtils.CreateCheckBox(panel);
-            m_addBackEngine.text = Translations.Translate("AVO_MOD_OP23");
-            m_addBackEngine.isChecked = false;
-            m_addBackEngine.width = width - 40;
-            m_addBackEngine.tooltip = Translations.Translate("AVO_MOD_OP24");
-            m_addBackEngine.relativePosition = new Vector3(15, 215);
-
-            // LargeVehicle Setting for NoBigTruck Delivery Mod
-            m_isLargeVehicle = UIUtils.CreateCheckBox(panel);
-            m_isLargeVehicle.text = Translations.Translate("AVO_MOD_OP25");
-            m_isLargeVehicle.width = width - 40;
-            m_isLargeVehicle.tooltip = Translations.Translate("AVO_MOD_OP26");
-            m_isLargeVehicle.relativePosition = new Vector3(15, 215);
-
-            // Capacity
-            UIPanel capacityPanel = panel.AddUIComponent<UIPanel>();
-            capacityPanel.size = Vector2.zero;
-            capacityPanel.relativePosition = new Vector3(15, 240);
-
-            capacityLabel = capacityPanel.AddUIComponent<UILabel>();
-            capacityLabel.text = Translations.Translate("AVO_MOD_CAPA");
-            capacityLabel.textScale = 0.8f;
-            capacityLabel.relativePosition = new Vector3(0, 2);
-
-            m_capacity = UIUtils.CreateTextField(capacityPanel);
-            m_capacity.numericalOnly = true;
+            capacityLabel = AddFieldLabel(m_rowCapacity, "AVO_MOD_CAPA", 0f, COLUMN_WIDTH);
+            m_capacity = AddTextField(m_rowCapacity, 0f, fieldY, CAPACITY_FIELD, "AVO_MOD_OP27", true);
             m_capacity.maxLength = 8;
-            m_capacity.width = 100;
-            m_capacity.tooltip = Translations.Translate("AVO_MOD_OP27");
-            m_capacity.relativePosition = new Vector3(0, 21);
+            m_userguidecapacity = AddGuideButton(m_rowCapacity, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_OP30", CAPACITY_FIELD + 5f, fieldY + 2f);
+
+            specialcapacityLabel = AddFieldLabel(m_rowCapacity, "AVO_MOD_OP28", COLUMN2_X, COLUMN_WIDTH);
+            specialcapacityLabel.Hide();
+            m_specialcapacity = AddTextField(m_rowCapacity, COLUMN2_X, fieldY, CAPACITY_FIELD, "AVO_MOD_OP29", true);
+            m_specialcapacity.Hide();
+            m_specialcapacity.maxLength = 8;
+            m_userguidespecialcapacity = AddGuideButton(m_rowCapacity, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_OP30", COLUMN2_X + CAPACITY_FIELD + 5f, fieldY + 2f);
+
+            // Plane stand size (Airports DLC)
+            m_rowStandSize = AddRow(capacity, DROPDOWN_ROW_HEIGHT);
+            m_rowStandSize.isVisible = false;
+
+            m_parkpositionLabel = AddFieldLabel(m_rowStandSize, "AVO_MOD_OP43", 0f, CONTENT_WIDTH);
+
+            m_parkposition_size = UIUtils.CreateDropDown(m_rowStandSize);
+            m_parkposition_size.width = STAND_DROPDOWN;
+            m_parkposition_size.tooltip = Translations.Translate("AVO_MOD_OP50");
+            foreach (string key in VehicleOptionsEditor.StandSizeKeys)
+            {
+                m_parkposition_size.AddItem(Translations.Translate(key));
+            }
+            m_parkposition_size.selectedIndex = 0;
+            m_parkposition_size.relativePosition = new Vector3(0f, LABEL_HEIGHT);
 
             // Sync Trailer setting
-            m_syncTrailers = UIUtils.CreateCheckBox(capacityPanel);
-            m_syncTrailers.text = Translations.Translate("AVO_MOD_OP48");
-            m_syncTrailers.height = 30;
-            m_syncTrailers.relativePosition = new Vector3(160, 15);
-            m_syncTrailers.tooltip = Translations.Translate("AVO_MOD_OP49");
+            m_rowSyncTrailers = AddRow(capacity, CHECKBOX_HEIGHT);
+            m_syncTrailers = AddCheckBox(m_rowSyncTrailers, "AVO_MOD_OP48", "AVO_MOD_OP49", CONTENT_WIDTH);
 
-            // Plane Sizes and Parking Position 
-            m_parkpositionLabel = capacityPanel.AddUIComponent<UILabel>();
-            m_parkpositionLabel.textScale = 0.8f;
-            m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43");
-            m_parkpositionLabel.relativePosition = new Vector3(170, 2);
-            m_parkpositionLabel.isVisible = AdvancedVehicleOptions.hasAirportDLC;
+            // ===== Colours =====
+            Group colors = AddGroup("AVO_MOD_GRP03");
 
-            m_parkposition_size = UIUtils.CreateDropDown(capacityPanel);
-            m_parkposition_size.width = 100;
-            m_parkposition_size.tooltip = Translations.Translate("AVO_MOD_OP50");
-            m_parkposition_size.AddItem(Translations.Translate("AVO_MOD_OP44"));
-            m_parkposition_size.AddItem(Translations.Translate("AVO_MOD_OP45"));
-            m_parkposition_size.AddItem(Translations.Translate("AVO_MOD_OP46"));
-            m_parkposition_size.selectedIndex = 0;
-            m_parkposition_size.relativePosition = new Vector3(170, 19);
-            m_parkposition_size.isVisible = AdvancedVehicleOptions.hasAirportDLC;
+            m_rowUseColors = AddRow(colors, CHECKBOX_HEIGHT);
+            m_useColors = AddCheckBox(m_rowUseColors, "AVO_MOD_OP18", "AVO_MOD_OP19", CONTENT_WIDTH);
+            m_useColors.isChecked = true;
 
-            // Special Capacity			
-            specialcapacityLabel = capacityPanel.AddUIComponent<UILabel>();
-            specialcapacityLabel.Hide();
-            specialcapacityLabel.text = Translations.Translate("AVO_MOD_OP28");
-            specialcapacityLabel.textScale = 0.8f;
-            specialcapacityLabel.relativePosition = new Vector3(160, 2);
+            m_useColorsLabel = m_rowUseColors.AddUIComponent<UILabel>();
+            m_useColorsLabel.Hide();
+            m_useColorsLabel.text = Translations.Translate("AVO_MOD_OP20");
+            m_useColorsLabel.relativePosition = Vector3.zero;
+            FitLabel(m_useColorsLabel, CONTENT_WIDTH);
 
-            m_specialcapacity = UIUtils.CreateTextField(capacityPanel);
-            m_specialcapacity.Hide();
-            m_specialcapacity.numericalOnly = true;
-            m_specialcapacity.maxLength = 8;
-            m_specialcapacity.width = 100;
-            m_specialcapacity.tooltip = Translations.Translate("AVO_MOD_OP29");
-            m_specialcapacity.relativePosition = new Vector3(160, 21);
+            m_rowColors1 = AddRow(colors, COLOR_ROW_HEIGHT);
+            AddColorPair(m_rowColors1, COLOR_INDENT, "AVO-color0", out m_color0, out m_color0_hex);
+            AddColorPair(m_rowColors1, COLUMN2_X, "AVO-color2", out m_color2, out m_color2_hex);
 
-            // Userguide Special Capacity Button
-            m_userguidespecialcapacity = UIUtils.CreateButton(capacityPanel);
-            m_userguidespecialcapacity.Hide();
-            m_userguidespecialcapacity.normalBgSprite = "EconomyMoreInfo";
-            m_userguidespecialcapacity.hoveredBgSprite = "EconomyMoreInfoHovered";
-            m_userguidespecialcapacity.size = new Vector2(16f, 16f);
-            m_userguidespecialcapacity.tooltip = Translations.Translate("AVO_MOD_OP30");
-            m_userguidespecialcapacity.relativePosition = new Vector3(265, 23);
+            m_rowColors2 = AddRow(colors, COLOR_ROW_HEIGHT);
+            AddColorPair(m_rowColors2, COLOR_INDENT, "AVO-color1", out m_color1, out m_color1_hex);
+            AddColorPair(m_rowColors2, COLUMN2_X, "AVO-color3", out m_color3, out m_color3_hex);
 
-            m_userguidecapacity = UIUtils.CreateButton(capacityPanel);
-            m_userguidecapacity.Hide();
-            m_userguidecapacity.normalBgSprite = "EconomyMoreInfo";
-            m_userguidecapacity.hoveredBgSprite = "EconomyMoreInfoHovered";
-            m_userguidecapacity.size = new Vector2(16f, 16f);
-            m_userguidecapacity.tooltip = Translations.Translate("AVO_MOD_OP30");
-            m_userguidecapacity.relativePosition = new Vector3(105, 23);
+            // ===== Spawning / compatibility =====
+            Group spawning = AddGroup("AVO_MOD_GRP04");
 
-            // Userguide Building Settings Button
-            m_userguidebuilding = UIUtils.CreateButton(panel);
-            m_userguidebuilding.Hide();
-            m_userguidebuilding.normalBgSprite = "InfoIconLevel";
-            m_userguidebuilding.hoveredBgSprite = "InfoIconLevelHovered";
-            m_userguidebuilding.size = new Vector2(22f, 22f);
-            m_userguidebuilding.tooltip = Translations.Translate("AVO_MOD_OP51");
-            m_userguidebuilding.relativePosition = new Vector3(350, 190);
+            // One of: "allow spawn" checkbox, Line Overview button (IPT/TLM/game controlled) or trailer note.
+            // The user guide buttons sit at the right end of the row.
+            m_rowSpawn = AddRow(spawning, CHECKBOX_HEIGHT);
+            float spawnWidth = CONTENT_WIDTH - BUILDING_GUIDE_SIZE - FIELD_GAP;
 
-            // Transport Line Overview Button	
-            m_lineoverview = UIUtils.CreateButton(panel);
+            m_enabled = AddCheckBox(m_rowSpawn, "AVO_MOD_OP21", "AVO_MOD_OP22", spawnWidth);
+            m_enabled.isChecked = true;
+
+            m_lineoverview = UIUtils.CreateButton(m_rowSpawn);
             m_lineoverview.Hide();
-            m_lineoverview.textScale = 0.8f;
+            m_lineoverview.textScale = LABEL_SCALE;
             m_lineoverview.height = 18;
             m_lineoverview.textVerticalAlignment = UIVerticalAlignment.Bottom;
             m_lineoverview.text = Translations.Translate("AVO_MOD_OP31");
-            m_lineoverview.width = 335;
+            m_lineoverview.width = spawnWidth;
             m_lineoverview.tooltip = Translations.Translate("AVO_MOD_OP32");
-            m_lineoverview.relativePosition = new Vector3(15, 194);
+            m_lineoverview.relativePosition = Vector3.zero;
 
-            // Userguide Spawn Button
-            m_userguidespawn = UIUtils.CreateButton(panel);
-            m_userguidespawn.Hide();
-            m_userguidespawn.normalBgSprite = "EconomyMoreInfo";
-            m_userguidespawn.hoveredBgSprite = "EconomyMoreInfoHovered";
-            m_userguidespawn.size = new Vector2(16f, 16f);
-            m_userguidespawn.tooltip = Translations.Translate("AVO_MOD_OP33");
-            m_userguidespawn.relativePosition = new Vector3(355, 192);
-
-            // trailerLabel		
-            trailerLabel = panel.AddUIComponent<UILabel>();
-            trailerLabel.textScale = 0.8f;
+            trailerLabel = m_rowSpawn.AddUIComponent<UILabel>();
+            trailerLabel.Hide();
             trailerLabel.text = Translations.Translate("AVO_MOD_OP34");
-            trailerLabel.relativePosition = new Vector3(15, 194);
-            trailerLabel.width = 360;
+            trailerLabel.relativePosition = new Vector3(0f, 2f);
+            FitLabel(trailerLabel, spawnWidth);
 
-            // Restore default
-            m_restore = UIUtils.CreateButton(panel);
-            m_restore.text = Translations.Translate("AVO_MOD_OP35");
-            m_restore.width = 120;
-            m_restore.tooltip = Translations.Translate("AVO_MOD_OP36");
-            m_restore.relativePosition = new Vector3(250, height - 45);
+            m_userguidespawn = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_OP33", CONTENT_WIDTH - GUIDE_SIZE, 1f);
+            m_userguidebuilding = AddGuideButton(m_rowSpawn, "InfoIconLevel", BUILDING_GUIDE_SIZE, "AVO_MOD_OP51", CONTENT_WIDTH - BUILDING_GUIDE_SIZE, -2f);
 
-            // Remove Vehicles
-            m_removeLabel = this.AddUIComponent<UILabel>();
+            m_rowBackEngine = AddRow(spawning, CHECKBOX_HEIGHT);
+            m_addBackEngine = AddCheckBox(m_rowBackEngine, "AVO_MOD_OP23", "AVO_MOD_OP24", CONTENT_WIDTH);
+            m_addBackEngine.isChecked = false;
+
+            // LargeVehicle Setting for No Big Truck
+            m_rowLargeVehicle = AddRow(spawning, CHECKBOX_HEIGHT);
+            m_isLargeVehicle = AddCheckBox(m_rowLargeVehicle, "AVO_MOD_OP25", "AVO_MOD_OP26", CONTENT_WIDTH);
+
+            // ===== Vehicle actions (below the background panel) =====
+            float buttonWidth = Mathf.Floor((BACKGROUND_WIDTH - 2 * FIELD_GAP) / 3);
+            float buttonY = PanelHeight - 40f;
+
+            m_removeLabel = AddUIComponent<UILabel>();
             m_removeLabel.text = Translations.Translate("AVO_MOD_OP37");
-            m_removeLabel.textScale = 0.8f;
-            m_removeLabel.relativePosition = new Vector3(10, height - 65);
+            m_removeLabel.relativePosition = new Vector3(MARGIN + 5f, buttonY - 22f);
+            FitLabel(m_removeLabel, BACKGROUND_WIDTH - 10f);
 
-            m_clearVehicles = UIUtils.CreateButton(this);
-            m_clearVehicles.text = Translations.Translate("AVO_MOD_OP38");
-            m_clearVehicles.width = 120;
-            m_clearVehicles.tooltip = Translations.Translate("AVO_MOD_OP39");
-            m_clearVehicles.relativePosition = new Vector3(5, height - 45);
+            m_clearVehicles = AddActionButton("AVO_MOD_OP38", "AVO_MOD_OP39", MARGIN, buttonY, buttonWidth);
+            m_clearParked = AddActionButton("AVO_MOD_OP40", "AVO_MOD_OP41", MARGIN + buttonWidth + FIELD_GAP, buttonY, buttonWidth);
+            m_restore = AddActionButton("AVO_MOD_OP35", "AVO_MOD_OP36", MARGIN + 2 * (buttonWidth + FIELD_GAP), buttonY, buttonWidth);
 
-            m_clearParked = UIUtils.CreateButton(this);
-            m_clearParked.text = Translations.Translate("AVO_MOD_OP40");
-            m_clearParked.width = 120;
-            m_clearParked.tooltip = Translations.Translate("AVO_MOD_OP41");
-            m_clearParked.relativePosition = new Vector3(130, height - 45);
-
-            panel.BringToFront();
+            m_background.BringToFront();
+            Relayout();
 
             // Event handlers
             m_maxSpeed.eventTextSubmitted += OnMaxSpeedSubmitted;
@@ -652,6 +671,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                     m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + ' ' + m_parkposition_size.selectedValue;
                     if (index >= 0 && index < VehicleOptionsEditor.StandSizeKeys.Length)
                         m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + Translations.Translate(VehicleOptionsEditor.StandSizeKeys[index]);
+                    FitLabel(m_parkpositionLabel, CONTENT_WIDTH);
                 }
 
                 VehicleOptionsEditor.SetStandSize(m_options, m_parkposition_size.selectedIndex);
@@ -664,6 +684,16 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_userguidespawn.eventClick += OnUserGuideSpawnClicked;
             m_userguidespecialcapacity.eventClick += OnUserGuideSpecialCapacityClicked;
             m_userguidebuilding.eventClick += OnUserGuideBuildingClicked;
+        }
+
+        private UIButton AddActionButton(string textKey, string tooltipKey, float x, float y, float buttonWidth)
+        {
+            UIButton button = UIUtils.CreateButton(this);
+            button.text = Translations.Translate(textKey);
+            button.width = buttonWidth;
+            button.tooltip = Translations.Translate(tooltipKey);
+            button.relativePosition = new Vector3(x, y);
+            return button;
         }
 
         // DO NOT RENAME (class, method, parameter "component"): No Big Truck patches
@@ -829,21 +859,21 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
         protected void OnlineoverviewClicked(UIComponent component, UIMouseEventParameter p)
-		{
+        {
             this._publicTransportDetailPanel = GameObject.Find("(Library) PublicTransportDetailPanel").GetComponent<PublicTransportDetailPanel>();
-		
-			if (this._publicTransportDetailPanel.component.isVisible == true) 
-			{
-				UIView.library.Hide("PublicTransportDetailPanel");
-			}
-			else
-			{
-				PublicTransportDetailPanel publicTransportDetailPanel = UIView.library.Show<PublicTransportDetailPanel>("PublicTransportDetailPanel", bringToFront: true, onlyWhenInvisible: true);
-					if (LineOverviewType != -1)
-					{
+
+            if (this._publicTransportDetailPanel.component.isVisible == true)
+            {
+                UIView.library.Hide("PublicTransportDetailPanel");
+            }
+            else
+            {
+                PublicTransportDetailPanel publicTransportDetailPanel = UIView.library.Show<PublicTransportDetailPanel>("PublicTransportDetailPanel", bringToFront: true, onlyWhenInvisible: true);
+                if (LineOverviewType != -1)
+                {
                     publicTransportDetailPanel.SetActiveTab(LineOverviewType);
-					}
-			}
+                }
+            }
         }
 
         protected void OnUserGuideSpawnClicked(UIComponent component, UIMouseEventParameter p)
@@ -851,16 +881,17 @@ namespace AdvancedVehicleOptionsUID.GUI
             SimulationManager.instance.SimulationPaused = true;
             Application.OpenURL("https://github.com/CityGecko/CS-AdvancedVehicleOptions/wiki/02.06-Vehicle-Spawning");
         }
+
         protected void OnUserGuideSpecialCapacityClicked(UIComponent component, UIMouseEventParameter p)
         {
             SimulationManager.instance.SimulationPaused = true;
             Application.OpenURL("https://github.com/CityGecko/CS-AdvancedVehicleOptions/wiki/02.05-Vehicle-Settings");
         }
+
         protected void OnUserGuideBuildingClicked(UIComponent component, UIMouseEventParameter p)
         {
             SimulationManager.instance.SimulationPaused = true;
             Application.OpenURL("https://github.com/CityGecko/CS-AdvancedVehicleOptions/wiki/00-FAQ-and-Troubleshooting#04-city-service-buildings-only-spawn-vanilla-vehicles");
         }
     }
-
 }

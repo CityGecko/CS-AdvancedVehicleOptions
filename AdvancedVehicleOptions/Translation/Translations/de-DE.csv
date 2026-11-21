@@ -234,3 +234,7 @@ Zugmaschine/Anhänger"
 "AVO_OPT_SYNC","Behalte Status Anhänger-Synchronisierung"
 "AVO_OPT_SYNC_TT","Falls aktiviert, bleibt der Status für die Synchronisierung Lokomotive/Anhänger für weitere 
 Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: deaktiviert)"
+"AVO_MOD_GRP01","Fahrverhalten"
+"AVO_MOD_GRP02","Kapazität"
+"AVO_MOD_GRP03","Farben"
+"AVO_MOD_GRP04","Erscheinen & Kompatibilität"
