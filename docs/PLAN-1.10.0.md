@@ -24,7 +24,7 @@ nach `dev/1.10.0`.
 |---|---|---|
 | P0 | Branch/Worktree, AlgernonCommons-Submodul + Shared Project, Version 1.10.0 beta1, dieser Plan | erledigt |
 | P1 | Logik von der Oberfläche trennen: Wertänderungen (Prefab setzen, `UpdateTransfertVehicles`, `UpdateCapacityUnits`, `UpdateBackEngines`, Autosave/Export, Rückfrage leere Fahrzeugklasse) aus `GUI/UIOptionPanel.cs` in eigene Klasse (`VehicleOptionsEditor.cs`). Keine sichtbare Änderung. | erledigt (Test offen) |
-| P2 | Hauptfenster `GUI/UIMainPanel.cs`: ca. 860 hoch (max. ~900), links 560, rechts 460; Kategorie-Dropdown aus freier Breite; größere Vorschau; verschiebbar + Position merken; Fahrzeugliste auf AlgernonCommons `UIList`/`UIListRow` (ersetzt `UIFastList`/`UIVehicleItem`). | offen |
+| P2 | Hauptfenster `GUI/UIMainPanel.cs`: ca. 860 hoch (max. ~900), links 560, rechts 460; Kategorie-Dropdown aus freier Breite; größere Vorschau; verschiebbar + Position merken; Fahrzeugliste auf AlgernonCommons `UIList`/`UIListRow` (ersetzt `UIFastList`/`UIVehicleItem`). | erledigt (Test offen): 860 / 560 / 460, Position als `PanelX`/`PanelY` in den Settings, neue Zeile `GUI/UIVehicleRow.cs` |
 | P3 | Options-Feld `GUI/UIOptionPanel.cs` neu: eine Seite mit Gruppen (Fahrverhalten, Kapazität, Farben, Erscheinen/Kompatibilität), abgeleitete Konstanten bzw. `UILayout.PositionUnder/RightOf`. Alle Sonderfälle erhalten (Fahrzeugtyp, DLC, IPT/TLM/VCX/ACX, Anhänger-Sync, Stand-Type, Kapazitätsfelder). | offen |
 | P4 | Dialoge: `UIConfirmModal` beibehalten oder auf AlgernonCommons-Notifications umstellen; neues „What's New“-Fenster. | offen |
 | P5 | Konsolidierung: Übersetzung, Hotkey und Logging auf AlgernonCommons; Dateikompatibilität (s. o.) Pflicht. | offen |

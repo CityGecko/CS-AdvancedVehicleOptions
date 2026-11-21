@@ -12,6 +12,10 @@ namespace AdvancedVehicleOptionsUID.GUI
 {
     public class UIOptionPanel : UIPanel
     {
+        // Size of the options area (rebuilt in phase 3 of 1.10.0).
+        internal const float PanelWidth = 390f;
+        internal const float PanelHeight = 370f;
+
         public static UITextField m_maxSpeed;
         private UITextField m_acceleration;
         private UITextField m_braking;
@@ -70,8 +74,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             base.Start();
             canFocus = true;
             isInteractive = true;
-            width = 390;
-            height = 370;
+            width = PanelWidth;
+            height = PanelHeight;
 
             SetupControls();
             OldCapacityTooltip = m_capacity.tooltip;

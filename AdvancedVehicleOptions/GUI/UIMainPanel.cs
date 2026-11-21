@@ -1,4 +1,5 @@
-﻿using ColossalFramework;
+﻿using AlgernonCommons.UI;
+using ColossalFramework;
 using ColossalFramework.Globalization;
 using ColossalFramework.UI;
 using System;
@@ -15,7 +16,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal UITitleBar m_title;
         internal UIDropDown m_category;
         internal UITextField m_search;
-        internal UIFastList m_fastList;
+        internal UIList m_vehicleList;
         internal UIButton m_import;
         internal UIButton m_export;
         internal UILabel m_autosave;
@@ -49,9 +50,22 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal CameraController m_cameraController;
         internal uint m_seekStart = 0;
 
-        private const int HEIGHT = 710;
-        private const int WIDTHLEFT = 470;
-        private const int WIDTHRIGHT = 390;
+        // Window size (1.10.0: larger than the former 710 / 470 / 390). Only movable, not resizable.
+        private const float HEIGHT = 860f;
+        private const float WIDTHLEFT = 560f;
+        private const float WIDTHRIGHT = 460f;
+
+        // Layout
+        private const float MARGIN = 5f;
+        private const float TITLE_HEIGHT = 40f;          // top of the content below the title bar
+        private const float TOOLBAR_HEIGHT = 35f;        // row with category dropdown and search field
+        private const float BOTTOM_HEIGHT = 75f;         // import / export / reset area below the list
+        private const float SEARCH_WIDTH = 145f;
+        private const float MIN_CATEGORY_WIDTH = 150f;
+
+        // Stored window position (AdvancedVehicleOptions_Settings.xml, PanelX / PanelY); negative = centre.
+        internal static float SavedPositionX = -1f;
+        internal static float SavedPositionY = -1f;
 
 
         public static readonly string[] categoryList = CategoryEnumToArray();
@@ -102,7 +116,11 @@ namespace AdvancedVehicleOptionsUID.GUI
                 isInteractive = true;
                 width = WIDTHLEFT + WIDTHRIGHT;
                 height = HEIGHT;
-                relativePosition = new Vector3(Mathf.Floor((view.fixedWidth - width) / 2), Mathf.Floor((view.fixedHeight - height) / 2));
+                if (SavedPositionX >= 0f && SavedPositionY >= 0f)
+                    relativePosition = new Vector3(SavedPositionX, SavedPositionY);
+                else
+                    relativePosition = new Vector3(Mathf.Floor((view.fixedWidth - width) / 2), Mathf.Floor((view.fixedHeight - height) / 2));
+                KeepOnScreen();
 
                 // Get camera controller
                 GameObject go = GameObject.FindGameObjectWithTag("MainCamera");
@@ -224,6 +242,16 @@ namespace AdvancedVehicleOptionsUID.GUI
 		// Hide the GUI Button from Mainpanel
         public override void OnDestroy()
         {
+            // No UIView lookups during teardown (see below), so the position is stored without clamping.
+            try
+            {
+                StorePosition(clamp: false);
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception storing the window position");
+            }
+
             base.OnDestroy();
 
             Logging.Message("Destroying UIMainPanel");
@@ -274,10 +302,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (!isVisible)
                 {
                     isVisible = true;
-                    m_fastList.DisplayAt(m_fastList.listPosition);
-                    m_optionPanel.Show(m_fastList.rowsData[m_fastList.selectedIndex] as VehicleOptions);
-                    m_followVehicle.isVisible = m_preview.parent.isVisible = true;
-                    AdvancedVehicleOptions.UpdateOptionPanelInfo();
+                    ShowContent();
                 }
             }
             else
@@ -335,10 +360,57 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
 
             isVisible = true;
-            m_fastList.DisplayAt(m_fastList.listPosition);
-            m_optionPanel.Show(m_fastList.rowsData[m_fastList.selectedIndex] as VehicleOptions);
-            m_followVehicle.isVisible = m_preview.parent.isVisible = true;
+            ShowContent();
+        }
+
+        /// <summary>
+        /// Refreshes list and options when the window is opened (toolbar button or hotkey).
+        /// </summary>
+        private void ShowContent()
+        {
+            m_vehicleList.Refresh();
+            if (m_vehicleList.SelectedItem is VehicleOptions selected)
+            {
+                m_optionPanel.Show(selected);
+                if (m_followVehicle != null) m_followVehicle.isVisible = true;
+                m_preview.parent.isVisible = true;
+            }
             AdvancedVehicleOptions.UpdateOptionPanelInfo();
+        }
+
+        /// <summary>
+        /// Stores the window position when it is closed, so it opens at the same place next time.
+        /// </summary>
+        protected override void OnVisibilityChanged()
+        {
+            base.OnVisibilityChanged();
+            if (!isVisible) StorePosition();
+        }
+
+        /// <summary>
+        /// Keeps the window completely on screen (e.g. after a change of resolution or UI scaling).
+        /// </summary>
+        private void KeepOnScreen()
+        {
+            UIView view = GetUIView();
+            if (view == null) return;
+
+            float maxX = Mathf.Max(0f, view.fixedWidth - width);
+            float maxY = Mathf.Max(0f, view.fixedHeight - height);
+            relativePosition = new Vector3(Mathf.Floor(Mathf.Clamp(relativePosition.x, 0f, maxX)), Mathf.Floor(Mathf.Clamp(relativePosition.y, 0f, maxY)));
+        }
+
+        private void StorePosition(bool clamp = true)
+        {
+            if (width <= 0f) return;   // not set up
+
+            if (clamp) KeepOnScreen();
+            float x = relativePosition.x, y = relativePosition.y;
+            if (x == SavedPositionX && y == SavedPositionY) return;
+
+            SavedPositionX = x;
+            SavedPositionY = y;
+            ModSettings.Save();
         }
 
         public static string[] CategoryEnumToArray()
@@ -424,24 +496,21 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         internal void SetupControls()
         {
-            float offset = 40f;
+            float offset = TITLE_HEIGHT;
 
-            // Title Bar
+            // Title Bar (movable via its drag handle)
             m_title = AddUIComponent<UITitleBar>();
             m_title.iconSprite = "InfoIconTrafficCongestion";
             m_title.title = AVOMod.ModName + " " + AVOMod.Version;
 
             // Category DropDown
-            UILabel label = AddUIComponent<UILabel>();
-            label.textScale = 0.8f;
-            label.padding = new RectOffset(0, 0, 8, 0);
-            label.relativePosition = new Vector3(10f, offset);
-            label.text = Translations.Translate("AVO_MOD_MP61");
+            UILabel categoryLabel = AddUIComponent<UILabel>();
+            categoryLabel.textScale = 0.8f;
+            categoryLabel.padding = new RectOffset(0, 0, 8, 0);
+            categoryLabel.text = Translations.Translate("AVO_MOD_MP61");
+            categoryLabel.relativePosition = new Vector3(2 * MARGIN, offset);
 
             m_category = UIUtils.CreateDropDown(this);
-            m_category.width = 175;
-
-            var additionalFreightTransporters = ModUtils.GetEnabledAssembly("AdditionalFreightTransporters");
 
             for (int i = 0; i < categoryList.Length; i++)
             {
@@ -468,10 +537,9 @@ namespace AdvancedVehicleOptionsUID.GUI
                 }
                 m_category.AddItem(Translations.Translate(name));
             }
-                
+
             m_category.selectedIndex = 0;
             m_category.tooltip = Translations.Translate("AVO_MOD_MP62");
-            m_category.relativePosition = label.relativePosition + new Vector3(75f, 0f);
 
             m_category.eventSelectedIndexChanged += (c, t) =>
             {
@@ -480,29 +548,32 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_category.enabled = true;
             };
 
-            // Search
+            // Search (right-aligned above the list)
             m_search = UIUtils.CreateTextField(this);
-            m_search.width = 145f;
+            m_search.width = SEARCH_WIDTH;
             m_search.height = 30f;
             m_search.padding = new RectOffset(6, 6, 6, 6);
             m_search.tooltip = Translations.Translate("AVO_MOD_MP45");
-            m_search.relativePosition = new Vector3(WIDTHLEFT - m_search.width, offset);
+            m_search.relativePosition = new Vector3(WIDTHLEFT - MARGIN - m_search.width, offset);
 
             m_search.eventTextChanged += (c, t) => PopulateList();
 
-            label = AddUIComponent<UILabel>();
-            label.textScale = 0.8f;
-            label.padding = new RectOffset(0, 0, 8, 0);
-            label.relativePosition = m_search.relativePosition - new Vector3(60f, 0f);
-            label.text = Translations.Translate("AVO_MOD_MP60");
+            UILabel searchLabel = AddUIComponent<UILabel>();
+            searchLabel.textScale = 0.8f;
+            searchLabel.padding = new RectOffset(0, 0, 8, 0);
+            searchLabel.text = Translations.Translate("AVO_MOD_MP60");
+            searchLabel.relativePosition = new Vector3(m_search.relativePosition.x - searchLabel.width - 2 * MARGIN, offset);
 
-            // FastList
-            m_fastList = UIFastList.Create<UIVehicleItem>(this);
-            m_fastList.backgroundSprite = "UnlockingPanel";
-            m_fastList.width = WIDTHLEFT - 5;
-            m_fastList.height = height - offset - 110;
-            m_fastList.canSelect = true;
-            m_fastList.relativePosition = new Vector3(5, offset + 35);
+            // The category dropdown takes the free width between its label and the search label (long translations).
+            float categoryX = categoryLabel.relativePosition.x + categoryLabel.width + 2 * MARGIN;
+            m_category.width = Mathf.Max(MIN_CATEGORY_WIDTH, searchLabel.relativePosition.x - 3 * MARGIN - categoryX);
+            m_category.relativePosition = new Vector3(categoryX, offset);
+
+            // Vehicle list (AlgernonCommons UIList); height is a whole number of rows so the last row is never cut off.
+            float listTop = offset + TOOLBAR_HEIGHT;
+            float listHeight = Mathf.Floor((HEIGHT - listTop - BOTTOM_HEIGHT) / UIVehicleRow.Height) * UIVehicleRow.Height;
+            m_vehicleList = UIList.AddUIList<UIVehicleRow>(this, MARGIN, listTop, WIDTHLEFT - MARGIN, listHeight, UIVehicleRow.Height);
+            m_vehicleList.BackgroundSprite = "UnlockingPanel";
 
             // Configuration file buttons
             UILabel configLabel = this.AddUIComponent<UILabel>();
@@ -538,12 +609,15 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_autosave.tooltip = Translations.Translate("AVO_MOD_MP54");
             m_autosave.isVisible = AdvancedVehicleOptions.AutoSaveVehicleConfig;
 
-            // Preview
+            // Option panel (bottom right)
+            float optionPanelY = HEIGHT - UIOptionPanel.PanelHeight;
+
+            // Preview: all the space above the option panel
             UIPanel panel = AddUIComponent<UIPanel>();
             panel.backgroundSprite = "GenericPanel";
-            panel.width = WIDTHRIGHT - 10;
-            panel.height = HEIGHT - 420;
-            panel.relativePosition = new Vector3(WIDTHLEFT + 5, offset);
+            panel.width = WIDTHRIGHT - 2 * MARGIN;
+            panel.height = optionPanelY - offset - MARGIN;
+            panel.relativePosition = new Vector3(WIDTHLEFT + MARGIN, offset);
 
             m_preview = panel.AddUIComponent<UITextureSprite>();
             m_preview.size = panel.size;
@@ -566,7 +640,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
                 m_followVehicle.eventClick += (c, p) => FollowNextVehicle();
             }
-			
+
 			//Remove the followed vehicle
 			{
 				m_removeVehicle = AddUIComponent<UISprite>();
@@ -579,13 +653,13 @@ namespace AdvancedVehicleOptionsUID.GUI
 
                 m_removeVehicle.eventClick += (c, p) => RemoveThisVehicle();
             }
-			
-            // Option panel
+
+            // Option panel (centred in the right column until it is rebuilt in phase 3)
             m_optionPanel = AddUIComponent<UIOptionPanel>();
-            m_optionPanel.relativePosition = new Vector3(WIDTHLEFT, height - 370);
+            m_optionPanel.relativePosition = new Vector3(WIDTHLEFT + Mathf.Floor((WIDTHRIGHT - UIOptionPanel.PanelWidth) / 2), optionPanelY);
 
             // Event handlers
-            m_fastList.eventSelectedIndexChanged += OnSelectedItemChanged;
+            m_vehicleList.EventSelectionChanged += OnSelectedItemChanged;
             m_optionPanel.eventEnableCheckChanged += OnEnableStateChanged;
 
             m_import.eventClick += (c, t) =>
@@ -661,24 +735,25 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private void PopulateList()
         {
-            m_fastList.rowsData.Clear();
-            m_fastList.selectedIndex = -1;
+            // UIList only reacts to a new data object, so a fresh list is built each time.
+            FastList<object> data = new FastList<object>();
             for (int i = 0; i < m_optionsList.Length; i++)
             {
                 if (m_optionsList[i] != null &&
                     (m_category.selectedIndex == 0 || m_optionsList[i].category.ToString() == englishCategory[m_category.selectedIndex]) &&
                     (String.IsNullOrEmpty(m_search.text.Trim()) || m_optionsList[i].localizedName.ToLower().Contains(m_search.text.Trim().ToLower())))
                 {
-                    m_fastList.rowsData.Add(m_optionsList[i]);
+                    data.Add(m_optionsList[i]);
                 }
             }
 
-            m_fastList.rowHeight = 40f;
-            m_fastList.DisplayAt(0);
-            m_fastList.selectedIndex = 0;
+            m_vehicleList.Data = data;
+            m_vehicleList.CurrentPosition = 0;
+            if (data.m_size > 0) m_vehicleList.SelectedIndex = 0;
 
-            m_optionPanel.isVisible = m_fastList.rowsData.m_size > 0;
-            m_followVehicle.isVisible = m_preview.parent.isVisible = m_optionPanel.isVisible;
+            m_optionPanel.isVisible = data.m_size > 0;
+            m_preview.parent.isVisible = m_optionPanel.isVisible;
+            if (m_followVehicle != null) m_followVehicle.isVisible = m_optionPanel.isVisible;
             Logging.Message("Populating List");
             //AdvancedVehicleOptions.UpdateOptionPanelInfo();
         }
@@ -737,15 +812,17 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_seekStart = 0;
         }
 
-        protected void OnSelectedItemChanged(UIComponent component, int i)
+        protected void OnSelectedItemChanged(UIComponent component, object selected)
         {
-            m_seekStart = 0;
+            // null = selection cleared (e.g. new list contents)
+            if (!(selected is VehicleOptions options)) return;
 
-            VehicleOptions options = m_fastList.rowsData[i] as VehicleOptions;
+            m_seekStart = 0;
 
             m_removeVehicle.Hide();
             m_optionPanel.Show(options);
-            m_followVehicle.isVisible = m_preview.parent.isVisible = true;
+            m_preview.parent.isVisible = true;
+            if (m_followVehicle != null) m_followVehicle.isVisible = true;
 
             m_previewColor = options.color0;
             m_previewColor.a = 0; // Fixes the wrong lighting on one half of the vehicle
@@ -759,7 +836,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         protected void OnEnableStateChanged(UIComponent component, bool state)
         {
-            m_fastList.DisplayAt(m_fastList.listPosition);
+            m_vehicleList.Refresh();
         }
 
         public void ChangePreviewColor(Color color)

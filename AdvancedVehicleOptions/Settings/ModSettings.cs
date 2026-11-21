@@ -128,6 +128,24 @@ namespace AdvancedVehicleOptionsUID
             set => AdvancedVehicleOptions.HideGUIbutton = value;
         }
 
+        // Position of the AVO window (1.10.0). Negative = not stored yet, the window is centred.
+        // Older AVO versions ignore these elements, so the file stays compatible both ways.
+        [XmlElement("PanelX")]
+        public float PanelX
+        {
+            get => GUI.UIMainPanel.SavedPositionX;
+
+            set => GUI.UIMainPanel.SavedPositionX = value;
+        }
+
+        [XmlElement("PanelY")]
+        public float PanelY
+        {
+            get => GUI.UIMainPanel.SavedPositionY;
+
+            set => GUI.UIMainPanel.SavedPositionY = value;
+        }
+
         // General: Validate Services
         [XmlElement("ValidateServices")]
         public bool ValidateServices
