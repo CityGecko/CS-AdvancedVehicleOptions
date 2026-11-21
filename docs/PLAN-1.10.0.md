@@ -27,7 +27,7 @@ nach `dev/1.10.0`.
 | P2 | Hauptfenster `GUI/UIMainPanel.cs`: ca. 860 hoch (max. ~900), links 560, rechts 460; Kategorie-Dropdown aus freier Breite; größere Vorschau; verschiebbar + Position merken; Fahrzeugliste auf AlgernonCommons `UIList`/`UIListRow` (ersetzt `UIFastList`/`UIVehicleItem`). | erledigt (Test offen): 860 / 560 / 460, Position als `PanelX`/`PanelY` in den Settings, neue Zeile `GUI/UIVehicleRow.cs` |
 | P3 | Options-Feld `GUI/UIOptionPanel.cs` neu: eine Seite mit Gruppen (Fahrverhalten, Kapazität, Farben, Erscheinen/Kompatibilität), abgeleitete Konstanten bzw. `UILayout.PositionUnder/RightOf`. Alle Sonderfälle erhalten (Fahrzeugtyp, DLC, IPT/TLM/VCX/ACX, Anhänger-Sync, Stand-Type, Kapazitätsfelder). | offen |
 | P4 | Dialoge: `UIConfirmModal` beibehalten oder auf AlgernonCommons-Notifications umstellen; neues „What's New“-Fenster. | offen |
-| P5 | Konsolidierung: Übersetzung, Hotkey und Logging auf AlgernonCommons; Dateikompatibilität (s. o.) Pflicht. | offen |
+| P5 | Konsolidierung: Übersetzung, Hotkey und Logging auf AlgernonCommons; Dateikompatibilität (s. o.) Pflicht. Neu (Wunsch aus dem P2-Test): Sprachwechsel (Spielsprache oder AVO-Sprache) wirkt sofort auf das AVO-Fenster – Fenster wird beim Sprachwechsel neu aufgebaut, bisher erst nach Neustart. | offen |
 | P6 | Testmatrix (Kategorien, DLC-Felder, IPT/TLM/VCX, Hide-Button/Hotkey, Sprachen, Auflösungen/UI-Skalierung), README-Eintrag 1.10.0. | offen |
 
 Nach jeder Phase: bauen (0 Fehler/Warnungen), lokal auf `dev/1.10.0` committen, Test im Spiel
