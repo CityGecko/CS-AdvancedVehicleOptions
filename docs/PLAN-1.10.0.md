@@ -18,6 +18,24 @@ nach `dev/1.10.0`.
 - Toolbar-Integration (AVO-Button, `Patches/MainToolbarPatch.cs`, Hotkey-Sync `TogglePanel`,
   „Hide GUI button“) und Fenster-Lebenszyklus bleiben, wie sie sind.
 
+## Fremd-Patches in AVO (dürfen nicht brechen)
+
+**No Big Truck** (MacSergey, Workshop 2069057130, Beta 2513186434; Quelltext unter
+`Programmierung\NoBigTruck-master`, `NoBigTruck/Mod.cs` → `AVOPatch`) patcht AVO per Harmony über Namen:
+
+1. Postfix auf `AdvancedVehicleOptionsUID.GUI.UIOptionPanel.OnCheckChanged(UIComponent component, bool state)`
+   mit Feld-Injektion `___m_isLargeVehicle` (privates `UICheckBox`-Feld). Leert seinen Fahrzeug-Cache, wenn das
+   Häkchen „Large Vehicle“ geändert wird.
+   → Klasse, Methode, Parametername `component` und Feld `m_isLargeVehicle` bleiben; das Häkchen muss weiter
+   `OnCheckChanged` auslösen. Fehlt etwas, schlägt sein Patch fehl.
+2. Prefix auf `AdvancedVehicleOptionsUID.Compatibility.NoBigTruckCompatibilityPatch.IsNBTActive()` → gibt `true`.
+   → Läuft No Big Truck, erkennt AVO ihn auch ohne Workshop-ID (lokale Kopie, `--noWorkshop`).
+
+No Big Truck findet AVO (ModsCommon `PluginSearcher`) über Workshop-ID 1548831935 **oder** – ohne Workshop-ID –
+über den Mod-Namen (enthält „Advanced Vehicle Options“, Groß-/Kleinschreibung egal). `AVOMod.Name` muss das
+also weiter enthalten. In 1.9.16 und 1.10.0 (nach P1/P2) ist alles erfüllt; die Stellen sind im Code mit
+„DO NOT RENAME“ markiert.
+
 ## Phasen
 
 | Phase | Inhalt | Status |

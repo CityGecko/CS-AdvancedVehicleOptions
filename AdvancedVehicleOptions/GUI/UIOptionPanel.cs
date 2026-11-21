@@ -52,6 +52,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UILabel specialcapacityLabel;
         private UIButton m_userguidespecialcapacity;
         private UILabel trailerLabel;
+        // DO NOT RENAME: No Big Truck (MacSergey, workshop 2069057130 / 2513186434) patches OnCheckChanged with a
+        // Harmony postfix and injects this field by name (___m_isLargeVehicle). See docs/PLAN-1.10.0.md.
         private UICheckBox m_isLargeVehicle;
         private UILabel m_useColorsLabel;
         internal UILabel kmhLabel;
@@ -664,6 +666,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_userguidebuilding.eventClick += OnUserGuideBuildingClicked;
         }
 
+        // DO NOT RENAME (class, method, parameter "component"): No Big Truck patches
+        // "AdvancedVehicleOptionsUID.GUI.UIOptionPanel.OnCheckChanged" with a postfix that clears its vehicle cache
+        // when component == m_isLargeVehicle. The Large Vehicle checkbox must keep raising this method.
         protected void OnCheckChanged(UIComponent component, bool state)
         {
             if (!m_initialized || m_options == null) return;
