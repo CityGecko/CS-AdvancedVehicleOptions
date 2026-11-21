@@ -63,9 +63,16 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float SEARCH_WIDTH = 145f;
         private const float MIN_CATEGORY_WIDTH = 150f;
 
+        // Camera distance of the preview, relative to the vehicle size (larger = vehicle appears smaller).
+        // 1.10.0: 3.3 instead of 3 - the vehicle filled the larger preview too much.
+        private const float DEFAULT_PREVIEW_ZOOM = 3.3f;
+
         // Stored window position (AdvancedVehicleOptions_Settings.xml, PanelX / PanelY); negative = centre.
         internal static float SavedPositionX = -1f;
         internal static float SavedPositionY = -1f;
+
+        // False until Start() has placed the window: hiding it during setup must not store a position.
+        private bool m_positionReady;
 
 
         public static readonly string[] categoryList = CategoryEnumToArray();
@@ -121,6 +128,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 else
                     relativePosition = new Vector3(Mathf.Floor((view.fixedWidth - width) / 2), Mathf.Floor((view.fixedHeight - height) / 2));
                 KeepOnScreen();
+                m_positionReady = true;
 
                 // Get camera controller
                 GameObject go = GameObject.FindGameObjectWithTag("MainCamera");
@@ -402,7 +410,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private void StorePosition(bool clamp = true)
         {
-            if (width <= 0f) return;   // not set up
+            if (!m_positionReady) return;   // not placed yet (Start() hides the window before placing it)
 
             if (clamp) KeepOnScreen();
             float x = relativePosition.x, y = relativePosition.y;
@@ -827,7 +835,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_previewColor = options.color0;
             m_previewColor.a = 0; // Fixes the wrong lighting on one half of the vehicle
             m_previewRenderer.cameraRotation = -60;// 120f;
-            m_previewRenderer.zoom = 3f;
+            m_previewRenderer.zoom = DEFAULT_PREVIEW_ZOOM;
             if (options.useColorVariations)
                 m_previewRenderer.RenderVehicle(m_optionPanel.m_options.prefab, m_previewColor);
             else
