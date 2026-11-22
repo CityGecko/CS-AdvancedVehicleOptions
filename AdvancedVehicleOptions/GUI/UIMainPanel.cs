@@ -17,6 +17,13 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal UIDropDown m_category;
         internal UITextField m_search;
         internal UIList m_vehicleList;
+
+        // Keyboard in the vehicle list: arrow keys move a marker, Enter/Space select (see UIListKeyCatcher).
+        private UIListKeyCatcher m_keyCatcher;
+        private int m_markerIndex;
+
+        /// <summary>Vehicle under the keyboard marker, or null when the list does not have the keyboard.</summary>
+        internal static VehicleOptions MarkedItem;
         internal UIButton m_import;
         internal UIButton m_export;
         internal UILabel m_autosave;
@@ -267,6 +274,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
 
             base.OnDestroy();
+            MarkedItem = null;
 
             Logging.Message("Destroying UIMainPanel");
 
@@ -398,7 +406,46 @@ namespace AdvancedVehicleOptionsUID.GUI
         protected override void OnVisibilityChanged()
         {
             base.OnVisibilityChanged();
-            if (!isVisible) StorePosition();
+            if (!isVisible)
+            {
+                StorePosition();
+                if (m_keyCatcher != null && m_keyCatcher.hasFocus) m_keyCatcher.Unfocus();   // keyboard back to the game
+            }
+        }
+
+        private VehicleOptions MarkerItemAt(int index)
+        {
+            FastList<object> data = m_vehicleList?.Data;
+            if (data == null || index < 0 || index >= data.m_size) return null;
+            return data[index] as VehicleOptions;
+        }
+
+        /// <summary>
+        /// Moves the keyboard marker one row up or down; stops at the start and end of the list and keeps the marker visible.
+        /// </summary>
+        private void MoveMarker(int delta)
+        {
+            FastList<object> data = m_vehicleList.Data;
+            if (data == null || data.m_size == 0) return;
+
+            m_markerIndex = Mathf.Clamp(m_markerIndex + delta, 0, data.m_size - 1);
+            MarkedItem = MarkerItemAt(m_markerIndex);
+
+            int visibleRows = Mathf.Max(1, m_vehicleList.RowCount);
+            if (m_markerIndex < m_vehicleList.CurrentPosition)
+                m_vehicleList.CurrentPosition = m_markerIndex;
+            else if (m_markerIndex >= m_vehicleList.CurrentPosition + visibleRows)
+                m_vehicleList.CurrentPosition = m_markerIndex - visibleRows + 1;
+
+            m_vehicleList.Refresh();
+        }
+
+        /// <summary>Selects the vehicle under the keyboard marker (Enter / Space).</summary>
+        private void SelectMarked()
+        {
+            if (MarkerItemAt(m_markerIndex) == null) return;
+            m_vehicleList.SelectedIndex = m_markerIndex;
+            m_vehicleList.Refresh();
         }
 
         /// <summary>
@@ -594,6 +641,30 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_vehicleList = UIList.AddUIList<UIVehicleRow>(this, MARGIN, listTop, WIDTHLEFT - MARGIN, listHeight, UIVehicleRow.Height);
             m_vehicleList.BackgroundSprite = "UnlockingPanel";
 
+            // Keyboard for the list (taken by a click into the list)
+            m_keyCatcher = AddUIComponent<UIListKeyCatcher>();
+            m_keyCatcher.relativePosition = new Vector3(MARGIN, listTop);
+            m_keyCatcher.eventMoveMarker += MoveMarker;
+            m_keyCatcher.eventSelectMarked += SelectMarked;
+            m_keyCatcher.eventKeyboardFocus += hasKeyboard =>
+            {
+                MarkedItem = hasKeyboard ? MarkerItemAt(m_markerIndex) : null;
+                m_vehicleList.Refresh();
+            };
+            m_vehicleList.eventClick += (c, p) =>
+            {
+                m_markerIndex = Mathf.Max(0, m_vehicleList.SelectedIndex);
+                if (m_keyCatcher.hasFocus)
+                {
+                    MarkedItem = MarkerItemAt(m_markerIndex);
+                    m_vehicleList.Refresh();
+                }
+                else
+                {
+                    m_keyCatcher.Focus();
+                }
+            };
+
             // Configuration file buttons
             UILabel configLabel = this.AddUIComponent<UILabel>();
             configLabel.text = Translations.Translate("AVO_MOD_MP46");
@@ -768,6 +839,8 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_vehicleList.Data = data;
             m_vehicleList.CurrentPosition = 0;
+            m_markerIndex = 0;
+            if (m_keyCatcher != null && m_keyCatcher.hasFocus) MarkedItem = MarkerItemAt(0);
             if (data.m_size > 0) m_vehicleList.SelectedIndex = 0;
 
             m_optionPanel.isVisible = data.m_size > 0;

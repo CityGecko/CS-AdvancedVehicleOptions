@@ -72,7 +72,16 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             base.Deselect(rowIndex);
             if (m_name != null && m_options != null) m_name.textColor = m_options.enabled ? EnabledTextColor : DisabledTextColor;
+
+            // Keyboard marker (arrow keys): same highlight as the selection, but grey.
+            if (m_options != null && ReferenceEquals(m_options, UIMainPanel.MarkedItem))
+            {
+                BackgroundSpriteName = SelectedSpriteName;
+                BackgroundColor = MarkerColor;
+            }
         }
+
+        private static readonly Color32 MarkerColor = new Color32(110, 110, 110, 255);
 
         private void SetupControls()
         {
