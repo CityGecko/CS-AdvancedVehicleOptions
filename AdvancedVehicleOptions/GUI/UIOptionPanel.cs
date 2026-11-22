@@ -28,7 +28,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float ACTION_HEIGHT = 70f;         // vehicle actions below the background panel
         private const float COLUMN_GAP = 20f;
         private const float TOP = 8f;                    // first group header
-        private const float GROUP_GAP = 6f;              // space after each group
+        private const float GROUP_GAP = 10f;             // space after each group
         private const float HEADER_HEIGHT = 22f;
         private const float LABEL_HEIGHT = 18f;          // field label above its text field / dropdown
         private const float FIELD_HEIGHT = 20f;          // SamsamTS text field
@@ -230,7 +230,11 @@ namespace AdvancedVehicleOptionsUID.GUI
                 int standSizeIndex = VehicleOptionsEditor.GetStandSizeIndex(options);
                 if (standSizeIndex >= 0) m_parkposition_size.selectedIndex = standSizeIndex;
             }
-            m_rowStandSize.isVisible = capacityAllowed && hasStandSize;
+            // Right of the capacity if that column is free, otherwise in its own row below.
+            bool standInCapacityRow = hasStandSize && m_rowCapacity.isVisible && !options.hasSpecialCapacity;
+            PlaceStandSize(standInCapacityRow);
+            m_rowCapacity.height = standInCapacityRow ? DROPDOWN_ROW_HEIGHT : FIELD_ROW_HEIGHT;
+            m_rowStandSize.isVisible = capacityAllowed && hasStandSize && !standInCapacityRow;
 
             // ----- Colour group -----
             // Vehicle Color Expander manages colours of all vehicles: no colour controls, only a note.
@@ -268,6 +272,14 @@ namespace AdvancedVehicleOptionsUID.GUI
                                             service == ItemClass.Service.Garbage ||
                                             service == ItemClass.Service.Road ||
                                             service == ItemClass.Service.Water;
+
+            // User guide buttons: right after the "allow spawn" text (its length depends on the language),
+            // at the end of the row next to the Line Overview button or the trailer note.
+            float guideX = m_enabled.isVisible
+                ? m_enabled.label.relativePosition.x + m_enabled.label.width + FIELD_GAP
+                : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
+            m_userguidespawn.relativePosition = new Vector3(guideX, 1f);
+            m_userguidebuilding.relativePosition = new Vector3(guideX, -2f);
 
             // The trailer note has several lines (translations differ) - the row grows with it.
             m_rowSpawn.height = trailerLabel.isVisible
@@ -325,6 +337,25 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_maxSpeed.text = VehicleOptionsEditor.MaxSpeedForDisplay(m_options).ToString();
             kmhLabel.text = Translations.Translate(VehicleOptionsEditor.SpeedUnitKey);
             m_initialized = wasInitialized;
+        }
+
+        /// <summary>
+        /// Moves the stand size label and dropdown into the right column of the capacity row, or back into their own row.
+        /// </summary>
+        private void PlaceStandSize(bool inCapacityRow)
+        {
+            UIPanel target = inCapacityRow ? m_rowCapacity : m_rowStandSize;
+            float x = inCapacityRow ? COLUMN2_X : 0f;
+
+            if (m_parkposition_size.parent != target)
+            {
+                target.AttachUIComponent(m_parkpositionLabel.gameObject);
+                target.AttachUIComponent(m_parkposition_size.gameObject);
+            }
+
+            m_parkpositionLabel.relativePosition = new Vector3(x, 0f);
+            m_parkposition_size.relativePosition = new Vector3(x, LABEL_HEIGHT);
+            FitLabel(m_parkpositionLabel, inCapacityRow ? COLUMN_WIDTH : CONTENT_WIDTH);
         }
 
         private static void MarkWarning(UITextField field, string tooltipKey)
@@ -575,11 +606,17 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_lineoverview.tooltip = Translations.Translate("AVO_MOD_OP32");
             m_lineoverview.relativePosition = Vector3.zero;
 
+            // Flowing text: long lines wrap within the row width; line breaks from the translation are kept
+            // (wanted ones stay, unwanted ones are removed in Crowdin).
             trailerLabel = m_rowSpawn.AddUIComponent<UILabel>();
             trailerLabel.Hide();
+            trailerLabel.textScale = LABEL_SCALE;
+            trailerLabel.autoSize = false;
+            trailerLabel.autoHeight = true;
+            trailerLabel.wordWrap = true;
+            trailerLabel.width = spawnWidth;
             trailerLabel.text = Translations.Translate("AVO_MOD_OP34");
             trailerLabel.relativePosition = new Vector3(0f, 2f);
-            FitLabel(trailerLabel, spawnWidth);
 
             m_userguidespawn = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_OP33", CONTENT_WIDTH - GUIDE_SIZE, 1f);
             m_userguidebuilding = AddGuideButton(m_rowSpawn, "InfoIconLevel", BUILDING_GUIDE_SIZE, "AVO_MOD_OP51", CONTENT_WIDTH - BUILDING_GUIDE_SIZE, -2f);
@@ -672,7 +709,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                     m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + ' ' + m_parkposition_size.selectedValue;
                     if (index >= 0 && index < VehicleOptionsEditor.StandSizeKeys.Length)
                         m_parkpositionLabel.text = Translations.Translate("AVO_MOD_OP43") + Translations.Translate(VehicleOptionsEditor.StandSizeKeys[index]);
-                    FitLabel(m_parkpositionLabel, CONTENT_WIDTH);
+                    FitLabel(m_parkpositionLabel, m_parkposition_size.parent == m_rowCapacity ? COLUMN_WIDTH : CONTENT_WIDTH);
                 }
 
                 VehicleOptionsEditor.SetStandSize(m_options, m_parkposition_size.selectedIndex);
