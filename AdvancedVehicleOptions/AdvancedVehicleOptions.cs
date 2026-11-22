@@ -224,7 +224,9 @@ namespace AdvancedVehicleOptionsUID
                 NoBigTrucks_Box.tooltip = Translations.Translate("AVO_OPT_COMP_NBT_TT");
                 // True, if AVO shall be enabled to classify Generic Industry vehicles as Large Vehicles, so No Big Trucks can suppress the dispatch to small buildings.
 
-                if (!NoBigTruckCompatibilityPatch.IsNBTActive() | !NoBigTruckCompatibilityPatch.IsNBTBetaActive())
+                // Grey out only if NEITHER the stable NOR the beta version is active (before: unless BOTH were active,
+                // so the option could never be switched on with one version).
+                if (!NoBigTruckCompatibilityPatch.IsNBTActive() && !NoBigTruckCompatibilityPatch.IsNBTBetaActive())
                 {
                     NoBigTrucks_Box.enabled = false;   //Do not show the option Checkbox, if No Big Trucks is not active.
                 }
