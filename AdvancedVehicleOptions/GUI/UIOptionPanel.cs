@@ -276,8 +276,9 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_rowBackEngine.isVisible = options.isTrain;
 
-            // Large Vehicle flag for No Big Truck
-            bool largeVehicle = NoBigTruckCompatibilityPatch.IsNBTActive() == true && AdvancedVehicleOptions.ControlTruckDelivery == true && options.isDelivery == true && options.hasTrailer == true;
+            // Large Vehicle flag for No Big Truck: every generic industry delivery vehicle except trailers
+            // (1.10.0 - before only vehicles with a trailer, and the base game has none in this category).
+            bool largeVehicle = NoBigTruckCompatibilityPatch.IsNBTActive() == true && AdvancedVehicleOptions.ControlTruckDelivery == true && options.isDelivery == true && !options.isTrailer;
             m_rowLargeVehicle.isVisible = largeVehicle;
             if (largeVehicle)
             {

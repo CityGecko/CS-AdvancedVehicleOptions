@@ -184,8 +184,9 @@ angezeigten Farben für Fahrzeuge ausgewählt."
 in jeder Kategorie im Spiel erscheinen kann."
 "AVO_MOD_OP23","Ersetze den letzten Waggon mit Lokomotive"
 "AVO_MOD_OP24","Der letzte Waggon des Zuges wird mit einer Lokomotive ersetzt."
-"AVO_MOD_OP25","Markierte als Grosses Fahrzeug"
-"AVO_MOD_OP26","Verhindert, dass Fahrzeuge mit Anhänger an kleine Gebäude liefern.
+"AVO_MOD_OP25","Als großes Fahrzeug markieren"
+"AVO_MOD_OP26","Große Fahrzeuge liefern keine Waren an kleine Geschäfte.
+Fahrzeuge mit mehr Ladung als ein normaler Lieferwagen (6000) sind meist Kandidaten.
 Dieses Verhalten wird durch No Big Trucks kontrolliert."
 "AVO_MOD_OP27","Kapazität des Fahrzeugs ändern."
 "AVO_MOD_OP28","Spezielle Kapazität: "

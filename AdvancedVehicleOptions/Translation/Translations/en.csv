@@ -174,7 +174,8 @@ allowed to spawn for that category."
 AVO_MOD_OP23,Replace last car with engine
 AVO_MOD_OP24,Make the last car of this train be an engine.
 AVO_MOD_OP25,Flag as Large Vehicle
-AVO_MOD_OP26,"Prevent vehicles with trailer to deliver to small buildings.
+AVO_MOD_OP26,"Large vehicles do not deliver goods to small shops.
+Vehicles with more cargo than a normal van (6000) are usually candidates.
 This feature is controlled by the No Big Trucks mod."
 AVO_MOD_OP27,Change the capacity of the vehicle.
 AVO_MOD_OP28,Special Capacity: 
