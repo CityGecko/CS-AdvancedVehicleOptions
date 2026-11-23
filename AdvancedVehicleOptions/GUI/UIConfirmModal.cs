@@ -10,7 +10,7 @@ namespace AdvancedVehicleOptionsUID.GUI
     /// <summary>
     /// Message window for longer texts (the game's ConfirmPanel has a fixed height and cuts them off):
     /// title, scrollable text in a smaller font, Yes/No or OK on the left and a "Copy text" button (clipboard) on the
-    /// right. Escape counts as "No" (or OK). The question (Yes/No) is modal, the message (OK) is not, so the check on
+    /// right. Escape counts as "No" (or OK), Enter as "Yes" (or OK). The question (Yes/No) is modal, the message (OK) is not, so the check on
     /// game load does not block the game or other mods.
     /// </summary>
     public class UIConfirmModal : UIPanel
@@ -18,6 +18,12 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float WIDTH = 640f;
         private const float TEXT_MAX_HEIGHT = 320f;
         private const float MARGIN = 12f;
+        private const float BUTTON_MIN_WIDTH = 90f;
+        private const float COPY_MIN_WIDTH = 200f;
+        private const float BUTTON_PADDING = 24f;
+
+        // Keyboard focus before the window opened (e.g. the vehicle list after Space) - given back on close.
+        private UIComponent m_previousFocus;
 
         private string m_titleText;
         private string m_messageText;
@@ -62,11 +68,11 @@ namespace AdvancedVehicleOptionsUID.GUI
             clipChildren = true;
             width = WIDTH;
 
-            // Title
-            UILabel title = AddUIComponent<UILabel>();
-            title.text = m_titleText;
-            title.textScale = 1.1f;
-            title.relativePosition = new Vector3(MARGIN, MARGIN);
+            // Title bar like the main window: AVO icon, title, close button; the window can be moved by it.
+            UITitleBar titleBar = AddUIComponent<UITitleBar>();
+            titleBar.iconSprite = "InfoIconTrafficCongestion";
+            titleBar.title = m_titleText;
+            titleBar.closeButton.eventClick += (c, p) => Close(false);
 
             // Scrollable text
             UIScrollablePanel scroll = AddUIComponent<UIScrollablePanel>();
@@ -122,11 +128,13 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 UIButton yes = UIUtils.CreateButton(this);
                 yes.text = Translations.Translate("AVO_MOD_OP59");
+                FitButton(yes, BUTTON_MIN_WIDTH);
                 yes.relativePosition = new Vector3(MARGIN, buttonsY);
                 yes.eventClick += (c, p) => Close(true);
 
                 UIButton no = UIUtils.CreateButton(this);
                 no.text = Translations.Translate("AVO_MOD_OP60");
+                FitButton(no, BUTTON_MIN_WIDTH);
                 no.relativePosition = new Vector3(yes.relativePosition.x + yes.width + 10f, buttonsY);
                 no.eventClick += (c, p) => Close(false);
             }
@@ -134,6 +142,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 UIButton ok = UIUtils.CreateButton(this);
                 ok.text = "OK";
+                FitButton(ok, BUTTON_MIN_WIDTH);
                 ok.relativePosition = new Vector3(MARGIN, buttonsY);
                 ok.eventClick += (c, p) => Close(true);
             }
@@ -141,8 +150,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (m_showCopy)
             {
                 m_copy = UIUtils.CreateButton(this);
-                m_copy.width = 200f;
                 m_copy.text = Translations.Translate("AVO_MOD_OP57");
+                FitButton(m_copy, COPY_MIN_WIDTH);
                 m_copy.relativePosition = new Vector3(WIDTH - MARGIN - m_copy.width, buttonsY);
                 m_copy.eventClick += (c, p) =>
                 {
@@ -155,6 +164,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             // Real UI area (aspect ratio / UI scaling) - fixedWidth is always 1920 and missed the centre on 21:9 screens
             Vector2 screen = GetUIView().GetScreenResolution();
             relativePosition = new Vector3(Mathf.Floor((screen.x - width) / 2), Mathf.Floor((screen.y - height) / 2));
+
+            m_previousFocus = UIView.activeComponent;
 
             // Questions are modal (they must be answered); information messages are not by default, so they do not
             // block the game or other mods' windows.
@@ -175,7 +186,27 @@ namespace AdvancedVehicleOptionsUID.GUI
                 Close(false);
                 return;
             }
+
+            // Enter = "Yes" (or OK)
+            if (p.keycode == KeyCode.Return || p.keycode == KeyCode.KeypadEnter)
+            {
+                p.Use();
+                Close(true);
+                return;
+            }
+
             base.OnKeyDown(p);
+        }
+
+        /// <summary>
+        /// Button as wide as its (translated) text needs, at least <paramref name="minWidth"/>.
+        /// </summary>
+        private static void FitButton(UIButton button, float minWidth)
+        {
+            button.autoSize = true;
+            float textWidth = button.width;
+            button.autoSize = false;
+            button.width = Mathf.Max(minWidth, textWidth + BUTTON_PADDING);
         }
 
         private void ShowModal()
@@ -227,6 +258,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 Logging.LogException(e, "exception in confirm dialog callback");
             }
+
+            // Give the keyboard back (e.g. to the vehicle list, if the question came from Space there)
+            if (m_previousFocus != null && m_previousFocus != this && m_previousFocus.isVisible && m_previousFocus.isEnabled)
+                m_previousFocus.Focus();
 
             Destroy(gameObject);
         }
