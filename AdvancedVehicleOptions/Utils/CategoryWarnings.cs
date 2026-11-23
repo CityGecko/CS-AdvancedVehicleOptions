@@ -66,7 +66,7 @@ namespace AdvancedVehicleOptionsUID
             StringBuilder text = new StringBuilder();
             if (problems.noVehicle)
             {
-                text.Append(Translations.Translate("AVO_MOD_AV02")).Append("\n> ").Append(UIMainPanel.categoryList[(int)category + 1]);
+                text.Append(Translations.Translate("AVO_MOD_AV02")).Append("\n\n> ").Append(UIMainPanel.categoryList[(int)category + 1]);
             }
             AppendEmptyClasses(text, problems.emptyClasses);
             return text.ToString();
@@ -82,7 +82,7 @@ namespace AdvancedVehicleOptionsUID
             {
                 if (entry.Value.noVehicle) noVehicle.Append("\n> ").Append(UIMainPanel.categoryList[(int)entry.Key + 1]);
             }
-            if (noVehicle.Length > 0) text.Append(Translations.Translate("AVO_MOD_AV02")).Append(noVehicle);
+            if (noVehicle.Length > 0) text.Append(Translations.Translate("AVO_MOD_AV02")).Append("\n").Append(noVehicle);
 
             AppendEmptyClasses(text, s_allEmptyClasses);
             return text.ToString();
