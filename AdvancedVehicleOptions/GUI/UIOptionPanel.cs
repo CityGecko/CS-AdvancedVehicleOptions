@@ -224,7 +224,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             // Sync trailers (passenger, cargo and metro trains)
             m_syncTrailers.isChecked = VehicleOptionsEditor.InitialSyncTrailersSetting();
-            m_rowSyncTrailers.isVisible = capacityAllowed && VehicleOptionsEditor.CanSyncTrailers(options);
+            m_rowSyncTrailers.isVisible = VehicleOptionsEditor.CanSyncTrailers(options);
 
             // Stand size (Airports DLC)
             bool hasStandSize = AdvancedVehicleOptions.hasAirportDLC && VehicleOptionsEditor.HasStandSize(options);
@@ -466,7 +466,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private static UICheckBox AddCheckBox(UIComponent row, string textKey, string tooltipKey, float maxWidth)
         {
             UICheckBox checkBox = UIUtils.CreateCheckBox(row);
-            checkBox.text = Translations.Translate(textKey);
+            // A checkbox is one line high: a line break from the translation would cut off the rest
+            checkBox.text = Translations.Translate(textKey).Replace("\r", string.Empty).Replace('\n', ' ');
             checkBox.width = maxWidth;
             checkBox.tooltip = Translations.Translate(tooltipKey);
             checkBox.relativePosition = Vector3.zero;
@@ -574,10 +575,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_parkposition_size.selectedIndex = 0;
             m_parkposition_size.relativePosition = new Vector3(0f, LABEL_HEIGHT);
 
-            // Sync Trailer setting
-            m_rowSyncTrailers = AddRow(capacity, CHECKBOX_HEIGHT);
-            m_syncTrailers = AddCheckBox(m_rowSyncTrailers, "AVO_MOD_OP48", "AVO_MOD_OP49", CONTENT_WIDTH);
-
             // ===== Colours =====
             Group colors = AddGroup("AVO_MOD_GRP03");
 
@@ -638,6 +635,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_rowBackEngine = AddRow(spawning, CHECKBOX_HEIGHT);
             m_addBackEngine = AddCheckBox(m_rowBackEngine, "AVO_MOD_OP23", "AVO_MOD_OP24", CONTENT_WIDTH);
             m_addBackEngine.isChecked = false;
+
+            // Sync Trailer setting (1.10.0: here instead of the capacity group - it is about the train's cars)
+            m_rowSyncTrailers = AddRow(spawning, CHECKBOX_HEIGHT);
+            m_syncTrailers = AddCheckBox(m_rowSyncTrailers, "AVO_MOD_OP48", "AVO_MOD_OP49", CONTENT_WIDTH);
 
             // LargeVehicle Setting for No Big Truck
             m_rowLargeVehicle = AddRow(spawning, CHECKBOX_HEIGHT);

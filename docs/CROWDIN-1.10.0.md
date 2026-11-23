@@ -33,6 +33,13 @@ mit Anhänger. Alle Übersetzungen von `AVO_MOD_OP26` sind damit veraltet.
 
 Nur Deutsch (Tippfehler): `AVO_MOD_OP25` „Markierte als Grosses Fahrzeug“ → „Als großes Fahrzeug markieren“.
 
+Nur Deutsch, in Crowdin zu korrigieren (in den Dateien unverändert):
+- `AVO_MOD_OP48` hat einen festen Umbruch („Synchronisierung⏎Zugmaschine/Anhänger“). AVO zeigt Häkchen-Texte seit
+  1.10.0 einzeilig (Umbruch → Leerzeichen), in Crowdin trotzdem entfernen.
+- `AVO_MOD_OP49` ist kaputt: `"Wenn aktiviert"," the engine properties are synchronize to all trailers."` – halb
+  übersetzt und am Komma zerteilt. Vorschlag: „Wenn aktiviert, werden die Werte der Zugmaschine auf alle Anhänger
+  übertragen.“
+
 ## Zeilenumbrüche (nur in Crowdin, nicht im Code)
 
 AVO lässt Umbrüche aus den Übersetzungen stehen und bricht zu lange Zeilen selbst um (Fließtext im Options-Feld,
