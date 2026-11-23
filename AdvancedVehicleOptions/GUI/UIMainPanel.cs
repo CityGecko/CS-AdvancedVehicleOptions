@@ -39,7 +39,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private readonly List<VehicleOptions.Category?> m_categoryOfItem = new List<VehicleOptions.Category?>();
         private UISprite m_categoryWarning;
         private const float CATEGORY_WARNING_SIZE = 24f;
-        private const string CATEGORY_WARNING_PREFIX = "(!) ";
+        // Yellow-orange marker (markup is switched on for the dropdown and its popup list)
+        private const string CATEGORY_WARNING_PREFIX = "<color #FFB000>(!)</color> ";
 
         internal UIButton m_button;
 
@@ -646,6 +647,14 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_category.selectedIndex = 0;
             m_category.tooltip = Translations.Translate("AVO_MOD_MP62");
+
+            // Colour markup for the warning marker: the dropdown itself, and its popup list (which the game creates on
+            // opening without passing the setting on)
+            m_category.processMarkup = true;
+            m_category.eventDropdownOpen += (UIDropDown dropdown, UIListBox popup, ref bool overridden) =>
+            {
+                if (popup != null) popup.processMarkup = true;
+            };
 
             m_category.eventSelectedIndexChanged += (c, t) =>
             {
