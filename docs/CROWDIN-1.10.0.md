@@ -13,6 +13,12 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_GRP03` | Colors | Farben | Gruppenüberschrift im Options-Feld |
 | `AVO_MOD_GRP04` | Spawning & Compatibility | Erscheinen & Kompatibilität | Gruppenüberschrift im Options-Feld |
 | `AVO_MOD_MP64` | Clear search | Suche löschen | Tooltip des (X) im Suchfeld |
+| `AVO_MOD_MP65` | Vehicle found - driving at {0} | Fahrzeug gefunden - fährt mit {0} | Status in der Vorschau, `{0}` = z. B. „87 km/h“ (bleibt stehen!) |
+| `AVO_MOD_MP66` | Vehicle found - stopped | Fahrzeug gefunden - steht | Status in der Vorschau |
+| `AVO_MOD_MP67` | Vehicle found - parked | Fahrzeug gefunden - parkt | Status in der Vorschau |
+| `AVO_MOD_MP68` | Vehicle found - parking | Fahrzeug gefunden - parkt ein | Status in der Vorschau |
+| `AVO_MOD_MP69` | No vehicle of this type found in the city | Kein Fahrzeug dieses Typs in der Stadt gefunden | Status in der Vorschau |
+| `AVO_MOD_MP70` | Vehicle no longer exists | Fahrzeug existiert nicht mehr | Status in der Vorschau |
 
 ## Geänderte Texte
 

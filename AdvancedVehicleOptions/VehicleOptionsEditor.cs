@@ -33,6 +33,16 @@ namespace AdvancedVehicleOptionsUID
             return Mathf.RoundToInt((options.maxSpeed / MphFactor) * MaxSpeedToKmhConversionFactor);
         }
 
+        /// <summary>
+        /// A vehicle's current speed (game units, as VehicleInfo.m_maxSpeed) as text in the AVO unit, e.g. "87 km/h".
+        /// </summary>
+        internal static string SpeedText(float gameSpeed)
+        {
+            float kmh = gameSpeed * MaxSpeedToKmhConversionFactor;
+            int value = Mathf.RoundToInt(AdvancedVehicleOptions.SpeedUnitOption ? kmh / MphFactor : kmh);
+            return value + " " + Translations.Translate(SpeedUnitKey);
+        }
+
         /// <summary>Translation key of the speed unit label (km/h or mph).</summary>
         internal static string SpeedUnitKey => AdvancedVehicleOptions.SpeedUnitOption ? "AVO_MOD_OP02" : "AVO_MOD_OP01";
 

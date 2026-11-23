@@ -22,6 +22,14 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIListKeyCatcher m_keyCatcher;
         private UIButton m_clearSearch;
         private bool m_closeRequested;
+
+        // State of the followed vehicle in the preview (location button)
+        private UILabel m_followStatus;
+        private ushort m_followParkedID;
+        private float m_nextFollowUpdate;
+        private float m_followStatusTimeout;
+        private const float FOLLOW_UPDATE_SECONDS = 0.25f;
+        private const float FOLLOW_MESSAGE_SECONDS = 4f;
         private const float CLEAR_SEARCH_SIZE = 18f;
         internal UIButton m_import;
         internal UIButton m_export;
@@ -439,6 +447,21 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_closeRequested = false;
                 CloseWindow();
             }
+
+            if (!isVisible || m_followStatus == null || !m_followStatus.isVisible) return;
+
+            float now = Time.realtimeSinceStartup;
+            if (m_followStatusTimeout > 0f)
+            {
+                // One-off message ("not found", "no longer exists") disappears after a few seconds
+                if (now >= m_followStatusTimeout) m_followStatus.isVisible = false;
+            }
+            else if (now >= m_nextFollowUpdate)
+            {
+                // Live speed of the followed vehicle
+                m_nextFollowUpdate = now + FOLLOW_UPDATE_SECONDS;
+                UpdateFollowStatus();
+            }
         }
 
         /// <summary>
@@ -794,6 +817,21 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_preview.texture = m_previewRenderer.texture;
 
+            // State of the vehicle found with the location button, bottom left in the preview
+            m_followStatus = panel.AddUIComponent<UILabel>();
+            m_followStatus.textScale = 0.85f;
+            m_followStatus.autoSize = false;
+            m_followStatus.width = panel.width - 4 * MARGIN;
+            m_followStatus.height = 24f;
+            m_followStatus.verticalAlignment = UIVerticalAlignment.Middle;
+            m_followStatus.padding = new RectOffset(8, 8, 3, 3);
+            m_followStatus.backgroundSprite = "GenericPanel";
+            m_followStatus.color = new Color32(20, 20, 20, 200);
+            m_followStatus.textColor = new Color32(255, 255, 255, 255);
+            m_followStatus.relativePosition = new Vector3(2 * MARGIN, panel.height - m_followStatus.height - 2 * MARGIN);
+            m_followStatus.isInteractive = false;
+            m_followStatus.isVisible = false;
+
             // Follow a vehicle
             if (m_cameraController != null)
             {
@@ -926,56 +964,139 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private void RemoveThisVehicle()
         {
-            Logging.Message("Current vehicle instance [for Removing]: " + FollowVehicleInstanceID);
+            Logging.Message("Current vehicle instance [for Removing]: " + FollowVehicleInstanceID + " / parked " + m_followParkedID);
 
             if (FollowVehicleInstanceID != 0)
             {
-                SimulationManager.instance.AddAction(() => VehicleManager.instance.ReleaseVehicle(FollowVehicleInstanceID));
-                m_removeVehicle.Hide();
+                ushort id = FollowVehicleInstanceID;
+                SimulationManager.instance.AddAction(() => VehicleManager.instance.ReleaseVehicle(id));
+            }
+            else if (m_followParkedID != 0)
+            {
+                ushort id = m_followParkedID;
+                SimulationManager.instance.AddAction(() => VehicleManager.instance.ReleaseParkedVehicle(id));
+            }
+            else return;
+
+            m_removeVehicle.Hide();
+            StopFollowStatus();
+        }
+
+        /// <summary>
+        /// Jumps to the next vehicle of the shown type - driving vehicles first, then parked ones (1.10.0: parked
+        /// vehicles are found too) - and shows its state in the preview. Vehicles outside the city area are skipped
+        /// (the camera cannot go there).
+        /// </summary>
+        private void FollowNextVehicle()
+        {
+            VehicleInfo prefab = m_optionPanel.m_options?.prefab;
+            if (prefab == null) return;
+
+            Array16<Vehicle> vehicles = VehicleManager.instance.m_vehicles;
+            Array16<VehicleParked> parked = VehicleManager.instance.m_parkedVehicles;
+            uint total = vehicles.m_size + parked.m_size;
+
+            FollowVehicleInstanceID = 0;
+            m_followParkedID = 0;
+            m_removeVehicle.Hide();
+
+            // One index space: [0, vehicles) driving, [vehicles, vehicles + parked) parked; continue after the last hit
+            for (uint n = 1; n <= total; n++)
+            {
+                uint i = (m_seekStart + n) % total;
+                InstanceID instanceID = default(InstanceID);
+
+                if (i < vehicles.m_size)
+                {
+                    if (vehicles.m_buffer[i].Info != prefab || (vehicles.m_buffer[i].m_flags & Vehicle.Flags.Spawned) == 0) continue;
+                    instanceID.Vehicle = (ushort)i;
+                }
+                else
+                {
+                    ushort p = (ushort)(i - vehicles.m_size);
+                    if (parked.m_buffer[p].Info != prefab || (parked.m_buffer[p].m_flags & (ushort)VehicleParked.Flags.Created) == 0) continue;
+                    instanceID.ParkedVehicle = p;
+                }
+
+                if (instanceID.IsEmpty || !InstanceManager.IsValid(instanceID)) continue;
+                if (!InstanceManager.GetPosition(instanceID, out Vector3 targetPosition, out Quaternion quaternion, out Vector3 vector)) continue;
+
+                Vector3 pos = targetPosition;
+                GameAreaManager.instance.ClampPoint(ref targetPosition);
+                if (targetPosition != pos) continue;
+
+                m_cameraController.SetTarget(instanceID, ToolsModifierControl.cameraController.transform.position, Input.GetKey(KeyCode.LeftShift) | Input.GetKey(KeyCode.RightShift));
+
+                FollowVehicleInstanceID = instanceID.Vehicle;
+                m_followParkedID = instanceID.ParkedVehicle;
+                Logging.Message("Identified vehicle instance [to Follow]: " + FollowVehicleInstanceID + " / parked " + m_followParkedID);
+
+                m_removeVehicle.Show();
+                m_seekStart = i;
+                UpdateFollowStatus();
+                return;
+            }
+
+            m_seekStart = 0;
+            ShowFollowStatus(Translations.Translate("AVO_MOD_MP69"));
+            m_followStatusTimeout = Time.realtimeSinceStartup + FOLLOW_MESSAGE_SECONDS;
+        }
+
+        /// <summary>State of the followed vehicle in the preview: driving at x km/h, stopped, parking, parked.</summary>
+        private void UpdateFollowStatus()
+        {
+            VehicleInfo prefab = m_optionPanel.m_options?.prefab;
+
+            if (FollowVehicleInstanceID != 0)
+            {
+                Vehicle vehicle = VehicleManager.instance.m_vehicles.m_buffer[FollowVehicleInstanceID];
+                if ((vehicle.m_flags & Vehicle.Flags.Created) == 0 || vehicle.Info != prefab)
+                {
+                    VehicleGone();
+                    return;
+                }
+
+                float speed = vehicle.GetLastFrameVelocity().magnitude;
+                string text;
+                if ((vehicle.m_flags & Vehicle.Flags.Parking) != 0) text = Translations.Translate("AVO_MOD_MP68");
+                else if (speed * VehicleOptionsEditor.MaxSpeedToKmhConversionFactor < 1f) text = Translations.Translate("AVO_MOD_MP66");
+                else text = string.Format(Translations.Translate("AVO_MOD_MP65"), VehicleOptionsEditor.SpeedText(speed));
+                ShowFollowStatus(text);
+            }
+            else if (m_followParkedID != 0)
+            {
+                VehicleParked vehicle = VehicleManager.instance.m_parkedVehicles.m_buffer[m_followParkedID];
+                if ((vehicle.m_flags & (ushort)VehicleParked.Flags.Created) == 0 || vehicle.Info != prefab)
+                {
+                    VehicleGone();
+                    return;
+                }
+                ShowFollowStatus(Translations.Translate("AVO_MOD_MP67"));
             }
         }
 
-        private void FollowNextVehicle()
+        private void VehicleGone()
         {
-            Array16<Vehicle> vehicles = VehicleManager.instance.m_vehicles;
             FollowVehicleInstanceID = 0;
+            m_followParkedID = 0;
             m_removeVehicle.Hide();
-            // VehicleOptions options = m_optionPanel.m_options;    (commenting out as never used)
+            ShowFollowStatus(Translations.Translate("AVO_MOD_MP70"));
+            m_followStatusTimeout = Time.realtimeSinceStartup + FOLLOW_MESSAGE_SECONDS;
+        }
 
-            for (uint i = (m_seekStart + 1) % vehicles.m_size; i != m_seekStart; i = (i + 1) % vehicles.m_size)
-            {
-                if (vehicles.m_buffer[i].Info == m_optionPanel.m_options.prefab)
-                {
-                    bool isSpawned = (vehicles.m_buffer[i].m_flags & Vehicle.Flags.Spawned) == Vehicle.Flags.Spawned;
+        private void ShowFollowStatus(string text)
+        {
+            if (m_followStatus == null) return;
+            m_followStatus.text = text;
+            m_followStatus.isVisible = true;
+            m_followStatusTimeout = 0f;
+        }
 
-                    InstanceID instanceID = default(InstanceID);
-                    instanceID.Vehicle = (ushort)i;
-
-                    if (!isSpawned || instanceID.IsEmpty || !InstanceManager.IsValid(instanceID)) continue;
-
-                    Vector3 targetPosition;
-                    Quaternion quaternion;
-                    Vector3 vector;
-
-                    if (!InstanceManager.GetPosition(instanceID, out targetPosition, out quaternion, out vector)) continue;
-
-                    Vector3 pos = targetPosition;
-                    GameAreaManager.instance.ClampPoint(ref targetPosition);
-                    if (targetPosition != pos) continue;
-
-                    m_cameraController.SetTarget(instanceID, ToolsModifierControl.cameraController.transform.position, Input.GetKey(KeyCode.LeftShift) | Input.GetKey(KeyCode.RightShift));
-
-                    FollowVehicleInstanceID = instanceID.Vehicle;
-                   
-                    Logging.Message("Identified last vehicle instance [to Follow]: " + FollowVehicleInstanceID);
-                    
-                    m_removeVehicle.Show();
-
-                    m_seekStart = (i + 1) % vehicles.m_size;
-                    return;
-                }
-            }
-            m_seekStart = 0;
+        private void StopFollowStatus()
+        {
+            FollowVehicleInstanceID = 0;
+            m_followParkedID = 0;
+            if (m_followStatus != null) m_followStatus.isVisible = false;
         }
 
         protected void OnSelectedItemChanged(UIComponent component, object selected)
@@ -986,6 +1107,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_seekStart = 0;
 
             m_removeVehicle.Hide();
+            StopFollowStatus();
             m_optionPanel.Show(options);
             m_preview.parent.isVisible = true;
             if (m_followVehicle != null) m_followVehicle.isVisible = true;
