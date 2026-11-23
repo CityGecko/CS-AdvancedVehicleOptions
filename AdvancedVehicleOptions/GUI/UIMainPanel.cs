@@ -21,6 +21,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         // Keyboard in the vehicle list: arrow keys select the next/previous vehicle, Space switches spawning (see UIListKeyCatcher).
         private UIListKeyCatcher m_keyCatcher;
         private UIButton m_clearSearch;
+        private bool m_closeRequested;
         private const float CLEAR_SEARCH_SIZE = 18f;
         internal UIButton m_import;
         internal UIButton m_export;
@@ -411,6 +412,31 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
         /// <summary>
+        /// Escape in the vehicle list closes the window - one frame later, so the key press is over while the list
+        /// still has the keyboard and the game does not also react to it (e.g. open the pause menu).
+        /// </summary>
+        public override void Update()
+        {
+            base.Update();
+
+            if (m_closeRequested)
+            {
+                m_closeRequested = false;
+                CloseWindow();
+            }
+        }
+
+        /// <summary>
+        /// Closes the window the same way as the close button in the title bar (deselects AVO's toolbar tab too).
+        /// </summary>
+        private void CloseWindow()
+        {
+            if (!isVisible) return;
+            if (IsToolbarTabSelected()) m_toolStrip.selectedIndex = -1;   // -> OnButtonStateChanged hides the panel
+            isVisible = false;
+        }
+
+        /// <summary>
         /// Clears the search (Escape in the search field or its (X) button) and gives the keyboard to the vehicle list.
         /// </summary>
         private void ClearSearch()
@@ -630,7 +656,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_clearSearch.tooltip = Translations.Translate("AVO_MOD_MP64");
             m_clearSearch.relativePosition = new Vector3(
                 m_search.relativePosition.x + m_search.width - CLEAR_SEARCH_SIZE - 4f,
-                offset + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2));
+                offset + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2) - 5f);   // 5 px up: level with the text
             m_clearSearch.isVisible = false;
             m_clearSearch.eventClick += (c, p) => ClearSearch();
 
@@ -665,6 +691,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_keyCatcher.relativePosition = new Vector3(MARGIN, listTop);
             m_keyCatcher.eventMoveSelection += MoveSelection;
             m_keyCatcher.eventToggleSpawn += () => m_optionPanel.ToggleSpawn();
+            m_keyCatcher.eventClose += () => m_closeRequested = true;   // closed in the next frame, see Update()
             m_vehicleList.eventClick += (c, p) =>
             {
                 if (!m_keyCatcher.hasFocus) m_keyCatcher.Focus();

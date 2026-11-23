@@ -9,7 +9,7 @@ namespace AdvancedVehicleOptionsUID.GUI
     /// The game only holds back its own keys (camera W/A/S/D, pause with Space) while a text field has the focus
     /// (UIView.HasInputFocus), so a text field is used - no text can be entered.
     /// Up/Down select the previous/next vehicle, Space switches "allow spawn" of the selected vehicle,
-    /// Escape gives the keyboard back to the game.
+    /// Escape closes the AVO window (and so gives the keyboard back to the game).
     /// </summary>
     public class UIListKeyCatcher : UITextField
     {
@@ -18,6 +18,9 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         /// <summary>Switch "allow spawn" of the selected vehicle.</summary>
         internal event Action eventToggleSpawn;
+
+        /// <summary>Close the AVO window (Escape).</summary>
+        internal event Action eventClose;
 
         public override void Awake()
         {
@@ -44,7 +47,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                     eventToggleSpawn?.Invoke();
                     break;
                 case KeyCode.Escape:
-                    Unfocus();
+                    eventClose?.Invoke();
                     break;
                 default:
                     // Everything else is swallowed: nothing is typed into the hidden field.
