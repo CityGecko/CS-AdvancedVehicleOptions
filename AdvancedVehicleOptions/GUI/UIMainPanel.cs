@@ -664,6 +664,21 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_categoryWarning.size = new Vector2(CATEGORY_WARNING_SIZE, CATEGORY_WARNING_SIZE);
             m_categoryWarning.isVisible = false;
 
+            // The game puts tooltips at the mouse or above the component; this one goes below the icon (over the list,
+            // not over the title bar), kept on screen.
+            m_categoryWarning.eventTooltipShow += (c, p) =>
+            {
+                UIComponent box = p.tooltip;
+                UIView view = GetUIView();
+                if (box == null || view == null) return;
+
+                Vector2 screen = view.GetScreenResolution();
+                Vector3 icon = m_categoryWarning.absolutePosition;
+                float x = Mathf.Clamp(icon.x, 0f, Mathf.Max(0f, screen.x - box.width));
+                float y = Mathf.Clamp(icon.y + m_categoryWarning.height + 6f, 0f, Mathf.Max(0f, screen.y - box.height));
+                box.absolutePosition = new Vector3(x, y);
+            };
+
             // Search (right-aligned above the list)
             m_search = UIUtils.CreateTextField(this);
             m_search.width = SEARCH_WIDTH;
