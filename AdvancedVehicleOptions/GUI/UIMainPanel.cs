@@ -40,6 +40,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UISprite m_categoryWarning;
         private const float CATEGORY_WARNING_SIZE = 24f;
         private const string CATEGORY_WARNING_PREFIX = "(!) ";
+        private const int TOOLTIP_LINE_LENGTH = 70;
 
         internal UIButton m_button;
 
@@ -1030,7 +1031,44 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (!problem) return;
 
             VehicleOptions.Category? category = index < m_categoryOfItem.Count ? m_categoryOfItem[index] : null;
-            m_categoryWarning.tooltip = category.HasValue ? CategoryWarnings.GetText(category.Value) : CategoryWarnings.GetAllText();
+            string text = category.HasValue ? CategoryWarnings.GetText(category.Value) : CategoryWarnings.GetAllText();
+            m_categoryWarning.tooltip = WrapText(text, TOOLTIP_LINE_LENGTH);
+        }
+
+        /// <summary>
+        /// Breaks long lines at word boundaries - game tooltips do not wrap and became as wide as the screen.
+        /// Existing line breaks are kept.
+        /// </summary>
+        private static string WrapText(string text, int maxLineLength)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+
+            System.Text.StringBuilder result = new System.Text.StringBuilder();
+            string[] lines = text.Split('\n');
+            for (int l = 0; l < lines.Length; l++)
+            {
+                if (l > 0) result.Append('\n');
+
+                int lineLength = 0;
+                foreach (string word in lines[l].Split(' '))
+                {
+                    if (lineLength > 0 && lineLength + 1 + word.Length > maxLineLength)
+                    {
+                        result.Append('\n');
+                        lineLength = 0;
+                    }
+                    else if (lineLength > 0)
+                    {
+                        result.Append(' ');
+                        lineLength++;
+                    }
+
+                    result.Append(word);
+                    lineLength += word.Length;
+                }
+            }
+
+            return result.ToString();
         }
 
         public void ChangePreviewColor(Color color)
