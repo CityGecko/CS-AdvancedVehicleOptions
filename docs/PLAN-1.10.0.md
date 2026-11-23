@@ -36,12 +36,12 @@ No Big Truck findet AVO (ModsCommon `PluginSearcher`) über Workshop-ID 15488319
 also weiter enthalten. In 1.9.16 und 1.10.0 (nach P1/P2) ist alles erfüllt; die Stellen sind im Code mit
 „DO NOT RENAME“ markiert.
 
-## Namespace `AdvancedVehicleOptionsUID` – Empfehlung: nicht umbenennen
+## Namespace `AdvancedVehicleOptionsUID` bleibt (entschieden)
 
 „UID“ = „Update Industry DLC“. Eine Rückbenennung wäre nicht folgenlos: Der Spielstand enthält den vollen
 Klassennamen (`DataSerializer`, `AdvancedVehicleOptionsUID.Configuration`), No Big Truck patcht AVO über den
 Namespace als Text (`AccessTools.TypeByName("AdvancedVehicleOptionsUID…")`), andere Mods evtl. ebenso.
-Empfehlung: bleibt (Entscheidung des Users offen).
+Entscheidung des Users: bleibt, um Probleme mit alten Spielständen (und No Big Truck) zu vermeiden.
 
 ## Phasen
 
