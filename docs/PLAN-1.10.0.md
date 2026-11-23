@@ -36,6 +36,12 @@ No Big Truck findet AVO (ModsCommon `PluginSearcher`) über Workshop-ID 15488319
 also weiter enthalten. In 1.9.16 und 1.10.0 (nach P1/P2) ist alles erfüllt; die Stellen sind im Code mit
 „DO NOT RENAME“ markiert.
 
+## Namespace `AdvancedVehicleOptionsUID` bleibt
+
+„UID“ = „Update Industry DLC“. Eine Rückbenennung wäre nicht folgenlos: Der Spielstand enthält den vollen
+Klassennamen (`DataSerializer`, `AdvancedVehicleOptionsUID.Configuration`), No Big Truck patcht AVO über den
+Namespace als Text, andere Mods evtl. ebenso. Entscheidung: bleibt.
+
 ## Phasen
 
 | Phase | Inhalt | Status |
@@ -44,8 +50,8 @@ also weiter enthalten. In 1.9.16 und 1.10.0 (nach P1/P2) ist alles erfüllt; die
 | P1 | Logik von der Oberfläche trennen: Wertänderungen (Prefab setzen, `UpdateTransfertVehicles`, `UpdateCapacityUnits`, `UpdateBackEngines`, Autosave/Export, Rückfrage leere Fahrzeugklasse) aus `GUI/UIOptionPanel.cs` in eigene Klasse (`VehicleOptionsEditor.cs`). Keine sichtbare Änderung. | erledigt, im Spiel getestet |
 | P2 | Hauptfenster `GUI/UIMainPanel.cs`: ca. 860 hoch (max. ~900), links 560, rechts 460; Kategorie-Dropdown aus freier Breite; größere Vorschau; verschiebbar + Position merken; Fahrzeugliste auf AlgernonCommons `UIList`/`UIListRow` (ersetzt `UIFastList`/`UIVehicleItem`). | erledigt, im Spiel getestet (1080p, 1440p, 2160p, 3440×1440): 860 / 560 / 460, Position als `PanelX`/`PanelY` in den Settings über `GetScreenResolution`, Vorschau-Zoom 4, neue Zeile `GUI/UIVehicleRow.cs` |
 | P3 | Options-Feld `GUI/UIOptionPanel.cs` neu: eine Seite mit Gruppen (Fahrverhalten, Kapazität, Farben, Erscheinen/Kompatibilität), abgeleitete Konstanten bzw. `UILayout.PositionUnder/RightOf`. Alle Sonderfälle erhalten (Fahrzeugtyp, DLC, IPT/TLM/VCX/ACX, Anhänger-Sync, Stand-Type, Kapazitätsfelder). | erledigt, im Spiel getestet: 460 × 490, Zeilen werden je Fahrzeug gestapelt (ausgeblendete Zeilen ohne Lücke), lange Texte werden verkleinert, Anhänger-Hinweis als Fließtext, Standgröße neben der Kapazität, Hilfe-Symbol hinter dem Text; „Large Vehicle“ für alle Lieferfahrzeuge (Industrie – Allgemein) außer Anhängern. Zusätzlich: Tastatur in der Fahrzeugliste (Fokus beim Öffnen, Pfeil hoch/runter wählt, Leertaste schaltet „Erscheinen“, Escape schließt das Fenster), Suche mit (X) und Escape zum Leeren. Neue Keys `AVO_MOD_GRP01`–`04`, `AVO_MOD_MP64` (en/de, Rest über Crowdin) |
-| P4 | Dialoge: `UIConfirmModal` beibehalten oder auf AlgernonCommons-Notifications umstellen; neues „What's New“-Fenster. | offen |
-| P5 | Konsolidierung: Übersetzung, Hotkey und Logging auf AlgernonCommons; Dateikompatibilität (s. o.) Pflicht. Neu (Wunsch aus dem P2-Test): Sprachwechsel (Spielsprache oder AVO-Sprache) wirkt sofort auf das AVO-Fenster – Fenster wird beim Sprachwechsel neu aufgebaut, bisher erst nach Neustart. | offen |
+| P4 | Dialoge (entschieden: klein): `UIConfirmModal` bleibt (Text kopieren, nicht-modale Meldungen, 21:9-Korrektur) und wird an das neue Hauptfenster angeglichen – Abstände, Schrift, Breite für lange Übersetzungen, Tastatur (Enter = Ja, Escape = Nein/Schließen). Das „What's New“-Fenster wandert nach P5 (AlgernonCommons `WhatsNew` setzt `ModBase` voraus). | offen |
+| P5 | Konsolidierung: Übersetzung, Hotkey und Logging auf AlgernonCommons; Dateikompatibilität (s. o.) Pflicht. Zusätzlich: „What's New“-Fenster (AlgernonCommons `WhatsNew`, gesehene Version in den Settings), Inhalt für 1.10.0 vorher abstimmen. Neu (Wunsch aus dem P2-Test): Sprachwechsel (Spielsprache oder AVO-Sprache) wirkt sofort auf das AVO-Fenster – Fenster wird beim Sprachwechsel neu aufgebaut, bisher erst nach Neustart. | offen |
 | P6 | Testmatrix (Kategorien, DLC-Felder, IPT/TLM/VCX, Hide-Button/Hotkey, Sprachen, Auflösungen/UI-Skalierung), README-Eintrag 1.10.0. Offen aus P3: Workshop-Knopf in der Fahrzeugliste (nur ohne `--noWorkshop` testbar); No Big Truck mit „Large Vehicle“ im Spielablauf (kleine Geschäfte nur Vans). | offen |
 
 Nach jeder Phase: bauen (0 Fehler/Warnungen), lokal auf `dev/1.10.0` committen, Test im Spiel
