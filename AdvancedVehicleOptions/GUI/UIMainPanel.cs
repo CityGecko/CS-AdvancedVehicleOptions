@@ -672,6 +672,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             // Escape in the search field: clear the search and continue in the list
             m_search.eventTextCancelled += (c, t) => ClearSearch();
 
+            // Enter in the search field: keep the filter and continue in the list - if it found something
+            m_search.eventTextSubmitted += (c, t) =>
+            {
+                if (m_vehicleList.Data != null && m_vehicleList.Data.m_size > 0) m_keyCatcher.Focus();
+            };
+
             UILabel searchLabel = AddUIComponent<UILabel>();
             searchLabel.textScale = 0.8f;
             searchLabel.padding = new RectOffset(0, 0, 8, 0);
