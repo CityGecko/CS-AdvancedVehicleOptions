@@ -247,3 +247,4 @@ Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: 
 "AVO_MOD_MP69","Kein Fahrzeug dieses Typs in der Stadt gefunden"
 "AVO_MOD_MP70","Fahrzeug existiert nicht mehr"
 "AVO_MOD_MP71","{0} weitere(s) Fahrzeug(e) dieses Typs außerhalb des Stadtgebiets - dorthin kann die Kamera nicht."
+"AVO_MOD_MP72","Fahrzeug gefunden - fährt mit {0} (erlaubt {1})"

@@ -19,6 +19,7 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP68` | Vehicle found - parking | Fahrzeug gefunden - parkt ein | Status in der Vorschau |
 | `AVO_MOD_MP69` | No vehicle of this type found in the city | Kein Fahrzeug dieses Typs in der Stadt gefunden | Status in der Vorschau |
 | `AVO_MOD_MP70` | Vehicle no longer exists | Fahrzeug existiert nicht mehr | Status in der Vorschau |
+| `AVO_MOD_MP72` | Vehicle found - driving at {0} (limit {1}) | Fahrzeug gefunden - fährt mit {0} (erlaubt {1}) | Status in der Vorschau, `{0}` Tempo, `{1}` Tempolimit der Fahrspur (beide bleiben stehen!) |
 | `AVO_MOD_MP71` | {0} more vehicle(s) of this type are outside the city area - the camera cannot go there. | {0} weitere(s) Fahrzeug(e) dieses Typs außerhalb des Stadtgebiets - dorthin kann die Kamera nicht. | Tooltip der Statuszeile, `{0}` = Anzahl (bleibt stehen!) |
 
 ## Geänderte Texte

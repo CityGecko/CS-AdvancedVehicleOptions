@@ -1097,7 +1097,15 @@ namespace AdvancedVehicleOptionsUID.GUI
                 string text;
                 if ((vehicle.m_flags & Vehicle.Flags.Parking) != 0) text = Translations.Translate("AVO_MOD_MP68");
                 else if (speed * VehicleOptionsEditor.MaxSpeedToKmhConversionFactor < 1f) text = Translations.Translate("AVO_MOD_MP66");
-                else text = string.Format(Translations.Translate("AVO_MOD_MP65"), VehicleOptionsEditor.SpeedText(speed));
+                else
+                {
+                    // With the speed limit of the current lane (the game drives at most 8 x lane limit, see
+                    // VehicleAI.CalculateTargetSpeed) - so players see why a car stays below its maximum speed.
+                    float limit = GetLaneSpeedLimit(FollowVehicleInstanceID);
+                    text = limit > 0f
+                        ? string.Format(Translations.Translate("AVO_MOD_MP72"), VehicleOptionsEditor.SpeedText(speed), VehicleOptionsEditor.SpeedText(limit * 8f))
+                        : string.Format(Translations.Translate("AVO_MOD_MP65"), VehicleOptionsEditor.SpeedText(speed));
+                }
                 ShowFollowStatus(text);
             }
             else if (m_followParkedID != 0)
@@ -1109,6 +1117,32 @@ namespace AdvancedVehicleOptionsUID.GUI
                     return;
                 }
                 ShowFollowStatus(Translations.Translate("AVO_MOD_MP67"));
+            }
+        }
+
+        /// <summary>
+        /// Speed limit of the lane the vehicle is on (game value, 1.0 = 50 km/h), or 0 if unknown. Trailers use the
+        /// leading vehicle's path. Speed limit mods (e.g. TM:PE) are not taken into account.
+        /// </summary>
+        private static float GetLaneSpeedLimit(ushort vehicleID)
+        {
+            try
+            {
+                Vehicle[] buffer = VehicleManager.instance.m_vehicles.m_buffer;
+                ushort first = buffer[vehicleID].GetFirstVehicle(vehicleID);
+                uint path = buffer[first].m_path;
+                if (path == 0) return 0f;
+
+                if (!PathManager.instance.m_pathUnits.m_buffer[path].GetPosition(buffer[first].m_pathPositionIndex >> 1, out PathUnit.Position position)) return 0f;
+
+                NetInfo info = NetManager.instance.m_segments.m_buffer[position.m_segment].Info;
+                if (info?.m_lanes == null || position.m_lane >= info.m_lanes.Length) return 0f;
+                return info.m_lanes[position.m_lane].m_speedLimit;
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception reading the lane speed limit");
+                return 0f;
             }
         }
 
