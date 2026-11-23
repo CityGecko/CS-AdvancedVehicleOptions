@@ -763,7 +763,7 @@ public static void InitVehicleDataConfig()
             if (message != "")
             {
                 // Own scrollable window (with "Copy text") - the game's ExceptionPanel cuts off longer lists
-                GUI.UIConfirmModal.ShowMessage("Advanced Vehicle Options", message.Trim('\n'));
+                GUI.UIConfirmModal.ShowMessage("Advanced Vehicle Options", message.Trim('\n'), warning: true);
             }
         }
 

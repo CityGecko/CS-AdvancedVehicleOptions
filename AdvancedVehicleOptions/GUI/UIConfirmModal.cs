@@ -32,24 +32,30 @@ namespace AdvancedVehicleOptionsUID.GUI
         private bool m_modal;
         private Action<bool> m_callback;
         private bool m_closed;
+        private bool m_warning;
+
+        // Title bar colours: warnings red, everything else the blue of the mouse hover in the vehicle list.
+        private static readonly Color32 WarningTitleColor = new Color32(170, 45, 45, 255);
+        private static readonly Color32 InfoTitleColor = new Color32(110, 110, 110, 255);
 
         private UIButton m_copy;
 
-        /// <summary>Shows a modal question with Yes/No. The callback gets true for "Yes".</summary>
-        public static void ShowQuestion(string title, string message, Action<bool> callback, bool showCopy = true)
+        /// <summary>Shows a modal question with Yes/No. The callback gets true for "Yes". A warning gets a red title bar.</summary>
+        public static void ShowQuestion(string title, string message, Action<bool> callback, bool showCopy = true, bool warning = false)
         {
-            Create(title, message, true, showCopy, true, callback);
+            Create(title, message, true, showCopy, true, callback, warning);
         }
 
-        /// <summary>Shows a message with OK - by default not modal (information only, blocks nothing).</summary>
-        public static void ShowMessage(string title, string message, bool showCopy = true, bool modal = false)
+        /// <summary>Shows a message with OK - by default not modal (information only, blocks nothing). A warning gets a red title bar.</summary>
+        public static void ShowMessage(string title, string message, bool showCopy = true, bool modal = false, bool warning = false)
         {
-            Create(title, message, false, showCopy, modal, null);
+            Create(title, message, false, showCopy, modal, null, warning);
         }
 
-        private static void Create(string title, string message, bool yesNo, bool showCopy, bool modal, Action<bool> callback)
+        private static void Create(string title, string message, bool yesNo, bool showCopy, bool modal, Action<bool> callback, bool warning)
         {
             UIConfirmModal window = UIView.GetAView().AddUIComponent(typeof(UIConfirmModal)) as UIConfirmModal;
+            window.m_warning = warning;
             window.m_titleText = title;
             window.m_messageText = message;
             window.m_yesNo = yesNo;
@@ -73,6 +79,11 @@ namespace AdvancedVehicleOptionsUID.GUI
             titleBar.iconSprite = "InfoIconTrafficCongestion";
             titleBar.title = m_titleText;
             titleBar.closeButton.eventClick += (c, p) => Close(false);
+
+            // Coloured title bar: red for warnings (white sprite tinted), blue for information (the list's hover look:
+            // the blue highlight sprite tinted darker).
+            titleBar.backgroundSprite = m_warning ? "GenericPanelWhite" : "ListItemHighlight";
+            titleBar.color = m_warning ? WarningTitleColor : InfoTitleColor;
 
             // Scrollable text
             UIScrollablePanel scroll = AddUIComponent<UIScrollablePanel>();
@@ -201,12 +212,21 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// <summary>
         /// Button as wide as its (translated) text needs, at least <paramref name="minWidth"/>.
         /// </summary>
-        private static void FitButton(UIButton button, float minWidth)
+        private void FitButton(UIButton button, float minWidth)
         {
-            button.autoSize = true;
-            float textWidth = button.width;
-            button.autoSize = false;
+            // Measure the text with a temporary label in the button's font - the button's own autoSize would also
+            // shrink its height to the text and left-align it.
+            UILabel measure = AddUIComponent<UILabel>();
+            measure.font = button.font;
+            measure.textScale = button.textScale;
+            measure.autoSize = true;
+            measure.text = button.text;
+            float textWidth = measure.width;
+            RemoveUIComponent(measure);
+            Destroy(measure.gameObject);
+
             button.width = Mathf.Max(minWidth, textWidth + BUTTON_PADDING);
+            button.textHorizontalAlignment = UIHorizontalAlignment.Center;
         }
 
         private void ShowModal()

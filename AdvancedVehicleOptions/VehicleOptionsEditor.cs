@@ -250,7 +250,7 @@ namespace AdvancedVehicleOptionsUID
                             VehicleOptions.UpdateTransfertVehicles();
                             enabledChanged(changed, true);
                             AdvancedVehicleOptions.ExportVehicleDataConfig(false);
-                        });
+                        }, warning: true);
                     }
                 }
             }
