@@ -396,6 +396,9 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_preview.parent.isVisible = true;
             }
             AdvancedVehicleOptions.UpdateOptionPanelInfo();
+
+            // The list has the keyboard right away (arrow keys, Space, Escape) - no click needed first.
+            m_keyCatcher?.Focus();
         }
 
         /// <summary>
@@ -656,7 +659,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_clearSearch.tooltip = Translations.Translate("AVO_MOD_MP64");
             m_clearSearch.relativePosition = new Vector3(
                 m_search.relativePosition.x + m_search.width - CLEAR_SEARCH_SIZE - 4f,
-                offset + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2) - 5f);   // 5 px up: level with the text
+                offset + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2) - 3f);   // 3 px up: level with the text (measured in game)
             m_clearSearch.isVisible = false;
             m_clearSearch.eventClick += (c, p) => ClearSearch();
 
