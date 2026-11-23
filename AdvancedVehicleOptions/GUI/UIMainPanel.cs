@@ -34,6 +34,13 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         internal List<string> englishCategory = new List<string>();
 
+        // Category dropdown: translated names and the AVO category per entry (null = "All vehicles"), warning marker
+        private readonly List<string> m_categoryNames = new List<string>();
+        private readonly List<VehicleOptions.Category?> m_categoryOfItem = new List<VehicleOptions.Category?>();
+        private UISprite m_categoryWarning;
+        private const float CATEGORY_WARNING_SIZE = 24f;
+        private const string CATEGORY_WARNING_PREFIX = "(!) ";
+
         internal UIButton m_button;
 
         // Decided once when the panel is created: with "Hide GUI button" the panel still exists (so the
@@ -113,6 +120,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 Array.Sort(m_optionsList);
 
                 PopulateList();
+                RefreshCategoryWarnings();   // start, import, reset
             }
         }
 
@@ -629,6 +637,8 @@ namespace AdvancedVehicleOptionsUID.GUI
                     englishCategory.Add(categoryList[i]);
                 }
                 m_category.AddItem(Translations.Translate(name));
+                m_categoryNames.Add(Translations.Translate(name));
+                m_categoryOfItem.Add(i == 0 ? (VehicleOptions.Category?)null : (VehicleOptions.Category)(i - 1));
             }
 
             m_category.selectedIndex = 0;
@@ -639,7 +649,19 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_category.enabled = false;
                 PopulateList();
                 m_category.enabled = true;
+                UpdateCategoryWarningIcon();
             };
+
+            // Warning marker right of the dropdown: shown when the chosen category has a problem; the tooltip says which.
+            m_categoryWarning = AddUIComponent<UISprite>();
+            m_categoryWarning.spriteName = "IconWarning";
+            if (m_categoryWarning.spriteInfo == null)
+            {
+                Logging.Error("sprite IconWarning not found - category warning uses NotificationIconNotHappy");
+                m_categoryWarning.spriteName = "NotificationIconNotHappy";
+            }
+            m_categoryWarning.size = new Vector2(CATEGORY_WARNING_SIZE, CATEGORY_WARNING_SIZE);
+            m_categoryWarning.isVisible = false;
 
             // Search (right-aligned above the list)
             m_search = UIUtils.CreateTextField(this);
@@ -686,8 +708,9 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             // The category dropdown takes the free width between its label and the search label (long translations).
             float categoryX = categoryLabel.relativePosition.x + categoryLabel.width + 2 * MARGIN;
-            m_category.width = Mathf.Max(MIN_CATEGORY_WIDTH, searchLabel.relativePosition.x - 3 * MARGIN - categoryX);
+            m_category.width = Mathf.Max(MIN_CATEGORY_WIDTH, searchLabel.relativePosition.x - 4 * MARGIN - CATEGORY_WARNING_SIZE - categoryX);
             m_category.relativePosition = new Vector3(categoryX, offset);
+            m_categoryWarning.relativePosition = new Vector3(categoryX + m_category.width + MARGIN, offset + Mathf.Floor((m_category.height - CATEGORY_WARNING_SIZE) / 2));
 
             // Vehicle list (AlgernonCommons UIList); height is a whole number of rows so the last row is never cut off.
             float listTop = offset + TOOLBAR_HEIGHT;
@@ -968,6 +991,46 @@ namespace AdvancedVehicleOptionsUID.GUI
         protected void OnEnableStateChanged(UIComponent component, bool state)
         {
             m_vehicleList.Refresh();
+            RefreshCategoryWarnings();
+        }
+
+        /// <summary>
+        /// Recomputes the category problems and marks the dropdown entries ("(!) " before the name) and the warning icon.
+        /// Called on window start, after import / reset and when a vehicle is enabled or disabled.
+        /// </summary>
+        internal void RefreshCategoryWarnings()
+        {
+            if (m_category == null) return;
+
+            CategoryWarnings.Refresh();
+
+            string[] items = m_category.items;
+            for (int i = 0; i < items.Length && i < m_categoryNames.Count; i++)
+            {
+                items[i] = (CategoryHasProblem(i) ? CATEGORY_WARNING_PREFIX : string.Empty) + m_categoryNames[i];
+            }
+            m_category.Invalidate();
+
+            UpdateCategoryWarningIcon();
+        }
+
+        private bool CategoryHasProblem(int itemIndex)
+        {
+            VehicleOptions.Category? category = itemIndex < m_categoryOfItem.Count ? m_categoryOfItem[itemIndex] : null;
+            return category.HasValue ? CategoryWarnings.HasProblem(category.Value) : CategoryWarnings.HasAnyProblem;
+        }
+
+        private void UpdateCategoryWarningIcon()
+        {
+            if (m_categoryWarning == null) return;
+
+            int index = m_category.selectedIndex;
+            bool problem = index >= 0 && CategoryHasProblem(index);
+            m_categoryWarning.isVisible = problem;
+            if (!problem) return;
+
+            VehicleOptions.Category? category = index < m_categoryOfItem.Count ? m_categoryOfItem[index] : null;
+            m_categoryWarning.tooltip = category.HasValue ? CategoryWarnings.GetText(category.Value) : CategoryWarnings.GetAllText();
         }
 
         public void ChangePreviewColor(Color color)

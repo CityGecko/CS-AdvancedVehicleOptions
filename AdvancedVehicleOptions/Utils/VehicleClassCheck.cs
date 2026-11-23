@@ -181,7 +181,7 @@ namespace AdvancedVehicleOptionsUID
             return itemClass != null && itemClass.m_service == ItemClass.Service.Residential;
         }
 
-        private static bool SameClass(ItemClass a, ItemClass b)
+        internal static bool SameClass(ItemClass a, ItemClass b)
         {
             return a.m_service == b.m_service && a.m_subService == b.m_subService && a.m_level == b.m_level;
         }

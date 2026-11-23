@@ -738,27 +738,11 @@ public static void InitVehicleDataConfig()
 
         public static void CheckAllServicesValidity()
         {
-            string warning = "";
-
-            for (int i = 0; i < (int)VehicleOptions.Category.Natural; i++)
-            {
-                if (!UIMainPanel.CategoryAvailability(UIMainPanel.categoryList[i]))
-                {
-                    continue;
-                }
-                if (!CheckServiceValidity((VehicleOptions.Category)i)) warning += "> " + UIMainPanel.categoryList[i + 1] + "\n";
-            }
-
-            string message = warning != "" ? "\n" + Translations.Translate("AVO_MOD_AV02") + "\n" + "\n" + warning : "";
-
-            // Game vehicle classes emptied by AVO (the game picks vehicles by class, not by AVO category) - same text
-            // as the question when disabling the last vehicle of a class
-            List<VehicleClassKey> emptyClasses = VehicleClassCheck.GetClassesEmptiedByAVO();
-            if (emptyClasses.Count > 0)
-            {
-                if (message != "") message += "\n";
-                message += "\n" + Translations.Translate("AVO_MOD_OP55") + "\n\n" + VehicleClassCheck.GetEmptyClassMessage(emptyClasses) + "\n";
-            }
+            // Same check and texts as the warning marker in the category dropdown (CategoryWarnings): categories without
+            // any enabled vehicle and game vehicle classes emptied by AVO. (1.10.0: the DLC availability check used the
+            // previous category's name - categoryList[i] instead of categoryList[i + 1].)
+            CategoryWarnings.Refresh();
+            string message = CategoryWarnings.GetAllText();
 
             if (message != "")
             {
