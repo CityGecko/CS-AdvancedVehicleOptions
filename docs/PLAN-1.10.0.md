@@ -72,7 +72,7 @@ durch den User. Kein Push.
   (`UIOptionPanel.OnCheckChanged`/`m_isLargeVehicle`, `NoBigTruckCompatibilityPatch.IsNBTActive`) bleiben stabil.
 - Arbeitsweise mit dem User: Phase für Phase, nach jeder Änderung bauen + lokal committen + kurze nummerierte
   Testliste (GUI-Elemente eindeutig benennen), Ergebnisse kommen einzeln, „fertig“ am Ende; Screenshots erbitten.
-  Antworten auf Deutsch. Spielcode-Referenz: `AVO-GameBaseline.21.1-f9_2026-10-14` (dll + scan-ilspy11\src),
+  Antworten auf Deutsch. Spielcode-Referenz: `AVO-GameBaseline\1.21.1-f9_2026-10-14` (dll + scan-ilspy11\src),
   ilspycmd über PowerShell.
 
 ### P5 – Reihenfolge (Vorschlag)
