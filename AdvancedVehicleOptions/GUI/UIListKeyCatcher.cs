@@ -8,7 +8,8 @@ namespace AdvancedVehicleOptionsUID.GUI
     /// Invisible text field that takes the keyboard for the vehicle list after a click into the list.
     /// The game only holds back its own keys (camera with the arrow keys, pause with space) while a text field
     /// has the focus (UIView.HasInputFocus), so a text field is used - no text can be entered.
-    /// Up/Down move the marker, Enter/Space select the marked vehicle, Escape gives the keyboard back to the game.
+    /// Up/Down move the marker, Enter selects the marked vehicle, Space switches "allow spawn" of the selected
+    /// vehicle, Escape gives the keyboard back to the game.
     /// </summary>
     public class UIListKeyCatcher : UITextField
     {
@@ -17,6 +18,9 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         /// <summary>Select the marked vehicle.</summary>
         internal event Action eventSelectMarked;
+
+        /// <summary>Switch "allow spawn" of the selected vehicle.</summary>
+        internal event Action eventToggleSpawn;
 
         /// <summary>Keyboard taken (true) or given back (false).</summary>
         internal event Action<bool> eventKeyboardFocus;
@@ -44,8 +48,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                     break;
                 case KeyCode.Return:
                 case KeyCode.KeypadEnter:
-                case KeyCode.Space:
                     eventSelectMarked?.Invoke();
+                    break;
+                case KeyCode.Space:
+                    eventToggleSpawn?.Invoke();
                     break;
                 case KeyCode.Escape:
                     Unfocus();

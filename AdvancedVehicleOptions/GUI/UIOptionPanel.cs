@@ -278,8 +278,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             float guideX = m_enabled.isVisible
                 ? m_enabled.label.relativePosition.x + m_enabled.label.width + FIELD_GAP
                 : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
-            m_userguidespawn.relativePosition = new Vector3(guideX, 1f);
-            m_userguidebuilding.relativePosition = new Vector3(guideX, -2f);
+            m_userguidespawn.relativePosition = new Vector3(guideX, -2f);
+            m_userguidebuilding.relativePosition = new Vector3(guideX, -5f);
 
             // The trailer note has several lines (translations differ) - the row grows with it.
             m_rowSpawn.height = trailerLabel.isVisible
@@ -337,6 +337,17 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_maxSpeed.text = VehicleOptionsEditor.MaxSpeedForDisplay(m_options).ToString();
             kmhLabel.text = Translations.Translate(VehicleOptionsEditor.SpeedUnitKey);
             m_initialized = wasInitialized;
+        }
+
+        /// <summary>
+        /// Switches "allow this vehicle to spawn" of the shown vehicle (Space in the vehicle list). Same path as a
+        /// click on the checkbox, including the question for the last vehicle of a class. Does nothing where spawning
+        /// is controlled by the game / IPT / TLM (checkbox hidden).
+        /// </summary>
+        internal void ToggleSpawn()
+        {
+            if (!m_initialized || m_options == null || m_enabled == null || !m_enabled.isVisible) return;
+            m_enabled.isChecked = !m_enabled.isChecked;
         }
 
         /// <summary>

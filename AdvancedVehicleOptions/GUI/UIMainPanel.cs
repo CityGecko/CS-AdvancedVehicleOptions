@@ -20,6 +20,8 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         // Keyboard in the vehicle list: arrow keys move a marker, Enter/Space select (see UIListKeyCatcher).
         private UIListKeyCatcher m_keyCatcher;
+        private UIButton m_clearSearch;
+        private const float CLEAR_SEARCH_SIZE = 18f;
         private int m_markerIndex;
 
         /// <summary>Vehicle under the keyboard marker, or null when the list does not have the keyboard.</summary>
@@ -413,6 +415,19 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
         }
 
+        /// <summary>
+        /// Clears the search (Escape in the search field or its (X) button) and gives the keyboard to the vehicle list.
+        /// </summary>
+        private void ClearSearch()
+        {
+            if (!string.IsNullOrEmpty(m_search.text))
+                m_search.text = string.Empty;   // -> eventTextChanged rebuilds the list
+            else
+                m_clearSearch.isVisible = false;
+
+            m_keyCatcher.Focus();
+        }
+
         private VehicleOptions MarkerItemAt(int index)
         {
             FastList<object> data = m_vehicleList?.Data;
@@ -621,8 +636,29 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_search.padding = new RectOffset(6, 6, 6, 6);
             m_search.tooltip = Translations.Translate("AVO_MOD_MP45");
             m_search.relativePosition = new Vector3(WIDTHLEFT - MARGIN - m_search.width, offset);
+            m_search.padding = new RectOffset(6, 6 + (int)CLEAR_SEARCH_SIZE, 6, 6);   // room for the (X) button
 
-            m_search.eventTextChanged += (c, t) => PopulateList();
+            // (X) inside the search field: clears the search and gives the keyboard to the list (same as Escape)
+            m_clearSearch = AddUIComponent<UIButton>();
+            m_clearSearch.normalBgSprite = "buttonclose";
+            m_clearSearch.hoveredBgSprite = "buttonclosehover";
+            m_clearSearch.pressedBgSprite = "buttonclosepressed";
+            m_clearSearch.size = new Vector2(CLEAR_SEARCH_SIZE, CLEAR_SEARCH_SIZE);
+            m_clearSearch.tooltip = Translations.Translate("AVO_MOD_MP64");
+            m_clearSearch.relativePosition = new Vector3(
+                m_search.relativePosition.x + m_search.width - CLEAR_SEARCH_SIZE - 4f,
+                offset + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2));
+            m_clearSearch.isVisible = false;
+            m_clearSearch.eventClick += (c, p) => ClearSearch();
+
+            m_search.eventTextChanged += (c, t) =>
+            {
+                m_clearSearch.isVisible = !string.IsNullOrEmpty(t);
+                PopulateList();
+            };
+
+            // Escape in the search field: clear the search and continue in the list
+            m_search.eventTextCancelled += (c, t) => ClearSearch();
 
             UILabel searchLabel = AddUIComponent<UILabel>();
             searchLabel.textScale = 0.8f;
@@ -646,6 +682,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_keyCatcher.relativePosition = new Vector3(MARGIN, listTop);
             m_keyCatcher.eventMoveMarker += MoveMarker;
             m_keyCatcher.eventSelectMarked += SelectMarked;
+            m_keyCatcher.eventToggleSpawn += () => m_optionPanel.ToggleSpawn();
             m_keyCatcher.eventKeyboardFocus += hasKeyboard =>
             {
                 MarkedItem = hasKeyboard ? MarkerItemAt(m_markerIndex) : null;
