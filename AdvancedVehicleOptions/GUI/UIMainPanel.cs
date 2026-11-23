@@ -18,14 +18,10 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal UITextField m_search;
         internal UIList m_vehicleList;
 
-        // Keyboard in the vehicle list: arrow keys move a marker, Enter/Space select (see UIListKeyCatcher).
+        // Keyboard in the vehicle list: arrow keys select the next/previous vehicle, Space switches spawning (see UIListKeyCatcher).
         private UIListKeyCatcher m_keyCatcher;
         private UIButton m_clearSearch;
         private const float CLEAR_SEARCH_SIZE = 18f;
-        private int m_markerIndex;
-
-        /// <summary>Vehicle under the keyboard marker, or null when the list does not have the keyboard.</summary>
-        internal static VehicleOptions MarkedItem;
         internal UIButton m_import;
         internal UIButton m_export;
         internal UILabel m_autosave;
@@ -276,7 +272,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
 
             base.OnDestroy();
-            MarkedItem = null;
 
             Logging.Message("Destroying UIMainPanel");
 
@@ -428,39 +423,25 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_keyCatcher.Focus();
         }
 
-        private VehicleOptions MarkerItemAt(int index)
-        {
-            FastList<object> data = m_vehicleList?.Data;
-            if (data == null || index < 0 || index >= data.m_size) return null;
-            return data[index] as VehicleOptions;
-        }
-
         /// <summary>
-        /// Moves the keyboard marker one row up or down; stops at the start and end of the list and keeps the marker visible.
+        /// Selects the next (+1) or previous (-1) vehicle (arrow keys); stops at the start and end of the list and
+        /// scrolls one row at a time so the selection stays visible.
         /// </summary>
-        private void MoveMarker(int delta)
+        private void MoveSelection(int delta)
         {
             FastList<object> data = m_vehicleList.Data;
             if (data == null || data.m_size == 0) return;
 
-            m_markerIndex = Mathf.Clamp(m_markerIndex + delta, 0, data.m_size - 1);
-            MarkedItem = MarkerItemAt(m_markerIndex);
+            int index = Mathf.Clamp(m_vehicleList.SelectedIndex + delta, 0, data.m_size - 1);
+            if (index == m_vehicleList.SelectedIndex) return;
 
             int visibleRows = Mathf.Max(1, m_vehicleList.RowCount);
-            if (m_markerIndex < m_vehicleList.CurrentPosition)
-                m_vehicleList.CurrentPosition = m_markerIndex;
-            else if (m_markerIndex >= m_vehicleList.CurrentPosition + visibleRows)
-                m_vehicleList.CurrentPosition = m_markerIndex - visibleRows + 1;
+            if (index < m_vehicleList.CurrentPosition)
+                m_vehicleList.CurrentPosition = index;
+            else if (index >= m_vehicleList.CurrentPosition + visibleRows)
+                m_vehicleList.CurrentPosition = index - visibleRows + 1;
 
-            m_vehicleList.Refresh();
-        }
-
-        /// <summary>Selects the vehicle under the keyboard marker (Enter / Space).</summary>
-        private void SelectMarked()
-        {
-            if (MarkerItemAt(m_markerIndex) == null) return;
-            m_vehicleList.SelectedIndex = m_markerIndex;
-            m_vehicleList.Refresh();
+            m_vehicleList.SelectedIndex = index;   // -> OnSelectedItemChanged shows the vehicle
         }
 
         /// <summary>
@@ -680,26 +661,11 @@ namespace AdvancedVehicleOptionsUID.GUI
             // Keyboard for the list (taken by a click into the list)
             m_keyCatcher = AddUIComponent<UIListKeyCatcher>();
             m_keyCatcher.relativePosition = new Vector3(MARGIN, listTop);
-            m_keyCatcher.eventMoveMarker += MoveMarker;
-            m_keyCatcher.eventSelectMarked += SelectMarked;
+            m_keyCatcher.eventMoveSelection += MoveSelection;
             m_keyCatcher.eventToggleSpawn += () => m_optionPanel.ToggleSpawn();
-            m_keyCatcher.eventKeyboardFocus += hasKeyboard =>
-            {
-                MarkedItem = hasKeyboard ? MarkerItemAt(m_markerIndex) : null;
-                m_vehicleList.Refresh();
-            };
             m_vehicleList.eventClick += (c, p) =>
             {
-                m_markerIndex = Mathf.Max(0, m_vehicleList.SelectedIndex);
-                if (m_keyCatcher.hasFocus)
-                {
-                    MarkedItem = MarkerItemAt(m_markerIndex);
-                    m_vehicleList.Refresh();
-                }
-                else
-                {
-                    m_keyCatcher.Focus();
-                }
+                if (!m_keyCatcher.hasFocus) m_keyCatcher.Focus();
             };
 
             // Configuration file buttons
@@ -876,8 +842,6 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_vehicleList.Data = data;
             m_vehicleList.CurrentPosition = 0;
-            m_markerIndex = 0;
-            if (m_keyCatcher != null && m_keyCatcher.hasFocus) MarkedItem = MarkerItemAt(0);
             if (data.m_size > 0) m_vehicleList.SelectedIndex = 0;
 
             m_optionPanel.isVisible = data.m_size > 0;

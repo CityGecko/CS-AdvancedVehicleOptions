@@ -64,30 +64,56 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         public override void Select()
         {
+            m_selected = true;
             base.Select();
             if (m_name != null) m_name.textColor = EnabledTextColor;
         }
 
         public override void Deselect(int rowIndex)
         {
+            m_selected = false;
+            m_rowIndex = rowIndex;
             base.Deselect(rowIndex);
             if (m_name != null && m_options != null) m_name.textColor = m_options.enabled ? EnabledTextColor : DisabledTextColor;
 
-            // Keyboard marker (arrow keys): same highlight as the selection, but grey.
-            if (m_options != null && ReferenceEquals(m_options, UIMainPanel.MarkedItem))
-            {
-                BackgroundSpriteName = SelectedSpriteName;
-                BackgroundColor = MarkerColor;
-            }
+            if (m_hovered && m_options != null) ShowHover();
         }
 
-        private static readonly Color32 MarkerColor = new Color32(110, 110, 110, 255);
+        // Mouse hover: same highlight as the selection, but darker (the selection itself keeps its colour).
+        protected override void OnMouseEnter(UIMouseEventParameter p)
+        {
+            base.OnMouseEnter(p);
+            m_hovered = true;
+            if (!m_selected && m_options != null) ShowHover();
+        }
+
+        protected override void OnMouseLeave(UIMouseEventParameter p)
+        {
+            base.OnMouseLeave(p);
+            m_hovered = false;
+            if (!m_selected && m_options != null) Deselect(m_rowIndex);
+        }
+
+        private void ShowHover()
+        {
+            BackgroundSpriteName = SelectedSpriteName;
+            BackgroundColor = HoverColor;
+        }
+
+        private static readonly Color32 HoverColor = new Color32(110, 110, 110, 255);
+
+        private bool m_selected;
+        private bool m_hovered;
+        private int m_rowIndex;
 
         private void SetupControls()
         {
+            // Icons and name do not take the mouse, so the row itself sees hover (enter/leave) without flicker.
             m_icon = AddUIComponent<UISprite>();
+            m_icon.isInteractive = false;
 
             m_disabled = AddUIComponent<UISprite>();
+            m_disabled.isInteractive = false;
             m_disabled.spriteName = "Niet";
             m_disabled.size = m_disabled.spriteInfo.pixelSize;
             UIUtils.ResizeIcon(m_disabled, new Vector2(IconSize, IconSize));
@@ -100,6 +126,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_name.verticalAlignment = UIVerticalAlignment.Middle;
             m_name.clipChildren = true;
             m_name.relativePosition = new Vector3(NameX, 0f);
+            m_name.isInteractive = false;
 
             m_steamIcon = AddUIComponent<UISprite>();
             m_steamIcon.spriteName = "SteamWorkshop";
