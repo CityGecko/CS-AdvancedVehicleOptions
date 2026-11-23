@@ -415,10 +415,12 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// </summary>
         private void ClearSearch()
         {
-            if (!string.IsNullOrEmpty(m_search.text))
-                m_search.text = string.Empty;   // -> eventTextChanged rebuilds the list
-            else
-                m_clearSearch.isVisible = false;
+            // Escape makes the text field restore its text internally WITHOUT eventTextChanged - the list would stay
+            // filtered by what was typed. So the list is rebuilt here whenever setting the text raises no event.
+            bool raisesTextChanged = !string.IsNullOrEmpty(m_search.text);
+            m_search.text = string.Empty;   // -> eventTextChanged rebuilds the list (if the text changes)
+            if (!raisesTextChanged) PopulateList();
+            m_clearSearch.isVisible = false;
 
             m_keyCatcher.Focus();
         }
