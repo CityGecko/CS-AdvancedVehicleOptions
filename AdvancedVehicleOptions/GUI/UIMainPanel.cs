@@ -40,7 +40,6 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UISprite m_categoryWarning;
         private const float CATEGORY_WARNING_SIZE = 24f;
         private const string CATEGORY_WARNING_PREFIX = "(!) ";
-        private const int TOOLTIP_LINE_LENGTH = 70;
 
         internal UIButton m_button;
 
@@ -254,6 +253,9 @@ namespace AdvancedVehicleOptionsUID.GUI
                 }
 
                 optionList = AdvancedVehicleOptions.config.options;
+
+                // All tooltips of the window: below the element if there is room, wrapped (options area: its own Start)
+                TooltipPlacement.Attach(this);
 
                 Logging.Message("UI initialized.");
             }
@@ -664,21 +666,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_categoryWarning.size = new Vector2(CATEGORY_WARNING_SIZE, CATEGORY_WARNING_SIZE);
             m_categoryWarning.isVisible = false;
 
-            // The game puts tooltips at the mouse or above the component; this one goes below the icon (over the list,
-            // not over the title bar), kept on screen.
-            m_categoryWarning.eventTooltipShow += (c, p) =>
-            {
-                UIComponent box = p.tooltip;
-                UIView view = GetUIView();
-                if (box == null || view == null) return;
-
-                Vector2 screen = view.GetScreenResolution();
-                Vector3 icon = m_categoryWarning.absolutePosition;
-                float x = Mathf.Clamp(icon.x, 0f, Mathf.Max(0f, screen.x - box.width));
-                float y = Mathf.Clamp(icon.y + m_categoryWarning.height + 6f, 0f, Mathf.Max(0f, screen.y - box.height));
-                box.absolutePosition = new Vector3(x, y);
-            };
-
             // Search (right-aligned above the list)
             m_search = UIUtils.CreateTextField(this);
             m_search.width = SEARCH_WIDTH;
@@ -1047,43 +1034,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             VehicleOptions.Category? category = index < m_categoryOfItem.Count ? m_categoryOfItem[index] : null;
             string text = category.HasValue ? CategoryWarnings.GetText(category.Value) : CategoryWarnings.GetAllText();
-            m_categoryWarning.tooltip = WrapText(text, TOOLTIP_LINE_LENGTH);
-        }
-
-        /// <summary>
-        /// Breaks long lines at word boundaries - game tooltips do not wrap and became as wide as the screen.
-        /// Existing line breaks are kept.
-        /// </summary>
-        private static string WrapText(string text, int maxLineLength)
-        {
-            if (string.IsNullOrEmpty(text)) return text;
-
-            System.Text.StringBuilder result = new System.Text.StringBuilder();
-            string[] lines = text.Split('\n');
-            for (int l = 0; l < lines.Length; l++)
-            {
-                if (l > 0) result.Append('\n');
-
-                int lineLength = 0;
-                foreach (string word in lines[l].Split(' '))
-                {
-                    if (lineLength > 0 && lineLength + 1 + word.Length > maxLineLength)
-                    {
-                        result.Append('\n');
-                        lineLength = 0;
-                    }
-                    else if (lineLength > 0)
-                    {
-                        result.Append(' ');
-                        lineLength++;
-                    }
-
-                    result.Append(word);
-                    lineLength += word.Length;
-                }
-            }
-
-            return result.ToString();
+            m_categoryWarning.tooltip = text;   // wrapped by TooltipPlacement
         }
 
         public void ChangePreviewColor(Color color)

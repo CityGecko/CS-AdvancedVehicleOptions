@@ -152,6 +152,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             OldColorText = m_capacity.textColor;
 
             m_options = new VehicleOptions();
+
+            // Tooltips: below the element if there is room, otherwise above; wrapped (see TooltipPlacement)
+            TooltipPlacement.Attach(this);
         }
 
         public void Show(VehicleOptions options)

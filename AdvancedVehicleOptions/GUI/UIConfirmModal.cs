@@ -187,6 +187,8 @@ namespace AdvancedVehicleOptionsUID.GUI
                 BringToFront();
                 Focus();
             }
+
+            TooltipPlacement.Attach(this);
         }
 
         protected override void OnKeyDown(UIKeyEventParameter p)

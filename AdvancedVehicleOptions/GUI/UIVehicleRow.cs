@@ -131,6 +131,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_steamIcon = AddUIComponent<UISprite>();
             m_steamIcon.spriteName = "SteamWorkshop";
             m_steamIcon.isVisible = false;
+            TooltipPlacement.AttachOne(m_steamIcon);   // rows are created by the list later than the window's Attach
             UIUtils.ResizeIcon(m_steamIcon, new Vector2(SteamIconSize, SteamIconSize));
 
             if (PlatformService.IsOverlayEnabled())
