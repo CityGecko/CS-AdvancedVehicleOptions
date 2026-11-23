@@ -51,9 +51,37 @@ Entscheidung des Users: bleibt, um Probleme mit alten Spielständen (und No Big 
 | P1 | Logik von der Oberfläche trennen: Wertänderungen (Prefab setzen, `UpdateTransfertVehicles`, `UpdateCapacityUnits`, `UpdateBackEngines`, Autosave/Export, Rückfrage leere Fahrzeugklasse) aus `GUI/UIOptionPanel.cs` in eigene Klasse (`VehicleOptionsEditor.cs`). Keine sichtbare Änderung. | erledigt, im Spiel getestet |
 | P2 | Hauptfenster `GUI/UIMainPanel.cs`: ca. 860 hoch (max. ~900), links 560, rechts 460; Kategorie-Dropdown aus freier Breite; größere Vorschau; verschiebbar + Position merken; Fahrzeugliste auf AlgernonCommons `UIList`/`UIListRow` (ersetzt `UIFastList`/`UIVehicleItem`). | erledigt, im Spiel getestet (1080p, 1440p, 2160p, 3440×1440): 860 / 560 / 460, Position als `PanelX`/`PanelY` in den Settings über `GetScreenResolution`, Vorschau-Zoom 4, neue Zeile `GUI/UIVehicleRow.cs` |
 | P3 | Options-Feld `GUI/UIOptionPanel.cs` neu: eine Seite mit Gruppen (Fahrverhalten, Kapazität, Farben, Erscheinen/Kompatibilität), abgeleitete Konstanten bzw. `UILayout.PositionUnder/RightOf`. Alle Sonderfälle erhalten (Fahrzeugtyp, DLC, IPT/TLM/VCX/ACX, Anhänger-Sync, Stand-Type, Kapazitätsfelder). | erledigt, im Spiel getestet: 460 × 490, Zeilen werden je Fahrzeug gestapelt (ausgeblendete Zeilen ohne Lücke), lange Texte werden verkleinert, Anhänger-Hinweis als Fließtext, Standgröße neben der Kapazität, Hilfe-Symbol hinter dem Text; „Large Vehicle“ für alle Lieferfahrzeuge (Industrie – Allgemein) außer Anhängern. Zusätzlich: Tastatur in der Fahrzeugliste (Fokus beim Öffnen, Pfeil hoch/runter wählt, Leertaste schaltet „Erscheinen“, Escape schließt das Fenster), Suche mit (X) und Escape zum Leeren. Neue Keys `AVO_MOD_GRP01`–`04`, `AVO_MOD_MP64` (en/de, Rest über Crowdin) |
-| P4 | Dialoge (entschieden: klein): `UIConfirmModal` bleibt (Text kopieren, nicht-modale Meldungen, 21:9-Korrektur) und wird an das neue Hauptfenster angeglichen – Abstände, Schrift, Breite für lange Übersetzungen, Tastatur (Enter = Ja, Escape = Nein/Schließen). Das „What's New“-Fenster wandert nach P5 (AlgernonCommons `WhatsNew` setzt `ModBase` voraus). | offen |
+| P4 | Dialoge (entschieden: klein): `UIConfirmModal` bleibt (Text kopieren, nicht-modale Meldungen, 21:9-Korrektur) und wird an das neue Hauptfenster angeglichen – Abstände, Schrift, Breite für lange Übersetzungen, Tastatur (Enter = Ja, Escape = Nein/Schließen). Das „What's New“-Fenster wandert nach P5 (AlgernonCommons `WhatsNew` setzt `ModBase` voraus). | erledigt, im Spiel getestet: Titelleiste wie Hauptfenster (rot bei Warnungen, blau sonst), Enter = Ja, Knöpfe nach Textbreite, Tastatur zurück an die Liste. Dazu (Zusatzwünsche): Warnzeichen „(!)“ (gelb-orange) in der Kategorie-Auswahl + Warnsymbol mit Tooltip (`Utils/CategoryWarnings.cs`, auch für die Ladeprüfung – dabei Off-by-one der DLC-Prüfung behoben), einheitliche Tooltip-Regel (`GUI/TooltipPlacement.cs`: unter dem Element, sonst darüber, Umbruch ~70 Zeichen), Statuszeile in der Vorschau für die Ortsmarke (fährt mit x km/h (erlaubt y), steht, parkt ein, parkt; auch geparkte Fahrzeuge; Tooltip: Anzahl außerhalb des Stadtgebiets), Anhänger-Sync in „Erscheinen & Kompatibilität“, Häkchen-Texte einzeilig. |
 | P5 | Konsolidierung: Übersetzung, Hotkey und Logging auf AlgernonCommons; Dateikompatibilität (s. o.) Pflicht. Zusätzlich: AVO-Knopf in den Fahrzeugfenstern des Spiels (Citizen/Tourist/CityService/PublicTransport-VehicleWorldInfoPanel), Symbol wie der AVO-Button in der Toolbar (`InfoIconTrafficCongestion`): öffnet AVO über denselben Weg wie Button/Hotkey, Kategorie des Fahrzeugs, Name in der Suche, genau dieses Prefab ausgewählt (gleichnamige Fahrzeuge!), Liste hat die Tastatur, Escape leert die Suche; freie Stelle in der Titelleiste suchen (andere Mods), Fahrzeuge ohne AVO-Eintrag: Knopf aus oder Hinweis. Zusätzlich: „What's New“-Fenster (AlgernonCommons `WhatsNew`, gesehene Version in den Settings), Inhalt für 1.10.0 vorher abstimmen. Neu (Wunsch aus dem P2-Test): Sprachwechsel (Spielsprache oder AVO-Sprache) wirkt sofort auf das AVO-Fenster – Fenster wird beim Sprachwechsel neu aufgebaut, bisher erst nach Neustart. | offen |
 | P6 | Testmatrix (Kategorien, DLC-Felder, IPT/TLM/VCX, Hide-Button/Hotkey, Sprachen, Auflösungen/UI-Skalierung), README-Eintrag 1.10.0. Offen aus P3: Workshop-Knopf in der Fahrzeugliste (nur ohne `--noWorkshop` testbar); No Big Truck mit „Large Vehicle“ im Spielablauf (kleine Geschäfte nur Vans). | offen |
 
 Nach jeder Phase: bauen (0 Fehler/Warnungen), lokal auf `dev/1.10.0` committen, Test im Spiel
 durch den User. Kein Push.
+
+## Stand / Übergabe (24.11.2026, vor P5)
+
+- Branch `dev/1.10.0`, Worktree `Programmierung\CS-AdvancedVehicleOptions-1.10`, letzter Commit siehe `git log`;
+  alles lokal, nichts gepusht. P0–P4 samt Zusatzwünschen vom User im Spiel getestet.
+- Mod-Ordner `Addons\Mods\AdvancedVehicleOptions` teilen sich 1.9.16 (master) und 1.10 – der letzte Build gilt
+  (vom User so entschieden). Vor einem 1.10-Test prüfen, ob gerade 1.10 deployt ist (DLL-Hash mit `bin\Release`).
+- Crowdin: alle Text-Änderungen in `docs/CROWDIN-1.10.0.md`; Crowdin liest `en.csv` aus GitHub-master, also erst
+  nach dem 1.10-Release. Deutsche Texte dort ebenfalls eintragen (Crowdin überschreibt `de-DE.csv`).
+- An den 1.9.16-Chat gemeldet (dort entscheiden): 21:9-Zentrierung (`GetScreenResolution`), No-Big-Trucks-Option
+  (`!stable | !beta` → `&&`), Off-by-one der DLC-Prüfung beim Laden, origin/master hat Crowdin-Commit 3f647e7.
+- No Big Truck wird in einer eigenen Session aufgefrischt (extern, nicht in AVO). Seine Patches auf AVO
+  (`UIOptionPanel.OnCheckChanged`/`m_isLargeVehicle`, `NoBigTruckCompatibilityPatch.IsNBTActive`) bleiben stabil.
+- Arbeitsweise mit dem User: Phase für Phase, nach jeder Änderung bauen + lokal committen + kurze nummerierte
+  Testliste (GUI-Elemente eindeutig benennen), Ergebnisse kommen einzeln, „fertig“ am Ende; Screenshots erbitten.
+  Antworten auf Deutsch. Spielcode-Referenz: `AVO-GameBaseline.21.1-f9_2026-10-14` (dll + scan-ilspy11\src),
+  ilspycmd über PowerShell.
+
+### P5 – Reihenfolge (Vorschlag)
+
+1. AVO-Mod-Klasse auf AlgernonCommons-Grundlagen (`ModBase`/Translations/Logging/Keybinding) – Kompatibilität
+   Pflicht: `AdvancedVehicleOptions_Settings.xml` (inkl. `ToggleKey`, `PanelX/Y`), VehicleData-XML, Spielstand-ID
+   „AVO“, 14 CSV-Dateien mit unveränderten Keys (AVO-Dateinamen wie `en.csv` beachten), Namespace bleibt.
+2. Sofortiger Sprachwechsel: Fenster bei Wechsel von Spiel- oder AVO-Sprache neu aufbauen (`UpdateGUI`).
+3. AVO-Knopf in den Fahrzeugfenstern des Spiels (siehe Tabelle).
+4. What's-New-Fenster (Inhalt vorher mit dem User abstimmen), Texte in die Crowdin-Liste.
+5. Log-Zeilen „window placed / window closed“ (P2-Diagnose) zurück auf Debug-Logging.
+
