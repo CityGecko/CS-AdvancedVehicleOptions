@@ -829,7 +829,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_followStatus.color = new Color32(20, 20, 20, 200);
             m_followStatus.textColor = new Color32(255, 255, 255, 255);
             m_followStatus.relativePosition = new Vector3(2 * MARGIN, panel.height - m_followStatus.height - 2 * MARGIN);
-            m_followStatus.isInteractive = false;
+            m_followStatus.isInteractive = true;   // for its tooltip (vehicles outside the city area)
             m_followStatus.isVisible = false;
 
             // Follow a vehicle
@@ -1000,6 +1000,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_followParkedID = 0;
             m_removeVehicle.Hide();
 
+            // Vehicles of this type outside the city area (the camera cannot go there): tooltip of the status line
+            int outside = CountOutsideCityArea(prefab, vehicles, parked);
+            m_followStatus.tooltip = outside > 0 ? string.Format(Translations.Translate("AVO_MOD_MP71"), outside) : string.Empty;
+
             // One index space: [0, vehicles) driving, [vehicles, vehicles + parked) parked; continue after the last hit
             for (uint n = 1; n <= total; n++)
             {
@@ -1040,6 +1044,39 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_seekStart = 0;
             ShowFollowStatus(Translations.Translate("AVO_MOD_MP69"));
             m_followStatusTimeout = Time.realtimeSinceStartup + FOLLOW_MESSAGE_SECONDS;
+        }
+
+        /// <summary>Number of driving and parked vehicles of this type outside the city area.</summary>
+        private static int CountOutsideCityArea(VehicleInfo prefab, Array16<Vehicle> vehicles, Array16<VehicleParked> parked)
+        {
+            int count = 0;
+
+            for (uint i = 1; i < vehicles.m_size; i++)
+            {
+                if (vehicles.m_buffer[i].Info != prefab || (vehicles.m_buffer[i].m_flags & Vehicle.Flags.Spawned) == 0) continue;
+                InstanceID id = default(InstanceID);
+                id.Vehicle = (ushort)i;
+                if (IsOutsideCityArea(id)) count++;
+            }
+
+            for (uint p = 1; p < parked.m_size; p++)
+            {
+                if (parked.m_buffer[p].Info != prefab || (parked.m_buffer[p].m_flags & (ushort)VehicleParked.Flags.Created) == 0) continue;
+                InstanceID id = default(InstanceID);
+                id.ParkedVehicle = (ushort)p;
+                if (IsOutsideCityArea(id)) count++;
+            }
+
+            return count;
+        }
+
+        private static bool IsOutsideCityArea(InstanceID id)
+        {
+            if (!InstanceManager.IsValid(id)) return false;
+            if (!InstanceManager.GetPosition(id, out Vector3 position, out Quaternion rotation, out Vector3 size)) return false;
+            Vector3 clamped = position;
+            GameAreaManager.instance.ClampPoint(ref clamped);
+            return clamped != position;
         }
 
         /// <summary>State of the followed vehicle in the preview: driving at x km/h, stopped, parking, parked.</summary>

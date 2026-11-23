@@ -231,3 +231,4 @@ AVO_MOD_MP67,Vehicle found - parked
 AVO_MOD_MP68,Vehicle found - parking
 AVO_MOD_MP69,No vehicle of this type found in the city
 AVO_MOD_MP70,Vehicle no longer exists
+AVO_MOD_MP71,{0} more vehicle(s) of this type are outside the city area - the camera cannot go there.
