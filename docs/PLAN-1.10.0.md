@@ -99,3 +99,5 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
 - Vorschlag des Users: Sprachen an NBT angleichen. In AVO fehlen da-DK, en-GB, fi-FI, hu-HU, id-ID, ro-RO, th-TH,
   uk-UA, vi-VN, zh-TW (~2300 Texte). Weg wie bei NBT: maschinell übersetzen, als „unapproved“ in Crowdin, Platzhalter
   prüfen. Crowdin-Erfahrungen (CSV-Schema, „Delete String“ löscht projektweit) stehen in der Notiz.
+- Sprachwechsel in den Mod-Optionen: Neuaufbau einen Frame später (1.9.16-Fix af68e3a, hier 36f701d). Beim Umstieg
+  auf AlgernonCommons beibehalten: auch `OptionsPanelManager<T>.LocaleChanged()` nicht direkt aus dem Dropdown-Ereignis rufen.
