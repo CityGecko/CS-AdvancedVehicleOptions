@@ -6,9 +6,8 @@ namespace AdvancedVehicleOptionsUID.Compatibility
 {
     public class NoBigTruckCompatibilityPatch
     {
-        // Workshop ids of No Big Truck: original (MacSergey) and its beta.
-        // TODO 1.10: add the workshop id of No Big Truck Revisited (CityGecko) once it is uploaded.
-        private static readonly ulong[] StableIds = { 2069057130 };
+        // Workshop ids of No Big Truck: original (MacSergey), No Big Truck Revisited (CityGecko), and the original's beta.
+        private static readonly ulong[] StableIds = { 2069057130, 3846463309 };
         private static readonly ulong[] BetaIds = { 2513186434 };
 
         // Assembly (dll) name shared by all No Big Truck builds (original, Will's build, Revisited, local copies).
