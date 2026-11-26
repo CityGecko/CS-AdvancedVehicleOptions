@@ -85,3 +85,17 @@ durch den User. Kein Push.
 4. What's-New-Fenster (Inhalt vorher mit dem User abstimmen), Texte in die Crowdin-Liste.
 5. Log-Zeilen „window placed / window closed“ (P2-Diagnose) zurück auf Debug-Logging.
 
+### Hinweise aus der NBT-Session (26.11.2026) – für P5 prüfen
+
+Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.com/CityGecko/CS-NoBigTruckRevisited`).
+- Schnittstelle zu NBT bleibt (siehe „Fremd-Patches“). In 1.10 bereits erledigt: Sperre der NBT-Option (`&&`),
+  „Large Vehicle“ auch ohne Anhänger.
+- NBT-Erkennung (`NoBigTruckCompatibilityPatch`) nur über Workshop-IDs 2069057130 / 2513186434. Revisited bekommt eine
+  neue ID, lokale Builds haben keine → zusätzlich über Assembly-Name `NoBigTruck` erkennen (Vorbild NBT `Plugins.cs`),
+  neue Workshop-ID ergänzen, sobald bekannt.
+- `isLargeVehicle` liegt im Spielstand, nicht in der VehicleData-XML → ggf. im Tooltip erwähnen.
+- Zu P5.1: AlgernonCommons-Translator erwartet `en-EN.csv` als Default und den Schlüssel `LANGUAGE` für die
+  Sprachauswahl; AVO nutzt `en.csv`. Beim Umstieg klären, ohne Keys/Dateinamen für Crowdin zu brechen.
+- Vorschlag des Users: Sprachen an NBT angleichen. In AVO fehlen da-DK, en-GB, fi-FI, hu-HU, id-ID, ro-RO, th-TH,
+  uk-UA, vi-VN, zh-TW (~2300 Texte). Weg wie bei NBT: maschinell übersetzen, als „unapproved“ in Crowdin, Platzhalter
+  prüfen. Crowdin-Erfahrungen (CSV-Schema, „Delete String“ löscht projektweit) stehen in der Notiz.

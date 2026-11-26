@@ -1,6 +1,6 @@
 # Crowdin – Änderungen für 1.10.0
 
-Stand: Vergleich `dev/1.10.0` mit master `fb5a9cc` (1.9.16 Beta 10), Dateien
+Stand: Vergleich `dev/1.10.0` mit master `e8cbd60` (vor dem Umschreiben `fb5a9cc`) (1.9.16 Beta 10), Dateien
 `AdvancedVehicleOptions/Translation/Translations/en.csv` (Quelle) und `de-DE.csv`.
 Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übersetzung auf Englisch.
 
