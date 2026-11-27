@@ -101,3 +101,29 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
   prüfen. Crowdin-Erfahrungen (CSV-Schema, „Delete String“ löscht projektweit) stehen in der Notiz.
 - Sprachwechsel in den Mod-Optionen: Neuaufbau einen Frame später (1.9.16-Fix af68e3a, hier 36f701d). Beim Umstieg
   auf AlgernonCommons beibehalten: auch `OptionsPanelManager<T>.LocaleChanged()` nicht direkt aus dem Dropdown-Ereignis rufen.
+
+## Neue Wünsche (27.11.2026, Konzept vom User bestätigt)
+
+### Platzhalter bei leerer Liste (in P5 mit aufnehmen)
+- Suche ohne Treffer: rechte Spalte (Vorschau + Options-Feld) ausblenden, Hinweis „Kein Fahrzeug gefunden für „…““
+  mit Tipp (Suchbegriff ändern / Kategorie wechseln) und Knopf „Suche löschen“.
+- Leere Kategorie: „Diese Kategorie enthält keine Fahrzeuge“.
+- Zusatz: Anzahl Treffer in anderen Kategorien anzeigen, anklickbar (wechselt zu „Alle“).
+- 3–4 neue Keys (Crowdin-Liste ergänzen).
+
+### Speicherplätze für die Fahrzeugkonfiguration (eigene Phase nach P5, „P5b“)
+- **Slot 1 „Standard“** = `AdvancedVehicleOptions_VehicleData.xml` (unverändert). Nicht umbenennbar, nicht löschbar.
+  Nur Slot 1 ist Arbeitsstand: Autosave schreibt immer in Slot 1, und Slot 1 entspricht dem, was im Spielstand
+  liegt. Die Slots 2–5 kommen **nie** in den Spielstand.
+- **Slots 2–5** = `AdvancedVehicleOptions_VehicleData_2.xml` … `_5.xml`, gleicher Ordner; leer = Datei fehlt.
+- Name (z. B. „Classic 1970“) steht **in der XML** (zusätzliches Element, ältere AVO-Versionen ignorieren es),
+  dazu Speicherdatum, AVO-Version, Fahrzeuganzahl. Dateiname bleibt nummeriert → Weitergabe: Datei als `_N.xml`
+  in den Ordner legen, Name erscheint beim Empfänger.
+- Oberfläche: Import/Export öffnen ein Slot-Fenster (Stil der P4-Dialoge) mit 5 Zeilen (Nr., Name, Datum, Anzahl,
+  „– leer –“). Ohne Auswahl gilt Slot 1 (Import/Export wie bisher). Export: Slot wählen, Name eingeben,
+  Rückfrage bei belegtem Slot. Umbenennen/Löschen für 2–5; Löschen benennt in `.bak` um. Knopf „Ordner öffnen“
+  (Explorer). Kein Datei-Öffnen-Dialog.
+- **Laden von Slot 2–5:** vorher Rückfrage/Meldung, dass Slot 1 (Standard) mit dem Inhalt von Slot N überschrieben
+  wird und dieser damit der neue Standard ist; Slot N selbst bleibt unverändert. Danach Slot 1 sofort schreiben.
+- Nach dem Import Hinweis, wie viele Fahrzeuge der Datei im Spiel fehlen (fremde Assets nicht abonniert).
+- Neue Keys für Fenster, Meldungen und Tooltips in die Crowdin-Liste.
