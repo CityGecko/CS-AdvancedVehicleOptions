@@ -129,3 +129,14 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
   wird und dieser damit der neue Standard ist; Slot N selbst bleibt unverändert. Danach Slot 1 sofort schreiben.
 - Nach dem Import Hinweis, wie viele Fahrzeuge der Datei im Spiel fehlen (fremde Assets nicht abonniert).
 - Neue Keys für Fenster, Meldungen und Tooltips in die Crowdin-Liste.
+
+### Hinweis auf No Big Truck Revisited (27.11.2026, Vorschlag – Details mit User klären)
+- Beim Start (Hauptmenü, einmal pro Spielstart) prüfen: altes NBT aktiv (2069057130 oder Beta 2513186434) und
+  Revisited (3846463309) nicht → Box im Stil der P4-Dialoge: Hinweis auf Revisited, Knöpfe „Im Steam Workshop öffnen“
+  und „OK“, Häkchen „Nicht mehr anzeigen“ (neues Element in `AdvancedVehicleOptions_Settings.xml`).
+- Optional zusätzlich: Revisited aktiv, aber Assembly-Version kleiner als eine in AVO hinterlegte Mindestversion →
+  Hinweis „neuere Version verfügbar“ (AVO kennt nur die Version zur Zeit seines Builds, keine Online-Abfrage).
+- Kein NBT installiert → keine Meldung.
+- Workshop öffnen: `PlatformService.ActivateGameOverlayToWorkshopItem(new PublishedFileId(3846463309))`, Fallback
+  `Application.OpenURL` auf die Workshop-Seite, wenn das Steam-Overlay aus ist.
+- Revisited ist im Workshop noch „Versteckt“ – Meldung erst aktivieren, wenn öffentlich.
