@@ -52,3 +52,24 @@ ebenfalls prüfen.
 
 Mit der Umstellung auf AlgernonCommons (P5) kommen voraussichtlich weitere Keys hinzu (What's-New-Texte für 1.10.0).
 Diese Liste wird dann ergänzt.
+
+## Crowdin-Stand auf master (27.11.2026, aus der 1.9.16-Session)
+
+Vollständige Notiz: `avo-crowdin-stand.md` im gemeinsamen Notizordner.
+- `crowdin.yml` (master 16e9f0a): Quelle `en.csv`, Ziel `%locale%.csv`, Schema `identifier,source_or_translation`
+  (keine Kontextspalte), `first_line_contains_header: false` (Zeile 1 `NAME` ist echter Key), `skip_untranslated_strings`,
+  `update_as_unapproved`. 23 Sprachen, davon 10 neu (en-GB, da-DK, fi-FI, hu-HU, id-ID, ro-RO, th-TH, uk-UA, vi-VN,
+  zh-TW, maschinell übersetzt, unapproved).
+- GitHub-Integration nur auf **master** → Service-Branch `l10n_master` → PR nach master (jeden PR prüfen).
+  Neue Quell-Keys kommen beim nächsten Sync automatisch. Übersetzungen aus dem Repo nur per Ablauf:
+  „Always import new translations from the repository“ an → Sync Now → grüner Haken → wieder aus.
+- Hosted-Word-Limit war fast erreicht; Open-Source-Plan beantragt. 1.10 bringt ~60 Wörter Quelltext dazu.
+
+### Ablauf für 1.10 beim Merge nach master
+1. Vor dem Merge master-Stand übernehmen, **nicht zurückdrehen**: komplettes `OP49` in allen 13 alten Sprachen
+   (921e642), pt-PT `NAME` = „Português“, die 10 neuen Sprachdateien, erweiterte `crowdin.yml`.
+   Damit sind die Punkte zu `OP49` (und ggf. `OP48`/`OP25`) oben evtl. schon erledigt – beim Merge prüfen.
+2. Die 13 neuen Keys (GRP01–04, MP64–72) und das neue `OP26` auch in die 21 übrigen Sprachen bringen
+   (maschinell wie bei den 10 neuen Sprachen, Platzhalter `{0}`/`{1}` prüfen), sonst zeigen sie Englisch.
+3. Nach Push: Sync abwarten (neue Keys), dann Import-Ablauf für die Übersetzungen, Crowdin-PR prüfen.
+4. Englischen Text bestehender Keys nur ändern, wenn nötig (Übersetzungen veralten) – betrifft bewusst nur `OP26`.
