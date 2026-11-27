@@ -112,6 +112,7 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
 - 3–4 neue Keys (Crowdin-Liste ergänzen).
 
 ### Speicherplätze für die Fahrzeugkonfiguration (eigene Phase nach P5, „P5b“)
+- Slots 2–5 sind „Archive“ für andere Szenarien; gespielt wird immer mit Slot 1.
 - **Slot 1 „Standard“** = `AdvancedVehicleOptions_VehicleData.xml` (unverändert). Nicht umbenennbar, nicht löschbar.
   Nur Slot 1 ist Arbeitsstand: Autosave schreibt immer in Slot 1, und Slot 1 entspricht dem, was im Spielstand
   liegt. Die Slots 2–5 kommen **nie** in den Spielstand.
@@ -121,7 +122,9 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
   in den Ordner legen, Name erscheint beim Empfänger.
 - Oberfläche: Import/Export öffnen ein Slot-Fenster (Stil der P4-Dialoge) mit 5 Zeilen (Nr., Name, Datum, Anzahl,
   „– leer –“). Ohne Auswahl gilt Slot 1 (Import/Export wie bisher). Export: Slot wählen, Name eingeben,
-  Rückfrage bei belegtem Slot. Umbenennen/Löschen für 2–5; Löschen benennt in `.bak` um. Knopf „Ordner öffnen“
+  Rückfrage bei belegtem Slot. Umbenennen/Löschen für 2–5; Löschen schiebt die Datei in den **Windows-Papierkorb** (Entscheidung User: keine
+  `.bak`-Leichen). Umsetzung: `SHFileOperation` (shell32) mit `FOF_ALLOWUNDO`; auf macOS/Linux (kein Papierkorb-API
+  im Spiel) endgültig löschen, Rückfrage sagt das dann ausdrücklich. Knopf „Ordner öffnen“
   (Explorer). Kein Datei-Öffnen-Dialog.
 - **Laden von Slot 2–5:** vorher Rückfrage/Meldung, dass Slot 1 (Standard) mit dem Inhalt von Slot N überschrieben
   wird und dieser damit der neue Standard ist; Slot N selbst bleibt unverändert. Danach Slot 1 sofort schreiben.
