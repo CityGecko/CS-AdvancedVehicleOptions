@@ -139,3 +139,10 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
 - Workshop öffnen: `PlatformService.ActivateGameOverlayToWorkshopItem(new PublishedFileId(3846463309))`, Fallback
   `Application.OpenURL` auf die Workshop-Seite, wenn das Steam-Overlay aus ist.
 - Revisited ist im Workshop noch „Versteckt“ – Meldung erst aktivieren, wenn öffentlich.
+
+## master nach dev/1.10.0 übernehmen (vor P5, 29.11.2026)
+- 1.9.16 ist released: origin/master f78d15b, Tag Release_29-11-2026.
+- master hat `.gitattributes` (`* text=auto`), 19 Dateien jetzt LF gespeichert (628d408) → mergen mit
+  `git merge -X renormalize master`, `.gitattributes` behalten.
+- Von master behalten: de OP25/OP48, OP49 (13 Sprachen), pt-PT „Português“, AVO_DESC „1.21.2-f5“, 10 neue
+  Sprachdateien, `crowdin.yml`, README 1.9.16. 1.10-Version (`1.10.0 beta…`) und neue Keys bleiben.
