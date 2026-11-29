@@ -146,3 +146,18 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
   `git merge -X renormalize master`, `.gitattributes` behalten.
 - Von master behalten: de OP25/OP48, OP49 (13 Sprachen), pt-PT „Português“, AVO_DESC „1.21.2-f5“, 10 neue
   Sprachdateien, `crowdin.yml`, README 1.9.16. 1.10-Version (`1.10.0 beta…`) und neue Keys bleiben.
+
+### Option „Realistische Werte“ pro Kategorie (29.11.2026, Wunsch des User, Details offen)
+- Anlass: Workshop-Mod „Realistic Vehicle Motion“ (3847339014) nutzt AVO-Code ohne GPL-Hinweis. Deren Werte/Code
+  **nicht** übernehmen (keine Quelle, unstimmig, fremder Code).
+- Einmalig schreiben, keine dauernde Automatik; danach normal in AVO änderbar und gespeichert (Slot 1 / Spielstand).
+- Gilt für alle Fahrzeuge **und** Trailer einer AVO-Kategorie (`VehicleOptions.Category`); Fahrrad nur bei
+  `VehicleType.Bicycle` (1.9.16-Fix).
+- Felder (Vorschlag): maxSpeed, acceleration, braking, turning, springs, dampers, leanMultiplier, nodMultiplier;
+  Kapazität und Farben unangetastet.
+- Rückfrage (UIConfirmModal) vor dem Überschreiben; evtl. pro Kategorie anwendbar.
+- „Zurücksetzen“ stellt weiter die Werkswerte her, nicht die Presets.
+- Werte: eigene Recherche mit Quellen (separate Session), umgerechnet in Spieleinheiten (Tempo × 6,25 = km/h;
+  Beschleunigung/Bremsen erst kalibrieren). Vanilla-Basis:
+  `AVO-GameBaseline\1.21.2-f5_2026-11-24\AdvancedVehicleOptions_VehicleData_2026-11-24.xml`.
+- Neue Keys über Crowdin.
