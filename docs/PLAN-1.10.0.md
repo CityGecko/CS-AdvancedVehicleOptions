@@ -161,3 +161,11 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
   Beschleunigung/Bremsen erst kalibrieren). Vanilla-Basis:
   `AVO-GameBaseline\1.21.2-f5_2026-11-24\AdvancedVehicleOptions_VehicleData_2026-11-24.xml`.
 - Neue Keys über Crowdin.
+- **Entschieden (29.11.2026):** Keine Mod-Option. Fester Eintrag „Realistische Werte (eingebaut)“ im Slot-Fenster
+  (P5b), unter Slot 2–5; nur laden, nicht umbenennen/löschen/exportieren.
+  - Technisch Regeln im Code je (Category, VehicleType), keine Datei – gilt so auch für Assets und Trailer.
+  - Überschreibt nur Fahrwerte (maxSpeed, acceleration, braking, turning; Optik-Felder nach Datengrundlage),
+    Kapazität, Farben, Aktivierung usw. bleiben. Ergebnis landet in Slot 1 (wie Laden eines Slots).
+  - Rückfrage nennt beides ausdrücklich (nur Fahrwerte; Slot 1 wird überschrieben); Häkchen „Nur aktuelle Kategorie“.
+  - Zurücksetzen = Werkswerte. Bremsen ≥ Beschleunigung erzwingen; Felder pro Regel „nicht setzen“ möglich.
+  - Datengrundlage: `docs/REALISTIC-VALUES-1.10.0.md` (offene Punkte in Abschnitt 5, Spieltest vor Freigabe).
