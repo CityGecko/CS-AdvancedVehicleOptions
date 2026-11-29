@@ -1,0 +1,11 @@
+# Store text files with LF in the repository; Git checks them out with the platform's line endings.
+* text=auto
+
+# Binary files (never convert)
+*.png binary
+*.jpg binary
+*.pdn binary
+*.psd binary
+*.dll binary
+*.zip binary
+*.crp binary

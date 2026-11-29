@@ -1,0 +1,4 @@
+# Commits that only change formatting; ignored by git blame
+# (git config blame.ignoreRevsFile .git-blame-ignore-revs; GitHub uses this file automatically).
+# Normalize line endings (LF in the repository)
+628d4082d74167981463c80f5d2ffba8c92b2ff8

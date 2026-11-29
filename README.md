@@ -1,8 +1,16 @@
 ## Note on AI assistance
 Since version 1.9.14, parts of the code were developed with the help of an AI coding assistant (Claude Code by Anthropic). All changes were reviewed and tested in-game by the maintainer, who decides what is included in a release. Commits with AI contributions are marked with a `Co-Authored-By: Claude` line.
 
-# CS-AdvancedVehicleOptions 1.9.16 (Beta 10)
-Thanks to xingweixie for the detailed analysis and fixes in pull request #48, and to roberto-naharro for the analysis in issue #49.
+# CS-AdvancedVehicleOptions 1.9.16
+Compatible with Cities: Skylines 1.21.2-f5 and the DLC "Mansions & Manors" (its new cars appear under "Citizen - Cars").
+Thanks to xingweixie for the detailed analysis and fixes in pull request #48, to roberto-naharro for the analysis in issue #49, and to Algernon, T1a2l and Will for testing.
+* New languages: English (UK), Danish, Finnish, Hungarian, Indonesian, Romanian, Thai, Ukrainian, Vietnamese and Chinese (Traditional) - AVO now has 23 languages. The new ones are machine translated; corrections are welcome on Crowdin.
+* No Big Truck: AVO now also recognises No Big Truck Revisited and local copies of No Big Truck, and the option "No Big Trucks: Classify Generic Industry vehicles as Large Vehicle" is no longer greyed out while No Big Truck is active.
+* Only real bicycles are listed under "Citizen - Bicycle". A car with a High Residential vehicle class (e.g. an asset) is now listed under "Citizen - Cars".
+* The AVO window and the AVO message windows are centred correctly on ultrawide screens (21:9, 32:9) and with UI scaling.
+* Fixed the load check "validate services": it tested the DLC of the wrong category, so empty categories could be reported wrongly or missed when some DLCs are not active.
+* Fixed an error in the log every time the language was changed in the AVO mod options.
+* Translations: completed texts that were only partly translated, and the Portuguese language name.
 * Fixed the "NullReferenceException" some players got after disabling vehicles such as the "Personal Electric Transport Ride": when all vehicles of a vehicle class (e.g. all electric cars) are disabled, tourists arriving by car could crash the game's vehicle selection. AVO now catches this case, the tourist simply travels without a car, and the log explains the reason.
 * New question when you disable the last vehicle of a vehicle class (e.g. the last electric car), even if the AVO category still has other vehicles: it names the affected vehicles and lets you keep the vehicle enabled. The same text is shown for such classes when a game is loaded (option "validate services"), and they are always listed in the log. See the wiki FAQ "Last vehicle of its kind - vehicle classes".
 * Fixed changing the capacity of public transport vehicles (issue #49): vehicles without seats (e.g. created while the game's citizen unit pool was full) now get their seats instead of leaking them, vehicles that are not on the road yet are updated as well, and a full unit pool is now reported in the log instead of failing silently.
@@ -16,6 +24,8 @@ Thanks to xingweixie for the detailed analysis and fixes in pull request #48, an
 * The AVO hotkey (default Shift+Alt+O) is now checked on the game's main thread and also works while the game is paused.
 * If the AVO data stored in a savegame cannot be read (e.g. two copies of AVO enabled at the same time), AVO now logs a clear message and continues with default values instead of raising an error on every load.
 * Build: the project now builds with any current .NET SDK without installing the .NET Framework 3.5 targeting pack.
+
+AI Disclaimer: With release of Advanced Vehicle Options 1.9.16, parts of this mod have been co-authored by Anthropic Claude. All commits are reviewed, confirmed and tested by myself on my own machine/in my local environment.
 
 # CS-AdvancedVehicleOptions 1.9.15
 * Fixed an issue where district and campus policies (e.g. at universities) could no longer be selected while AVO was active.

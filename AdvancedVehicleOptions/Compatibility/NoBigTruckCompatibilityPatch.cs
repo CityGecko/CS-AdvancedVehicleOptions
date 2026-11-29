@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ColossalFramework.Plugins;
@@ -6,38 +7,34 @@ namespace AdvancedVehicleOptionsUID.Compatibility
 {
     public class NoBigTruckCompatibilityPatch
     {
-        // Workshop ids of No Big Truck: original (MacSergey), No Big Truck Revisited (CityGecko), and the original's beta.
-        private static readonly ulong[] StableIds = { 2069057130, 3846463309 };
-        private static readonly ulong[] BetaIds = { 2513186434 };
+        // Workshop IDs of No Big Truck: original (2069057130), beta (2513186434) and No Big Truck Revisited (3846463309)
+        private static readonly ulong[] NBTWorkshopIDs = { 2069057130UL, 2513186434UL, 3846463309UL };
 
-        // Assembly (dll) name shared by all No Big Truck builds (original, Will's build, Revisited, local copies).
-        private const string AssemblyName = "NoBigTruck";
+        // All No Big Truck variants (original, beta, Revisited, local copies without Workshop ID) ship NoBigTruck.dll
+        private const string NBTAssemblyName = "NoBigTruck";
 
-        // DO NOT RENAME (namespace, class, method): No Big Truck patches
-        // "AdvancedVehicleOptionsUID.Compatibility.NoBigTruckCompatibilityPatch.IsNBTActive" with a prefix that
-        // returns true. The checks below are a fallback in case its patch did not apply.
+        // DO NOT RENAME: No Big Truck patches this method (Harmony prefix -> true).
         public static bool IsNBTActive()
         {
             return PluginManager.instance.GetPluginsInfo().Where(x => x.isEnabled)
-                .Any(plugin => StableIds.Contains(plugin.publishedFileID.AsUInt64)
-                    || (!BetaIds.Contains(plugin.publishedFileID.AsUInt64) && HasNBTAssembly(plugin)));
+                .Any(plugin => NBTWorkshopIDs.Contains(plugin.publishedFileID.AsUInt64) || HasNBTAssembly(plugin));
         }
 
         public static bool IsNBTBetaActive()
         {
             return PluginManager.instance.GetPluginsInfo().Where(x => x.isEnabled)
-                .Any(plugin => BetaIds.Contains(plugin.publishedFileID.AsUInt64));
+                .Any(plugin => plugin.publishedFileID.AsUInt64 == 2513186434);
         }
 
         private static bool HasNBTAssembly(PluginManager.PluginInfo plugin)
         {
             try
             {
-                return plugin.GetAssemblies().Any(a => a.GetName().Name == AssemblyName);
+                return plugin.GetAssemblies().Any(a => a != null && a.GetName().Name == NBTAssemblyName);
             }
-            catch
+            catch (Exception)
             {
-                return false;
+                return false;   // a broken plugin must not stop the options page from opening
             }
         }
 

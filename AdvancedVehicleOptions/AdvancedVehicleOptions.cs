@@ -21,7 +21,7 @@ namespace AdvancedVehicleOptionsUID
 
     {
         public static string ModName => "Advanced Vehicle Options";
-        public static string Version => "1.10.0 beta1 "+ DateTime.Now +" Patch 1.21.1-f9";
+        public static string Version => "1.10.0 beta1 "+ DateTime.Now +" Patch 1.21.2-f5";
         //public static string Version => "1.10.0";
 
         // Reflection handle for OptionsMainPanel's private OnLocaleChanged(), used to refresh the options panel after switching AVO's own language dropdown, without needing a game restart.
@@ -243,8 +243,8 @@ namespace AdvancedVehicleOptionsUID
                 NoBigTrucks_Box.tooltip = Translations.Translate("AVO_OPT_COMP_NBT_TT");
                 // True, if AVO shall be enabled to classify Generic Industry vehicles as Large Vehicles, so No Big Trucks can suppress the dispatch to small buildings.
 
-                // Grey out only if NEITHER the stable NOR the beta version is active (before: unless BOTH were active,
-                // so the option could never be switched on with one version).
+                // Grey out only if NO version of No Big Truck is active (before: unless the original AND the beta
+                // were active at the same time, so the option could never be changed)
                 if (!NoBigTruckCompatibilityPatch.IsNBTActive() && !NoBigTruckCompatibilityPatch.IsNBTBetaActive())
                 {
                     NoBigTrucks_Box.enabled = false;   //Do not show the option Checkbox, if No Big Trucks is not active.
