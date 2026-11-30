@@ -73,10 +73,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
 
             // Built-in entry: realistic driving values (load only)
-            AddRealisticRow(y, false);
-            y += ROW_HEIGHT;
-            AddRealisticRow(y, true);
-            y += ROW_HEIGHT;
+            y += AddRealisticRow(y, false);
+            y += AddRealisticRow(y, true);
 
             // Bottom: open the folder (left), close (right)
             y += 4f;
@@ -165,29 +163,41 @@ namespace AdvancedVehicleOptionsUID.GUI
             return row;
         }
 
-        private void AddRealisticRow(float y, bool hard)
+        /// <summary>
+        /// Built-in entry: name next to the icon, "Load" at the right edge, the description wrapped over the full width
+        /// below (the texts are longer than a slot row has room for). Returns the height of the row.
+        /// </summary>
+        private float AddRealisticRow(float y, bool hard)
         {
             UISprite icon = AddUIComponent<UISprite>();
             icon.spriteName = "InfoIconTrafficCongestion";
             icon.size = new Vector2(24f, 24f);
             icon.relativePosition = new Vector3(MARGIN - 4f, y + 2f);
 
-            float nameX = MARGIN + 28f;
+            UIButton load = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
+            load.relativePosition = new Vector3(WIDTH - MARGIN - BUTTON_WIDTH, y);
+            load.eventClick += (c, p) => OnLoadRealistic(hard);
+
+            float nameX = MARGIN + 32f;
+            float nameRoom = load.relativePosition.x - 12f - nameX;
             UILabel name = AddUIComponent<UILabel>();
             name.text = Translations.Translate(hard ? "AVO_MOD_MP113" : "AVO_MOD_MP104");
             name.textScale = 1f;
-            name.relativePosition = new Vector3(nameX + 4f, y + 5f);
+            name.autoSize = true;
+            if (name.width > nameRoom) name.textScale = Mathf.Max(0.75f, nameRoom / name.width);   // long translations
+            name.relativePosition = new Vector3(nameX, y + 5f);
 
             UILabel info = AddUIComponent<UILabel>();
             info.textScale = 0.7f;
             info.textColor = new Color32(185, 185, 185, 255);
+            info.autoSize = false;
+            info.wordWrap = true;
+            info.autoHeight = true;
+            info.width = WIDTH - MARGIN - nameX;
             info.text = Translations.Translate(hard ? "AVO_MOD_MP114" : "AVO_MOD_MP105");
-            info.relativePosition = new Vector3(nameX + 4f, y + 31f);
+            info.relativePosition = new Vector3(nameX, y + 31f);
 
-            float x = WIDTH - MARGIN - 4 * BUTTON_WIDTH - 3 * BUTTON_GAP;
-            UIButton load = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
-            load.relativePosition = new Vector3(x, y);
-            load.eventClick += (c, p) => OnLoadRealistic(hard);
+            return Mathf.Max(ROW_HEIGHT, 31f + info.height + 10f);
         }
 
         private void OnLoadRealistic(bool hard)
