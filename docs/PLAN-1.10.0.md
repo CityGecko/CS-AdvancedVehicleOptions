@@ -194,3 +194,11 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
 - Gruppenüberschriften-Fix (isVisibleSelf), Log-Zeilen der Fensterposition nur mit Debug-Logging.
 
 Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
+
+### P5b – Stand (30.11.2026)
+- Speicherplätze 1–5 + Fenster, ein Knopf „Import / Export“, Weichzeichner-Fix: vom User getestet.
+- „Realistische Werte (eingebaut)“: getestet (Bus-Kategorie, alle, Hubschrauber, Zweiräder, Standardwerte).
+- Messung Verkehrsfluss (Infoansicht Verkehr, gleiche Stadt): Werkswerte 81–83 %, volle realistische Werte 71–73 %.
+  Entscheidung: Straßenfahrzeuge nur Tempo und Kurven, Beschleunigung/Bremsen bleiben Spielwerte; Schiene, Schiff,
+  Flugzeug unverändert. Nachmessung steht aus.
+- Statuszeile: zweite Zeile bei Einsatzfahrten (Tempolimit verdoppelt, MP112).

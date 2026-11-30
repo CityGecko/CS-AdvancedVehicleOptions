@@ -30,18 +30,22 @@ namespace AdvancedVehicleOptionsUID
 
         private const float N = float.NaN;
 
-        private static readonly Rule Car = new Rule(28f, 0.8f, 1.5f, 0.15f);
-        private static readonly Rule PoliceCar = new Rule(32f, 0.8f, 1.5f, N);
-        private static readonly Rule Van = new Rule(22f, 0.6f, 1.3f, 0.15f);
-        private static readonly Rule Hearse = new Rule(24f, 0.6f, 1.3f, 0.075f);
-        private static readonly Rule Ambulance = new Rule(22f, 0.6f, 1.3f, N);
-        private static readonly Rule Truck = new Rule(14.4f, 0.5f, 1.2f, 0.15f);
-        private static readonly Rule HeavyTruck = new Rule(14.4f, 0.4f, 1.2f, 0.15f);
-        private static readonly Rule Tractor = new Rule(9.6f, 0.4f, 1.2f, 0.15f);
-        private static readonly Rule FireTruck = new Rule(16f, 0.4f, 1.2f, N);
-        private static readonly Rule CityBus = new Rule(13f, 0.5f, 1.0f, 0.12f);
-        private static readonly Rule Coach = new Rule(16f, 0.4f, 1.0f, 0.12f);
-        private static readonly Rule TrolleyBus = new Rule(11.2f, 0.5f, 1.0f, 0.12f);
+        // Road vehicles (1.10.0 test 30.11.2026): only speed and turning. Lower acceleration and braking cut the city's
+        // traffic flow from about 82 % to 72 % (longer braking distances and lane reservations at junctions), so road
+        // vehicles keep the game's acceleration and braking. Rail, ships and planes keep the full values.
+
+        private static readonly Rule Car = new Rule(28f, N, N, 0.15f);
+        private static readonly Rule PoliceCar = new Rule(32f, N, N, N);
+        private static readonly Rule Van = new Rule(22f, N, N, 0.15f);
+        private static readonly Rule Hearse = new Rule(24f, N, N, 0.075f);
+        private static readonly Rule Ambulance = new Rule(22f, N, N, N);
+        private static readonly Rule Truck = new Rule(14.4f, N, N, 0.15f);
+        private static readonly Rule HeavyTruck = new Rule(14.4f, N, N, 0.15f);
+        private static readonly Rule Tractor = new Rule(9.6f, N, N, 0.15f);
+        private static readonly Rule FireTruck = new Rule(16f, N, N, N);
+        private static readonly Rule CityBus = new Rule(13f, N, N, 0.12f);
+        private static readonly Rule Coach = new Rule(16f, N, N, 0.12f);
+        private static readonly Rule TrolleyBus = new Rule(11.2f, N, N, 0.12f);
         private static readonly Rule Metro = new Rule(14.4f, 0.4f, 0.5f, N);
         private static readonly Rule Tram = new Rule(11.2f, 0.4f, 0.6f, N);
         private static readonly Rule Monorail = new Rule(12.8f, 0.33f, 0.4f, N);
