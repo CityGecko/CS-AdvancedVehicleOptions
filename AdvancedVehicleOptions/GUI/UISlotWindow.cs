@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ColossalFramework;
 using ColossalFramework.UI;
 using UnityEngine;
 
@@ -300,6 +301,16 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_closed = true;
 
             if (UIView.GetModalComponent() == this) UIView.PopModal();
+
+            // The blur of the questions shown from here (UIConfirmModal) stays while this window is modal - take it
+            // away now, as UIConfirmModal does when it closes last (otherwise the AVO window stays blurred for a while)
+            if (!UIView.HasModalInput() && UIView.GetAView().panelsLibraryModalEffect is UIComponent modalEffect && modalEffect.isVisible)
+            {
+                ValueAnimator.Cancel("ModalEffect67419");
+                ValueAnimator.Animate("ModalEffect67419", val => modalEffect.opacity = val,
+                    new AnimatedFloat(modalEffect.opacity, 0f, 0.2f, EasingType.CubicEaseOut), () => modalEffect.Hide());
+            }
+
             Hide();
             s_instance = null;
             Destroy(gameObject);
