@@ -46,6 +46,17 @@ namespace AdvancedVehicleOptionsUID.GUI
         private string m_dontShowText;
         private Action<bool> m_dontShowCallback;
         private UICheckBox m_dontShow;
+        private Action<bool, bool> m_answerWithCheck;
+
+        /// <summary>
+        /// Modal question with Yes/No and a check box (unchecked); the callback gets the answer and the check box state.
+        /// </summary>
+        public static void ShowQuestionWithCheckBox(string title, string message, string checkText, Action<bool, bool> callback)
+        {
+            UIConfirmModal window = Create(title, message, true, false, true, null, false);
+            window.m_dontShowText = checkText;
+            window.m_answerWithCheck = callback;
+        }
 
         /// <summary>
         /// Information with OK, an extra button (e.g. "Open in Steam Workshop", the window stays open) and a
@@ -320,6 +331,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 m_callback?.Invoke(result);
                 m_dontShowCallback?.Invoke(m_dontShow != null && m_dontShow.isChecked);
+                m_answerWithCheck?.Invoke(result, m_dontShow != null && m_dontShow.isChecked);
             }
             catch (Exception e)
             {

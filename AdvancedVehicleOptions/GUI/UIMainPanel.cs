@@ -32,7 +32,6 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float FOLLOW_MESSAGE_SECONDS = 4f;
         private const float CLEAR_SEARCH_SIZE = 18f;
         internal UIButton m_import;
-        internal UIButton m_export;
         internal UILabel m_autosave;
         internal UIButton m_resetall;
         internal UITextureSprite m_preview;
@@ -645,6 +644,15 @@ namespace AdvancedVehicleOptionsUID.GUI
             return true;
         }
 
+        /// <summary>Category chosen in the dropdown (null: all vehicles) and its shown name.</summary>
+        internal VehicleOptions.Category? SelectedCategory =>
+            m_category != null && m_category.selectedIndex >= 0 && m_category.selectedIndex < m_categoryOfItem.Count
+                ? m_categoryOfItem[m_category.selectedIndex] : null;
+
+        internal string SelectedCategoryName =>
+            m_category != null && m_category.selectedIndex >= 0 && m_category.selectedIndex < m_categoryNames.Count
+                ? m_categoryNames[m_category.selectedIndex] : string.Empty;
+
         internal VehicleOptions FindOptions(VehicleInfo prefab)
         {
             if (prefab == null || m_optionsList == null) return null;
@@ -966,17 +974,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             configLabel.textScale = 0.8f;
             configLabel.relativePosition = new Vector3(16, height - 65);
 
+            // 1.10.0: one button for the save slots (Import and Export opened the same window)
             m_import = UIUtils.CreateButton(this);
-            m_import.text = Translations.Translate("AVO_MOD_MP47");
-            m_import.width = 80;
-            m_import.tooltip = Translations.Translate("AVO_MOD_MP48");
+            m_import.text = Translations.Translate("AVO_MOD_MP109");
+            m_import.width = 165;
+            m_import.tooltip = Translations.Translate("AVO_MOD_MP110");
             m_import.relativePosition = new Vector3(10, height - 45);
-
-            m_export = UIUtils.CreateButton(this);
-            m_export.text = Translations.Translate("AVO_MOD_MP49");
-            m_export.width = 80;
-            m_export.tooltip = Translations.Translate("AVO_MOD_MP50");
-            m_export.relativePosition = new Vector3(95, height - 45);
 
             m_resetall = UIUtils.CreateButton(this);
             m_resetall.text = Translations.Translate("AVO_MOD_MP51");
@@ -1067,7 +1070,6 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             // 1.10.0: Import and Export open the save slots (slot 1 "Standard" = the file used so far)
             m_import.eventClick += (c, t) => UISlotWindow.Open();
-            m_export.eventClick += (c, t) => UISlotWindow.Open();
 
             m_resetall.eventClick += (c, t) =>
             {

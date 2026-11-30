@@ -72,6 +72,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                 y += ROW_HEIGHT;
             }
 
+            // Built-in entry: realistic driving values (load only)
+            AddRealisticRow(y);
+            y += ROW_HEIGHT;
+
             // Bottom: open the folder (left), close (right)
             y += 4f;
             UIButton folder = CreateButton(Translations.Translate("AVO_MOD_MP94"), 180f);
@@ -157,6 +161,71 @@ namespace AdvancedVehicleOptionsUID.GUI
             line.relativePosition = new Vector3(MARGIN, y + ROW_HEIGHT - 8f);
 
             return row;
+        }
+
+        private void AddRealisticRow(float y)
+        {
+            UISprite icon = AddUIComponent<UISprite>();
+            icon.spriteName = "InfoIconTrafficCongestion";
+            icon.size = new Vector2(24f, 24f);
+            icon.relativePosition = new Vector3(MARGIN - 4f, y + 2f);
+
+            float nameX = MARGIN + 28f;
+            UILabel name = AddUIComponent<UILabel>();
+            name.text = Translations.Translate("AVO_MOD_MP104");
+            name.textScale = 1f;
+            name.relativePosition = new Vector3(nameX + 4f, y + 5f);
+
+            UILabel info = AddUIComponent<UILabel>();
+            info.textScale = 0.7f;
+            info.textColor = new Color32(185, 185, 185, 255);
+            info.text = Translations.Translate("AVO_MOD_MP105");
+            info.relativePosition = new Vector3(nameX + 4f, y + 31f);
+
+            float x = WIDTH - MARGIN - 4 * BUTTON_WIDTH - 3 * BUTTON_GAP;
+            UIButton load = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
+            load.relativePosition = new Vector3(x, y);
+            load.eventClick += (c, p) => OnLoadRealistic();
+        }
+
+        private void OnLoadRealistic()
+        {
+            UIMainPanel mainPanel = AdvancedVehicleOptions.m_mainPanel;
+            VehicleOptions.Category? category = mainPanel?.SelectedCategory;
+
+            Action<bool, bool> apply = (yes, onlyCategory) =>
+            {
+                if (!yes) return;
+                try
+                {
+                    int changed = RealisticValues.Apply(AdvancedVehicleOptions.config.options, onlyCategory ? category : null);
+
+                    // Result goes to slot 1, like loading a slot
+                    VehicleConfigSlots.Stamp(null);
+                    AdvancedVehicleOptions.config.Serialize(VehicleConfigSlots.GetPath(1));
+                    if (mainPanel != null) mainPanel.optionList = AdvancedVehicleOptions.config.options;
+
+                    UIConfirmModal.ShowMessage("Advanced Vehicle Options",
+                        string.Format(Translations.Translate("AVO_MOD_MP108"), changed), showCopy: false, modal: true);
+                }
+                catch (Exception e)
+                {
+                    Logging.LogException(e, "exception applying realistic values");
+                }
+                RefreshRows();
+            };
+
+            string question = Translations.Translate("AVO_MOD_MP106");
+            if (category.HasValue)
+            {
+                UIConfirmModal.ShowQuestionWithCheckBox(Translations.Translate("AVO_MOD_MP104"), question,
+                    string.Format(Translations.Translate("AVO_MOD_MP107"), mainPanel.SelectedCategoryName), apply);
+            }
+            else
+            {
+                // "All vehicles" chosen: no category to limit to
+                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_MP104"), question, yes => apply(yes, false), showCopy: false);
+            }
         }
 
         private UIButton CreateButton(string text, float width)

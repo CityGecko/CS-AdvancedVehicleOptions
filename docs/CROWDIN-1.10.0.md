@@ -52,6 +52,13 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP101` | Slot {0} | Speicherplatz {0} | Speicherplätze (P5b) |
 | `AVO_MOD_MP102` | Shows the folder with the configuration files. A file shared by someone else goes there as AdvancedVehicleOptions_VehicleData_2.xml to _5.xml. | Zeigt den Ordner mit den Konfigurationsdateien. Eine Datei von jemand anderem kommt dort als AdvancedVehicleOptions_VehicleData_2.xml bis _5.xml hinein. | Speicherplätze (P5b) |
 | `AVO_MOD_MP103` | Slot 1 is used in the game: the savegame and the autosave use it. | Speicherplatz 1 wird im Spiel verwendet: Spielstand und automatisches Speichern nutzen ihn. | Speicherplätze (P5b) |
+| `AVO_MOD_MP104` | Realistic values (built in) | Realistische Werte (eingebaut) | Speicherplätze / Realistische Werte (P5b) |
+| `AVO_MOD_MP105` | Only driving values (speed, acceleration, braking, turning) per category - capacity, colors and spawning stay. | Nur Fahrwerte (Tempo, Beschleunigung, Bremsen, Kurven) je Kategorie – Kapazität, Farben und Erscheinen bleiben. | Speicherplätze / Realistische Werte (P5b) |
+| `AVO_MOD_MP106` | Apply realistic driving values? Speed, acceleration, braking and turning of the vehicles and trailers are overwritten per category; capacity, colors and spawning stay. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values. | Realistische Fahrwerte übernehmen? Tempo, Beschleunigung, Bremsen und Kurvenverhalten der Fahrzeuge und Anhänger werden je Kategorie überschrieben; Kapazität, Farben und Erscheinen bleiben. Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben. „Standardwerte“ und „Reset“ stellen weiterhin die Werte des Spiels her. | Speicherplätze / Realistische Werte (P5b) |
+| `AVO_MOD_MP107` | Only the current category ({0}) | Nur die aktuelle Kategorie ({0}) | Speicherplätze / Realistische Werte (P5b) |
+| `AVO_MOD_MP108` | Realistic values applied to {0} vehicles. | Realistische Werte für {0} Fahrzeuge übernommen. | Speicherplätze / Realistische Werte (P5b) |
+| `AVO_MOD_MP109` | Import / Export | Import / Export | Speicherplätze / Realistische Werte (P5b) |
+| `AVO_MOD_MP110` | Save slots: load or save vehicle configurations, or apply realistic values | Speicherplätze: Fahrzeugkonfigurationen laden oder speichern, oder realistische Werte übernehmen | Speicherplätze / Realistische Werte (P5b) |
 
 ## Geänderte Texte
 

@@ -274,3 +274,10 @@ AVO_MOD_MP100,"Name of this save slot - it is stored in the file, so whoever get
 AVO_MOD_MP101,Slot {0}
 AVO_MOD_MP102,Shows the folder with the configuration files. A file shared by someone else goes there as AdvancedVehicleOptions_VehicleData_2.xml to _5.xml.
 AVO_MOD_MP103,Slot 1 is used in the game: the savegame and the autosave use it.
+AVO_MOD_MP104,Realistic values (built in)
+AVO_MOD_MP105,"Only driving values (speed, acceleration, braking, turning) per category - capacity, colors and spawning stay."
+AVO_MOD_MP106,"Apply realistic driving values? Speed, acceleration, braking and turning of the vehicles and trailers are overwritten per category; capacity, colors and spawning stay. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values."
+AVO_MOD_MP107,Only the current category ({0})
+AVO_MOD_MP108,Realistic values applied to {0} vehicles.
+AVO_MOD_MP109,Import / Export
+AVO_MOD_MP110,"Save slots: load or save vehicle configurations, or apply realistic values"
