@@ -61,7 +61,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
                 LogLayout(typeof(TPanel).Name, root);
 
-                UIButton button = root.AddUIComponent<UIButton>();
+                UIButton button = root.AddUIComponent<InfoButton>();
                 button.name = BUTTON_NAME;
                 button.atlas = SamsamTS.UIUtils.GetAtlas("Ingame");
                 StyleLikeTitleIcons(root, button);
@@ -221,11 +221,17 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// <summary>
         /// Greyed out (with an explaining tooltip) for vehicles AVO does not list.
         /// </summary>
-        private static void Refresh(UIButton button)
+        internal static void Refresh(UIButton button)
         {
             VehicleOptions options = AdvancedVehicleOptions.m_mainPanel?.FindOptions(GetShownPrefab());
-            button.isEnabled = options != null;
-            button.tooltip = Translations.Translate(options != null ? "AVO_MOD_MP78" : "AVO_MOD_MP79");
+            bool listed = options != null;
+            if (button.isEnabled != listed)
+            {
+                button.isEnabled = listed;
+                Logging.Message("AVO info button ", listed ? "enabled" : "greyed out", " for ", GetShownPrefab()?.name ?? "(no vehicle)");
+            }
+            string tooltip = Translations.Translate(listed ? "AVO_MOD_MP78" : "AVO_MOD_MP79");
+            if (button.tooltip != tooltip) button.tooltip = tooltip;   // re-setting it every check would redraw a shown tooltip
         }
 
         private static void OnClick()
@@ -260,6 +266,23 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
 
             return null;
+        }
+    }
+    /// <summary>
+    /// The button checks its vehicle while the panel is open: when the panel becomes visible the game has not set the
+    /// new vehicle yet (the button was greyed out until the mouse moved over it), and the shown vehicle can change.
+    /// </summary>
+    internal class InfoButton : UIButton
+    {
+        private const float CHECK_SECONDS = 0.25f;
+        private float m_nextCheck;
+
+        public override void Update()
+        {
+            base.Update();
+            if (!isVisible || Time.unscaledTime < m_nextCheck) return;
+            m_nextCheck = Time.unscaledTime + CHECK_SECONDS;
+            VehicleInfoButtons.Refresh(this);
         }
     }
 }
