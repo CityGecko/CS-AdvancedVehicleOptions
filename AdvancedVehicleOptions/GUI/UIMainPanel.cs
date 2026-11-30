@@ -454,12 +454,20 @@ namespace AdvancedVehicleOptionsUID.GUI
                 try
                 {
                     SelectVehicle(state.category, state.search, state.prefab);
-                    if (state.visible && !isVisible) TogglePanel();
+                    m_reopenAfterOptions = state.visible;
                 }
                 catch (Exception e)
                 {
                     Logging.LogException(e, "exception restoring the AVO window after a language change");
                 }
+            }
+
+            // Reopen only when the game's options are closed again - the rebuilt window is the newest UI element and
+            // would otherwise be drawn on top of the options.
+            if (m_reopenAfterOptions && !IsGameOptionsVisible())
+            {
+                m_reopenAfterOptions = false;
+                if (!isVisible) TogglePanel();
             }
 
             if (m_closeRequested)
@@ -525,6 +533,15 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         // Taken over from s_pendingState in Start, applied in the first Update
         private PanelState m_restoreState;
+        private bool m_reopenAfterOptions;
+
+        private static bool IsGameOptionsVisible()
+        {
+            // Options, and the pause menu they are usually opened from
+            UIComponent options = UIView.library?.Get("OptionsPanel");
+            UIComponent pauseMenu = UIView.library?.Get("PauseMenu");
+            return (options != null && options.isVisible) || (pauseMenu != null && pauseMenu.isVisible);
+        }
 
         internal PanelState CaptureState()
         {
