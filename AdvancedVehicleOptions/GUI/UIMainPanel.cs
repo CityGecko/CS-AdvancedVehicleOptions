@@ -840,7 +840,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_search.padding = new RectOffset(6, 6, 6, 6);
             m_search.tooltip = Translations.Translate("AVO_MOD_MP45");
             // No tooltip while typing (it would cover the top of the list)
-            m_search.eventGotFocus += (c, p) => { m_search.tooltip = string.Empty; m_search.RefreshTooltip(); };
+            m_search.eventGotFocus += (c, p) =>
+            {
+                m_search.tooltip = string.Empty;
+                UIComponent box = m_search.tooltipBox;   // RefreshTooltip would leave an empty box - hide it instead
+                if (box != null && box.isVisible) box.Hide();
+            };
             m_search.eventLostFocus += (c, p) => m_search.tooltip = Translations.Translate("AVO_MOD_MP45");
             m_search.relativePosition = new Vector3(WIDTHLEFT - MARGIN - m_search.width, offset);
             m_search.padding = new RectOffset(6, 6 + (int)CLEAR_SEARCH_SIZE, 6, 6);   // room for the (X) button
