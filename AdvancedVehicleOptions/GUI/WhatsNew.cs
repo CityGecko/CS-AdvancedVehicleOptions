@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 
 namespace AdvancedVehicleOptionsUID.GUI
 {
@@ -18,6 +19,27 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         internal static bool Done => s_shownThisSession || LastSeenVersion == CurrentVersion;
 
+        /// <summary>
+        /// Game version and build time on top, then the news as a list: the translation has one item per line
+        /// starting with "- "; shown with bullets and an empty line between the items.
+        /// </summary>
+        private static string BuildText()
+        {
+            string header = string.Format(Translations.Translate("AVO_MOD_MP85"), AVOMod.GameVersion, AVOMod.BuildTime);
+
+            StringBuilder items = new StringBuilder();
+            foreach (string line in Translations.Translate("AVO_MOD_MP84").Replace("\r", string.Empty).Split('\n'))
+            {
+                string item = line.Trim();
+                if (item.Length == 0) continue;
+                if (item.StartsWith("- ")) item = item.Substring(2);
+                if (items.Length > 0) items.Append("\n\n");
+                items.Append("•  ").Append(item);
+            }
+
+            return header + "\n\n" + items;
+        }
+
         internal static void ShowIfNeeded()
         {
             if (Done) return;
@@ -28,7 +50,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 Logging.Message("What's New ", CurrentVersion, " (last seen: '", LastSeenVersion, "')");
                 UIConfirmModal.ShowMessage(
                     string.Format(Translations.Translate("AVO_MOD_MP83"), CurrentVersion),
-                    Translations.Translate("AVO_MOD_MP84"),
+                    BuildText(),
                     showCopy: false,
                     modal: true);
 

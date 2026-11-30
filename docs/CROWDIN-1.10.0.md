@@ -33,6 +33,7 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP82` | Don't show again | Nicht mehr anzeigen | Häkchen im Hinweis |
 | `AVO_MOD_MP83` | What's new in Advanced Vehicle Options {0} | Neu in Advanced Vehicle Options {0} | Titel von What's New, `{0}` = Version (bleibt stehen!) |
 | `AVO_MOD_MP84` | (11 Zeilen, siehe en.csv) | (siehe de-DE.csv) | Text von What's New 1.10.0, Zeilen beginnen mit „- “, Umbrüche gewollt |
+| `AVO_MOD_MP85` | For Cities: Skylines {0} - built {1} | Für Cities: Skylines {0} – erstellt am {1} | Kopfzeile von What's New, `{0}` Spielversion, `{1}` Build-Zeitpunkt (bleiben stehen!) |
 
 ## Geänderte Texte
 

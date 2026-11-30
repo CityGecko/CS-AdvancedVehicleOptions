@@ -6,6 +6,8 @@
 	<AssemblyTitle>AdvancedVehicleOptions</AssemblyTitle>
 	<!-- Single source of truth for the mod's version, in x.x.x format - AssemblyVersion/FileVersion/InformationalVersion are all derived from this by the SDK, so it only ever needs to be updated here. -->
 	<Version>1.10.0</Version>
+	<!-- Build time for "What's New" (read at runtime from AssemblyInformationalVersion, after the "+") -->
+	<InformationalVersion>$(Version)+$([System.DateTime]::Now.ToString("yyyy-MM-dd HH:mm"))</InformationalVersion>
 	<GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
 	<LangVersion>preview</LangVersion>
 	<AssemblyName>AdvancedVehicleOptions</AssemblyName>

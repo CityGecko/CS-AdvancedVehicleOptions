@@ -21,7 +21,30 @@ namespace AdvancedVehicleOptionsUID
 
     {
         public static string ModName => "Advanced Vehicle Options";
-        public static string Version => "1.10.0 beta1 "+ DateTime.Now +" Patch 1.21.2-f5";
+        // Game version this build is made and tested for (shown in the title and in "What's New")
+        public const string GameVersion = "1.21.2-f5";
+
+        public static string Version => "1.10.0 beta1 "+ DateTime.Now +" Patch " + GameVersion;
+
+        /// <summary>Build time of this DLL (from AssemblyInformationalVersion "1.10.0+yyyy-MM-dd HH:mm"), or empty.</summary>
+        public static string BuildTime
+        {
+            get
+            {
+                try
+                {
+                    object[] attributes = typeof(AVOMod).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false);
+                    if (attributes.Length == 0) return string.Empty;
+                    string informational = ((System.Reflection.AssemblyInformationalVersionAttribute)attributes[0]).InformationalVersion;
+                    int plus = informational.IndexOf('+');
+                    return plus >= 0 ? informational.Substring(plus + 1) : string.Empty;
+                }
+                catch (Exception)
+                {
+                    return string.Empty;
+                }
+            }
+        }
         //public static string Version => "1.10.0";
 
         // Reflection handle for OptionsMainPanel's private OnLocaleChanged(), used to refresh the options panel after switching AVO's own language dropdown, without needing a game restart.
