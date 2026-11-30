@@ -59,6 +59,7 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP108` | Realistic values applied to {0} vehicles. | Realistische Werte für {0} Fahrzeuge übernommen. | Speicherplätze / Realistische Werte (P5b) |
 | `AVO_MOD_MP109` | Import / Export | Import / Export | Speicherplätze / Realistische Werte (P5b) |
 | `AVO_MOD_MP110` | Save slots: load or save vehicle configurations, or apply realistic values | Speicherplätze: Fahrzeugkonfigurationen laden oder speichern, oder realistische Werte übernehmen | Speicherplätze / Realistische Werte (P5b) |
+| `AVO_MOD_MP111` | Realistic values applied to {0} vehicles in category {1}. | Realistische Werte für {0} Fahrzeuge der Kategorie {1} übernommen. | Meldung nach „Nur die aktuelle Kategorie“, `{0}` Anzahl, `{1}` Kategorie |
 
 ## Geänderte Texte
 

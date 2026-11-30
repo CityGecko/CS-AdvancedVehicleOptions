@@ -205,8 +205,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                     AdvancedVehicleOptions.config.Serialize(VehicleConfigSlots.GetPath(1));
                     if (mainPanel != null) mainPanel.optionList = AdvancedVehicleOptions.config.options;
 
-                    UIConfirmModal.ShowMessage("Advanced Vehicle Options",
-                        string.Format(Translations.Translate("AVO_MOD_MP108"), changed), showCopy: false, modal: true);
+                    string done = onlyCategory && category.HasValue
+                        ? string.Format(Translations.Translate("AVO_MOD_MP111"), changed, mainPanel.SelectedCategoryName)
+                        : string.Format(Translations.Translate("AVO_MOD_MP108"), changed);
+                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", done, showCopy: false, modal: true);
                 }
                 catch (Exception e)
                 {
