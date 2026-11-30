@@ -202,3 +202,6 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
   Entscheidung: Straßenfahrzeuge nur Tempo und Kurven, Beschleunigung/Bremsen bleiben Spielwerte; Schiene, Schiff,
   Flugzeug unverändert. Nachmessung steht aus.
 - Statuszeile: zweite Zeile bei Einsatzfahrten (Tempolimit verdoppelt, MP112).
+- Zwei Varianten (1.12.2026): „Schwierigkeit: mittel“ (Straße nur Tempo, Rest Spielwerte; Schiene/Schiff/Flugzeug
+  voll) = 76–78 %; „Schwierigkeit: hoch“ (alles) = 72–73 %; Spielwerte 82–83 %. Die mittlere Variante setzt
+  Beschleunigung/Bremsen/Kurven der Straßenfahrzeuge aktiv auf Spielwerte (Wechsel von „hoch“ ohne Reset).
