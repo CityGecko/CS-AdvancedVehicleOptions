@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Text;
 using ColossalFramework;
 using ColossalFramework.UI;
@@ -65,9 +64,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 UIButton button = root.AddUIComponent<InfoButton>();
                 button.name = BUTTON_NAME;
                 button.atlas = SamsamTS.UIUtils.GetAtlas("Ingame");
-                ExportSprites(button.atlas);
-                StyleLikeTitleIcons(root, button);
-                button.disabledColor = new Color32(100, 100, 100, 255);
+                StyleButton(button);
                 button.size = new Vector2(SIZE, SIZE);
                 button.tooltip = Translations.Translate("AVO_MOD_MP78");
                 Place(root, button);
@@ -77,9 +74,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 button.eventMouseEnter += (c, p) => Refresh(button);
                 root.eventVisibilityChanged += (c, visible) =>
                 {
-                    if (!visible) return;
-                    StyleLikeTitleIcons(root, button);   // routes button state is known only once the panel is shown
-                    Refresh(button);
+                    if (visible) Refresh(button);
                 };
 
                 TooltipPlacement.AttachOne(button);
@@ -120,143 +115,28 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
         /// <summary>
-        /// Round background like the panel's own title icons (taken from the routes button / location marker), AVO's
-        /// toolbar icon in front - the bare toolbar icon looked dark and brownish at this size.
+        /// Round background of the game's info icons with AVO's toolbar icon (a dark car for light backgrounds - on the
+        /// dark base it was hardly visible): light base normally, blue when hovered, grey pressed (sprites checked in the
+        /// Ingame atlas, 1.10.0).
         /// </summary>
-        private static void StyleLikeTitleIcons(UIComponent root, UIButton button)
+        private static void StyleButton(UIButton button)
         {
-            const string icon = "InfoIconTrafficCongestion";
-            UIMultiStateButton model = root.Find<UIMultiStateButton>("ShowHideRoutesButton");
+            button.normalBgSprite = "InfoIconBaseHovered";
+            button.focusedBgSprite = "InfoIconBaseHovered";
+            button.hoveredBgSprite = "InfoIconBaseFocused";
+            button.pressedBgSprite = "InfoIconBasePressed";
+            button.disabledBgSprite = "InfoIconBaseDisabled";
 
-            if (model == null || model.atlas != button.atlas || model.backgroundSprites.Count == 0)
-            {
-                Logging.Message("AVO info button: routes button not found - plain icon");
-                button.normalBgSprite = "InfoIconBaseNormal";
-                button.hoveredBgSprite = "InfoIconBaseHovered";
-                button.pressedBgSprite = "InfoIconBasePressed";
-                button.normalFgSprite = button.hoveredFgSprite = button.pressedFgSprite = button.focusedFgSprite = icon;
-            }
-            else
-            {
-                // Same look as the routes button next to it, in the state it shows (the game's "Traffic Routes" info
-                // view icon on its round background): its sprites, with "TrafficRoutes" -> "TrafficCongestion"
-                for (int i = 0; i < model.backgroundSprites.Count; i++)
-                {
-                    UIMultiStateButton.SpriteSet bg = model.backgroundSprites[i];
-                    UIMultiStateButton.SpriteSet fg = i < model.foregroundSprites.Count ? model.foregroundSprites[i] : null;
-                    Logging.Message("AVO info button: routes button state ", i.ToString(), " bg ", bg.normal, "/", bg.hovered, "/", bg.pressed,
-                        " fg ", fg?.normal, "/", fg?.hovered, "/", fg?.pressed);
-                }
+            button.normalFgSprite = "InfoIconTrafficCongestion";
+            button.focusedFgSprite = "InfoIconTrafficCongestion";
+            button.hoveredFgSprite = "InfoIconTrafficCongestionFocused";
+            button.pressedFgSprite = "InfoIconTrafficCongestionPressed";
+            button.disabledFgSprite = "InfoIconTrafficCongestionDisabled";
 
-                // State 1 ("Focused" sprites) is how the routes button is shown in the panel; activeStateIndex is still 0
-                // when the panel becomes visible, so it is not used
-                int state = model.backgroundSprites.Count > 1 ? 1 : 0;
-                UIMultiStateButton.SpriteSet background = model.backgroundSprites[state];
-                button.normalBgSprite = background.normal;
-                button.focusedBgSprite = background.normal;
-                button.hoveredBgSprite = background.hovered;
-                button.pressedBgSprite = background.pressed;
-                button.disabledBgSprite = background.disabled;
-
-                UIMultiStateButton.SpriteSet foreground = state < model.foregroundSprites.Count ? model.foregroundSprites[state] : null;
-                string normal = Map(button.atlas, foreground?.normal, icon);
-                button.normalFgSprite = normal;
-                button.focusedFgSprite = normal;
-                button.hoveredFgSprite = Map(button.atlas, foreground?.hovered, normal);
-                button.pressedFgSprite = Map(button.atlas, foreground?.pressed, normal);
-                button.disabledFgSprite = Map(button.atlas, foreground?.disabled, icon);
-                Logging.Message("AVO info button: state ", state.ToString(), " -> bg ", button.normalBgSprite, " fg ", button.normalFgSprite,
-                    " / ", button.hoveredFgSprite);
-            }
-
-            button.canFocus = false;   // otherwise it keeps a different look after a click
             button.foregroundSpriteMode = UIForegroundSpriteMode.Scale;
             button.scaleFactor = 1f;
+            button.canFocus = false;   // otherwise it keeps a different look after a click
         }
-
-        // Routes sprite name -> the same variant of the congestion icon, if the atlas has it
-        private static string Map(UITextureAtlas atlas, string routesSprite, string fallback)
-        {
-            if (string.IsNullOrEmpty(routesSprite)) return fallback;
-            string sprite = routesSprite.Replace("TrafficRoutes", "TrafficCongestion");
-            return sprite != routesSprite && Has(atlas, sprite) ? sprite : fallback;
-        }
-
-        private static bool s_spritesExported;
-
-        /// <summary>
-        /// Debug logging only, once per game start: writes the sprites involved as PNG files
-        /// (%LOCALAPPDATA%\Colossal Order\Cities_Skylines\AVO-Sprites) to see what each variant looks like.
-        /// </summary>
-        private static void ExportSprites(UITextureAtlas atlas)
-        {
-            if (!Logging.detailLogging || s_spritesExported || atlas == null || atlas.texture == null) return;
-            s_spritesExported = true;
-
-            List<string> names = new List<string>();
-            foreach (string state in new[] { "Normal", "Hovered", "Pressed", "Focused", "Disabled" }) names.Add("InfoIconBase" + state);
-            foreach (string icon in new[] { "InfoIconTrafficCongestion", "InfoIconTrafficRoutes" })
-            {
-                foreach (string state in new[] { "", "Focused", "Hovered", "Pressed", "Disabled" }) names.Add(icon + state);
-            }
-            foreach (string state in new[] { "Normal", "Hovered", "Pressed", "Focused" }) names.Add("ToolbarIconGroup6" + state);
-
-            RenderTexture previous = RenderTexture.active;
-            RenderTexture copy = null;
-            try
-            {
-                string dir = Path.Combine(ColossalFramework.IO.DataLocation.localApplicationData, "AVO-Sprites");
-                Directory.CreateDirectory(dir);
-
-                Texture2D texture = atlas.texture;
-                copy = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
-                Graphics.Blit(texture, copy);
-                RenderTexture.active = copy;
-
-                // Whole atlas as one image plus the sprite regions (UV, origin bottom left) - cut out afterwards
-                Texture2D whole = new Texture2D(texture.width, texture.height, TextureFormat.ARGB32, false);
-                whole.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0);
-                whole.Apply();
-                File.WriteAllBytes(Path.Combine(dir, "atlas-Ingame.png"), whole.EncodeToPNG());
-                UnityEngine.Object.Destroy(whole);
-
-                StringBuilder regions = new StringBuilder();
-                regions.Append("atlas ").Append(texture.width).Append(' ').Append(texture.height).Append('\n');
-                foreach (string name in names)
-                {
-                    UITextureAtlas.SpriteInfo sprite = atlas[name];
-                    if (sprite == null) continue;
-                    Rect r = sprite.region;
-                    regions.Append(name).Append(' ').Append(r.x.ToString("R")).Append(' ').Append(r.y.ToString("R"))
-                        .Append(' ').Append(r.width.ToString("R")).Append(' ').Append(r.height.ToString("R")).Append('\n');
-                }
-                foreach (UITextureAtlas.SpriteInfo sprite in atlas.sprites)
-                {
-                    if (sprite.name.StartsWith("InfoIcon") || sprite.name.StartsWith("Toolbar") || sprite.name.StartsWith("LocationMarker"))
-                    {
-                        Rect r = sprite.region;
-                        regions.Append("all ").Append(sprite.name).Append(' ').Append(r.x.ToString("R")).Append(' ').Append(r.y.ToString("R"))
-                            .Append(' ').Append(r.width.ToString("R")).Append(' ').Append(r.height.ToString("R")).Append('\n');
-                    }
-                }
-                File.WriteAllText(Path.Combine(dir, "regions.txt"), regions.ToString());
-
-                Logging.Message("sprite export: ", names.Count.ToString(), " sprites to ", dir);
-            }
-            catch (Exception e)
-            {
-                Logging.LogException(e, "sprite export failed");
-            }
-            finally
-            {
-                RenderTexture.active = previous;
-                if (copy != null) RenderTexture.ReleaseTemporary(copy);
-            }
-        }
-
-        private static bool Has(UITextureAtlas atlas, string sprite) => atlas != null && atlas[sprite] != null;
-
-        private static string SpriteOr(UITextureAtlas atlas, string sprite, string fallback) => Has(atlas, sprite) ? sprite : fallback;
 
         /// <summary>
         /// The editable vehicle name in the title bar ends before the AVO button (it reached under the title icons).
