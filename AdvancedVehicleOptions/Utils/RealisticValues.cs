@@ -151,7 +151,17 @@ namespace AdvancedVehicleOptionsUID
                         : new Rule(rule.Speed, N, N, N);
                 }
 
-                if (!float.IsNaN(rule.Speed)) vehicle.maxSpeed = rule.Speed;
+                if (!float.IsNaN(rule.Speed))
+                {
+                    // Workshop assets (name "<id>.<name>"): the preset speed is only an upper limit - a slow vintage
+                    // car or tractor keeps its creator's speed, a too fast one is slowed down. Game vehicles get it.
+                    float speed = rule.Speed;
+                    if (vehicle.prefab.name.Contains(".") && DefaultOptions.TryGetDefaultMaxSpeed(vehicle.prefab, out float own) && own > 0f)
+                    {
+                        speed = Mathf.Min(speed, own);
+                    }
+                    vehicle.maxSpeed = speed;
+                }
                 if (!float.IsNaN(rule.Acceleration)) vehicle.acceleration = rule.Acceleration;
                 if (!float.IsNaN(rule.Braking)) vehicle.braking = rule.Braking;
                 if (!float.IsNaN(rule.Turning)) vehicle.turning = rule.Turning;

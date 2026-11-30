@@ -1468,6 +1468,15 @@ namespace AdvancedVehicleOptionsUID
             Logging.Message("Default values stored");
         }
 
+        // 1.10.0 (realistic values): the vehicle's own maximum speed as loaded (for assets: the creator's value)
+        internal static bool TryGetDefaultMaxSpeed(VehicleInfo prefab, out float maxSpeed)
+        {
+            maxSpeed = 0f;
+            if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions stored)) return false;
+            maxSpeed = stored.m_maxSpeed;
+            return true;
+        }
+
         // 1.10.0 (realistic values): the game's acceleration, braking and turning of a vehicle
         internal static bool TryGetDrivingDefaults(VehicleInfo prefab, out float acceleration, out float braking, out float turning)
         {
