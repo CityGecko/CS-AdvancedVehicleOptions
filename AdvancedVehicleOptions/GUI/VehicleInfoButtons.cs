@@ -92,26 +92,30 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
         /// <summary>
-        /// Top right of the panel, left of its close button (the right-most button in the title area).
+        /// In the title bar, left of the icons already there (location marker, routes button, other mods' buttons) -
+        /// the close button sits inside the caption sprite, so only the panel's own small icons in the title area count.
         /// </summary>
         private static void Place(UIComponent root, UIButton button)
         {
-            UIComponent close = null;
+            UIComponent leftmost = null;
             foreach (UIComponent child in root.components)
             {
-                if (!(child is UIButton) || child.relativePosition.y > 20f) continue;
-                if (close == null || child.relativePosition.x > close.relativePosition.x) close = child;
+                if (child == button || child.relativePosition.y > 20f) continue;
+                if (child.width > 60f || child.height > 60f) continue;            // caption sprite, content panel
+                if (child.relativePosition.x < root.width / 2) continue;           // icons on the left (vehicle type)
+                if (leftmost == null || child.relativePosition.x < leftmost.relativePosition.x) leftmost = child;
             }
 
-            if (close != null)
+            if (leftmost != null)
             {
                 button.relativePosition = new Vector3(
-                    close.relativePosition.x - SIZE - 4f,
-                    close.relativePosition.y + Mathf.Floor((close.height - SIZE) / 2));
+                    leftmost.relativePosition.x - SIZE - 4f,
+                    leftmost.relativePosition.y + Mathf.Floor((leftmost.height - SIZE) / 2));
             }
             else
             {
-                button.relativePosition = new Vector3(root.width - 2 * SIZE - 16f, 6f);
+                // Title bar without icons: left of the close button (about 40 px from the right edge)
+                button.relativePosition = new Vector3(root.width - 40f - SIZE - 8f, 5f);
             }
         }
 
