@@ -213,23 +213,34 @@ namespace AdvancedVehicleOptionsUID.GUI
                 Graphics.Blit(texture, copy);
                 RenderTexture.active = copy;
 
+                // Whole atlas as one image plus the sprite regions (UV, origin bottom left) - cut out afterwards
+                Texture2D whole = new Texture2D(texture.width, texture.height, TextureFormat.ARGB32, false);
+                whole.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0);
+                whole.Apply();
+                File.WriteAllBytes(Path.Combine(dir, "atlas-Ingame.png"), whole.EncodeToPNG());
+                UnityEngine.Object.Destroy(whole);
+
+                StringBuilder regions = new StringBuilder();
+                regions.Append("atlas ").Append(texture.width).Append(' ').Append(texture.height).Append('\n');
                 foreach (string name in names)
                 {
                     UITextureAtlas.SpriteInfo sprite = atlas[name];
-                    if (sprite == null)
-                    {
-                        Logging.Message("sprite export: ", name, " does not exist");
-                        continue;
-                    }
+                    if (sprite == null) continue;
                     Rect r = sprite.region;
-                    int w = Mathf.Max(1, Mathf.RoundToInt(r.width * texture.width));
-                    int h = Mathf.Max(1, Mathf.RoundToInt(r.height * texture.height));
-                    Texture2D image = new Texture2D(w, h, TextureFormat.ARGB32, false);
-                    image.ReadPixels(new Rect(Mathf.RoundToInt(r.x * texture.width), Mathf.RoundToInt(r.y * texture.height), w, h), 0, 0);
-                    image.Apply();
-                    File.WriteAllBytes(Path.Combine(dir, name + ".png"), image.EncodeToPNG());
-                    UnityEngine.Object.Destroy(image);
+                    regions.Append(name).Append(' ').Append(r.x.ToString("R")).Append(' ').Append(r.y.ToString("R"))
+                        .Append(' ').Append(r.width.ToString("R")).Append(' ').Append(r.height.ToString("R")).Append('\n');
                 }
+                foreach (UITextureAtlas.SpriteInfo sprite in atlas.sprites)
+                {
+                    if (sprite.name.StartsWith("InfoIcon") || sprite.name.StartsWith("Toolbar") || sprite.name.StartsWith("LocationMarker"))
+                    {
+                        Rect r = sprite.region;
+                        regions.Append("all ").Append(sprite.name).Append(' ').Append(r.x.ToString("R")).Append(' ').Append(r.y.ToString("R"))
+                            .Append(' ').Append(r.width.ToString("R")).Append(' ').Append(r.height.ToString("R")).Append('\n');
+                    }
+                }
+                File.WriteAllText(Path.Combine(dir, "regions.txt"), regions.ToString());
+
                 Logging.Message("sprite export: ", names.Count.ToString(), " sprites to ", dir);
             }
             catch (Exception e)
