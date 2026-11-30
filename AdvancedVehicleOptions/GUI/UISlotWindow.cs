@@ -164,6 +164,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             button.text = text;
             button.textScale = 0.75f;
             button.size = new Vector2(width, 28f);
+            // Visibly greyed out when not possible (e.g. Load on an empty slot)
+            button.disabledBgSprite = "ButtonMenuDisabled";
+            button.disabledTextColor = new Color32(110, 110, 110, 255);
             return button;
         }
 
@@ -179,9 +182,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                     row.Name.text = exists ? (row.State.Name ?? string.Empty) : string.Empty;
                 }
 
+                // AVO version only if the file has it (files saved before 1.10.0 do not)
                 row.Info.text = exists
-                    ? string.Format(Translations.Translate("AVO_MOD_MP89"), row.State.Vehicles, row.State.Saved,
-                        string.IsNullOrEmpty(row.State.AvoVersion) ? "-" : row.State.AvoVersion)
+                    ? string.Format(Translations.Translate("AVO_MOD_MP89"), row.State.Vehicles, row.State.Saved)
+                        + (string.IsNullOrEmpty(row.State.AvoVersion) ? string.Empty : ", AVO " + row.State.AvoVersion)
                     : Translations.Translate("AVO_MOD_MP88");
 
                 row.Load.isEnabled = exists;

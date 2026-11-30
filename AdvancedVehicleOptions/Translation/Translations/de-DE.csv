@@ -273,7 +273,7 @@ Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: 
 "AVO_MOD_MP86","Fahrzeugkonfiguration – Speicherplätze"
 "AVO_MOD_MP87","Standard"
 "AVO_MOD_MP88","– leer –"
-"AVO_MOD_MP89","{0} Fahrzeuge, gespeichert {1}, AVO {2}"
+"AVO_MOD_MP89","{0} Fahrzeuge, gespeichert {1}"
 "AVO_MOD_MP90","Laden"
 "AVO_MOD_MP91","Speichern"
 "AVO_MOD_MP92","Umbenennen"

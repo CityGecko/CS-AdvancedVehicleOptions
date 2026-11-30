@@ -37,7 +37,7 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP86` | Vehicle configuration - save slots | Fahrzeugkonfiguration – Speicherplätze | Speicherplätze (P5b) |
 | `AVO_MOD_MP87` | Standard | Standard | Speicherplätze (P5b) |
 | `AVO_MOD_MP88` | - empty - | – leer – | Speicherplätze (P5b) |
-| `AVO_MOD_MP89` | {0} vehicles, saved {1}, AVO {2} | {0} Fahrzeuge, gespeichert {1}, AVO {2} | Speicherplätze (P5b) |
+| `AVO_MOD_MP89` | {0} vehicles, saved {1} | {0} Fahrzeuge, gespeichert {1} | Speicherplätze (P5b) |
 | `AVO_MOD_MP90` | Load | Laden | Speicherplätze (P5b) |
 | `AVO_MOD_MP91` | Save | Speichern | Speicherplätze (P5b) |
 | `AVO_MOD_MP92` | Rename | Umbenennen | Speicherplätze (P5b) |
