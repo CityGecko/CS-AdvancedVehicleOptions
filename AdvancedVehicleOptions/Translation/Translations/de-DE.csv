@@ -300,3 +300,6 @@ Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: 
 "AVO_MOD_MP113","Realistische Werte – Schwierigkeit: hoch"
 "AVO_MOD_MP114","Auch Beschleunigung, Bremsen und Kurven der Straßenfahrzeuge – weniger Verkehrsfluss, Kreuzungen bleiben länger blockiert."
 "AVO_MOD_MP115","Realistische Werte mit hoher Schwierigkeit übernehmen? Alle Fahrzeuge bekommen zusätzlich realistische Beschleunigung, Bremsen und Kurvenverhalten. Straßenfahrzeuge bremsen früher und blockieren Kreuzungen länger – in einer Test-Stadt sank der Verkehrsfluss um rund 10 Prozentpunkte. Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben. „Standardwerte“ und „Reset“ stellen weiterhin die Werte des Spiels her."
+"AVO_MOD_MP116","Realistische Werte"
+"AVO_MOD_MP117","Schwierigkeit: mittel"
+"AVO_MOD_MP118","Schwierigkeit: hoch"

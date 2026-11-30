@@ -64,6 +64,9 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP113` | Realistic values - difficulty: high | Realistische Werte – Schwierigkeit: hoch | Realistische Werte – Schwierigkeit hoch (P5b) |
 | `AVO_MOD_MP114` | Also acceleration, braking and turning of road vehicles - less traffic flow, junctions stay blocked longer. | Auch Beschleunigung, Bremsen und Kurven der Straßenfahrzeuge – weniger Verkehrsfluss, Kreuzungen bleiben länger blockiert. | Realistische Werte – Schwierigkeit hoch (P5b) |
 | `AVO_MOD_MP115` | Apply realistic values with difficulty high? All vehicles also get realistic acceleration, braking and turning. Road vehicles brake earlier and block junctions longer - in a test city the traffic flow fell by about 10 percentage points. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values. | Realistische Werte mit hoher Schwierigkeit übernehmen? Alle Fahrzeuge bekommen zusätzlich realistische Beschleunigung, Bremsen und Kurvenverhalten. Straßenfahrzeuge bremsen früher und blockieren Kreuzungen länger – in einer Test-Stadt sank der Verkehrsfluss um rund 10 Prozentpunkte. Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben. „Standardwerte“ und „Reset“ stellen weiterhin die Werte des Spiels her. | Realistische Werte – Schwierigkeit hoch (P5b) |
+| `AVO_MOD_MP116` | Realistic values | Realistische Werte | Eintrag im Speicherplatz-Fenster |
+| `AVO_MOD_MP117` | Difficulty: moderate | Schwierigkeit: mittel | hinter „Laden“, gelb |
+| `AVO_MOD_MP118` | Difficulty: high | Schwierigkeit: hoch | hinter „Laden“, rot-orange |
 
 ## Geänderte Texte
 

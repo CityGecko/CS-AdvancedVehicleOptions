@@ -163,9 +163,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             return row;
         }
 
+        private static readonly Color32 ModerateColor = new Color32(255, 205, 40, 255);   // yellow
+        private static readonly Color32 HighColor = new Color32(255, 105, 45, 255);       // red-orange
+
         /// <summary>
-        /// Built-in entry: name next to the icon, "Load" at the right edge, the description wrapped over the full width
-        /// below (the texts are longer than a slot row has room for). Returns the height of the row.
+        /// Built-in entry: "Realistic values", "Load" in the same column as for the slots, the difficulty behind it
+        /// (yellow / red-orange), the description wrapped over the full width below. Returns the height of the row.
         /// </summary>
         private float AddRealisticRow(float y, bool hard)
         {
@@ -174,18 +177,25 @@ namespace AdvancedVehicleOptionsUID.GUI
             icon.size = new Vector2(24f, 24f);
             icon.relativePosition = new Vector3(MARGIN - 4f, y + 2f);
 
+            float x = WIDTH - MARGIN - 4 * BUTTON_WIDTH - 3 * BUTTON_GAP;
             UIButton load = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
-            load.relativePosition = new Vector3(WIDTH - MARGIN - BUTTON_WIDTH, y);
+            load.relativePosition = new Vector3(x, y);
             load.eventClick += (c, p) => OnLoadRealistic(hard);
 
             float nameX = MARGIN + 32f;
-            float nameRoom = load.relativePosition.x - 12f - nameX;
             UILabel name = AddUIComponent<UILabel>();
-            name.text = Translations.Translate(hard ? "AVO_MOD_MP113" : "AVO_MOD_MP104");
+            name.text = Translations.Translate("AVO_MOD_MP116");
             name.textScale = 1f;
             name.autoSize = true;
+            float nameRoom = x - 12f - nameX;
             if (name.width > nameRoom) name.textScale = Mathf.Max(0.75f, nameRoom / name.width);   // long translations
             name.relativePosition = new Vector3(nameX, y + 5f);
+
+            UILabel difficulty = AddUIComponent<UILabel>();
+            difficulty.text = Translations.Translate(hard ? "AVO_MOD_MP118" : "AVO_MOD_MP117");
+            difficulty.textScale = 0.9f;
+            difficulty.textColor = hard ? HighColor : ModerateColor;
+            difficulty.relativePosition = new Vector3(x + BUTTON_WIDTH + 12f, y + 6f);
 
             UILabel info = AddUIComponent<UILabel>();
             info.textScale = 0.7f;

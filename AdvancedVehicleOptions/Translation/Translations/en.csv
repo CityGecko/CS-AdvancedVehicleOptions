@@ -286,3 +286,6 @@ AVO_MOD_MP112,On an emergency run - speed limit doubled ({0})
 AVO_MOD_MP113,Realistic values - difficulty: high
 AVO_MOD_MP114,"Also acceleration, braking and turning of road vehicles - less traffic flow, junctions stay blocked longer."
 AVO_MOD_MP115,"Apply realistic values with difficulty high? All vehicles also get realistic acceleration, braking and turning. Road vehicles brake earlier and block junctions longer - in a test city the traffic flow fell by about 10 percentage points. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values."
+AVO_MOD_MP116,Realistic values
+AVO_MOD_MP117,Difficulty: moderate
+AVO_MOD_MP118,Difficulty: high
