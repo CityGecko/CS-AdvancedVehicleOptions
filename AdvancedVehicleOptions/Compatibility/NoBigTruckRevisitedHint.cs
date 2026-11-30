@@ -27,7 +27,8 @@ namespace AdvancedVehicleOptionsUID.Compatibility
         /// </summary>
         internal static void Schedule()
         {
-            if (s_done || Hidden) return;
+            // The waiter also shows "What's New" (after this notice)
+            if (s_done && GUI.WhatsNew.Done) return;
 
             try
             {
@@ -62,7 +63,7 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                 UnityEngine.Object.Destroy(s_waiter.gameObject);
                 s_waiter = null;
             }
-            ShowIfNeeded();
+            ShowIfNeeded(GUI.WhatsNew.ShowIfNeeded);
         }
 
         private static NoticeWaiter s_waiter;
@@ -95,7 +96,7 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                 }
                 if (Time.realtimeSinceStartup - m_quietSince < QUIET_SECONDS) return;
 
-                ShowIfNeeded();
+                ShowIfNeeded(GUI.WhatsNew.ShowIfNeeded);
                 Finish();
             }
 
@@ -106,10 +107,19 @@ namespace AdvancedVehicleOptionsUID.Compatibility
             }
         }
 
-        private static void ShowIfNeeded()
+        /// <summary>
+        /// Shows the notice if needed; <paramref name="next"/> runs afterwards (after the notice is closed, or right
+        /// away if there is none) - so "What's New" does not open on top of it.
+        /// </summary>
+        private static void ShowIfNeeded(Action next)
         {
-            if (s_done || Hidden) return;
+            if (s_done || Hidden)
+            {
+                next?.Invoke();
+                return;
+            }
             s_done = true;
+            bool shown = false;
 
             try
             {
@@ -133,25 +143,33 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                 }
 
                 Logging.Message("No Big Truck check: original/beta ", oldActive.ToString(), ", Revisited ", revisitedActive.ToString());
-                if (!oldActive || revisitedActive) return;
+                if (oldActive && !revisitedActive)
+                {
 
-                GUI.UIConfirmModal.ShowNotice(
-                    "Advanced Vehicle Options",
-                    Translations.Translate("AVO_MOD_MP80"),
-                    Translations.Translate("AVO_MOD_MP81"),
-                    OpenWorkshopPage,
-                    Translations.Translate("AVO_MOD_MP82"),
-                    dontShowAgain =>
-                    {
-                        if (!dontShowAgain) return;
-                        Hidden = true;
-                        ModSettings.Save();
-                    });
+                    GUI.UIConfirmModal.ShowNotice(
+                        "Advanced Vehicle Options",
+                        Translations.Translate("AVO_MOD_MP80"),
+                        Translations.Translate("AVO_MOD_MP81"),
+                        OpenWorkshopPage,
+                        Translations.Translate("AVO_MOD_MP82"),
+                        dontShowAgain =>
+                        {
+                            if (dontShowAgain)
+                            {
+                                Hidden = true;
+                                ModSettings.Save();
+                            }
+                            next?.Invoke();
+                        });
+                    shown = true;
+                }
             }
             catch (Exception e)
             {
                 Logging.LogException(e, "exception showing the No Big Truck Revisited notice");
             }
+
+            if (!shown) next?.Invoke();
         }
 
         private static bool IsNoBigTruck(PluginManager.PluginInfo plugin)

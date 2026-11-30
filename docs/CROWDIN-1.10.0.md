@@ -31,6 +31,8 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP80` | You are using the original No Big Truck. No Big Truck Revisited is an updated version … (siehe en.csv) | Du verwendest das ursprüngliche No Big Truck. … (siehe de-DE.csv) | Hinweis im Hauptmenü, wenn das alte NBT aktiv ist |
 | `AVO_MOD_MP81` | Open in Steam Workshop | Im Steam Workshop öffnen | Knopf im Hinweis |
 | `AVO_MOD_MP82` | Don't show again | Nicht mehr anzeigen | Häkchen im Hinweis |
+| `AVO_MOD_MP83` | What's new in Advanced Vehicle Options {0} | Neu in Advanced Vehicle Options {0} | Titel von What's New, `{0}` = Version (bleibt stehen!) |
+| `AVO_MOD_MP84` | (11 Zeilen, siehe en.csv) | (siehe de-DE.csv) | Text von What's New 1.10.0, Zeilen beginnen mit „- “, Umbrüche gewollt |
 
 ## Geänderte Texte
 

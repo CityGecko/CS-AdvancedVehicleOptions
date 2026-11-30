@@ -147,6 +147,15 @@ namespace AdvancedVehicleOptionsUID
         }
 
         // 1.10.0: "Don't show again" of the No Big Truck Revisited notice
+        // 1.10.0: version whose "What's New" was shown
+        [XmlElement("LastWhatsNewVersion")]
+        public string LastWhatsNewVersion
+        {
+            get => GUI.WhatsNew.LastSeenVersion;
+
+            set => GUI.WhatsNew.LastSeenVersion = value ?? string.Empty;
+        }
+
         [XmlElement("HideNBTRevisitedHint")]
         public bool HideNBTRevisitedHint
         {

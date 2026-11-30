@@ -257,3 +257,15 @@ Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: 
 "AVO_MOD_MP80","Du verwendest das ursprüngliche No Big Truck. No Big Truck Revisited ist eine aktualisierte Version für die aktuelle Spielversion und arbeitet ebenfalls mit der AVO-Option „Großes Fahrzeug“. Zum Wechseln das Original deabonnieren und No Big Truck Revisited abonnieren."
 "AVO_MOD_MP81","Im Steam Workshop öffnen"
 "AVO_MOD_MP82","Nicht mehr anzeigen"
+"AVO_MOD_MP83","Neu in Advanced Vehicle Options {0}"
+"AVO_MOD_MP84","- Neues Fenster: Die Optionen sind in Gruppen geordnet (Fahrverhalten, Kapazität, Farben, Erscheinen & Kompatibilität), mit mehr Platz und umbrochenen Texten.
+- Das Fenster merkt sich seine Position und sitzt auch auf Breitbildschirmen (21:9) richtig.
+- Tastatur: Pfeiltasten wählen ein Fahrzeug, die Leertaste schaltet das Erscheinen ein oder aus, Escape schließt das Fenster. In der Suche: Escape leert sie, Enter springt in die Liste, (X) leert sie.
+- Warnzeichen in der Kategorieauswahl für Kategorien ohne aktives Fahrzeug und für geleerte Fahrzeugklassen.
+- Statuszeile in der Vorschau: Fahrzeug gefunden mit Tempo und Tempolimit, steht oder parkt; Fahrzeuge außerhalb des Stadtgebiets werden genannt.
+- AVO-Knopf in den Fahrzeugfenstern des Spiels: öffnet AVO mit genau diesem Fahrzeug.
+- Ein Sprachwechsel wirkt sofort, ohne Neustart.
+- Hinweis bei leerer Fahrzeugliste, mit „Suche löschen“ und den Treffern in anderen Kategorien.
+- „Großes Fahrzeug“ (No Big Truck) gibt es für alle Lieferfahrzeuge, nicht nur für solche mit Anhänger.
+- Hinweis, wenn das ursprüngliche No Big Truck statt No Big Truck Revisited verwendet wird.
+- Anhänger heißen in deiner Sprache, z. B. „(Anhänger)“."
