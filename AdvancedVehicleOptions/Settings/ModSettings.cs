@@ -146,6 +146,15 @@ namespace AdvancedVehicleOptionsUID
             set => GUI.UIMainPanel.SavedPositionY = value;
         }
 
+        // 1.10.0: "Don't show again" of the No Big Truck Revisited notice
+        [XmlElement("HideNBTRevisitedHint")]
+        public bool HideNBTRevisitedHint
+        {
+            get => Compatibility.NoBigTruckRevisitedHint.Hidden;
+
+            set => Compatibility.NoBigTruckRevisitedHint.Hidden = value;
+        }
+
         // General: Validate Services
         [XmlElement("ValidateServices")]
         public bool ValidateServices

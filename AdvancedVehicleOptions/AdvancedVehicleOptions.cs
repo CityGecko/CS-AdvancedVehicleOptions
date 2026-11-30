@@ -70,6 +70,9 @@ namespace AdvancedVehicleOptionsUID
             // Load the settings file.
             ModSettings.Load();
             HarmonyHelper.DoOnHarmonyReady(() => Patcher.PatchAll());
+
+            // 1.10.0: notice in the main menu if the original No Big Truck is used instead of Revisited
+            Compatibility.NoBigTruckRevisitedHint.Schedule();
         }
 
         public void OnDisabled()

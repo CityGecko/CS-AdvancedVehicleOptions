@@ -240,3 +240,6 @@ AVO_MOD_MP76,Show {0} match(es) in all categories
 AVO_MOD_MP77,(Trailer)
 AVO_MOD_MP78,Show this vehicle in Advanced Vehicle Options
 AVO_MOD_MP79,This vehicle is not listed in Advanced Vehicle Options
+AVO_MOD_MP80,"You are using the original No Big Truck. No Big Truck Revisited is an updated version for the current game version that also works with AVO's ""Large Vehicle"" option. To switch, unsubscribe from the original and subscribe to No Big Truck Revisited."
+AVO_MOD_MP81,Open in Steam Workshop
+AVO_MOD_MP82,Don't show again

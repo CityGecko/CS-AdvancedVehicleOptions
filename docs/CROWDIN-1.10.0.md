@@ -28,6 +28,9 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP77` | (Trailer) | (Anhänger) | Zusatz am Namen von Anhängern in der Liste (vorher fest „(Trailer)“); in allen 22 Sprachen bereits eingetragen, en-GB nutzt den Quelltext |
 | `AVO_MOD_MP78` | Show this vehicle in Advanced Vehicle Options | Dieses Fahrzeug in Advanced Vehicle Options anzeigen | Tooltip des AVO-Knopfs in den Fahrzeugfenstern des Spiels |
 | `AVO_MOD_MP79` | This vehicle is not listed in Advanced Vehicle Options | Dieses Fahrzeug ist in Advanced Vehicle Options nicht aufgeführt | Tooltip des ausgegrauten AVO-Knopfs |
+| `AVO_MOD_MP80` | You are using the original No Big Truck. No Big Truck Revisited is an updated version … (siehe en.csv) | Du verwendest das ursprüngliche No Big Truck. … (siehe de-DE.csv) | Hinweis im Hauptmenü, wenn das alte NBT aktiv ist |
+| `AVO_MOD_MP81` | Open in Steam Workshop | Im Steam Workshop öffnen | Knopf im Hinweis |
+| `AVO_MOD_MP82` | Don't show again | Nicht mehr anzeigen | Häkchen im Hinweis |
 
 ## Geänderte Texte
 

@@ -40,6 +40,26 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private UIButton m_copy;
 
+        // Notice (1.10.0): extra button that does not close the window, and a "Don't show again" check box
+        private string m_extraText;
+        private Action m_extraAction;
+        private string m_dontShowText;
+        private Action<bool> m_dontShowCallback;
+        private UICheckBox m_dontShow;
+
+        /// <summary>
+        /// Information with OK, an extra button (e.g. "Open in Steam Workshop", the window stays open) and a
+        /// "Don't show again" check box; <paramref name="closed"/> gets the state of the check box. Modal.
+        /// </summary>
+        public static void ShowNotice(string title, string message, string extraText, Action extraAction, string dontShowText, Action<bool> closed)
+        {
+            UIConfirmModal window = Create(title, message, false, false, true, null, false);
+            window.m_extraText = extraText;
+            window.m_extraAction = extraAction;
+            window.m_dontShowText = dontShowText;
+            window.m_dontShowCallback = closed;
+        }
+
         /// <summary>Shows a modal question with Yes/No. The callback gets true for "Yes". A warning gets a red title bar.</summary>
         public static void ShowQuestion(string title, string message, Action<bool> callback, bool showCopy = true, bool warning = false)
         {
@@ -52,7 +72,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             Create(title, message, false, showCopy, modal, null, warning);
         }
 
-        private static void Create(string title, string message, bool yesNo, bool showCopy, bool modal, Action<bool> callback, bool warning)
+        private static UIConfirmModal Create(string title, string message, bool yesNo, bool showCopy, bool modal, Action<bool> callback, bool warning)
         {
             UIConfirmModal window = UIView.GetAView().AddUIComponent(typeof(UIConfirmModal)) as UIConfirmModal;
             window.m_warning = warning;
@@ -62,6 +82,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             window.m_showCopy = showCopy;
             window.m_modal = modal;
             window.m_callback = callback;
+            return window;
         }
 
         public override void Start()
@@ -135,6 +156,16 @@ namespace AdvancedVehicleOptionsUID.GUI
             // Buttons: answer buttons on the left, "Copy text" on the right
             float buttonsY = 50f + scroll.height + MARGIN;
 
+            if (m_dontShowText != null)
+            {
+                m_dontShow = UIUtils.CreateCheckBox(this);
+                m_dontShow.label.text = m_dontShowText;
+                m_dontShow.width = WIDTH - 2 * MARGIN;
+                m_dontShow.relativePosition = new Vector3(MARGIN, buttonsY);
+                m_dontShow.isChecked = false;
+                buttonsY += m_dontShow.height + MARGIN;
+            }
+
             if (m_yesNo)
             {
                 UIButton yes = UIUtils.CreateButton(this);
@@ -156,6 +187,19 @@ namespace AdvancedVehicleOptionsUID.GUI
                 FitButton(ok, BUTTON_MIN_WIDTH);
                 ok.relativePosition = new Vector3(MARGIN, buttonsY);
                 ok.eventClick += (c, p) => Close(true);
+
+                if (m_extraText != null)
+                {
+                    UIButton extra = UIUtils.CreateButton(this);
+                    extra.text = m_extraText;
+                    FitButton(extra, BUTTON_MIN_WIDTH);
+                    extra.relativePosition = new Vector3(WIDTH - MARGIN - extra.width, buttonsY);
+                    extra.eventClick += (c, p) =>
+                    {
+                        try { m_extraAction?.Invoke(); }
+                        catch (Exception e) { Logging.LogException(e, "exception in dialog button"); }
+                    };
+                }
             }
 
             if (m_showCopy)
@@ -275,6 +319,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             try
             {
                 m_callback?.Invoke(result);
+                m_dontShowCallback?.Invoke(m_dontShow != null && m_dontShow.isChecked);
             }
             catch (Exception e)
             {
