@@ -146,7 +146,9 @@ namespace AdvancedVehicleOptionsUID.GUI
                         " fg ", fg?.normal, "/", fg?.hovered, "/", fg?.pressed);
                 }
 
-                int state = Mathf.Clamp(model.activeStateIndex, 0, model.backgroundSprites.Count - 1);
+                // State 1 ("Focused" sprites) is how the routes button is shown in the panel; activeStateIndex is still 0
+                // when the panel becomes visible, so it is not used
+                int state = model.backgroundSprites.Count > 1 ? 1 : 0;
                 UIMultiStateButton.SpriteSet background = model.backgroundSprites[state];
                 button.normalBgSprite = background.normal;
                 button.focusedBgSprite = background.normal;
@@ -165,6 +167,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                     " / ", button.hoveredFgSprite);
             }
 
+            button.canFocus = false;   // otherwise it keeps a different look after a click
             button.foregroundSpriteMode = UIForegroundSpriteMode.Scale;
             button.scaleFactor = 1f;
         }
