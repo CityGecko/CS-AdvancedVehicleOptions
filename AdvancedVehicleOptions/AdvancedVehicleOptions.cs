@@ -73,8 +73,13 @@ namespace AdvancedVehicleOptionsUID
         {
             try
             {
-                // Creating setting file
-                GameSettings.AddSettingsFile([new() { fileName = AdvancedVehicleOptions.settingsFileName }]);
+                // Creating setting file (only the shell of the hotkey's SavedInputKey - the real value is ToggleKey in
+                // AdvancedVehicleOptions_Settings.xml). The game creates the mod instance again (e.g. back in the main
+                // menu): registering twice threw "An element with the same key already exists" and deleted the file.
+                if (GameSettings.FindSettingsByName(AdvancedVehicleOptions.settingsFileName) == null)
+                {
+                    GameSettings.AddSettingsFile([new() { fileName = AdvancedVehicleOptions.settingsFileName }]);
+                }
             }
             catch (Exception e)
             {
