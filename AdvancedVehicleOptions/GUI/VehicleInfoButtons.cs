@@ -64,16 +64,12 @@ namespace AdvancedVehicleOptionsUID.GUI
                 UIButton button = root.AddUIComponent<UIButton>();
                 button.name = BUTTON_NAME;
                 button.atlas = SamsamTS.UIUtils.GetAtlas("Ingame");
-                button.normalBgSprite = "InfoIconTrafficCongestion";
-                if (button.atlas != null && button.atlas["InfoIconTrafficCongestionHovered"] != null)
-                {
-                    button.hoveredBgSprite = "InfoIconTrafficCongestionHovered";
-                    button.pressedBgSprite = "InfoIconTrafficCongestionPressed";
-                }
+                StyleLikeTitleIcons(root, button);
                 button.disabledColor = new Color32(100, 100, 100, 255);
                 button.size = new Vector2(SIZE, SIZE);
                 button.tooltip = Translations.Translate("AVO_MOD_MP78");
                 Place(root, button);
+                ShortenNameField(root, button);
 
                 button.eventClick += (c, p) => OnClick();
                 button.eventMouseEnter += (c, p) => Refresh(button);
@@ -116,6 +112,54 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 // Title bar without icons: left of the close button (about 40 px from the right edge)
                 button.relativePosition = new Vector3(root.width - 40f - SIZE - 8f, 5f);
+            }
+        }
+
+        /// <summary>
+        /// Round background like the panel's own title icons (taken from the routes button / location marker), AVO's
+        /// toolbar icon in front - the bare toolbar icon looked dark and brownish at this size.
+        /// </summary>
+        private static void StyleLikeTitleIcons(UIComponent root, UIButton button)
+        {
+            UIMultiStateButton model = root.Find<UIMultiStateButton>("ShowHideRoutesButton") ?? root.Find<UIMultiStateButton>("LocationMarker");
+            if (model != null && model.atlas == button.atlas && model.backgroundSprites.Count > 0)
+            {
+                UIMultiStateButton.SpriteSet background = model.backgroundSprites[0];
+                button.normalBgSprite = background.normal;
+                button.hoveredBgSprite = background.hovered;
+                button.pressedBgSprite = background.pressed;
+                button.focusedBgSprite = background.normal;
+                button.disabledBgSprite = background.disabled;
+                Logging.Message("AVO info button background from ", model.name, ": ", background.normal, " / ", background.hovered);
+            }
+            else
+            {
+                Logging.Message("AVO info button: no title icon to copy the background from");
+            }
+
+            button.normalFgSprite = "InfoIconTrafficCongestion";
+            button.hoveredFgSprite = "InfoIconTrafficCongestion";
+            button.pressedFgSprite = "InfoIconTrafficCongestion";
+            button.focusedFgSprite = "InfoIconTrafficCongestion";
+            button.disabledFgSprite = "InfoIconTrafficCongestion";
+            button.foregroundSpriteMode = UIForegroundSpriteMode.Scale;
+            button.scaleFactor = 0.8f;
+        }
+
+        /// <summary>
+        /// The editable vehicle name in the title bar ends before the AVO button (it reached under the title icons).
+        /// </summary>
+        private static void ShortenNameField(UIComponent root, UIButton button)
+        {
+            UITextField name = root.Find<UITextField>("VehicleName");
+            if (name == null) return;
+
+            float nameX = name.absolutePosition.x - root.absolutePosition.x;
+            float width = button.relativePosition.x - 6f - nameX;
+            if (width > 80f && width < name.width)
+            {
+                Logging.Message("AVO info button: vehicle name field ", name.width.ToString("0"), " -> ", width.ToString("0"));
+                name.width = width;
             }
         }
 
