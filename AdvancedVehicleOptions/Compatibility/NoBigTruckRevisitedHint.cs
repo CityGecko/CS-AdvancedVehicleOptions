@@ -69,6 +69,14 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                     ulong id = plugin.publishedFileID.AsUInt64;
                     if (OldWorkshopIDs.Contains(id)) oldActive = true;
                     if (id == RevisitedWorkshopID) revisitedActive = true;
+
+                    // Local copies without a Workshop ID: same dll name in all variants, Revisited by its mod name
+                    if (id == PublishedFileId.invalid.AsUInt64 && IsNoBigTruck(plugin))
+                    {
+                        string name = (plugin.userModInstance as ICities.IUserMod)?.Name ?? string.Empty;
+                        if (name.IndexOf("Revisited", StringComparison.OrdinalIgnoreCase) >= 0) revisitedActive = true;
+                        else oldActive = true;
+                    }
                 }
 
                 Logging.Message("No Big Truck check: original/beta ", oldActive.ToString(), ", Revisited ", revisitedActive.ToString());
@@ -90,6 +98,18 @@ namespace AdvancedVehicleOptionsUID.Compatibility
             catch (Exception e)
             {
                 Logging.LogException(e, "exception showing the No Big Truck Revisited notice");
+            }
+        }
+
+        private static bool IsNoBigTruck(PluginManager.PluginInfo plugin)
+        {
+            try
+            {
+                return plugin.GetAssemblies().Any(a => a != null && a.GetName().Name == "NoBigTruck");
+            }
+            catch (Exception)
+            {
+                return false;
             }
         }
 
