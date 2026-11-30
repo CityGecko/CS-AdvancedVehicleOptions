@@ -597,6 +597,7 @@ namespace AdvancedVehicleOptionsUID
             try
             {
                 GUI.UIMainPanel.s_pendingState = m_mainPanel.CaptureState();
+                m_mainPanel.ReleaseToolbarTab();
                 GameObject.Destroy(m_mainPanel.gameObject);
                 m_mainPanel = null;
                 UpdateGUI();

@@ -346,6 +346,15 @@ namespace AdvancedVehicleOptionsUID.GUI
 
                 if (!isVisible)
                 {
+                    // Never on top of the game options (e.g. tab selection carried over while the window is rebuilt
+                    // after a language change) - it opens once the options are closed
+                    if (IsGameOptionsVisible())
+                    {
+                        Logging.Message("toolbar tab selected while the game options are open - window opens later");
+                        m_reopenAfterOptions = true;
+                        return;
+                    }
+
                     isVisible = true;
                     ShowContent();
                 }
@@ -541,6 +550,15 @@ namespace AdvancedVehicleOptionsUID.GUI
             UIComponent options = UIView.library?.Get("OptionsPanel");
             UIComponent pauseMenu = UIView.library?.Get("PauseMenu");
             return (options != null && options.isVisible) || (pauseMenu != null && pauseMenu.isVisible);
+        }
+
+        /// <summary>
+        /// Before the window is rebuilt: the toolbar tab must not stay selected, otherwise the new tab takes over the
+        /// selection and opens the new window at once - on top of the game options.
+        /// </summary>
+        internal void ReleaseToolbarTab()
+        {
+            if (IsToolbarTabSelected()) m_toolStrip.selectedIndex = -1;
         }
 
         internal PanelState CaptureState()
