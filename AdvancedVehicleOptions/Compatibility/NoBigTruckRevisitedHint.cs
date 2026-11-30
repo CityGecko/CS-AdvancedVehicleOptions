@@ -37,19 +37,58 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                     return;
                 }
 
-                // Main menu already there (mod enabled later in the content manager): now; otherwise once the intro has
-                // loaded (game start - mods are enabled before the main menu exists)
-                if (UnityEngine.Object.FindObjectOfType<MainMenu>() != null)
+                // Not right away: at game start the mods are enabled one after the other while the main menu already
+                // exists - checked here, No Big Truck was not enabled yet. A helper object waits until all are enabled.
+                if (s_waiter == null)
                 {
-                    ShowIfNeeded();
-                    return;
+                    s_waiter = new GameObject("AVO NBT notice").AddComponent<NoticeWaiter>();
+                    UnityEngine.Object.DontDestroyOnLoad(s_waiter.gameObject);
                 }
-
-                LoadingManager.instance.m_introLoaded += ShowIfNeeded;
             }
             catch (Exception e)
             {
                 Logging.LogException(e, "exception scheduling the No Big Truck Revisited notice");
+            }
+        }
+
+        private static NoticeWaiter s_waiter;
+
+        /// <summary>
+        /// Waits until the main menu is shown and no more mods are being enabled (2 s without a new plugin), then
+        /// checks once. Gives up when a city is loaded.
+        /// </summary>
+        private class NoticeWaiter : MonoBehaviour
+        {
+            private const float QUIET_SECONDS = 2f;
+            private int m_pluginCount = -1;
+            private float m_quietSince;
+
+            private void Update()
+            {
+                if (LoadingManager.exists && (LoadingManager.instance.m_loadingComplete || LoadingManager.instance.m_currentlyLoading))
+                {
+                    if (LoadingManager.instance.m_loadingComplete) Finish();
+                    return;
+                }
+                if (UnityEngine.Object.FindObjectOfType<MainMenu>() == null || UIView.GetAView() == null) return;
+
+                int count = PluginManager.instance.GetPluginsInfo().Count(p => p.isEnabled);
+                if (count != m_pluginCount)
+                {
+                    m_pluginCount = count;
+                    m_quietSince = Time.realtimeSinceStartup;
+                    return;
+                }
+                if (Time.realtimeSinceStartup - m_quietSince < QUIET_SECONDS) return;
+
+                ShowIfNeeded();
+                Finish();
+            }
+
+            private void Finish()
+            {
+                s_waiter = null;
+                Destroy(gameObject);
             }
         }
 
@@ -60,7 +99,6 @@ namespace AdvancedVehicleOptionsUID.Compatibility
 
             try
             {
-                if (LoadingManager.exists) LoadingManager.instance.m_introLoaded -= ShowIfNeeded;
 
                 bool oldActive = false;
                 bool revisitedActive = false;
@@ -74,6 +112,7 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                     if (id == PublishedFileId.invalid.AsUInt64 && IsNoBigTruck(plugin))
                     {
                         string name = (plugin.userModInstance as ICities.IUserMod)?.Name ?? string.Empty;
+                        Logging.Message("No Big Truck check: local copy '", name, "' in ", plugin.modPath);
                         if (name.IndexOf("Revisited", StringComparison.OrdinalIgnoreCase) >= 0) revisitedActive = true;
                         else oldActive = true;
                     }
