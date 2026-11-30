@@ -26,6 +26,8 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP75` | This category contains no vehicles. | Diese Kategorie enthält keine Fahrzeuge. | Hinweis bei leerer Kategorie |
 | `AVO_MOD_MP76` | Show {0} match(es) in all categories | {0} Treffer in allen Kategorien anzeigen | Link im Hinweis, `{0}` = Anzahl (bleibt stehen!) |
 | `AVO_MOD_MP77` | (Trailer) | (Anhänger) | Zusatz am Namen von Anhängern in der Liste (vorher fest „(Trailer)“); in allen 22 Sprachen bereits eingetragen, en-GB nutzt den Quelltext |
+| `AVO_MOD_MP78` | Show this vehicle in Advanced Vehicle Options | Dieses Fahrzeug in Advanced Vehicle Options anzeigen | Tooltip des AVO-Knopfs in den Fahrzeugfenstern des Spiels |
+| `AVO_MOD_MP79` | This vehicle is not listed in Advanced Vehicle Options | Dieses Fahrzeug ist in Advanced Vehicle Options nicht aufgeführt | Tooltip des ausgegrauten AVO-Knopfs |
 
 ## Geänderte Texte
 

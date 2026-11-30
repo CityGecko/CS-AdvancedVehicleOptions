@@ -613,6 +613,37 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_vehicleList.SelectedIndex = index;   // -> OnSelectedItemChanged shows the vehicle
         }
 
+        // Search text was set by the AVO button in a vehicle info panel (first Escape clears it)
+        private bool m_searchFromInfoPanel;
+
+        /// <summary>
+        /// Opens the window for a vehicle (AVO button in the game's vehicle info panels): its category, its name in the
+        /// search, exactly this prefab selected (several vehicles can have the same name), the list has the keyboard.
+        /// </summary>
+        internal bool OpenForVehicle(VehicleInfo prefab)
+        {
+            VehicleOptions options = FindOptions(prefab);
+            if (options == null) return false;
+
+            int category = m_categoryOfItem.IndexOf(options.category);
+            SelectVehicle(category, options.localizedName, prefab);
+            m_searchFromInfoPanel = true;
+
+            if (!isVisible) TogglePanel();
+            m_keyCatcher?.Focus();
+            return true;
+        }
+
+        internal VehicleOptions FindOptions(VehicleInfo prefab)
+        {
+            if (prefab == null || m_optionsList == null) return null;
+            for (int i = 0; i < m_optionsList.Length; i++)
+            {
+                if (m_optionsList[i] != null && m_optionsList[i].prefab == prefab) return m_optionsList[i];
+            }
+            return null;
+        }
+
         private int IndexOfPrefab(VehicleInfo prefab)
         {
             FastList<object> data = m_vehicleList.Data;
@@ -865,6 +896,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_search.eventTextChanged += (c, t) =>
             {
+                if (m_search.hasFocus) m_searchFromInfoPanel = false;   // typed by the user
                 m_clearSearch.isVisible = !string.IsNullOrEmpty(t);
                 PopulateList();
             };
@@ -901,7 +933,17 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_keyCatcher.relativePosition = new Vector3(MARGIN, listTop);
             m_keyCatcher.eventMoveSelection += MoveSelection;
             m_keyCatcher.eventToggleSpawn += () => m_optionPanel.ToggleSpawn();
-            m_keyCatcher.eventClose += () => m_closeRequested = true;   // closed in the next frame, see Update()
+            m_keyCatcher.eventClose += () =>
+            {
+                // Opened from a vehicle's info panel: the first Escape only clears the search (name of that vehicle)
+                if (m_searchFromInfoPanel && !string.IsNullOrEmpty(m_search.text))
+                {
+                    m_searchFromInfoPanel = false;
+                    ClearSearch();
+                    return;
+                }
+                m_closeRequested = true;   // closed in the next frame, see Update()
+            };
             m_vehicleList.eventClick += (c, p) =>
             {
                 if (!m_keyCatcher.hasFocus) m_keyCatcher.Focus();

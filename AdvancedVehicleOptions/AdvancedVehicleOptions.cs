@@ -529,6 +529,9 @@ namespace AdvancedVehicleOptionsUID
 
                 m_mainPanel = GameObject.FindObjectOfType<GUI.UIMainPanel>();
                 UpdateGUI();
+
+                // 1.10.0: AVO button in the game's vehicle info panels
+                GUI.VehicleInfoButtons.Create();
             }
             catch (Exception e)
             {
@@ -578,6 +581,7 @@ namespace AdvancedVehicleOptionsUID
         public void OnDestroy()
         {
             LocaleManager.eventLocaleChanged -= OnGameLocaleChanged;
+            GUI.VehicleInfoButtons.Destroy();
         }
 
         private static void OnGameLocaleChanged()
