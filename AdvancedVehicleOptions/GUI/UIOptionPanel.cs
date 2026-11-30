@@ -234,7 +234,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (standSizeIndex >= 0) m_parkposition_size.selectedIndex = standSizeIndex;
             }
             // Right of the capacity if that column is free, otherwise in its own row below.
-            bool standInCapacityRow = hasStandSize && m_rowCapacity.isVisible && !options.hasSpecialCapacity;
+            bool standInCapacityRow = hasStandSize && m_rowCapacity.isVisibleSelf && !options.hasSpecialCapacity;
             PlaceStandSize(standInCapacityRow);
             m_rowCapacity.height = standInCapacityRow ? DROPDOWN_ROW_HEIGHT : FIELD_ROW_HEIGHT;
             m_rowStandSize.isVisible = capacityAllowed && hasStandSize && !standInCapacityRow;
@@ -278,14 +278,14 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             // User guide buttons: right after the "allow spawn" text (its length depends on the language),
             // at the end of the row next to the Line Overview button or the trailer note.
-            float guideX = m_enabled.isVisible
+            float guideX = m_enabled.isVisibleSelf
                 ? m_enabled.label.relativePosition.x + m_enabled.label.width + FIELD_GAP
                 : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
             m_userguidespawn.relativePosition = new Vector3(guideX, -2f);
             m_userguidebuilding.relativePosition = new Vector3(guideX, -5f);
 
             // The trailer note has several lines (translations differ) - the row grows with it.
-            m_rowSpawn.height = trailerLabel.isVisible
+            m_rowSpawn.height = trailerLabel.isVisibleSelf
                 ? Mathf.Max(CHECKBOX_HEIGHT, trailerLabel.relativePosition.y + trailerLabel.height + 4f)
                 : CHECKBOX_HEIGHT;
 
@@ -400,7 +400,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 bool anyRow = false;
                 foreach (UIPanel row in group.Rows)
                 {
-                    if (row.isVisible) { anyRow = true; break; }
+                    if (row.isVisibleSelf) { anyRow = true; break; }   // own flag: the whole panel may still be hidden
                 }
 
                 group.Header.isVisible = anyRow;
@@ -411,7 +411,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
                 foreach (UIPanel row in group.Rows)
                 {
-                    if (!row.isVisible) continue;
+                    if (!row.isVisibleSelf) continue;
                     row.relativePosition = new Vector3(PADDING, y);
                     y += row.height;
                 }
