@@ -169,3 +169,11 @@ Quelle: Notiz `avo-hinweise-aus-nbt.md` (No Big Truck Revisited 2.0.0, `github.c
   - Rückfrage nennt beides ausdrücklich (nur Fahrwerte; Slot 1 wird überschrieben); Häkchen „Nur aktuelle Kategorie“.
   - Zurücksetzen = Werkswerte. Bremsen ≥ Beschleunigung erzwingen; Felder pro Regel „nicht setzen“ möglich.
   - Datengrundlage: `docs/REALISTIC-VALUES-1.10.0.md` (offene Punkte in Abschnitt 5, Spieltest vor Freigabe).
+
+### P5 – Entscheidung zu Schritt 1 (30.11.2026)
+- Übersetzung, Logging und Hotkey bleiben AVO-eigen (AVOs Translator ist bereits AlgernonCommons-Code mit `en`/`NAME`).
+  Kein ModBase, keine AlgernonCommons-Notifications; Meldungen (NBT-Hinweis, What's New) über `UIConfirmModal`.
+- **Am Ende von 1.10** (mit dem Merge nach master) Sprachdateien auf AlgernonCommons-Format umstellen: `en.csv` →
+  `en-EN.csv`, `NAME` → `LANGUAGE`, `TRN_SYS` → `LANGUAGE_GAME`, `crowdin.yml`; gespeichertes `en` → `en-EN` mappen;
+  in Crowdin Datei vorher umbenennen (sonst neue Datei + Verlust), Wortlimit beachten. Ein Crowdin-Umbau zusammen mit
+  den neuen 1.10-Keys.
