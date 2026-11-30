@@ -51,6 +51,20 @@ namespace AdvancedVehicleOptionsUID.Compatibility
             }
         }
 
+        /// <summary>
+        /// Called when a city is loaded: checks there if it did not happen in the main menu (e.g. a city was loaded
+        /// right at game start). Once per game start in any case.
+        /// </summary>
+        internal static void CheckAfterLevelLoaded()
+        {
+            if (s_waiter != null)
+            {
+                UnityEngine.Object.Destroy(s_waiter.gameObject);
+                s_waiter = null;
+            }
+            ShowIfNeeded();
+        }
+
         private static NoticeWaiter s_waiter;
 
         /// <summary>

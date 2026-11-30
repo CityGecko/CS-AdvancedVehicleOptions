@@ -535,6 +535,9 @@ namespace AdvancedVehicleOptionsUID
 
                 // 1.10.0: AVO button in the game's vehicle info panels
                 GUI.VehicleInfoButtons.Create();
+
+                // No Big Truck Revisited notice, if it was not checked in the main menu
+                Compatibility.NoBigTruckRevisitedHint.CheckAfterLevelLoaded();
             }
             catch (Exception e)
             {
