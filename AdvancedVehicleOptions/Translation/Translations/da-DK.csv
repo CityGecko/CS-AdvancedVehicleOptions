@@ -219,3 +219,4 @@ Hold SHIFT-tasten nede for at fjerne alle typer."
 "AVO_OPT_SYNC","Husk indstillingen for synkronisering af lokomotiv/anhænger"
 "AVO_OPT_SYNC_TT","Hvis aktiveret, huskes indstillingen for synkronisering mellem lokomotiv og anhænger,
 ellers gælder hver synkronisering kun én gang. (standard: deaktiveret)"
+"AVO_MOD_MP77","(Anhænger)"

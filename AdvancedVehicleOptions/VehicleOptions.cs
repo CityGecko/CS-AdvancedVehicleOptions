@@ -727,7 +727,7 @@ namespace AdvancedVehicleOptionsUID
             {
                 if (m_engine != null)
                 {
-                    return Locale.GetUnchecked("VEHICLE_TITLE", m_engine.name) + " (Trailer)";
+                    return Locale.GetUnchecked("VEHICLE_TITLE", m_engine.name) + " " + Translations.Translate("AVO_MOD_MP77");   // "(Trailer)"
                 }
 
                 string name = Locale.GetUnchecked("VEHICLE_TITLE", m_prefab.name);

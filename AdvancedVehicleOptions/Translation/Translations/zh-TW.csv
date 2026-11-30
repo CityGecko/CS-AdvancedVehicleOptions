@@ -218,3 +218,4 @@ Vehicle/Asset Color Expander 中設定。（預設：永久啟用）"
 "AVO_OPT_SYNC","記住車頭/拖車同步設定"
 "AVO_OPT_SYNC_TT","若啟用，會記住車頭與拖車之間的同步設定，
 否則每次同步僅生效一次。（預設：停用）"
+"AVO_MOD_MP77","(拖車)"

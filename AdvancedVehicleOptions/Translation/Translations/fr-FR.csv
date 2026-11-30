@@ -219,3 +219,4 @@ avec la remorque"
 "AVO_OPT_SYNC","Se souvenir des paramètres de synchronisation de la Motrice/Remorque"
 "AVO_OPT_SYNC_TT","Si activé, le paramètre de synchronisation entre la Motrice/Remorque sera
 mémorisé, sinon chaque synchronisation se fera en une seule fois uniquement. (par défaut: désactivée)"
+"AVO_MOD_MP77","(Remorque)"

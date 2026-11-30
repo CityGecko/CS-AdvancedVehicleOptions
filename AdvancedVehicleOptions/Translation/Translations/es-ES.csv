@@ -218,3 +218,4 @@ con trailer"
 "AVO_OPT_SYNC","Recuerde la configuración de sincronización de motor/remolque"
 "AVO_OPT_SYNC_TT","If enabled, the setting for synchronization between Engine/Trailer will be
 remembered, else each synchronization is onetime only. (default: disabled)"
+"AVO_MOD_MP77","(Remolque)"

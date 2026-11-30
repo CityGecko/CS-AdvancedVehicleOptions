@@ -219,3 +219,4 @@ de vehiculul principal. Setările trebuie făcute
 "AVO_OPT_SYNC","Reține setarea de sincronizare locomotivă/remorcă"
 "AVO_OPT_SYNC_TT","Dacă este activat, setarea de sincronizare dintre locomotivă și remorcă este
 reținută, altfel fiecare sincronizare se aplică o singură dată. (implicit: dezactivat)"
+"AVO_MOD_MP77","(Remorcă)"
