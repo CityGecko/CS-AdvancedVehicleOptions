@@ -137,14 +137,24 @@ namespace AdvancedVehicleOptionsUID.GUI
                 Logging.Message("AVO info button: no title icon to copy the background from");
             }
 
-            button.normalFgSprite = "InfoIconTrafficCongestion";
-            button.hoveredFgSprite = "InfoIconTrafficCongestion";
-            button.pressedFgSprite = "InfoIconTrafficCongestion";
-            button.focusedFgSprite = "InfoIconTrafficCongestion";
-            button.disabledFgSprite = "InfoIconTrafficCongestion";
+            // The plain icon is the grey variant for light buttons; the info views use "...Focused" for the light one
+            const string icon = "InfoIconTrafficCongestion";
+            string light = SpriteOr(button.atlas, icon + "Focused", icon);
+            Logging.Message("AVO info button icon variants: Focused ", Has(button.atlas, icon + "Focused").ToString(),
+                ", Hovered ", Has(button.atlas, icon + "Hovered").ToString(), ", Pressed ", Has(button.atlas, icon + "Pressed").ToString(),
+                ", Disabled ", Has(button.atlas, icon + "Disabled").ToString());
+            button.normalFgSprite = light;
+            button.focusedFgSprite = light;
+            button.hoveredFgSprite = SpriteOr(button.atlas, icon + "Hovered", light);
+            button.pressedFgSprite = SpriteOr(button.atlas, icon + "Pressed", light);
+            button.disabledFgSprite = SpriteOr(button.atlas, icon + "Disabled", icon);
             button.foregroundSpriteMode = UIForegroundSpriteMode.Scale;
             button.scaleFactor = 0.8f;
         }
+
+        private static bool Has(UITextureAtlas atlas, string sprite) => atlas != null && atlas[sprite] != null;
+
+        private static string SpriteOr(UITextureAtlas atlas, string sprite, string fallback) => Has(atlas, sprite) ? sprite : fallback;
 
         /// <summary>
         /// The editable vehicle name in the title bar ends before the AVO button (it reached under the title icons).
@@ -159,7 +169,11 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (width > 80f && width < name.width)
             {
                 Logging.Message("AVO info button: vehicle name field ", name.width.ToString("0"), " -> ", width.ToString("0"));
+                // The field is centred by its anchors - it would shrink on both sides; keep its left edge instead
+                Vector3 position = name.relativePosition;
+                name.anchor = UIAnchorStyle.Left | UIAnchorStyle.Top;
                 name.width = width;
+                name.relativePosition = position;
             }
         }
 
