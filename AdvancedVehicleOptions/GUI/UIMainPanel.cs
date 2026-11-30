@@ -155,7 +155,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                     relativePosition = new Vector3(Mathf.Floor((screen.x - width) / 2), Mathf.Floor((screen.y - height) / 2));
                 KeepOnScreen();
                 m_positionReady = true;
-                Logging.KeyMessage("window placed at ", relativePosition.x.ToString(), "/", relativePosition.y.ToString(),
+                Logging.Message("window placed at ", relativePosition.x.ToString(), "/", relativePosition.y.ToString(),
                     " (stored ", SavedPositionX.ToString(), "/", SavedPositionY.ToString(), ", UI area ", screen.x.ToString(), "x", screen.y.ToString(),
                     ", fixed ", view.fixedWidth.ToString(), "x", view.fixedHeight.ToString(), ")");
 
@@ -262,6 +262,15 @@ namespace AdvancedVehicleOptionsUID.GUI
                 }
 
                 optionList = AdvancedVehicleOptions.config.options;
+
+                // Window rebuilt (language change): same category, search, vehicle and visibility as before
+                if (s_pendingState != null)
+                {
+                    PanelState state = s_pendingState;
+                    s_pendingState = null;
+                    SelectVehicle(state.category, state.search, state.prefab);
+                    if (state.visible) TogglePanel();
+                }
 
                 // All tooltips of the window: below the element if there is room, wrapped (options area: its own Start)
                 TooltipPlacement.Attach(this);
@@ -490,6 +499,69 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
         /// <summary>
+        /// What the window shows - kept when it is rebuilt (language change, 1.10.0).
+        /// </summary>
+        internal sealed class PanelState
+        {
+            internal int category;
+            internal string search;
+            internal VehicleInfo prefab;
+            internal bool visible;
+        }
+
+        // Set before the window is rebuilt, applied once at the end of Start.
+        internal static PanelState s_pendingState;
+
+        internal PanelState CaptureState()
+        {
+            return new PanelState
+            {
+                category = m_category != null ? m_category.selectedIndex : 0,
+                search = m_search != null ? m_search.text : string.Empty,
+                prefab = (m_vehicleList?.SelectedItem as VehicleOptions)?.prefab,
+                visible = isVisible,
+            };
+        }
+
+        /// <summary>
+        /// Shows the given category and search text and selects the vehicle, scrolled into view. If the vehicle is not
+        /// in that list, the list switches to all categories without search.
+        /// </summary>
+        internal void SelectVehicle(int category, string search, VehicleInfo prefab)
+        {
+            if (category >= 0 && category < m_category.items.Length && category != m_category.selectedIndex)
+                m_category.selectedIndex = category;            // -> PopulateList
+            string text = search ?? string.Empty;
+            if (m_search.text != text) m_search.text = text;    // -> PopulateList
+
+            if (prefab == null) return;
+
+            int index = IndexOfPrefab(prefab);
+            if (index < 0 && (m_category.selectedIndex != 0 || m_search.text != string.Empty))
+            {
+                m_search.text = string.Empty;
+                m_category.selectedIndex = 0;
+                index = IndexOfPrefab(prefab);
+            }
+            if (index < 0) return;
+
+            int visibleRows = Mathf.Max(1, m_vehicleList.RowCount);
+            m_vehicleList.CurrentPosition = Mathf.Max(0, index - visibleRows / 2);
+            m_vehicleList.SelectedIndex = index;   // -> OnSelectedItemChanged shows the vehicle
+        }
+
+        private int IndexOfPrefab(VehicleInfo prefab)
+        {
+            FastList<object> data = m_vehicleList.Data;
+            if (data == null) return -1;
+            for (int i = 0; i < data.m_size; i++)
+            {
+                if (data.m_buffer[i] is VehicleOptions options && options.prefab == prefab) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
         /// Selects the next (+1) or previous (-1) vehicle (arrow keys); stops at the start and end of the list and
         /// scrolls one row at a time so the selection stays visible.
         /// </summary>
@@ -531,7 +603,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             float beforeX = relativePosition.x, beforeY = relativePosition.y;
             if (clamp) KeepOnScreen();
             float x = relativePosition.x, y = relativePosition.y;
-            Logging.KeyMessage("window closed at ", beforeX.ToString(), "/", beforeY.ToString(),
+            Logging.Message("window closed at ", beforeX.ToString(), "/", beforeY.ToString(),
                 clamp ? " -> kept on screen " + x + "/" + y : " (no check, teardown)",
                 x == SavedPositionX && y == SavedPositionY ? ", unchanged" : ", stored");
             if (x == SavedPositionX && y == SavedPositionY) return;
@@ -862,6 +934,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_optionPanel = AddUIComponent<UIOptionPanel>();
             m_optionPanel.relativePosition = new Vector3(WIDTHLEFT + Mathf.Floor((WIDTHRIGHT - UIOptionPanel.PanelWidth) / 2), optionPanelY);
 
+            // Hint in the right column when the list is empty (1.10.0) - instead of an empty area
+            SetupEmptyInfo(panel.relativePosition.y);
+
             // Event handlers
             m_vehicleList.EventSelectionChanged += OnSelectedItemChanged;
             m_optionPanel.eventEnableCheckChanged += OnEnableStateChanged;
@@ -958,8 +1033,144 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_optionPanel.isVisible = data.m_size > 0;
             m_preview.parent.isVisible = m_optionPanel.isVisible;
             if (m_followVehicle != null) m_followVehicle.isVisible = m_optionPanel.isVisible;
+            if (data.m_size == 0 && m_removeVehicle != null) m_removeVehicle.Hide();
+            UpdateEmptyInfo(data.m_size == 0);
             Logging.Message("Populating List");
             //AdvancedVehicleOptions.UpdateOptionPanelInfo();
+        }
+
+        // ----- Hint for an empty list (1.10.0) -----
+        private UIPanel m_emptyInfo;
+        private UILabel m_emptyTitle;
+        private UILabel m_emptyHint;
+        private UIButton m_emptyClearSearch;
+        private UILabel m_emptyOtherMatches;
+
+        private const float EMPTY_INFO_PADDING = 30f;
+
+        private void SetupEmptyInfo(float top)
+        {
+            m_emptyInfo = AddUIComponent<UIPanel>();
+            m_emptyInfo.backgroundSprite = "GenericPanel";
+            m_emptyInfo.color = new Color32(160, 160, 160, 255);
+            m_emptyInfo.width = WIDTHRIGHT - 2 * MARGIN;
+            m_emptyInfo.height = HEIGHT - top - BOTTOM_MARGIN_EMPTY_INFO;
+            m_emptyInfo.relativePosition = new Vector3(WIDTHLEFT + MARGIN, top);
+            m_emptyInfo.isVisible = false;
+
+            float textWidth = m_emptyInfo.width - 2 * EMPTY_INFO_PADDING;
+
+            m_emptyTitle = m_emptyInfo.AddUIComponent<UILabel>();
+            m_emptyTitle.textScale = 1.1f;
+            m_emptyTitle.autoSize = false;
+            m_emptyTitle.autoHeight = true;
+            m_emptyTitle.wordWrap = true;
+            m_emptyTitle.width = textWidth;
+            m_emptyTitle.textAlignment = UIHorizontalAlignment.Center;
+
+            m_emptyHint = m_emptyInfo.AddUIComponent<UILabel>();
+            m_emptyHint.textScale = 0.85f;
+            m_emptyHint.autoSize = false;
+            m_emptyHint.autoHeight = true;
+            m_emptyHint.wordWrap = true;
+            m_emptyHint.width = textWidth;
+            m_emptyHint.textAlignment = UIHorizontalAlignment.Center;
+            m_emptyHint.textColor = new Color32(200, 200, 200, 255);
+
+            m_emptyClearSearch = UIUtils.CreateButton(m_emptyInfo);
+            m_emptyClearSearch.text = Translations.Translate("AVO_MOD_MP64");
+            m_emptyClearSearch.width = Mathf.Max(140f, MeasureText(m_emptyClearSearch.text, m_emptyClearSearch.textScale) + 30f);
+            m_emptyClearSearch.eventClick += (c, p) => ClearSearch();
+
+            // Link-style text: switches to "All" and keeps the search text
+            m_emptyOtherMatches = m_emptyInfo.AddUIComponent<UILabel>();
+            m_emptyOtherMatches.textScale = 0.85f;
+            m_emptyOtherMatches.autoSize = false;
+            m_emptyOtherMatches.autoHeight = true;
+            m_emptyOtherMatches.wordWrap = true;
+            m_emptyOtherMatches.width = textWidth;
+            m_emptyOtherMatches.textAlignment = UIHorizontalAlignment.Center;
+            m_emptyOtherMatches.textColor = new Color32(120, 200, 255, 255);
+            m_emptyOtherMatches.isInteractive = true;
+            m_emptyOtherMatches.eventMouseEnter += (c, p) => m_emptyOtherMatches.textColor = new Color32(180, 230, 255, 255);
+            m_emptyOtherMatches.eventMouseLeave += (c, p) => m_emptyOtherMatches.textColor = new Color32(120, 200, 255, 255);
+            m_emptyOtherMatches.eventClick += (c, p) =>
+            {
+                m_category.selectedIndex = 0;   // -> PopulateList with the same search text
+                m_keyCatcher?.Focus();
+            };
+        }
+
+        // The hint ends where the option panel ends (bottom of the right column)
+        private const float BOTTOM_MARGIN_EMPTY_INFO = MARGIN;
+
+        /// <summary>
+        /// Shows or hides the hint for an empty list: no match for the search (with "Clear search" and the number of
+        /// matches in all categories) or an empty category.
+        /// </summary>
+        private void UpdateEmptyInfo(bool empty)
+        {
+            if (m_emptyInfo == null) return;
+            m_emptyInfo.isVisible = empty;
+            if (!empty) return;
+
+            string search = m_search.text.Trim();
+            bool searching = search != string.Empty;
+
+            if (searching)
+            {
+                m_emptyTitle.text = string.Format(Translations.Translate("AVO_MOD_MP73"), search);
+                m_emptyHint.text = Translations.Translate("AVO_MOD_MP74");
+            }
+            else
+            {
+                m_emptyTitle.text = Translations.Translate("AVO_MOD_MP75");
+                m_emptyHint.text = string.Empty;
+            }
+
+            int otherMatches = searching && m_category.selectedIndex != 0 ? CountMatchesInAllCategories(search) : 0;
+            m_emptyClearSearch.isVisible = searching;
+            m_emptyOtherMatches.isVisible = otherMatches > 0;
+            if (otherMatches > 0) m_emptyOtherMatches.text = string.Format(Translations.Translate("AVO_MOD_MP76"), otherMatches);
+
+            // Stacked and centred vertically
+            List<UIComponent> items = new List<UIComponent> { m_emptyTitle };
+            if (m_emptyHint.text != string.Empty) items.Add(m_emptyHint);
+            if (m_emptyClearSearch.isVisible) items.Add(m_emptyClearSearch);
+            if (m_emptyOtherMatches.isVisible) items.Add(m_emptyOtherMatches);
+            m_emptyHint.isVisible = m_emptyHint.text != string.Empty;
+
+            const float gap = 16f;
+            float total = -gap;
+            foreach (UIComponent item in items) total += item.height + gap;
+            float y = Mathf.Max(EMPTY_INFO_PADDING, Mathf.Floor((m_emptyInfo.height - total) / 2) - 40f);
+            foreach (UIComponent item in items)
+            {
+                item.relativePosition = new Vector3(Mathf.Floor((m_emptyInfo.width - item.width) / 2), y);
+                y += item.height + gap;
+            }
+        }
+
+        private int CountMatchesInAllCategories(string search)
+        {
+            string lower = search.ToLower();
+            int count = 0;
+            for (int i = 0; i < m_optionsList.Length; i++)
+            {
+                if (m_optionsList[i] != null && m_optionsList[i].localizedName.ToLower().Contains(lower)) count++;
+            }
+            return count;
+        }
+
+        private static float MeasureText(string text, float textScale)
+        {
+            UILabel probe = UIView.GetAView().AddUIComponent(typeof(UILabel)) as UILabel;
+            probe.textScale = textScale;
+            probe.autoSize = true;
+            probe.text = text;
+            float width = probe.width;
+            UnityEngine.Object.Destroy(probe.gameObject);
+            return width;
         }
 
         private void RemoveThisVehicle()

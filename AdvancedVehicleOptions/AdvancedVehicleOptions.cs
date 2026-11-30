@@ -150,6 +150,9 @@ namespace AdvancedVehicleOptionsUID
                     Translations.Index = value;
                     ModSettings.Save();
 
+                    // 1.10.0: the AVO window (if a city is loaded) switches language right away, too.
+                    AdvancedVehicleOptions.RebuildGUI();
+
                     // Force the options panel to rebuild with the new language, same as when the game's own UI language changes.
                     // Done one frame later: rebuilding here would destroy this dropdown while it is still handling
                     // its own selection event (NullReferenceException in UIDropDown.OnSelectedIndexChanged).
@@ -491,6 +494,10 @@ namespace AdvancedVehicleOptionsUID
 
         public void Start()
         {
+            // 1.10.0: a change of the game's language rebuilds the AVO window right away (AVO's own language: see the
+            // dropdown in the mod options). Only relevant while AVO follows the game language.
+            LocaleManager.eventLocaleChanged += OnGameLocaleChanged;
+
             try
             {
                 hasAfterDarkDLC = ColossalFramework.PlatformServices.PlatformService.IsDlcInstalled(SteamHelper.kAfterDLCAppID);
@@ -566,6 +573,39 @@ namespace AdvancedVehicleOptionsUID
             GUI.UIMainPanel panel = m_mainPanel;
             if (panel == null) return;
             panel.TogglePanel();
+        }
+
+        public void OnDestroy()
+        {
+            LocaleManager.eventLocaleChanged -= OnGameLocaleChanged;
+        }
+
+        private static void OnGameLocaleChanged()
+        {
+            // Index 0 = "use game language"; with a fixed AVO language nothing changes in the window.
+            if (Translations.Index == 0) RebuildGUI();
+        }
+
+        /// <summary>
+        /// Rebuilds the AVO window in the current language (1.10.0). Category, search text, selected vehicle and
+        /// visibility are kept (UIMainPanel.s_pendingState, applied at the end of its Start).
+        /// </summary>
+        public static void RebuildGUI()
+        {
+            if (!isGameLoaded || m_mainPanel == null) return;
+
+            try
+            {
+                GUI.UIMainPanel.s_pendingState = m_mainPanel.CaptureState();
+                GameObject.Destroy(m_mainPanel.gameObject);
+                m_mainPanel = null;
+                UpdateGUI();
+                Logging.Message("AVO window rebuilt after a language change");
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception rebuilding the AVO window after a language change");
+            }
         }
 
         public static void UpdateGUI()
