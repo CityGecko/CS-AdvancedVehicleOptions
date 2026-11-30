@@ -51,9 +51,9 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// <summary>
         /// Modal question with Yes/No and a check box (unchecked); the callback gets the answer and the check box state.
         /// </summary>
-        public static void ShowQuestionWithCheckBox(string title, string message, string checkText, Action<bool, bool> callback)
+        public static void ShowQuestionWithCheckBox(string title, string message, string checkText, Action<bool, bool> callback, bool warning = false)
         {
-            UIConfirmModal window = Create(title, message, true, false, true, null, false);
+            UIConfirmModal window = Create(title, message, true, false, true, null, warning);
             window.m_dontShowText = checkText;
             window.m_answerWithCheck = callback;
         }

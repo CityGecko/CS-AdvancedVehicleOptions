@@ -30,22 +30,23 @@ namespace AdvancedVehicleOptionsUID
 
         private const float N = float.NaN;
 
-        // Road vehicles (1.10.0 test 30.11.2026): only speed and turning. Lower acceleration and braking cut the city's
-        // traffic flow from about 82 % to 72 % (longer braking distances and lane reservations at junctions), so road
-        // vehicles keep the game's acceleration and braking. Rail, ships and planes keep the full values.
-
-        private static readonly Rule Car = new Rule(28f, N, N, 0.15f);
-        private static readonly Rule PoliceCar = new Rule(32f, N, N, N);
-        private static readonly Rule Van = new Rule(22f, N, N, 0.15f);
-        private static readonly Rule Hearse = new Rule(24f, N, N, 0.075f);
-        private static readonly Rule Ambulance = new Rule(22f, N, N, N);
-        private static readonly Rule Truck = new Rule(14.4f, N, N, 0.15f);
-        private static readonly Rule HeavyTruck = new Rule(14.4f, N, N, 0.15f);
-        private static readonly Rule Tractor = new Rule(9.6f, N, N, 0.15f);
-        private static readonly Rule FireTruck = new Rule(16f, N, N, N);
-        private static readonly Rule CityBus = new Rule(13f, N, N, 0.12f);
-        private static readonly Rule Coach = new Rule(16f, N, N, 0.12f);
-        private static readonly Rule TrolleyBus = new Rule(11.2f, N, N, 0.12f);
+        // Two variants (measured 30.11.2026 in the same city, traffic info view): game values 81-83 % flow, full realistic
+        // values ("difficulty: high") 71-73 %, road vehicles with speed and turning only 76-77 %. The normal variant
+        // gives road vehicles (cars, buses, trucks, trolley buses) only the maximum speed - acceleration, braking and
+        // turning stay the game's (braking distance, lane reservation and turning speed decide how long junctions are
+        // blocked). Rail, ships and planes get the full values in both variants.
+        private static readonly Rule Car = new Rule(28f, 0.8f, 1.5f, 0.15f);
+        private static readonly Rule PoliceCar = new Rule(32f, 0.8f, 1.5f, N);
+        private static readonly Rule Van = new Rule(22f, 0.6f, 1.3f, 0.15f);
+        private static readonly Rule Hearse = new Rule(24f, 0.6f, 1.3f, 0.075f);
+        private static readonly Rule Ambulance = new Rule(22f, 0.6f, 1.3f, N);
+        private static readonly Rule Truck = new Rule(14.4f, 0.5f, 1.2f, 0.15f);
+        private static readonly Rule HeavyTruck = new Rule(14.4f, 0.4f, 1.2f, 0.15f);
+        private static readonly Rule Tractor = new Rule(9.6f, 0.4f, 1.2f, 0.15f);
+        private static readonly Rule FireTruck = new Rule(16f, 0.4f, 1.2f, N);
+        private static readonly Rule CityBus = new Rule(13f, 0.5f, 1.0f, 0.12f);
+        private static readonly Rule Coach = new Rule(16f, 0.4f, 1.0f, 0.12f);
+        private static readonly Rule TrolleyBus = new Rule(11.2f, 0.5f, 1.0f, 0.12f);
         private static readonly Rule Metro = new Rule(14.4f, 0.4f, 0.5f, N);
         private static readonly Rule Tram = new Rule(11.2f, 0.4f, 0.6f, N);
         private static readonly Rule Monorail = new Rule(12.8f, 0.33f, 0.4f, N);
@@ -125,7 +126,7 @@ namespace AdvancedVehicleOptionsUID
         /// never lower than acceleration (the game would use the acceleration then anyway). Returns the number of
         /// vehicles changed.
         /// </summary>
-        internal static int Apply(VehicleOptions[] options, VehicleOptions.Category? onlyCategory)
+        internal static int Apply(VehicleOptions[] options, VehicleOptions.Category? onlyCategory, bool hard)
         {
             if (options == null) return 0;
 
@@ -139,6 +140,10 @@ namespace AdvancedVehicleOptionsUID
                 if (!found.HasValue) continue;
                 Rule rule = found.Value;
 
+                VehicleInfo.VehicleType type = vehicle.prefab.m_vehicleType;
+                bool road = type == VehicleInfo.VehicleType.Car || type == VehicleInfo.VehicleType.Trolleybus;
+                if (road && !hard) rule = new Rule(rule.Speed, N, N, N);
+
                 if (!float.IsNaN(rule.Speed)) vehicle.maxSpeed = rule.Speed;
                 if (!float.IsNaN(rule.Acceleration)) vehicle.acceleration = rule.Acceleration;
                 if (!float.IsNaN(rule.Braking)) vehicle.braking = rule.Braking;
@@ -148,7 +153,7 @@ namespace AdvancedVehicleOptionsUID
                 changed++;
             }
 
-            Logging.Message("realistic values applied to ", changed.ToString(), " vehicles",
+            Logging.Message(hard ? "realistic values (difficulty high)" : "realistic values", " applied to ", changed.ToString(), " vehicles",
                 onlyCategory.HasValue ? " of category " + onlyCategory.Value : string.Empty);
             return changed;
         }

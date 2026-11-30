@@ -73,7 +73,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
 
             // Built-in entry: realistic driving values (load only)
-            AddRealisticRow(y);
+            AddRealisticRow(y, false);
+            y += ROW_HEIGHT;
+            AddRealisticRow(y, true);
             y += ROW_HEIGHT;
 
             // Bottom: open the folder (left), close (right)
@@ -163,7 +165,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             return row;
         }
 
-        private void AddRealisticRow(float y)
+        private void AddRealisticRow(float y, bool hard)
         {
             UISprite icon = AddUIComponent<UISprite>();
             icon.spriteName = "InfoIconTrafficCongestion";
@@ -172,23 +174,23 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             float nameX = MARGIN + 28f;
             UILabel name = AddUIComponent<UILabel>();
-            name.text = Translations.Translate("AVO_MOD_MP104");
+            name.text = Translations.Translate(hard ? "AVO_MOD_MP113" : "AVO_MOD_MP104");
             name.textScale = 1f;
             name.relativePosition = new Vector3(nameX + 4f, y + 5f);
 
             UILabel info = AddUIComponent<UILabel>();
             info.textScale = 0.7f;
             info.textColor = new Color32(185, 185, 185, 255);
-            info.text = Translations.Translate("AVO_MOD_MP105");
+            info.text = Translations.Translate(hard ? "AVO_MOD_MP114" : "AVO_MOD_MP105");
             info.relativePosition = new Vector3(nameX + 4f, y + 31f);
 
             float x = WIDTH - MARGIN - 4 * BUTTON_WIDTH - 3 * BUTTON_GAP;
             UIButton load = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
             load.relativePosition = new Vector3(x, y);
-            load.eventClick += (c, p) => OnLoadRealistic();
+            load.eventClick += (c, p) => OnLoadRealistic(hard);
         }
 
-        private void OnLoadRealistic()
+        private void OnLoadRealistic(bool hard)
         {
             UIMainPanel mainPanel = AdvancedVehicleOptions.m_mainPanel;
             VehicleOptions.Category? category = mainPanel?.SelectedCategory;
@@ -198,7 +200,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (!yes) return;
                 try
                 {
-                    int changed = RealisticValues.Apply(AdvancedVehicleOptions.config.options, onlyCategory ? category : null);
+                    int changed = RealisticValues.Apply(AdvancedVehicleOptions.config.options, onlyCategory ? category : null, hard);
 
                     // Result goes to slot 1, like loading a slot
                     VehicleConfigSlots.Stamp(null);
@@ -217,16 +219,17 @@ namespace AdvancedVehicleOptionsUID.GUI
                 RefreshRows();
             };
 
-            string question = Translations.Translate("AVO_MOD_MP106");
+            string question = Translations.Translate(hard ? "AVO_MOD_MP115" : "AVO_MOD_MP106");
+            string title = Translations.Translate(hard ? "AVO_MOD_MP113" : "AVO_MOD_MP104");
             if (category.HasValue)
             {
-                UIConfirmModal.ShowQuestionWithCheckBox(Translations.Translate("AVO_MOD_MP104"), question,
-                    string.Format(Translations.Translate("AVO_MOD_MP107"), mainPanel.SelectedCategoryName), apply);
+                UIConfirmModal.ShowQuestionWithCheckBox(title, question,
+                    string.Format(Translations.Translate("AVO_MOD_MP107"), mainPanel.SelectedCategoryName), apply, hard);
             }
             else
             {
                 // "All vehicles" chosen: no category to limit to
-                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_MP104"), question, yes => apply(yes, false), showCopy: false);
+                UIConfirmModal.ShowQuestion(title, question, yes => apply(yes, false), showCopy: false, warning: hard);
             }
         }
 
