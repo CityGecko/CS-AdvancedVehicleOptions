@@ -596,7 +596,9 @@ namespace AdvancedVehicleOptionsUID
 
             try
             {
-                GUI.UIMainPanel.s_pendingState = m_mainPanel.CaptureState();
+                // A rebuild still waiting for the new window's Start keeps its state (several events in a row)
+                if (GUI.UIMainPanel.s_pendingState == null) GUI.UIMainPanel.s_pendingState = m_mainPanel.CaptureState();
+                Logging.Message("rebuilding the AVO window, reopen: ", GUI.UIMainPanel.s_pendingState.visible.ToString());
                 m_mainPanel.ReleaseToolbarTab();
                 GameObject.Destroy(m_mainPanel.gameObject);
                 m_mainPanel = null;

@@ -563,6 +563,20 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         internal PanelState CaptureState()
         {
+            // Rebuilt again before this window applied its own pending state (the game reports one language change
+            // several times): pass that state on instead of this window's unfinished one.
+            if (m_restoreState != null) return m_restoreState;
+            if (m_reopenAfterOptions && !isVisible)
+            {
+                PanelState state = CaptureCurrentState();
+                state.visible = true;
+                return state;
+            }
+            return CaptureCurrentState();
+        }
+
+        private PanelState CaptureCurrentState()
+        {
             return new PanelState
             {
                 category = m_category != null ? m_category.selectedIndex : 0,
