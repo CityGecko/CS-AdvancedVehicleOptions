@@ -1472,6 +1472,17 @@ namespace AdvancedVehicleOptionsUID
         /// Whether the colours of a prefab (color0..3, colour variations) differ from the game defaults stored on load -
         /// i.e. were changed in AVO. Compared as hex values (the precision AVO stores colours with).
         /// </summary>
+        // 1.10.0 (realistic values): the game's acceleration, braking and turning of a vehicle
+        internal static bool TryGetDrivingDefaults(VehicleInfo prefab, out float acceleration, out float braking, out float turning)
+        {
+            acceleration = braking = turning = 0f;
+            if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions stored)) return false;
+            acceleration = stored.m_acceleration;
+            braking = stored.m_braking;
+            turning = stored.m_turning;
+            return true;
+        }
+
         internal static bool HasCustomColors(VehicleInfo prefab)
         {
             if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions stored)) return false;

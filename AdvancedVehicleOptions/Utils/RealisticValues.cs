@@ -142,7 +142,14 @@ namespace AdvancedVehicleOptionsUID
 
                 VehicleInfo.VehicleType type = vehicle.prefab.m_vehicleType;
                 bool road = type == VehicleInfo.VehicleType.Car || type == VehicleInfo.VehicleType.Trolleybus;
-                if (road && !hard) rule = new Rule(rule.Speed, N, N, N);
+                if (road && !hard)
+                {
+                    // Only the speed - acceleration, braking and turning back to the game's values, so switching from
+                    // "difficulty: high" needs no Reset first
+                    rule = DefaultOptions.TryGetDrivingDefaults(vehicle.prefab, out float acceleration, out float braking, out float turning)
+                        ? new Rule(rule.Speed, acceleration, braking, turning)
+                        : new Rule(rule.Speed, N, N, N);
+                }
 
                 if (!float.IsNaN(rule.Speed)) vehicle.maxSpeed = rule.Speed;
                 if (!float.IsNaN(rule.Acceleration)) vehicle.acceleration = rule.Acceleration;
