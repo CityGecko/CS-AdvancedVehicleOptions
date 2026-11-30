@@ -56,6 +56,17 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
+        // 1.10.0, save slots: name of the slot and when / with which AVO version it was saved. Attributes of the root
+        // element - older AVO versions ignore them, so the files stay compatible.
+        [XmlAttribute("description")]
+        public string description;
+
+        [XmlAttribute("saved")]
+        public string saved;
+
+        [XmlAttribute("avoVersion")]
+        public string avoVersion;
+
         [XmlElement("VehicleOptions")]
         public VehicleData[] data;
 

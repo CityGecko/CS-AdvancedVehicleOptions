@@ -34,6 +34,24 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP83` | What's new in Advanced Vehicle Options {0} | Neu in Advanced Vehicle Options {0} | Titel von What's New, `{0}` = Version (bleibt stehen!) |
 | `AVO_MOD_MP84` | (11 Zeilen, siehe en.csv) | (siehe de-DE.csv) | Text von What's New 1.10.0, Zeilen beginnen mit „- “, Umbrüche gewollt |
 | `AVO_MOD_MP85` | For Cities: Skylines {0} - built {1} | Für Cities: Skylines {0} – erstellt am {1} | Kopfzeile von What's New, `{0}` Spielversion, `{1}` Build-Zeitpunkt (bleiben stehen!) |
+| `AVO_MOD_MP86` | Vehicle configuration - save slots | Fahrzeugkonfiguration – Speicherplätze | Speicherplätze (P5b) |
+| `AVO_MOD_MP87` | Standard | Standard | Speicherplätze (P5b) |
+| `AVO_MOD_MP88` | - empty - | – leer – | Speicherplätze (P5b) |
+| `AVO_MOD_MP89` | {0} vehicles, saved {1}, AVO {2} | {0} Fahrzeuge, gespeichert {1}, AVO {2} | Speicherplätze (P5b) |
+| `AVO_MOD_MP90` | Load | Laden | Speicherplätze (P5b) |
+| `AVO_MOD_MP91` | Save | Speichern | Speicherplätze (P5b) |
+| `AVO_MOD_MP92` | Rename | Umbenennen | Speicherplätze (P5b) |
+| `AVO_MOD_MP93` | Delete | Löschen | Speicherplätze (P5b) |
+| `AVO_MOD_MP94` | Open folder | Ordner öffnen | Speicherplätze (P5b) |
+| `AVO_MOD_MP95` | Close | Schließen | Speicherplätze (P5b) |
+| `AVO_MOD_MP96` | Load slot {0} '{1}'? The vehicle settings of this game and slot 1 (Standard) are overwritten with it - from now on they are the new standard. Slot {0} itself stays unchanged. | Speicherplatz {0} „{1}“ laden? Die Fahrzeugeinstellungen dieses Spiels und Speicherplatz 1 (Standard) werden damit überschrieben – ab jetzt sind sie der neue Standard. Speicherplatz {0} selbst bleibt unverändert. | Speicherplätze (P5b) |
+| `AVO_MOD_MP97` | Slot {0} '{1}' already contains a configuration. Overwrite it with the current vehicle settings? | Speicherplatz {0} „{1}“ enthält bereits eine Konfiguration. Mit den aktuellen Fahrzeugeinstellungen überschreiben? | Speicherplätze (P5b) |
+| `AVO_MOD_MP98` | Delete slot {0} '{1}' for good? This cannot be undone. | Speicherplatz {0} „{1}“ endgültig löschen? Das kann nicht rückgängig gemacht werden. | Speicherplätze (P5b) |
+| `AVO_MOD_MP99` | {0} of {1} vehicles in this file do not exist in your game (e.g. assets that are not subscribed). Their settings were skipped. | {0} von {1} Fahrzeugen aus dieser Datei gibt es in deinem Spiel nicht (z. B. nicht abonnierte Assets). Ihre Einstellungen wurden übersprungen. | Speicherplätze (P5b) |
+| `AVO_MOD_MP100` | Name of this save slot - it is stored in the file, so whoever gets the file sees it too. | Name dieses Speicherplatzes – er steht in der Datei, so sieht ihn auch, wer die Datei bekommt. | Speicherplätze (P5b) |
+| `AVO_MOD_MP101` | Slot {0} | Speicherplatz {0} | Speicherplätze (P5b) |
+| `AVO_MOD_MP102` | Shows the folder with the configuration files. A file shared by someone else goes there as AdvancedVehicleOptions_VehicleData_2.xml to _5.xml. | Zeigt den Ordner mit den Konfigurationsdateien. Eine Datei von jemand anderem kommt dort als AdvancedVehicleOptions_VehicleData_2.xml bis _5.xml hinein. | Speicherplätze (P5b) |
+| `AVO_MOD_MP103` | Slot 1 is used in the game: the savegame and the autosave use it. | Speicherplatz 1 wird im Spiel verwendet: Spielstand und automatisches Speichern nutzen ihn. | Speicherplätze (P5b) |
 
 ## Geänderte Texte
 

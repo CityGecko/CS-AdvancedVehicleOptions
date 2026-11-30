@@ -1,0 +1,310 @@
+using System;
+using System.Collections.Generic;
+using ColossalFramework.UI;
+using UnityEngine;
+
+using UIUtils = SamsamTS.UIUtils;
+
+namespace AdvancedVehicleOptionsUID.GUI
+{
+    /// <summary>
+    /// Save slots of the vehicle configuration (1.10.0, opened by Import and Export): slot 1 "Standard" and four named
+    /// archive slots, each with Load / Save / Rename / Delete; "Open folder" shows the files (to share them).
+    /// Same style as the other AVO windows (blue title bar, modal, Escape closes).
+    /// </summary>
+    public class UISlotWindow : UIPanel
+    {
+        private const float WIDTH = 780f;
+        private const float MARGIN = 12f;
+        private const float ROW_HEIGHT = 58f;
+        private const float NAME_WIDTH = 250f;
+        private const float BUTTON_WIDTH = 104f;
+        private const float BUTTON_GAP = 6f;
+
+        private static readonly Color32 TitleColor = new Color32(110, 110, 110, 255);
+
+        private sealed class Row
+        {
+            internal int Slot;
+            internal UITextField Name;
+            internal UILabel FixedName;
+            internal UILabel Info;
+            internal UIButton Load;
+            internal UIButton Save;
+            internal UIButton Rename;
+            internal UIButton Delete;
+            internal VehicleConfigSlots.SlotInfo State;
+        }
+
+        private readonly List<Row> m_rows = new List<Row>();
+        private bool m_closed;
+
+        private static UISlotWindow s_instance;
+
+        /// <summary>Opens the window (only once at a time).</summary>
+        public static void Open()
+        {
+            if (s_instance != null) return;
+            s_instance = UIView.GetAView().AddUIComponent(typeof(UISlotWindow)) as UISlotWindow;
+        }
+
+        public override void Start()
+        {
+            base.Start();
+
+            backgroundSprite = "UnlockingPanel2";
+            canFocus = true;
+            isInteractive = true;
+            width = WIDTH;
+
+            UITitleBar titleBar = AddUIComponent<UITitleBar>();
+            titleBar.iconSprite = "InfoIconTrafficCongestion";
+            titleBar.title = Translations.Translate("AVO_MOD_MP86");
+            titleBar.closeButton.eventClick += (c, p) => Close();
+            titleBar.backgroundSprite = "ListItemHighlight";
+            titleBar.color = TitleColor;
+
+            float y = 52f;
+            for (int slot = 1; slot <= VehicleConfigSlots.Count; slot++)
+            {
+                m_rows.Add(AddRow(slot, y));
+                y += ROW_HEIGHT;
+            }
+
+            // Bottom: open the folder (left), close (right)
+            y += 4f;
+            UIButton folder = CreateButton(Translations.Translate("AVO_MOD_MP94"), 180f);
+            folder.relativePosition = new Vector3(MARGIN, y);
+            folder.tooltip = Translations.Translate("AVO_MOD_MP102");
+            folder.eventClick += (c, p) => ColossalFramework.Utils.OpenInFileBrowser(VehicleConfigSlots.Folder);
+
+            UIButton close = CreateButton(Translations.Translate("AVO_MOD_MP95"), 120f);
+            close.relativePosition = new Vector3(WIDTH - MARGIN - close.width, y);
+            close.eventClick += (c, p) => Close();
+
+            height = y + 30f + MARGIN;
+            Vector2 screen = GetUIView().GetScreenResolution();
+            relativePosition = new Vector3(Mathf.Floor((screen.x - width) / 2), Mathf.Floor((screen.y - height) / 2));
+
+            RefreshRows();
+
+            UIView.PushModal(this);
+            Show(true);
+            Focus();
+
+            TooltipPlacement.Attach(this);
+        }
+
+        private Row AddRow(int slot, float y)
+        {
+            Row row = new Row { Slot = slot };
+
+            UILabel number = AddUIComponent<UILabel>();
+            number.text = slot.ToString();
+            number.textScale = 1.3f;
+            number.relativePosition = new Vector3(MARGIN, y + 2f);
+
+            float nameX = MARGIN + 28f;
+            if (slot == 1)
+            {
+                row.FixedName = AddUIComponent<UILabel>();
+                row.FixedName.text = Translations.Translate("AVO_MOD_MP87");
+                row.FixedName.textScale = 1f;
+                row.FixedName.relativePosition = new Vector3(nameX + 4f, y + 5f);
+                row.FixedName.tooltip = Translations.Translate("AVO_MOD_MP103");
+            }
+            else
+            {
+                row.Name = UIUtils.CreateTextField(this);
+                row.Name.size = new Vector2(NAME_WIDTH, 26f);
+                row.Name.horizontalAlignment = UIHorizontalAlignment.Left;
+                row.Name.maxLength = VehicleConfigSlots.MaxNameLength;
+                row.Name.relativePosition = new Vector3(nameX, y);
+                row.Name.tooltip = Translations.Translate("AVO_MOD_MP100");
+            }
+
+            row.Info = AddUIComponent<UILabel>();
+            row.Info.textScale = 0.7f;
+            row.Info.textColor = new Color32(185, 185, 185, 255);
+            row.Info.relativePosition = new Vector3(nameX + 4f, y + 31f);
+
+            float x = WIDTH - MARGIN - 4 * BUTTON_WIDTH - 3 * BUTTON_GAP;
+            row.Load = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
+            row.Load.relativePosition = new Vector3(x, y);
+            row.Load.eventClick += (c, p) => OnLoad(row);
+
+            row.Save = CreateButton(Translations.Translate("AVO_MOD_MP91"), BUTTON_WIDTH);
+            row.Save.relativePosition = new Vector3(x + (BUTTON_WIDTH + BUTTON_GAP), y);
+            row.Save.eventClick += (c, p) => OnSave(row);
+
+            if (slot != 1)
+            {
+                row.Rename = CreateButton(Translations.Translate("AVO_MOD_MP92"), BUTTON_WIDTH);
+                row.Rename.relativePosition = new Vector3(x + 2 * (BUTTON_WIDTH + BUTTON_GAP), y);
+                row.Rename.eventClick += (c, p) => OnRename(row);
+
+                row.Delete = CreateButton(Translations.Translate("AVO_MOD_MP93"), BUTTON_WIDTH);
+                row.Delete.relativePosition = new Vector3(x + 3 * (BUTTON_WIDTH + BUTTON_GAP), y);
+                row.Delete.eventClick += (c, p) => OnDelete(row);
+            }
+
+            // Thin separator under the row
+            UISprite line = AddUIComponent<UISprite>();
+            line.spriteName = "ContentManagerItemBackground";
+            line.color = new Color32(90, 90, 90, 255);
+            line.size = new Vector2(WIDTH - 2 * MARGIN, 1f);
+            line.relativePosition = new Vector3(MARGIN, y + ROW_HEIGHT - 8f);
+
+            return row;
+        }
+
+        private UIButton CreateButton(string text, float width)
+        {
+            UIButton button = UIUtils.CreateButton(this);
+            button.text = text;
+            button.textScale = 0.75f;
+            button.size = new Vector2(width, 28f);
+            return button;
+        }
+
+        private void RefreshRows()
+        {
+            foreach (Row row in m_rows)
+            {
+                row.State = VehicleConfigSlots.Read(row.Slot);
+                bool exists = row.State.Exists;
+
+                if (row.Name != null && !row.Name.hasFocus)
+                {
+                    row.Name.text = exists ? (row.State.Name ?? string.Empty) : string.Empty;
+                }
+
+                row.Info.text = exists
+                    ? string.Format(Translations.Translate("AVO_MOD_MP89"), row.State.Vehicles, row.State.Saved,
+                        string.IsNullOrEmpty(row.State.AvoVersion) ? "-" : row.State.AvoVersion)
+                    : Translations.Translate("AVO_MOD_MP88");
+
+                row.Load.isEnabled = exists;
+                if (row.Rename != null) row.Rename.isEnabled = exists;
+                if (row.Delete != null) row.Delete.isEnabled = exists;
+            }
+        }
+
+        private string DisplayName(Row row)
+        {
+            if (row.Slot == 1) return Translations.Translate("AVO_MOD_MP87");
+            string name = row.Name.text.Trim();
+            return name.Length > 0 ? name : string.Format(Translations.Translate("AVO_MOD_MP101"), row.Slot);
+        }
+
+        private string StoredName(Row row)
+        {
+            if (row.Slot == 1) return Translations.Translate("AVO_MOD_MP87");
+            return !string.IsNullOrEmpty(row.State?.Name) ? row.State.Name : string.Format(Translations.Translate("AVO_MOD_MP101"), row.Slot);
+        }
+
+        private void OnLoad(Row row)
+        {
+            string question = row.Slot == 1
+                ? Translations.Translate("AVO_MOD_MP63") + "\n\n" + VehicleConfigSlots.GetPath(1)
+                : string.Format(Translations.Translate("AVO_MOD_MP96"), row.Slot, StoredName(row)) + "\n\n" + VehicleConfigSlots.GetPath(row.Slot);
+
+            UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_MP47"), question, yes =>
+            {
+                if (!yes) return;
+                try
+                {
+                    VehicleConfigSlots.Load(row.Slot);
+                    if (AdvancedVehicleOptions.m_mainPanel != null)
+                        AdvancedVehicleOptions.m_mainPanel.optionList = AdvancedVehicleOptions.config.options;
+
+                    int missing = AdvancedVehicleOptions.LastImportTotal - AdvancedVehicleOptions.LastImportFound;
+                    if (missing > 0)
+                    {
+                        UIConfirmModal.ShowMessage("Advanced Vehicle Options",
+                            string.Format(Translations.Translate("AVO_MOD_MP99"), missing, AdvancedVehicleOptions.LastImportTotal),
+                            showCopy: false, modal: true);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Logging.LogException(e, "exception loading save slot ", row.Slot.ToString());
+                }
+                RefreshRows();
+            }, showCopy: false);
+        }
+
+        private void OnSave(Row row)
+        {
+            Action save = () =>
+            {
+                try
+                {
+                    VehicleConfigSlots.Save(row.Slot, DisplayName(row));
+                }
+                catch (Exception e)
+                {
+                    Logging.LogException(e, "exception saving save slot ", row.Slot.ToString());
+                }
+                RefreshRows();
+            };
+
+            if (row.Slot != 1 && row.State != null && row.State.Exists)
+            {
+                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_MP49"),
+                    string.Format(Translations.Translate("AVO_MOD_MP97"), row.Slot, StoredName(row)),
+                    yes => { if (yes) save(); }, showCopy: false);
+            }
+            else
+            {
+                save();
+            }
+        }
+
+        private void OnRename(Row row)
+        {
+            VehicleConfigSlots.Rename(row.Slot, DisplayName(row));
+            row.Name.Unfocus();
+            RefreshRows();
+        }
+
+        private void OnDelete(Row row)
+        {
+            UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_MP93"),
+                string.Format(Translations.Translate("AVO_MOD_MP98"), row.Slot, StoredName(row)) + "\n\n" + VehicleConfigSlots.GetPath(row.Slot),
+                yes =>
+                {
+                    if (yes) VehicleConfigSlots.Delete(row.Slot);
+                    RefreshRows();
+                }, showCopy: false, warning: true);
+        }
+
+        protected override void OnKeyDown(UIKeyEventParameter p)
+        {
+            if (p.keycode == KeyCode.Escape)
+            {
+                p.Use();
+                Close();
+                return;
+            }
+            base.OnKeyDown(p);
+        }
+
+        private void Close()
+        {
+            if (m_closed) return;
+            m_closed = true;
+
+            if (UIView.GetModalComponent() == this) UIView.PopModal();
+            Hide();
+            s_instance = null;
+            Destroy(gameObject);
+        }
+
+        public override void OnDestroy()
+        {
+            if (s_instance == this) s_instance = null;
+            base.OnDestroy();
+        }
+    }
+}

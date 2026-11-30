@@ -256,3 +256,21 @@ AVO_MOD_MP84,"- New window: the options are arranged in groups (Driving, Capacit
 - Notice when the original No Big Truck is used instead of No Big Truck Revisited.
 - Trailers are named in your language, e.g. '(Trailer)'."
 AVO_MOD_MP85,For Cities: Skylines {0} - built {1}
+AVO_MOD_MP86,Vehicle configuration - save slots
+AVO_MOD_MP87,Standard
+AVO_MOD_MP88,- empty -
+AVO_MOD_MP89,"{0} vehicles, saved {1}, AVO {2}"
+AVO_MOD_MP90,Load
+AVO_MOD_MP91,Save
+AVO_MOD_MP92,Rename
+AVO_MOD_MP93,Delete
+AVO_MOD_MP94,Open folder
+AVO_MOD_MP95,Close
+AVO_MOD_MP96,Load slot {0} '{1}'? The vehicle settings of this game and slot 1 (Standard) are overwritten with it - from now on they are the new standard. Slot {0} itself stays unchanged.
+AVO_MOD_MP97,Slot {0} '{1}' already contains a configuration. Overwrite it with the current vehicle settings?
+AVO_MOD_MP98,Delete slot {0} '{1}' for good? This cannot be undone.
+AVO_MOD_MP99,{0} of {1} vehicles in this file do not exist in your game (e.g. assets that are not subscribed). Their settings were skipped.
+AVO_MOD_MP100,"Name of this save slot - it is stored in the file, so whoever gets the file sees it too."
+AVO_MOD_MP101,Slot {0}
+AVO_MOD_MP102,Shows the folder with the configuration files. A file shared by someone else goes there as AdvancedVehicleOptions_VehicleData_2.xml to _5.xml.
+AVO_MOD_MP103,Slot 1 is used in the game: the savegame and the autosave use it.

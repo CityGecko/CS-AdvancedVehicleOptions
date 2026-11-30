@@ -513,7 +513,7 @@ namespace AdvancedVehicleOptionsUID
         private static readonly string m_OldSettingsDir = ColossalFramework.IO.DataLocation.currentDirectory;
         private static readonly string m_OldConfigFileName = "AdvancedVehicleOptionsUID.xml";
 
-        private static readonly string m_UserSettingsDir = ColossalFramework.IO.DataLocation.localApplicationData;
+        internal static readonly string m_UserSettingsDir = ColossalFramework.IO.DataLocation.localApplicationData;
         private static string m_VehicleConfigFileName = "AdvancedVehicleOptions_VehicleData.xml";
         internal static string m_VehicleSettingsFile = Path.Combine(m_UserSettingsDir, m_VehicleConfigFileName);
 
@@ -761,15 +761,26 @@ public static void InitVehicleDataConfig()
 
 
 /// Import the configuration file
-        public static void ImportVehicleDataConfig()
+        public static void ImportVehicleDataConfig() => ImportVehicleDataConfig(m_VehicleSettingsFile);
+
+        // 1.10.0: entries in the last imported file and how many of them exist in this game (save slots: message about
+        // vehicles that are missing, e.g. assets of someone else that are not subscribed)
+        internal static int LastImportTotal;
+        internal static int LastImportFound;
+
+        public static void ImportVehicleDataConfig(string file)
         {
-            if (!File.Exists(m_VehicleSettingsFile))
+            LastImportTotal = 0;
+            LastImportFound = 0;
+
+            if (!File.Exists(file))
             {
                 Logging.Message("Vehicle Configuration file not found.");
                 return;
             }
 
-            config.Deserialize(m_VehicleSettingsFile);
+            config.Deserialize(file);
+            LastImportTotal = config.data != null ? config.data.Length : 0;
 
             if (config.options == null)
             {
@@ -786,6 +797,7 @@ public static void InitVehicleDataConfig()
                 }
 
                 config.options = optionsList.ToArray();
+                LastImportFound = optionsList.Count;
             }
 
             // Checking for new vehicles
@@ -798,7 +810,7 @@ public static void InitVehicleDataConfig()
             SimulationManager.instance.AddAction(() => VehicleOptions.UpdateCapacityUnits(null));
             SimulationManager.instance.AddAction(() => VehicleOptions.UpdateBackEngines(null));
 
-            Logging.Message("Vehicle Configuration imported from Filename: " + m_VehicleSettingsFile);
+            Logging.Message("Vehicle Configuration imported from Filename: " + file);
             LogVehicleListSteamID();
         }
 
@@ -824,12 +836,14 @@ public static void InitVehicleDataConfig()
             if ((AutoSaveVehicleConfig == true) && (isManual == false))
             {
                 Logging.Message("Vehicle Configuration will be auto-exported to Filename: " + m_VehicleSettingsFile);
+                VehicleConfigSlots.Stamp(null);
                 config.Serialize(m_VehicleSettingsFile);
             }
 
             if (isManual == true)
             {
                 Logging.Message("Vehicle Configuration will be exported to Filename: " + m_VehicleSettingsFile);
+                VehicleConfigSlots.Stamp(null);
                 config.Serialize(m_VehicleSettingsFile);
                 // Same window style as the other AVO messages; the path on its own line so it can be copied
                 GUI.UIConfirmModal.ShowMessage("Advanced Vehicle Options", Translations.Translate("AVO_MOD_AV01").TrimEnd() + "\n\n" + m_VehicleSettingsFile);

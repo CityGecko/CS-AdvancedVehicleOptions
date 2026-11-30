@@ -1065,22 +1065,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_vehicleList.EventSelectionChanged += OnSelectedItemChanged;
             m_optionPanel.eventEnableCheckChanged += OnEnableStateChanged;
 
-            m_import.eventClick += (c, t) =>
-            {
-                // Same window style as the vehicle class warning; the file path is shown so it can be copied
-                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_MP47"),
-                    Translations.Translate("AVO_MOD_MP63") + "\n\n" + AdvancedVehicleOptions.m_VehicleSettingsFile, yes =>
-                {
-                    if (!yes)
-                        return;
-
-                    DefaultOptions.RestoreAll();
-                    AdvancedVehicleOptions.ImportVehicleDataConfig();
-                    optionList = AdvancedVehicleOptions.config.options;
-                });
-            };
-
-            m_export.eventClick += (c, t) => AdvancedVehicleOptions.ExportVehicleDataConfig(true);
+            // 1.10.0: Import and Export open the save slots (slot 1 "Standard" = the file used so far)
+            m_import.eventClick += (c, t) => UISlotWindow.Open();
+            m_export.eventClick += (c, t) => UISlotWindow.Open();
 
             m_resetall.eventClick += (c, t) =>
             {
