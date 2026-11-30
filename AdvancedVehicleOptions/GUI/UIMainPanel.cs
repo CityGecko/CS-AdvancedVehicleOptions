@@ -30,6 +30,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private float m_followStatusTimeout;
         private const float FOLLOW_UPDATE_SECONDS = 0.25f;
         private const float FOLLOW_MESSAGE_SECONDS = 4f;
+        private const float FOLLOW_STATUS_HEIGHT = 24f;
+        private const float FOLLOW_STATUS_LINE = 17f;
         private const float CLEAR_SEARCH_SIZE = 18f;
         internal UIButton m_import;
         internal UILabel m_autosave;
@@ -1429,6 +1431,13 @@ namespace AdvancedVehicleOptionsUID.GUI
                     text = limit > 0f
                         ? string.Format(Translations.Translate("AVO_MOD_MP72"), VehicleOptionsEditor.SpeedText(speed), VehicleOptionsEditor.SpeedText(limit * 8f))
                         : string.Format(Translations.Translate("AVO_MOD_MP65"), VehicleOptionsEditor.SpeedText(speed));
+
+                    // Emergency run (siren): police, ambulance and fire trucks drive up to twice the lane limit
+                    // (Police/Ambulance/FireTruckAI.CalculateTargetSpeed: 16 x instead of 8 x speed limit) - second line
+                    if ((vehicle.m_flags & Vehicle.Flags.Emergency2) != 0 && limit > 0f)
+                    {
+                        text += "\n" + string.Format(Translations.Translate("AVO_MOD_MP112"), VehicleOptionsEditor.SpeedText(limit * 16f));
+                    }
                 }
                 ShowFollowStatus(text);
             }
@@ -1483,6 +1492,15 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             if (m_followStatus == null) return;
             m_followStatus.text = text;
+
+            // One or two lines (emergency run), growing upwards from the bottom of the preview
+            int lines = text.Split('\n').Length;
+            float height = FOLLOW_STATUS_HEIGHT + (lines - 1) * FOLLOW_STATUS_LINE;
+            if (m_followStatus.height != height)
+            {
+                m_followStatus.height = height;
+                m_followStatus.relativePosition = new Vector3(m_followStatus.relativePosition.x, m_followStatus.parent.height - height - 2 * MARGIN);
+            }
             m_followStatus.isVisible = true;
             m_followStatusTimeout = 0f;
         }

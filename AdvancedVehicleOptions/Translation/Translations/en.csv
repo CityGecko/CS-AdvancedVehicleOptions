@@ -282,3 +282,4 @@ AVO_MOD_MP108,Realistic values applied to {0} vehicles.
 AVO_MOD_MP109,Import / Export
 AVO_MOD_MP110,"Save slots: load or save vehicle configurations, or apply realistic values"
 AVO_MOD_MP111,Realistic values applied to {0} vehicles in category {1}.
+AVO_MOD_MP112,On an emergency run - speed limit doubled ({0})

@@ -60,6 +60,7 @@ Alle anderen Sprachdateien sind unverändert und zeigen neue Keys bis zur Übers
 | `AVO_MOD_MP109` | Import / Export | Import / Export | Speicherplätze / Realistische Werte (P5b) |
 | `AVO_MOD_MP110` | Save slots: load or save vehicle configurations, or apply realistic values | Speicherplätze: Fahrzeugkonfigurationen laden oder speichern, oder realistische Werte übernehmen | Speicherplätze / Realistische Werte (P5b) |
 | `AVO_MOD_MP111` | Realistic values applied to {0} vehicles in category {1}. | Realistische Werte für {0} Fahrzeuge der Kategorie {1} übernommen. | Meldung nach „Nur die aktuelle Kategorie“, `{0}` Anzahl, `{1}` Kategorie |
+| `AVO_MOD_MP112` | On an emergency run - speed limit doubled ({0}) | Im Einsatz – Tempolimit verdoppelt ({0}) | 2. Zeile der Statuszeile bei Blaulicht, `{0}` = verdoppeltes Limit |
 
 ## Geänderte Texte
 
