@@ -205,3 +205,8 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
 - Zwei Varianten (1.12.2026): „Schwierigkeit: mittel“ (Straße nur Tempo, Rest Spielwerte; Schiene/Schiff/Flugzeug
   voll) = 76–78 %; „Schwierigkeit: hoch“ (alles) = 72–73 %; Spielwerte 82–83 %. Die mittlere Variante setzt
   Beschleunigung/Bremsen/Kurven der Straßenfahrzeuge aktiv auf Spielwerte (Wechsel von „hoch“ ohne Reset).
+- **P5b erledigt und vom User getestet (1.12.2026):** Speicherplätze, ein Knopf „Import / Export“, graue Knöpfe,
+  Weichzeichner, „Realistische Werte“ in zwei Zeilen (Laden in der Slot-Spalte, Schwierigkeit gelb/rot-orange),
+  Workshop-Assets nur nach oben begrenzt, Statuszeile mit Einsatz-Zeile.
+- Nächster Schritt: P6 (Testmatrix, README 1.10.0, Sprachdateien auf AlgernonCommons-Format, Übersetzung aller neuen
+  Keys MP64–MP118/GRP01–04 in alle Sprachen, Crowdin-Umbau mit dem Merge nach master).
