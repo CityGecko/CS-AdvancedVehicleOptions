@@ -75,7 +75,9 @@ namespace AdvancedVehicleOptionsUID.GUI
                 button.eventMouseEnter += (c, p) => Refresh(button);
                 root.eventVisibilityChanged += (c, visible) =>
                 {
-                    if (visible) Refresh(button);
+                    if (!visible) return;
+                    StyleLikeTitleIcons(root, button);   // routes button state is known only once the panel is shown
+                    Refresh(button);
                 };
 
                 TooltipPlacement.AttachOne(button);
@@ -121,35 +123,58 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// </summary>
         private static void StyleLikeTitleIcons(UIComponent root, UIButton button)
         {
-            UIMultiStateButton model = root.Find<UIMultiStateButton>("ShowHideRoutesButton") ?? root.Find<UIMultiStateButton>("LocationMarker");
-            if (model != null && model.atlas == button.atlas && model.backgroundSprites.Count > 0)
+            const string icon = "InfoIconTrafficCongestion";
+            UIMultiStateButton model = root.Find<UIMultiStateButton>("ShowHideRoutesButton");
+
+            if (model == null || model.atlas != button.atlas || model.backgroundSprites.Count == 0)
             {
-                UIMultiStateButton.SpriteSet background = model.backgroundSprites[0];
-                button.normalBgSprite = background.normal;
-                button.hoveredBgSprite = background.hovered;
-                button.pressedBgSprite = background.pressed;
-                button.focusedBgSprite = background.normal;
-                button.disabledBgSprite = background.disabled;
-                Logging.Message("AVO info button background from ", model.name, ": ", background.normal, " / ", background.hovered);
+                Logging.Message("AVO info button: routes button not found - plain icon");
+                button.normalBgSprite = "InfoIconBaseNormal";
+                button.hoveredBgSprite = "InfoIconBaseHovered";
+                button.pressedBgSprite = "InfoIconBasePressed";
+                button.normalFgSprite = button.hoveredFgSprite = button.pressedFgSprite = button.focusedFgSprite = icon;
             }
             else
             {
-                Logging.Message("AVO info button: no title icon to copy the background from");
+                // Same look as the routes button next to it, in the state it shows (the game's "Traffic Routes" info
+                // view icon on its round background): its sprites, with "TrafficRoutes" -> "TrafficCongestion"
+                for (int i = 0; i < model.backgroundSprites.Count; i++)
+                {
+                    UIMultiStateButton.SpriteSet bg = model.backgroundSprites[i];
+                    UIMultiStateButton.SpriteSet fg = i < model.foregroundSprites.Count ? model.foregroundSprites[i] : null;
+                    Logging.Message("AVO info button: routes button state ", i.ToString(), " bg ", bg.normal, "/", bg.hovered, "/", bg.pressed,
+                        " fg ", fg?.normal, "/", fg?.hovered, "/", fg?.pressed);
+                }
+
+                int state = Mathf.Clamp(model.activeStateIndex, 0, model.backgroundSprites.Count - 1);
+                UIMultiStateButton.SpriteSet background = model.backgroundSprites[state];
+                button.normalBgSprite = background.normal;
+                button.focusedBgSprite = background.normal;
+                button.hoveredBgSprite = background.hovered;
+                button.pressedBgSprite = background.pressed;
+                button.disabledBgSprite = background.disabled;
+
+                UIMultiStateButton.SpriteSet foreground = state < model.foregroundSprites.Count ? model.foregroundSprites[state] : null;
+                string normal = Map(button.atlas, foreground?.normal, icon);
+                button.normalFgSprite = normal;
+                button.focusedFgSprite = normal;
+                button.hoveredFgSprite = Map(button.atlas, foreground?.hovered, normal);
+                button.pressedFgSprite = Map(button.atlas, foreground?.pressed, normal);
+                button.disabledFgSprite = Map(button.atlas, foreground?.disabled, icon);
+                Logging.Message("AVO info button: state ", state.ToString(), " -> bg ", button.normalBgSprite, " fg ", button.normalFgSprite,
+                    " / ", button.hoveredFgSprite);
             }
 
-            // The plain icon is the grey variant for light buttons; the info views use "...Focused" for the light one
-            const string icon = "InfoIconTrafficCongestion";
-            string light = SpriteOr(button.atlas, icon + "Focused", icon);
-            Logging.Message("AVO info button icon variants: Focused ", Has(button.atlas, icon + "Focused").ToString(),
-                ", Hovered ", Has(button.atlas, icon + "Hovered").ToString(), ", Pressed ", Has(button.atlas, icon + "Pressed").ToString(),
-                ", Disabled ", Has(button.atlas, icon + "Disabled").ToString());
-            button.normalFgSprite = light;
-            button.focusedFgSprite = light;
-            button.hoveredFgSprite = SpriteOr(button.atlas, icon + "Hovered", light);
-            button.pressedFgSprite = SpriteOr(button.atlas, icon + "Pressed", light);
-            button.disabledFgSprite = SpriteOr(button.atlas, icon + "Disabled", icon);
             button.foregroundSpriteMode = UIForegroundSpriteMode.Scale;
-            button.scaleFactor = 0.8f;
+            button.scaleFactor = 1f;
+        }
+
+        // Routes sprite name -> the same variant of the congestion icon, if the atlas has it
+        private static string Map(UITextureAtlas atlas, string routesSprite, string fallback)
+        {
+            if (string.IsNullOrEmpty(routesSprite)) return fallback;
+            string sprite = routesSprite.Replace("TrafficRoutes", "TrafficCongestion");
+            return sprite != routesSprite && Has(atlas, sprite) ? sprite : fallback;
         }
 
         private static bool Has(UITextureAtlas atlas, string sprite) => atlas != null && atlas[sprite] != null;
