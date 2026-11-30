@@ -620,7 +620,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// Opens the window for a vehicle (AVO button in the game's vehicle info panels): its category, its name in the
         /// search, exactly this prefab selected (several vehicles can have the same name), the list has the keyboard.
         /// </summary>
-        internal bool OpenForVehicle(VehicleInfo prefab)
+        internal bool OpenForVehicle(VehicleInfo prefab, InstanceID instance)
         {
             VehicleOptions options = FindOptions(prefab);
             if (options == null) return false;
@@ -630,6 +630,17 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_searchFromInfoPanel = true;
 
             if (!isVisible) TogglePanel();
+
+            // Status line for exactly the clicked vehicle (as after the location button, but the camera stays)
+            if ((instance.Type == InstanceType.Vehicle && instance.Vehicle != 0) ||
+                (instance.Type == InstanceType.ParkedVehicle && instance.ParkedVehicle != 0))
+            {
+                FollowVehicleInstanceID = instance.Type == InstanceType.Vehicle ? instance.Vehicle : (ushort)0;
+                m_followParkedID = instance.Type == InstanceType.ParkedVehicle ? instance.ParkedVehicle : (ushort)0;
+                m_removeVehicle.Show();
+                UpdateFollowStatus();
+            }
+
             m_keyCatcher?.Focus();
             return true;
         }

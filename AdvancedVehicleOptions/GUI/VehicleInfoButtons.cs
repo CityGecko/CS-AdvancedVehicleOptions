@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 using ColossalFramework;
 using ColossalFramework.UI;
@@ -64,6 +65,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 UIButton button = root.AddUIComponent<InfoButton>();
                 button.name = BUTTON_NAME;
                 button.atlas = SamsamTS.UIUtils.GetAtlas("Ingame");
+                ExportSprites(button.atlas);
                 StyleLikeTitleIcons(root, button);
                 button.disabledColor = new Color32(100, 100, 100, 255);
                 button.size = new Vector2(SIZE, SIZE);
@@ -180,6 +182,67 @@ namespace AdvancedVehicleOptionsUID.GUI
             return sprite != routesSprite && Has(atlas, sprite) ? sprite : fallback;
         }
 
+        private static bool s_spritesExported;
+
+        /// <summary>
+        /// Debug logging only, once per game start: writes the sprites involved as PNG files
+        /// (%LOCALAPPDATA%\Colossal Order\Cities_Skylines\AVO-Sprites) to see what each variant looks like.
+        /// </summary>
+        private static void ExportSprites(UITextureAtlas atlas)
+        {
+            if (!Logging.detailLogging || s_spritesExported || atlas == null || atlas.texture == null) return;
+            s_spritesExported = true;
+
+            List<string> names = new List<string>();
+            foreach (string state in new[] { "Normal", "Hovered", "Pressed", "Focused", "Disabled" }) names.Add("InfoIconBase" + state);
+            foreach (string icon in new[] { "InfoIconTrafficCongestion", "InfoIconTrafficRoutes" })
+            {
+                foreach (string state in new[] { "", "Focused", "Hovered", "Pressed", "Disabled" }) names.Add(icon + state);
+            }
+            foreach (string state in new[] { "Normal", "Hovered", "Pressed", "Focused" }) names.Add("ToolbarIconGroup6" + state);
+
+            RenderTexture previous = RenderTexture.active;
+            RenderTexture copy = null;
+            try
+            {
+                string dir = Path.Combine(ColossalFramework.IO.DataLocation.localApplicationData, "AVO-Sprites");
+                Directory.CreateDirectory(dir);
+
+                Texture2D texture = atlas.texture;
+                copy = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
+                Graphics.Blit(texture, copy);
+                RenderTexture.active = copy;
+
+                foreach (string name in names)
+                {
+                    UITextureAtlas.SpriteInfo sprite = atlas[name];
+                    if (sprite == null)
+                    {
+                        Logging.Message("sprite export: ", name, " does not exist");
+                        continue;
+                    }
+                    Rect r = sprite.region;
+                    int w = Mathf.Max(1, Mathf.RoundToInt(r.width * texture.width));
+                    int h = Mathf.Max(1, Mathf.RoundToInt(r.height * texture.height));
+                    Texture2D image = new Texture2D(w, h, TextureFormat.ARGB32, false);
+                    image.ReadPixels(new Rect(Mathf.RoundToInt(r.x * texture.width), Mathf.RoundToInt(r.y * texture.height), w, h), 0, 0);
+                    image.Apply();
+                    File.WriteAllBytes(Path.Combine(dir, name + ".png"), image.EncodeToPNG());
+                    UnityEngine.Object.Destroy(image);
+                }
+                Logging.Message("sprite export: ", names.Count.ToString(), " sprites to ", dir);
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "sprite export failed");
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                if (copy != null) RenderTexture.ReleaseTemporary(copy);
+            }
+        }
+
         private static bool Has(UITextureAtlas atlas, string sprite) => atlas != null && atlas[sprite] != null;
 
         private static string SpriteOr(UITextureAtlas atlas, string sprite, string fallback) => Has(atlas, sprite) ? sprite : fallback;
@@ -239,8 +302,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             UIMainPanel mainPanel = AdvancedVehicleOptions.m_mainPanel;
             if (mainPanel == null) return;
 
-            VehicleInfo prefab = GetShownPrefab();
-            if (!mainPanel.OpenForVehicle(prefab))
+            VehicleInfo prefab = GetShownPrefab(out InstanceID instance);
+            if (!mainPanel.OpenForVehicle(prefab, instance))
             {
                 Logging.Message("AVO button: vehicle ", prefab != null ? prefab.name : "(none)", " is not in AVO's list");
             }
@@ -249,19 +312,25 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// <summary>
         /// Prefab of the vehicle in the open info panel (the front vehicle for vehicles with trailers; parked vehicles too).
         /// </summary>
-        private static VehicleInfo GetShownPrefab()
+        private static VehicleInfo GetShownPrefab() => GetShownPrefab(out _);
+
+        private static VehicleInfo GetShownPrefab(out InstanceID instance)
         {
             InstanceID id = WorldInfoPanel.GetCurrentInstanceID();
             VehicleManager manager = Singleton<VehicleManager>.instance;
+            instance = InstanceID.Empty;
 
             if (id.Type == InstanceType.Vehicle && id.Vehicle != 0)
             {
                 ushort first = manager.m_vehicles.m_buffer[id.Vehicle].GetFirstVehicle(id.Vehicle);
-                return manager.m_vehicles.m_buffer[first != 0 ? first : id.Vehicle].Info;
+                if (first == 0) first = id.Vehicle;
+                instance.Vehicle = first;
+                return manager.m_vehicles.m_buffer[first].Info;
             }
 
             if (id.Type == InstanceType.ParkedVehicle && id.ParkedVehicle != 0)
             {
+                instance.ParkedVehicle = id.ParkedVehicle;
                 return manager.m_parkedVehicles.m_buffer[id.ParkedVehicle].Info;
             }
 
