@@ -333,7 +333,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// </summary>
         internal void RefreshSpeedUnit()
         {
-            if (m_options == null || m_maxSpeed == null) return;
+            // No vehicle shown yet (empty VehicleOptions without prefab, e.g. right after the window was rebuilt)
+            if (m_options == null || m_options.prefab == null || m_maxSpeed == null || kmhLabel == null) return;
 
             bool wasInitialized = m_initialized;
             m_initialized = false;

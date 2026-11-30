@@ -263,14 +263,10 @@ namespace AdvancedVehicleOptionsUID.GUI
 
                 optionList = AdvancedVehicleOptions.config.options;
 
-                // Window rebuilt (language change): same category, search, vehicle and visibility as before
-                if (s_pendingState != null)
-                {
-                    PanelState state = s_pendingState;
-                    s_pendingState = null;
-                    SelectVehicle(state.category, state.search, state.prefab);
-                    if (state.visible) TogglePanel();
-                }
+                // Window rebuilt (language change): same category, search, vehicle and visibility as before - applied
+                // in Update, because the option panel builds its controls in its own Start (after this one).
+                m_restoreState = s_pendingState;
+                s_pendingState = null;
 
                 // All tooltips of the window: below the element if there is room, wrapped (options area: its own Start)
                 TooltipPlacement.Attach(this);
@@ -451,6 +447,21 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             base.Update();
 
+            if (m_restoreState != null)
+            {
+                PanelState state = m_restoreState;
+                m_restoreState = null;
+                try
+                {
+                    SelectVehicle(state.category, state.search, state.prefab);
+                    if (state.visible && !isVisible) TogglePanel();
+                }
+                catch (Exception e)
+                {
+                    Logging.LogException(e, "exception restoring the AVO window after a language change");
+                }
+            }
+
             if (m_closeRequested)
             {
                 m_closeRequested = false;
@@ -511,6 +522,9 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         // Set before the window is rebuilt, applied once at the end of Start.
         internal static PanelState s_pendingState;
+
+        // Taken over from s_pendingState in Start, applied in the first Update
+        private PanelState m_restoreState;
 
         internal PanelState CaptureState()
         {
