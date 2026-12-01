@@ -275,7 +275,7 @@ AVO_MOD_MP101,Slot {0}
 AVO_MOD_MP102,Shows the folder with the configuration files. A file shared by someone else goes there as AdvancedVehicleOptions_VehicleData_2.xml to _5.xml.
 AVO_MOD_MP103,Slot 1 is used in the game: the savegame and the autosave use it.
 AVO_MOD_MP104,Realistic values - difficulty: moderate
-AVO_MOD_MP105,"Road vehicles get a realistic maximum speed only; rail, ships and planes also acceleration and braking - capacity, colors and spawning stay."
+AVO_MOD_MP105,"AVO presets: road vehicles get a realistic maximum speed only; rail, ships and planes also acceleration and braking - capacity, colors and spawning stay."
 AVO_MOD_MP106,"Apply realistic values with difficulty moderate? Road vehicles get a realistic maximum speed (acceleration, braking and turning stay the game's); rail, ships and planes also realistic acceleration and braking. Capacity, colors and spawning stay. In a test city the traffic flow fell by about 5 percentage points. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values."
 AVO_MOD_MP107,Only the current category ({0})
 AVO_MOD_MP108,Realistic values applied to {0} vehicles.
@@ -284,7 +284,7 @@ AVO_MOD_MP110,"Save slots: load or save vehicle configurations, or apply realist
 AVO_MOD_MP111,Realistic values applied to {0} vehicles in category {1}.
 AVO_MOD_MP112,On an emergency run - speed limit doubled ({0})
 AVO_MOD_MP113,Realistic values - difficulty: high
-AVO_MOD_MP114,"Also acceleration, braking and turning of road vehicles - less traffic flow, junctions stay blocked longer."
+AVO_MOD_MP114,"AVO presets: also acceleration, braking and turning of road vehicles - less traffic flow, junctions stay blocked longer."
 AVO_MOD_MP115,"Apply realistic values with difficulty high? All vehicles also get realistic acceleration, braking and turning. Road vehicles brake earlier and block junctions longer - in a test city the traffic flow fell by about 10 percentage points. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values."
 AVO_MOD_MP116,Realistic values
 AVO_MOD_MP117,Difficulty: moderate

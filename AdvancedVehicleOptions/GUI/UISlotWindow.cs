@@ -215,7 +215,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             return Mathf.Max(ROW_HEIGHT, 31f + info.height + 10f);
         }
 
-        private static readonly Color32 MaintainerColor = new Color32(120, 205, 120, 255);   // green
+        private static readonly Color32 MaintainerColor = new Color32(255, 255, 255, 255);   // white (the difficulty colours stay for AVO's own entries)
 
         private Compatibility.ModPresets.PresetFile m_modPresets;
         private UILabel m_modPresetStatus;
