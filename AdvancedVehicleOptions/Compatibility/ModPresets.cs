@@ -88,7 +88,9 @@ namespace AdvancedVehicleOptionsUID.Compatibility
             catch (Exception e)
             {
                 Logging.LogException(e, "exception looking for mod preset files");
+                return null;
             }
+            Logging.Message("no ", FileName, " found in the folders of the active mods");
             return null;
         }
 
