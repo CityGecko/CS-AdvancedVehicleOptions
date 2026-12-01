@@ -164,6 +164,24 @@ namespace AdvancedVehicleOptionsUID
             set => Compatibility.NoBigTruckRevisitedHint.Hidden = value;
         }
 
+        // 1.10.0: revision and date of the last imported mod preset file (Realistic Vehicle Motion), for the hint
+        // "new presets available" - presets are never imported automatically
+        [XmlElement("RvmPresetRevision")]
+        public int RvmPresetRevision
+        {
+            get => Compatibility.ModPresets.LastRevision;
+
+            set => Compatibility.ModPresets.LastRevision = value;
+        }
+
+        [XmlElement("RvmPresetGenerated")]
+        public string RvmPresetGenerated
+        {
+            get => Compatibility.ModPresets.LastGenerated;
+
+            set => Compatibility.ModPresets.LastGenerated = value ?? string.Empty;
+        }
+
         // General: Validate Services
         [XmlElement("ValidateServices")]
         public bool ValidateServices

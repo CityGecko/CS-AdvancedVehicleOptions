@@ -72,6 +72,11 @@ namespace AdvancedVehicleOptionsUID.GUI
                 y += ROW_HEIGHT;
             }
 
+            // Presets provided by another mod (Realistic Vehicle Motion), only when that mod is active and has the
+            // file - placed before AVO's own realistic values
+            m_modPresets = Compatibility.ModPresets.Find();
+            if (m_modPresets != null) y += AddModPresetRow(y);
+
             // Built-in entry: realistic driving values (load only)
             y += AddRealisticRow(y, false);
             y += AddRealisticRow(y, true);
@@ -208,6 +213,158 @@ namespace AdvancedVehicleOptionsUID.GUI
             info.relativePosition = new Vector3(nameX, y + 31f);
 
             return Mathf.Max(ROW_HEIGHT, 31f + info.height + 10f);
+        }
+
+        private static readonly Color32 MaintainerColor = new Color32(120, 205, 120, 255);   // green
+
+        private Compatibility.ModPresets.PresetFile m_modPresets;
+        private UILabel m_modPresetStatus;
+        private UIButton m_modPresetLoad;
+
+        /// <summary>
+        /// Entry for the preset file of another mod: its name, "Load", "Provided by mod maintainer" behind it, below
+        /// version, creation date and author from the file, and the last loaded revision or a hint on a newer one.
+        /// </summary>
+        private float AddModPresetRow(float y)
+        {
+            Compatibility.ModPresets.PresetFile file = m_modPresets;
+
+            UISprite icon = AddUIComponent<UISprite>();
+            icon.spriteName = "InfoIconTrafficCongestion";
+            icon.size = new Vector2(24f, 24f);
+            icon.relativePosition = new Vector3(MARGIN - 4f, y + 2f);
+
+            float x = WIDTH - MARGIN - 4 * BUTTON_WIDTH - 3 * BUTTON_GAP;
+            m_modPresetLoad = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
+            m_modPresetLoad.relativePosition = new Vector3(x, y);
+            m_modPresetLoad.eventClick += (c, p) => OnLoadModPresets();
+
+            float nameX = MARGIN + 32f;
+            UILabel name = AddUIComponent<UILabel>();
+            name.text = file.Source;
+            name.textScale = 1f;
+            name.autoSize = true;
+            float nameRoom = x - 12f - nameX;
+            if (name.width > nameRoom) name.textScale = Mathf.Max(0.75f, nameRoom / name.width);
+            name.relativePosition = new Vector3(nameX, y + 5f);
+
+            UILabel provided = AddUIComponent<UILabel>();
+            provided.text = Translations.Translate("AVO_MOD_MP119");
+            provided.textScale = 0.9f;
+            provided.textColor = MaintainerColor;
+            provided.relativePosition = new Vector3(x + BUTTON_WIDTH + 12f, y + 6f);
+
+            // Version, created, author (each only if the file has it)
+            List<string> parts = new List<string>();
+            if (!string.IsNullOrEmpty(file.SourceVersion)) parts.Add(string.Format(Translations.Translate("AVO_MOD_MP120"), file.SourceVersion));
+            if (file.Revision > 0) parts.Add(string.Format(Translations.Translate("AVO_MOD_MP121"), file.Revision));
+            if (!string.IsNullOrEmpty(file.Generated)) parts.Add(string.Format(Translations.Translate("AVO_MOD_MP122"), file.Generated));
+            if (!string.IsNullOrEmpty(file.Author)) parts.Add(string.Format(Translations.Translate("AVO_MOD_MP123"), file.Author));
+
+            UILabel info = AddUIComponent<UILabel>();
+            info.textScale = 0.7f;
+            info.textColor = new Color32(185, 185, 185, 255);
+            info.autoSize = false;
+            info.wordWrap = true;
+            info.autoHeight = true;
+            info.width = WIDTH - MARGIN - nameX;
+            info.text = file.Error != null ? Translations.Translate("AVO_MOD_MP129") : string.Join(", ", parts.ToArray());
+            info.tooltip = file.Path;
+            info.relativePosition = new Vector3(nameX, y + 31f);
+
+            m_modPresetStatus = AddUIComponent<UILabel>();
+            m_modPresetStatus.textScale = 0.7f;
+            m_modPresetStatus.relativePosition = new Vector3(nameX, y + 31f + info.height + 3f);
+            RefreshModPresetRow();
+
+            float rowHeight = 31f + info.height + 3f + 14f + 10f;
+
+            UISprite line = AddUIComponent<UISprite>();
+            line.spriteName = "ContentManagerItemBackground";
+            line.color = new Color32(90, 90, 90, 255);
+            line.size = new Vector2(WIDTH - 2 * MARGIN, 1f);
+            line.relativePosition = new Vector3(MARGIN, y + rowHeight - 6f);
+
+            return rowHeight + 4f;
+        }
+
+        private void RefreshModPresetRow()
+        {
+            Compatibility.ModPresets.PresetFile file = m_modPresets;
+            if (file == null || m_modPresetStatus == null) return;
+
+            m_modPresetLoad.isEnabled = file.Error == null;
+            if (file.Error != null)
+            {
+                m_modPresetStatus.text = file.Error;
+                m_modPresetStatus.textColor = HighColor;
+            }
+            else if (file.IsNewer && Compatibility.ModPresets.LastRevision > 0)
+            {
+                m_modPresetStatus.text = string.Format(Translations.Translate("AVO_MOD_MP125"), file.Revision, file.Generated ?? "?");
+                m_modPresetStatus.textColor = ModerateColor;
+            }
+            else if (Compatibility.ModPresets.LastRevision > 0)
+            {
+                m_modPresetStatus.text = string.Format(Translations.Translate("AVO_MOD_MP124"), Compatibility.ModPresets.LastRevision,
+                    string.IsNullOrEmpty(Compatibility.ModPresets.LastGenerated) ? "?" : Compatibility.ModPresets.LastGenerated);
+                m_modPresetStatus.textColor = new Color32(185, 185, 185, 255);
+            }
+            else
+            {
+                m_modPresetStatus.text = Translations.Translate("AVO_MOD_MP126");
+                m_modPresetStatus.textColor = new Color32(185, 185, 185, 255);
+            }
+        }
+
+        private void OnLoadModPresets()
+        {
+            Compatibility.ModPresets.PresetFile file = m_modPresets;
+            if (file == null || file.Error != null) return;
+
+            UIMainPanel mainPanel = AdvancedVehicleOptions.m_mainPanel;
+            VehicleOptions.Category? category = mainPanel?.SelectedCategory;
+
+            Action<bool, bool> apply = (yes, onlyCategory) =>
+            {
+                if (!yes) return;
+                try
+                {
+                    int changed = Compatibility.ModPresets.Apply(file, AdvancedVehicleOptions.config.options, onlyCategory ? category : null, out int skipped);
+                    ModSettings.Save();   // remember revision and date
+
+                    // Result goes to slot 1, like loading a slot
+                    VehicleConfigSlots.Stamp(null);
+                    AdvancedVehicleOptions.config.Serialize(VehicleConfigSlots.GetPath(1));
+                    if (mainPanel != null) mainPanel.optionList = AdvancedVehicleOptions.config.options;
+
+                    string done = onlyCategory && category.HasValue
+                        ? string.Format(Translations.Translate("AVO_MOD_MP128"), file.Source, changed, mainPanel.SelectedCategoryName)
+                        : string.Format(Translations.Translate("AVO_MOD_MP127"), file.Source, changed);
+                    if (skipped > 0) done += "\n\n" + string.Format(Translations.Translate("AVO_MOD_MP131"), skipped);
+                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", done, showCopy: false, modal: true);
+                }
+                catch (Exception e)
+                {
+                    Logging.LogException(e, "exception applying mod presets from ", file.Path);
+                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", Translations.Translate("AVO_MOD_MP129") + "\n\n" + e.Message, showCopy: false, modal: true, warning: true);
+                }
+                RefreshModPresetRow();
+                RefreshRows();
+            };
+
+            string title = string.Format(Translations.Translate("AVO_MOD_MP130"), file.Source);
+            string question = string.Format(Translations.Translate("AVO_MOD_MP132"), file.Source,
+                file.SourceVersion ?? "?", file.Generated ?? "?", file.Author ?? "?") + "\n\n" + file.Path;
+            if (category.HasValue)
+            {
+                UIConfirmModal.ShowQuestionWithCheckBox(title, question,
+                    string.Format(Translations.Translate("AVO_MOD_MP107"), mainPanel.SelectedCategoryName), apply);
+            }
+            else
+            {
+                UIConfirmModal.ShowQuestion(title, question, yes => apply(yes, false), showCopy: false);
+            }
         }
 
         private void OnLoadRealistic(bool hard)

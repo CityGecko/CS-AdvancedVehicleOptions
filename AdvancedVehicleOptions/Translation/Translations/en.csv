@@ -289,3 +289,17 @@ AVO_MOD_MP115,"Apply realistic values with difficulty high? All vehicles also ge
 AVO_MOD_MP116,Realistic values
 AVO_MOD_MP117,Difficulty: moderate
 AVO_MOD_MP118,Difficulty: high
+AVO_MOD_MP119,Provided by mod maintainer
+AVO_MOD_MP120,Version {0}
+AVO_MOD_MP121,revision {0}
+AVO_MOD_MP122,created {0}
+AVO_MOD_MP123,author: {0}
+AVO_MOD_MP124,"Last loaded: revision {0}, {1}"
+AVO_MOD_MP125,"New presets available (revision {0}, {1})"
+AVO_MOD_MP126,Not loaded yet - presets are only loaded on your click.
+AVO_MOD_MP127,{0} presets applied to {1} vehicles.
+AVO_MOD_MP128,{0} presets applied to {1} vehicles in category {2}.
+AVO_MOD_MP129,The preset file can't be read (details in the log).
+AVO_MOD_MP130,Load presets from {0}
+AVO_MOD_MP131,{0} lines of the file were skipped (details in the log).
+AVO_MOD_MP132,"Load the vehicle presets of {0} (version {1}, created {2}, author: {3})? Maximum speed, acceleration, braking, turning, springs, dampers, lean and nod are taken over exactly as provided by the mod maintainer; capacity, colors and spawning stay. Your own changes to these values are overwritten. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values."
