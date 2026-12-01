@@ -119,3 +119,8 @@ Vollständige Notiz: `avo-crowdin-stand.md` im gemeinsamen Notizordner.
    (maschinell wie bei den 10 neuen Sprachen, Platzhalter `{0}`/`{1}` prüfen), sonst zeigen sie Englisch.
 3. Nach Push: Sync abwarten (neue Keys), dann Import-Ablauf für die Übersetzungen, Crowdin-PR prüfen.
 4. Englischen Text bestehender Keys nur ändern, wenn nötig (Übersetzungen veralten) – betrifft bewusst nur `OP26`.
+
+## Nachtrag 1.12.2026: Presets anderer Mods (RVM)
+
+- Neu: `AVO_MOD_MP119`–`AVO_MOD_MP132` (Zeile „Realistic Vehicle Motion“ im Slot-Fenster, Rückfrage, Meldungen). en + de.
+- Geändert (Quelltext, 1.10-eigene Keys, daher unkritisch): `AVO_MOD_MP105` und `AVO_MOD_MP114` beginnen mit „AVO presets:“.

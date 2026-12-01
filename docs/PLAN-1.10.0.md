@@ -209,4 +209,15 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
   Weichzeichner, „Realistische Werte“ in zwei Zeilen (Laden in der Slot-Spalte, Schwierigkeit gelb/rot-orange),
   Workshop-Assets nur nach oben begrenzt, Statuszeile mit Einsatz-Zeile.
 - Nächster Schritt: P6 (Testmatrix, README 1.10.0, Sprachdateien auf AlgernonCommons-Format, Übersetzung aller neuen
-  Keys MP64–MP118/GRP01–04 in alle Sprachen, Crowdin-Umbau mit dem Merge nach master).
+  Keys MP64–MP132/GRP01–04 in alle Sprachen, Crowdin-Umbau mit dem Merge nach master).
+
+### P5c – Presets anderer Mods (RVM), Stand 1.12.2026
+- `Compatibility/ModPresets.cs`: liest `AVO_Presets.xml` (Format 1, mit Ra6mt/RVM abgestimmt) aus dem Ordner eines aktiven
+  Mods (lokale Kopie ohne Datei: aus einer anderen Kopie mit derselben DLL). Nie automatisch, nur auf Klick mit Rückfrage,
+  Ergebnis in Slot 1. Vorrang Vehicle > Preset mit vehicleType > Preset. Werte 1:1 (keine Regel Bremsen ≥ Beschleunigung,
+  auch Workshop-Assets). Ungültige Zeilen werden übersprungen und geloggt; Abbruch bei kaputter XML oder formatVersion > 1.
+- Slot-Fenster: Zeile vor den AVO-Presets mit Name aus `source`, „Provided by mod maintainer“, Version, Revision, erstellt,
+  Autor; Status „Last loaded“ bzw. gelber Hinweis bei neuerer Revision (Settings `RvmPresetRevision`/`RvmPresetGenerated`).
+- Meldungen sind modal, solange ein AVO-Fenster modal ist (lagen vorher hinter dem Slot-Fenster).
+- Neue Keys MP119–MP132; MP105/MP114 beginnen jetzt mit „AVO presets:“.
+- **Vom User getestet (1.12.2026), Punkte 1–7 ok.**
