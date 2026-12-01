@@ -63,11 +63,26 @@ namespace AdvancedVehicleOptionsUID.Compatibility
         {
             try
             {
-                foreach (PluginManager.PluginInfo plugin in PluginManager.instance.GetPluginsInfo().Where(p => p.isEnabled))
+                List<PluginManager.PluginInfo> plugins = PluginManager.instance.GetPluginsInfo().Where(p => !string.IsNullOrEmpty(p.modPath)).ToList();
+                foreach (PluginManager.PluginInfo plugin in plugins.Where(p => p.isEnabled))
                 {
-                    if (string.IsNullOrEmpty(plugin.modPath)) continue;
                     string path = Path.Combine(plugin.modPath, FileName);
                     if (File.Exists(path)) return ReadHeader(path);
+
+                    // Local copy of the mod (e.g. Addons\Mods\RVM) without the file: take it from another copy of the
+                    // same mod - same dll name -, e.g. the Workshop subscription that is disabled meanwhile
+                    HashSet<string> dlls = DllNames(plugin.modPath);
+                    if (dlls.Count == 0) continue;
+                    foreach (PluginManager.PluginInfo other in plugins)
+                    {
+                        if (other == plugin) continue;
+                        string otherPath = Path.Combine(other.modPath, FileName);
+                        if (File.Exists(otherPath) && DllNames(other.modPath).Overlaps(dlls))
+                        {
+                            Logging.Message("preset file of active mod in ", plugin.modPath, " taken from ", other.modPath);
+                            return ReadHeader(otherPath);
+                        }
+                    }
                 }
             }
             catch (Exception e)
@@ -75,6 +90,25 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                 Logging.LogException(e, "exception looking for mod preset files");
             }
             return null;
+        }
+
+        private static HashSet<string> DllNames(string folder)
+        {
+            HashSet<string> names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                foreach (string dll in Directory.GetFiles(folder, "*.dll"))
+                {
+                    string name = Path.GetFileName(dll);
+                    if (!name.StartsWith("CitiesHarmony", StringComparison.OrdinalIgnoreCase) && !name.StartsWith("0Harmony", StringComparison.OrdinalIgnoreCase))
+                        names.Add(name);
+                }
+            }
+            catch (Exception)
+            {
+                // unreadable folder: no match
+            }
+            return names;
         }
 
         private static PresetFile ReadHeader(string path)
