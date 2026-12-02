@@ -221,3 +221,12 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
 - Meldungen sind modal, solange ein AVO-Fenster modal ist (lagen vorher hinter dem Slot-Fenster).
 - Neue Keys MP119–MP132; MP105/MP114 beginnen jetzt mit „AVO presets:“.
 - **Vom User getestet (1.12.2026), Punkte 1–7 ok.**
+
+### P5d – Schnittstelle für andere Mods, Stand 2.12.2026
+- `ExternalApi.cs` (DO NOT RENAME): `IsAvailable()`, `OpenPresetWindow()`, `Version = 1`, Aufruf per Reflection.
+  Schließt Spieloptionen/Pausenmenü, öffnet AVO-Fenster und „Import / Export“, Mod-Preset-Zeile im Listen-Blau markiert.
+  Lädt nichts – der Spieler klickt „Load“.
+- Testmod `Programmierung\AVO-RvmProbe` (Knopf + Link in den Mod-Optionen, `AvoLink.cs` CC0 als Vorlage für RVM),
+  Zip fürs GitHub-Issue: `AVO-RvmProbe\AVO-RvmProbe.zip`.
+- „Reset All“ schreibt bei Autosave jetzt auch Slot 1 (vorher kamen die alten Werte beim nächsten Start zurück).
+- **Vom User getestet (2.12.2026), alles ok.**
