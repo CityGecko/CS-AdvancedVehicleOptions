@@ -1,0 +1,4750 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ArrayOfVehicleOptions saved="2026-11-30 23:58" avoVersion="1.10.0" description="RVM 1.2.2 values (flow test)">
+  <VehicleOptions name="Camper Trailer 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>692121</color0>
+    <color1>2D4869</color1>
+    <color2>000000</color2>
+    <color3>000000</color3>
+    <classname>Low Residential - Level2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Camper Trailer 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>787878</color0>
+    <color1>6196D5</color1>
+    <color2>A75CB3</color2>
+    <color3>C67649</color3>
+    <classname>Low Residential - Level2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Camper Van 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>6B3232</color1>
+    <color2>FFFFFF</color2>
+    <color3>356A3D</color3>
+    <classname>Low Residential - Level2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Camper Van 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>2F6363</color1>
+    <color2>FFFFFF</color2>
+    <color3>522522</color3>
+    <classname>Low Residential - Level2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Camper Van 03">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>0E1017</color1>
+    <color2>6F5242</color2>
+    <color3>FFFFFF</color3>
+    <classname>Low Residential - Level2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Electric Car 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>851B1B</color0>
+    <color1>224D7D</color1>
+    <color2>1B492B</color2>
+    <color3>F0C619</color3>
+    <classname>Low Residential Eco - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Electric Car 04">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>DF5485</color0>
+    <color1>389EEE</color1>
+    <color2>73E379</color2>
+    <color3>FFB516</color3>
+    <classname>Low Residential Eco - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Electric Car 03">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>C35656</color0>
+    <color1>62A0D0</color1>
+    <color2>88B08A</color2>
+    <color3>FFD62B</color3>
+    <classname>Low Residential Eco - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Electric Car 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>C35656</color0>
+    <color1>62A0D0</color1>
+    <color2>88B08A</color2>
+    <color3>FFD62B</color3>
+    <classname>Low Residential Eco - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Hatchback">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>C35656</color0>
+    <color1>62A0D0</color1>
+    <color2>88B08A</color2>
+    <color3>FFD62B</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="4WD_Jeep">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>DB1616</color0>
+    <color1>1955E3</color1>
+    <color2>000000</color2>
+    <color3>4CB22B</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Jeep">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>61000A</color0>
+    <color1>0E2A45</color1>
+    <color2>FFDA98</color2>
+    <color3>FFFFFF</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="beetle">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>002CFF</color0>
+    <color1>00FF21</color1>
+    <color2>FF00AE</color2>
+    <color3>FBFF00</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Personal Electric Transport Ride">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>6E2D2D</color0>
+    <color1>7328AE</color1>
+    <color2>4F9424</color2>
+    <color3>486885</color3>
+    <classname>Low Residential Eco - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Pickup">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>CE6464</color0>
+    <color1>83C6EE</color1>
+    <color2>C5BEBE</color2>
+    <color3>FFA10B</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Scooter">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FF4040</color0>
+    <color1>5193FF</color1>
+    <color2>5FB86A</color2>
+    <color3>FFB32B</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Sedan">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>C97C7C</color0>
+    <color1>9CB477</color1>
+    <color2>D6C373</color2>
+    <color3>739BCA</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Sports-car">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FF6161</color0>
+    <color1>FFCE63</color1>
+    <color2>7693FF</color2>
+    <color3>ACBEBF</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Station-wagon">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FF4D4D</color0>
+    <color1>8BFFA4</color1>
+    <color2>8DA6F2</color2>
+    <color3>FFC780</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Suv">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>E35D5D</color0>
+    <color1>67CED2</color1>
+    <color2>769E64</color2>
+    <color3>94A3A1</color3>
+    <classname>Low Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bicycle">
+    <oldversion>true</oldversion>
+    <maxSpeed>4</maxSpeed>
+    <acceleration>0.25</acceleration>
+    <braking>0.5</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FF7D7D</color0>
+    <color1>7DC2FF</color1>
+    <color2>FFF47D</color2>
+    <color3>7D693C</color3>
+    <classname>High Residential - Level2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bicycle03">
+    <oldversion>true</oldversion>
+    <maxSpeed>4</maxSpeed>
+    <acceleration>0.25</acceleration>
+    <braking>0.5</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FF7D7D</color0>
+    <color1>7DC2FF</color1>
+    <color2>FFF47D</color2>
+    <color3>7D693C</color3>
+    <classname>High Residential - Level2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bicycle Child">
+    <oldversion>true</oldversion>
+    <maxSpeed>4</maxSpeed>
+    <acceleration>0.25</acceleration>
+    <braking>0.5</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFB900</color0>
+    <color1>8BFFCA</color1>
+    <color2>5C64FF</color2>
+    <color3>FF22B9</color3>
+    <classname>High Residential - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bicycle02">
+    <oldversion>true</oldversion>
+    <maxSpeed>4</maxSpeed>
+    <acceleration>0.25</acceleration>
+    <braking>0.5</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FF7D7D</color0>
+    <color1>7DC2FF</color1>
+    <color2>FFF47D</color2>
+    <color3>292929</color3>
+    <classname>High Residential - Level2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Forest Forwarder 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>8000</capacity>
+    <classname>Forestry - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Forest Forwarder Trailer 01 Empty">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Forestry - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Forestry Truck 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>7C2A10</color0>
+    <color1>727432</color1>
+    <color2>244821</color2>
+    <color3>254481</color3>
+    <capacity>8000</capacity>
+    <classname>Forestry - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Forestry Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF8787</color0>
+    <color1>FFF181</color1>
+    <color2>BAFF9F</color2>
+    <color3>ACDDFF</color3>
+    <capacity>8000</capacity>
+    <classname>Forestry - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Forestry Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>BA8A8A</color0>
+    <color1>BFC199</color1>
+    <color2>A2C998</color2>
+    <color3>9EBDD0</color3>
+    <classname>Forestry - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Farm Truck 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>923428</color0>
+    <color1>407542</color1>
+    <color2>3D578B</color2>
+    <color3>C89951</color3>
+    <capacity>8000</capacity>
+    <classname>Farming - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tractor">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF0000</color0>
+    <color1>29D454</color1>
+    <color2>4BB5FF</color2>
+    <color3>FFA400</color3>
+    <capacity>8000</capacity>
+    <classname>Farming - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tractor Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF0000</color0>
+    <color1>29D454</color1>
+    <color2>4BB5FF</color2>
+    <color3>FFA400</color3>
+    <classname>Farming - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tractor Trailer 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>CA3636</color0>
+    <color1>3671CA</color1>
+    <color2>47CA36</color2>
+    <color3>CAA136</color3>
+    <classname>Farming - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ore Mining Truck 01 Empty">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>BDBDBD</color1>
+    <color2>FFFFFF</color2>
+    <color3>BCBCBC</color3>
+    <capacity>8000</capacity>
+    <classname>Ore - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ore Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF8787</color0>
+    <color1>FFF181</color1>
+    <color2>BAFF9F</color2>
+    <color3>ACDDFF</color3>
+    <capacity>8000</capacity>
+    <classname>Ore - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ore Truck 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>7C2A10</color0>
+    <color1>727432</color1>
+    <color2>244821</color2>
+    <color3>254481</color3>
+    <capacity>8000</capacity>
+    <classname>Ore - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ore Truck Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>BDA3A3</color0>
+    <color1>A9A77A</color1>
+    <color2>ABCA95</color2>
+    <color3>A9BAC3</color3>
+    <classname>Ore - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Oil Truck 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>10.4</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>7C2A10</color0>
+    <color1>727432</color1>
+    <color2>244821</color2>
+    <color3>254481</color3>
+    <capacity>8000</capacity>
+    <classname>Oil - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Oil Truck 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>10.4</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>834343</color0>
+    <color1>4E6BA3</color1>
+    <color2>598DCA</color2>
+    <color3>E1B154</color3>
+    <capacity>8000</capacity>
+    <classname>Oil - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Oil Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>10.4</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF8787</color0>
+    <color1>FFF181</color1>
+    <color2>BAFF9F</color2>
+    <color3>ACDDFF</color3>
+    <capacity>8000</capacity>
+    <classname>Oil - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Oil Truck Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>10.4</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>BA8A8A</color0>
+    <color1>BFC199</color1>
+    <color2>A2C998</color2>
+    <color3>9EBDD0</color3>
+    <classname>Oil - Processing</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fishing Boat 05">
+    <oldversion>true</oldversion>
+    <maxSpeed>3.2</maxSpeed>
+    <acceleration>0.2</acceleration>
+    <braking>0.5</braking>
+    <turning>0.1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>851210</color0>
+    <color1>E18E2D</color1>
+    <color2>2A50A9</color2>
+    <color3>FFD600</color3>
+    <capacity>2000</capacity>
+    <specialcapacity>5</specialcapacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Anchovies Fishing Boat</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fish Truck 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>3.2</maxSpeed>
+    <acceleration>0.2</acceleration>
+    <braking>0.5</braking>
+    <turning>0.1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>8000</capacity>
+    <classname>Fishing Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fish Truck 01 Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>3.2</maxSpeed>
+    <acceleration>0.2</acceleration>
+    <braking>0.5</braking>
+    <turning>0.1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Fishing Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fishing Boat 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>3.2</maxSpeed>
+    <acceleration>0.2</acceleration>
+    <braking>0.5</braking>
+    <turning>0.1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>CA7F0F</color0>
+    <color1>3C9620</color1>
+    <color2>4272D0</color2>
+    <color3>B44B2C</color3>
+    <capacity>1000</capacity>
+    <specialcapacity>3</specialcapacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Generic Fishing Boat</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fishing Boat 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>3.2</maxSpeed>
+    <acceleration>0.2</acceleration>
+    <braking>0.5</braking>
+    <turning>0.1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>2F5E9F</color0>
+    <color1>A36D1C</color1>
+    <color2>285A1E</color2>
+    <color3>A54848</color3>
+    <capacity>2000</capacity>
+    <specialcapacity>5</specialcapacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Salmon Fishing Boat</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fishing Boat 03">
+    <oldversion>true</oldversion>
+    <maxSpeed>3.2</maxSpeed>
+    <acceleration>0.2</acceleration>
+    <braking>0.5</braking>
+    <turning>0.1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>1793A5</color0>
+    <color1>F4991B</color1>
+    <color2>66BD69</color2>
+    <color3>14497A</color3>
+    <capacity>48000</capacity>
+    <specialcapacity>90</specialcapacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Shellfish Fishing Boat</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fishing Boat 04">
+    <oldversion>true</oldversion>
+    <maxSpeed>3.2</maxSpeed>
+    <acceleration>0.2</acceleration>
+    <braking>0.5</braking>
+    <turning>0.1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>5C91B8</color0>
+    <color1>CA913C</color1>
+    <color2>D25633</color2>
+    <color3>70B77C</color3>
+    <capacity>64000</capacity>
+    <specialcapacity>110</specialcapacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Tuna Fishing Boat</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Lorry">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>8000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bugspray Van">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>51BD51</color0>
+    <color1>51B551</color1>
+    <color2>51B551</color2>
+    <color3>51B551</color3>
+    <capacity>6000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Van">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>D26060</color0>
+    <color1>4C9CD4</color1>
+    <color2>74C769</color2>
+    <color3>98A7A6</color3>
+    <capacity>6000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Donut Van">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>F9ABF1</color0>
+    <color1>FFA7F8</color1>
+    <color2>F8A7F9</color2>
+    <color3>ECA7EA</color3>
+    <capacity>6000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="hotdog-van">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF0000</color0>
+    <color1>FFE300</color1>
+    <color2>FF0000</color2>
+    <color3>FFD800</color3>
+    <capacity>6000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Lorry 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF0000</color0>
+    <color1>13BBFF</color1>
+    <color2>B49031</color2>
+    <color3>879A87</color3>
+    <capacity>8000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="NBT Probe Semi (Generic Industry)">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF8787</color0>
+    <color1>FFF181</color1>
+    <color2>BAFF9F</color2>
+    <color3>ACDDFF</color3>
+    <capacity>8000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Pie Van">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>B369BA</color0>
+    <color1>B369BA</color1>
+    <color2>895E2B</color2>
+    <color3>895E2B</color3>
+    <capacity>6000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Van 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>9F3535</color0>
+    <color1>FFE300</color1>
+    <color2>397E1E</color2>
+    <color3>5C3980</color3>
+    <capacity>6000</capacity>
+    <classname>Industrial - Level1</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Delivery Truck 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>922525</color0>
+    <color1>209139</color1>
+    <color2>A68617</color2>
+    <color3>1A7997</color3>
+    <capacity>8000</capacity>
+    <classname>Warehouses</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Truck Trailer Car 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>924E4E</color0>
+    <color1>54568B</color1>
+    <color2>10330F</color2>
+    <color3>83702C</color3>
+    <classname>Warehouses 2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Truck Luxury Products">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF8787</color0>
+    <color1>FFF181</color1>
+    <color2>BAFF9F</color2>
+    <color3>ACDDFF</color3>
+    <capacity>8000</capacity>
+    <classname>Warehouses 2</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Delivery Van 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>922525</color0>
+    <color1>209139</color1>
+    <color2>A68617</color2>
+    <color3>1A7997</color3>
+    <capacity>6000</capacity>
+    <classname>Warehouses</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Truck Animal">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF8787</color0>
+    <color1>FFF181</color1>
+    <color2>BAFF9F</color2>
+    <color3>ACDDFF</color3>
+    <capacity>8000</capacity>
+    <classname>Player Farming</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Truck Trailer Animal 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12.8</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.7</braking>
+    <turning>0.05</turning>
+    <springs>0.93</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>711A1A</color0>
+    <color1>566FA1</color1>
+    <color2>82652B</color2>
+    <color3>4E6C37</color3>
+    <classname>Player Farming</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Mobile Command Center">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>200000</capacity>
+    <specialcapacity>10</specialcapacity>
+    <classname>Police Department Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Police Car">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50000</capacity>
+    <specialcapacity>3</specialcapacity>
+    <classname>Police Department Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Police Helicopter">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50000</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Police Helicopter</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Police Supercar">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>25000</capacity>
+    <specialcapacity>1</specialcapacity>
+    <classname>Police Department Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="PoliceVan">
+    <oldversion>true</oldversion>
+    <maxSpeed>22.4</maxSpeed>
+    <acceleration>0.6</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <specialcapacity>20</specialcapacity>
+    <classname>Prison Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fire Helicopter">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>200</capacity>
+    <specialcapacity>5000</specialcapacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Fire Helicopter</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fire Helicopter Bucket">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Fire Department Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fire Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>75</capacity>
+    <classname>Fire Department Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Fire Truck Tiller Cab">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>200</capacity>
+    <classname>Fire Department Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Tiller Truck Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Fire Department Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Mini Fire Engine">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Fire Department Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ArticulatedEvacuationBus01">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>100</capacity>
+    <classname>Shelter</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ArticulatedEvacuationBus01_trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Shelter</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Disaster Response Helicopter">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>5</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Disaster Response</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Disaster Response Vehicle">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>5</capacity>
+    <classname>Disaster Response</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Evacuation Bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Shelter</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ambulance">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>1</capacity>
+    <classname>HealthCare Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Fly car">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>1</capacity>
+    <classname>HealthCare Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Large Ambulance">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>1</capacity>
+    <classname>HealthCare Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Medical Helicopter">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>1</capacity>
+    <specialcapacity>5</specialcapacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Medical Helicopter</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Coroners Van">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>808080</color0>
+    <color1>808080</color1>
+    <color2>808080</color2>
+    <color3>808080</color3>
+    <capacity>20</capacity>
+    <classname>DeathCare Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Hearse">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>10</capacity>
+    <classname>DeathCare Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Luxury Hearse">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.7</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>808080</color0>
+    <color1>808080</color1>
+    <color2>808080</color2>
+    <color3>808080</color3>
+    <capacity>5</capacity>
+    <classname>DeathCare Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Biofuel Garbage Truck 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20000</capacity>
+    <classname>Garbage Recycling</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Garbage Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20000</capacity>
+    <classname>Garbage Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Large Garbage Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>171717</color1>
+    <color2>5D461A</color2>
+    <color3>BEAF78</color3>
+    <capacity>60000</capacity>
+    <classname>Garbage Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Small Garbage Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>000000</color1>
+    <color2>523600</color2>
+    <color3>034E0F</color3>
+    <capacity>15000</capacity>
+    <classname>Garbage Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Waste Collection Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20000</capacity>
+    <classname>Waste Collection</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Waste Transfer Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>60000</capacity>
+    <classname>Waste Transfer</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Waste Transfer Truck Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Waste Transfer</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Park Staff Vehicle 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FF8E00</color0>
+    <color1>53694C</color1>
+    <color2>215974</color2>
+    <color3>FFD800</color3>
+    <capacity>14000</capacity>
+    <classname>Park Maintenance</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Park Staff Vehicle 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>9000</capacity>
+    <classname>Park Maintenance</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Engineering_Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>40000</capacity>
+    <classname>Road Maintenance Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Water Pumping Truck">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50000</capacity>
+    <specialcapacity>100</specialcapacity>
+    <classname>Water Facility</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Post Truck 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50000</capacity>
+    <classname>Post Sorting</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Post Vehicle 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>19.2</maxSpeed>
+    <acceleration>0.45</acceleration>
+    <braking>0.6</braking>
+    <turning>0.1</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.3</leanMultiplier>
+    <nodMultiplier>0.3</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>10000</capacity>
+    <classname>Post Office</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Money Transport Van 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>263147</color0>
+    <color1>FFFFFF</color1>
+    <color2>1B1B1B</color2>
+    <color3>2F3A34</color3>
+    <capacity>12800</capacity>
+    <classname>Bank Office</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>00A0FF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Bus Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>00A0FF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Biofuel Bus 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>75</capacity>
+    <classname>Bus Biofuel</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Biofuel Bus 01_trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Bus Biofuel</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ArticulatedBus01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ArticulatedBus02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>70</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ArticulatedBus03">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>80</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ArticulatedBus01_trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ArticulatedBus02_trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ArticulatedBus03_trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_bendy bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>70</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_bendy bus Rear Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Biofuel Bus 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FF8900</color0>
+    <color1>FF9900</color1>
+    <color2>FFA400</color2>
+    <color3>FFA400</color3>
+    <capacity>30</capacity>
+    <classname>Bus Biofuel</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Biofuel Bus 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>40</capacity>
+    <classname>Bus Biofuel</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bus03">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>25</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bus01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>22</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bus02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FF8400</color0>
+    <color1>FF9A02</color1>
+    <color2>FFA400</color2>
+    <color3>FFB900</color3>
+    <capacity>30</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="DoubleDeckerBus01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>60</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Doubledecker Bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>60</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="DoubleDeckerBus02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>65</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Doubledecker Bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>0076FF</color0>
+    <color1>0095FF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>60</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_minibus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ROJ Japanese Commuter Bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>74</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="School Bus 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_super bendy bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>100</capacity>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_bendy bus middle Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Bus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Intercity Bus">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>2C8ACC</color0>
+    <color1>20890C</color1>
+    <color2>967B24</color2>
+    <color3>2F9678</color3>
+    <capacity>60</capacity>
+    <classname>Intercity Bus</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Intercity Bus 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.6</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.15</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>3D87BC</color0>
+    <color1>20890C</color1>
+    <color2>967B24</color2>
+    <color3>2F9678</color3>
+    <capacity>150</capacity>
+    <classname>Intercity Bus</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>75</capacity>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 03">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>65</capacity>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 04">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 05">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>90</capacity>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>55</capacity>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 05 Trailer 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 05 Trailer 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 04 Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 03 Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 02 Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Articulated Trolley Bus 01 Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Trolleybus 03">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.1</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>28</capacity>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Trolleybus 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.1</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>26</capacity>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Trolleybus 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FF8900</color0>
+    <color1>FF9900</color1>
+    <color2>FFA400</color2>
+    <color3>FFA400</color3>
+    <capacity>30</capacity>
+    <classname>Trolleybus Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Black Taxi Cab">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.15</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>4</capacity>
+    <specialcapacity>10</specialcapacity>
+    <classname>Taxi Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Taxi">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.15</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.4</leanMultiplier>
+    <nodMultiplier>0.4</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>4</capacity>
+    <specialcapacity>10</specialcapacity>
+    <classname>Taxi Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Airport Metro">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>00FF37</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>0041FF</color3>
+    <capacity>30</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Tokyo Metro Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Tokyo Metro Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>80</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro04_Engine_Long">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro01_Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro02_Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>45</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro03_Engine_Long">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro03_Engine_Short">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro04_Engine_Short">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro02_Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>45</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro01_Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro03_Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro03_Trailer02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro04_Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro Passenger">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Metro04_Trailer02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ROJ Metro Train Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>132</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ROJ Metro Train Medium">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>132</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_S Bahn">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.25</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>34</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Subway Train Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>60</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Subway Train Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>80</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Underground Train Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>40</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Underground Train Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.2</braking>
+    <turning>0.2</turning>
+    <springs>0.96</springs>
+    <dampers>0.9</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>44</capacity>
+    <classname>Metro Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram04">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>35</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram12">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>27</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram08">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>28</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram07">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>36</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>40</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram09">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>35</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram10">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>25</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram06">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>35</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram03">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>65</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram01">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram05">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>36</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram11">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram End">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram12 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>31</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram05 Tram07 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram10 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>32</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram12 Trailer02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram01 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram Middle">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>-1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram10 Trailer02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram04 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram09 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>35</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram09 Trailer02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram08 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>27</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram08 Trailer02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram06 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>35</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram05 Tram07 Trailer02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram02 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>40</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram11 Trailer02">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Tram11 Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>16</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.98</springs>
+    <dampers>0.98</dampers>
+    <leanMultiplier>0.01</leanMultiplier>
+    <nodMultiplier>0.01</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>35</capacity>
+    <classname>Tram Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Monorail02">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.99</springs>
+    <dampers>0.99</dampers>
+    <leanMultiplier>0.001</leanMultiplier>
+    <nodMultiplier>0.001</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Monorail Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Monorail01">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.99</springs>
+    <dampers>0.99</dampers>
+    <leanMultiplier>0.001</leanMultiplier>
+    <nodMultiplier>0.001</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Monorail Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Monorail01_Trailer01">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.99</springs>
+    <dampers>0.99</dampers>
+    <leanMultiplier>0.001</leanMultiplier>
+    <nodMultiplier>0.001</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Monorail Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Monorail Front">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.99</springs>
+    <dampers>0.99</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Monorail Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Monorail Passenger">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.4</braking>
+    <turning>0.15</turning>
+    <springs>0.99</springs>
+    <dampers>0.99</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Monorail Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Cable Car">
+    <oldversion>true</oldversion>
+    <maxSpeed>4</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.8</braking>
+    <turning>0.05</turning>
+    <springs>1</springs>
+    <dampers>1</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>-1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>CableCar Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Train Cargo Engine">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.3</acceleration>
+    <braking>0.2</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.75</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FF8400</color0>
+    <color1>FF8400</color1>
+    <color2>FF8400</color2>
+    <color3>FF8400</color3>
+    <capacity>15</capacity>
+    <classname>Train Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Train Cargo Engine 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.3</acceleration>
+    <braking>0.2</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.75</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>1F1D3A</color0>
+    <color1>1A3319</color1>
+    <color2>451F1F</color2>
+    <color3>453E21</color3>
+    <capacity>15</capacity>
+    <classname>Train Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Train Cargo">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.3</acceleration>
+    <braking>0.2</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.75</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>B04601</color0>
+    <color1>FF8400</color1>
+    <color2>D08433</color2>
+    <color3>D0662C</color3>
+    <capacity>1</capacity>
+    <classname>Train Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Airport Train Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FF8E00</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Train Airport Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Airport Train Passenger">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Train Airport Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Bullet Train Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Bullet Train Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>40</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Commuter Train Loco">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Commuter Train Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>100</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_Commuter Train Cab">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.1</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>100</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_High Speed Train Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>0</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_High Speed Train End Car Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>75</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="mp10_High Speed Train Car Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>0.05</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>75</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Train Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-1.5</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FF8400</color0>
+    <color1>FF8400</color1>
+    <color2>FF8400</color2>
+    <color3>FF8400</color3>
+    <capacity>30</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Train Passenger">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-1.5</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FF8400</color0>
+    <color1>FF8400</color1>
+    <color2>FF8400</color2>
+    <color3>FF8400</color3>
+    <capacity>30</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="JPR Commuter Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>100</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="JPR Commuter Medium">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>120</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="JPR Express Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>40</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="JPR Express Middle Car">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-1</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>42</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Train01_Engine">
+    <oldversion>true</oldversion>
+    <addBackEngine>true</addBackEngine>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-1.5</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Train01_Trailer">
+    <oldversion>true</oldversion>
+    <maxSpeed>24</maxSpeed>
+    <acceleration>0.4</acceleration>
+    <braking>0.3</braking>
+    <turning>0.1</turning>
+    <springs>0.96</springs>
+    <dampers>0.95</dampers>
+    <leanMultiplier>-1.5</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Train Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ship Cargo">
+    <oldversion>true</oldversion>
+    <maxSpeed>4.8</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.15</braking>
+    <turning>1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>A73A3A</color0>
+    <color1>509C46</color1>
+    <color2>6A72C5</color2>
+    <color3>7724AB</color3>
+    <capacity>25</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Ship Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ship Passenger">
+    <oldversion>true</oldversion>
+    <maxSpeed>4.8</maxSpeed>
+    <acceleration>0.15</acceleration>
+    <braking>0.15</braking>
+    <turning>1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>FF7878</color0>
+    <color1>42B8FF</color1>
+    <color2>9EFF78</color2>
+    <color3>D4FFF8</color3>
+    <capacity>100</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Ship Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ferry01">
+    <oldversion>true</oldversion>
+    <maxSpeed>17.6</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.8</braking>
+    <turning>0.5</turning>
+    <springs>0.2</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.001</leanMultiplier>
+    <nodMultiplier>0.001</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>40</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Ferry Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ferry04">
+    <oldversion>true</oldversion>
+    <maxSpeed>17.6</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.8</braking>
+    <turning>0.5</turning>
+    <springs>0.2</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.001</leanMultiplier>
+    <nodMultiplier>0.001</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>70</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Ferry Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ferry03">
+    <oldversion>true</oldversion>
+    <maxSpeed>17.6</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.8</braking>
+    <turning>0.5</turning>
+    <springs>0.2</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.001</leanMultiplier>
+    <nodMultiplier>0.001</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>60</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Ferry Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ferry02">
+    <oldversion>true</oldversion>
+    <maxSpeed>17.6</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.8</braking>
+    <turning>0.5</turning>
+    <springs>0.2</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.001</leanMultiplier>
+    <nodMultiplier>0.001</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>50</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Ferry Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ferry">
+    <oldversion>true</oldversion>
+    <maxSpeed>17.6</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.8</braking>
+    <turning>0.1</turning>
+    <springs>0.5</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>0.05</leanMultiplier>
+    <nodMultiplier>0.025</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>80</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Ferry Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Cargo Airplane 03">
+    <oldversion>true</oldversion>
+    <maxSpeed>48</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>C8A751</color0>
+    <color1>73847D</color1>
+    <color2>9E9B88</color2>
+    <color3>E5DC00</color3>
+    <capacity>20</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Cargo Airplane 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>48</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>4B79E7</color0>
+    <color1>D4A540</color1>
+    <color2>BF2222</color2>
+    <color3>1D982D</color3>
+    <capacity>20</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Cargo Airplane 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>48</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>878787</color0>
+    <color1>D5AF2A</color1>
+    <color2>0D77B2</color2>
+    <color3>9CA785</color3>
+    <capacity>20</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Cargo Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Aircraft Passenger">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>FF7878</color0>
+    <color1>42B8FF</color1>
+    <color2>9EFF78</color2>
+    <color3>D4FFF8</color3>
+    <capacity>200</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Large Aircraft Passenger 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>DC8787</color0>
+    <color1>607777</color1>
+    <color2>355A1C</color2>
+    <color3>650047</color3>
+    <capacity>350</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle Large</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Large Aircraft Passenger 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>FE4545</color0>
+    <color1>715D99</color1>
+    <color2>5ADE4D</color2>
+    <color3>62FEB4</color3>
+    <capacity>350</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle Large</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Medium Aircraft Passenger 2">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>384226</color0>
+    <color1>9E8C4D</color1>
+    <color2>35BD83</color2>
+    <color3>456979</color3>
+    <capacity>200</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Medium Aircraft Passenger 3">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>B15353</color0>
+    <color1>9BA365</color1>
+    <color2>658884</color2>
+    <color3>6C6A91</color3>
+    <capacity>200</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Medium Aircraft Passenger 1">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>933B70</color0>
+    <color1>A0BE8F</color1>
+    <color2>FFB800</color2>
+    <color3>88ADD7</color3>
+    <capacity>200</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Small Aircraft Passenger 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>880083</color0>
+    <color1>1C5500</color1>
+    <color2>A20D0D</color2>
+    <color3>669BFE</color3>
+    <capacity>50</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle Small</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Small Aircraft Passenger 03">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>750000</color0>
+    <color1>9EAD63</color1>
+    <color2>5F80BE</color2>
+    <color3>BE8CC6</color3>
+    <capacity>50</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle Small</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Small Aircraft Passenger 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>32</maxSpeed>
+    <acceleration>0.75</acceleration>
+    <braking>0.75</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.2</leanMultiplier>
+    <nodMultiplier>0.2</nodMultiplier>
+    <color0>5B0D0D</color0>
+    <color1>66775A</color1>
+    <color2>263851</color2>
+    <color3>623B6E</color3>
+    <capacity>50</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Airplane Vehicle Small</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Passenger Helicopter">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.8</braking>
+    <turning>0.2</turning>
+    <springs>0.5</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>-0.5</leanMultiplier>
+    <nodMultiplier>-1.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>20</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Helicopter Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Blimp">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.1</turning>
+    <springs>0.3</springs>
+    <dampers>0.2</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>CA6464</color0>
+    <color1>65A5C9</color1>
+    <color2>F3A837</color2>
+    <color3>87B948</color3>
+    <capacity>35</capacity>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Blimp Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Aviation Club Plane 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>0</nodMultiplier>
+    <color0>C14444</color0>
+    <color1>32428E</color1>
+    <color2>3A6033</color2>
+    <color3>C9AB04</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Aviation Club</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Aviation Club Plane 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.01</turning>
+    <springs>0.8</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>0</nodMultiplier>
+    <color0>A93939</color0>
+    <color1>1491BA</color1>
+    <color2>549F17</color2>
+    <color3>C15A0A</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Aviation Club</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ChirpyBirthday Balloon">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.1</turning>
+    <springs>0.15</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>2</leanMultiplier>
+    <nodMultiplier>2</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>ChirpyBirthday Balloon</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Hot Air Balloon 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.1</turning>
+    <springs>0.15</springs>
+    <dampers>0.1</dampers>
+    <leanMultiplier>2</leanMultiplier>
+    <nodMultiplier>2</nodMultiplier>
+    <color0>C92F2F</color0>
+    <color1>24FF92</color1>
+    <color2>000000</color2>
+    <color3>C10FFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Hot Air Balloon</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Sightseeing Bus 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <capacity>30</capacity>
+    <classname>Sightseeing Bus</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Ambulance Float">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <useColorVariations>false</useColorVariations>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Parade Float Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Circuit Cruiser_01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>209DF4</color0>
+    <color1>09FF00</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Circuit Cruiser_02">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>A0A0A0</color0>
+    <color1>0000FF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Circuit Cruiser_03">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>57D819</color0>
+    <color1>FF0045</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Fire Truck Float">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Parade Float Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Formula Car_01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>D81921</color0>
+    <color1>0000FF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Formula Car_02">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>1D7DCC</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Formula Car_03">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>D81921</color0>
+    <color1>0000FF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Hypercar_01">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>D6474D</color0>
+    <color1>5A91F8</color1>
+    <color2>FFFFFF</color2>
+    <color3>BEBEBE</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Hypercar_02">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>1D7DCC</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>BEBEBE</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Hypercar_03">
+    <oldversion>true</oldversion>
+    <maxSpeed>12</maxSpeed>
+    <acceleration>3</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>D1F012</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>BEBEBE</color3>
+    <classname>Race Car Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Parade Float Large">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Parade Float Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Parade Float Medium">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Parade Float Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Parade Float Small">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <classname>Parade Float Vehicle</classname>
+  </VehicleOptions>
+  <VehicleOptions name="City Bicycle">
+    <oldversion>true</oldversion>
+    <maxSpeed>8</maxSpeed>
+    <acceleration>1.5</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FF7D7D</color0>
+    <color1>7DC2FF</color1>
+    <color2>FFF47D</color2>
+    <color3>7D693C</color3>
+    <classname>Race Citizen</classname>
+  </VehicleOptions>
+  <VehicleOptions name="City Bicycle02">
+    <oldversion>true</oldversion>
+    <maxSpeed>8</maxSpeed>
+    <acceleration>1.5</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FF7D7D</color0>
+    <color1>7DC2FF</color1>
+    <color2>FFF47D</color2>
+    <color3>7D693C</color3>
+    <classname>Race Citizen</classname>
+  </VehicleOptions>
+  <VehicleOptions name="City Bicycle03">
+    <oldversion>true</oldversion>
+    <maxSpeed>8</maxSpeed>
+    <acceleration>1.5</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FF7D7D</color0>
+    <color1>7DC2FF</color1>
+    <color2>FFF47D</color2>
+    <color3>292929</color3>
+    <classname>Race Citizen</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Race Bicycle 01">
+    <oldversion>true</oldversion>
+    <maxSpeed>8</maxSpeed>
+    <acceleration>1.5</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>0063FF</color0>
+    <color1>00FF17</color1>
+    <color2>FFE300</color2>
+    <color3>FF6F00</color3>
+    <classname>Race Citizen</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Race Bicycle 02">
+    <oldversion>true</oldversion>
+    <maxSpeed>8</maxSpeed>
+    <acceleration>1.5</acceleration>
+    <braking>8</braking>
+    <turning>8</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>00EAFF</color0>
+    <color1>F387FF</color1>
+    <color2>000000</color2>
+    <color3>FFFFFF</color3>
+    <classname>Race Citizen</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ChirpX Crawler">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.95</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>0.5</leanMultiplier>
+    <nodMultiplier>0.5</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Monument Facility</classname>
+  </VehicleOptions>
+  <VehicleOptions name="ChirpX Rocket">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Monument Facility</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Meteor">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Natural</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Meteor Small">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Natural</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Vortex">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Natural</classname>
+  </VehicleOptions>
+  <VehicleOptions name="Vortex Chirpy">
+    <oldversion>true</oldversion>
+    <maxSpeed>20</maxSpeed>
+    <acceleration>0.5</acceleration>
+    <braking>0.9</braking>
+    <turning>0.2</turning>
+    <springs>0.9</springs>
+    <dampers>0.5</dampers>
+    <leanMultiplier>1</leanMultiplier>
+    <nodMultiplier>1</nodMultiplier>
+    <color0>FFFFFF</color0>
+    <color1>FFFFFF</color1>
+    <color2>FFFFFF</color2>
+    <color3>FFFFFF</color3>
+    <isLargeVehicle>true</isLargeVehicle>
+    <classname>Natural</classname>
+  </VehicleOptions>
+</ArrayOfVehicleOptions>

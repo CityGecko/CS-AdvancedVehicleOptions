@@ -52,8 +52,10 @@ größenordnungsmäßig realistisch. Das spricht dafür, dass die Entwickler gen
 - **Niedriges Bremsen verlängert Vorausschau und Reservierungen.** `num3 = (v+acc)·(0,5 + 0,5·(v+acc)/braking)` und
   `ReserveSpace` mit `0,5·v²/braking` (CarAI Z. 292, 361). Halbes Bremsen heißt rund doppelt so lange Spurreservierung:
   Fahrzeuge bremsen früher und blockieren Kreuzungen länger. Das ist der Mechanismus hinter „niedrige Bremswerte → Stau“.
-- **Bremsen < Beschleunigung ist wirkungslos.** `Max(acc, Min(brake, v))`: Die effektive Verzögerung ist nie kleiner
-  als die Beschleunigung. Bremswert also immer ≥ Beschleunigung setzen.
+- **Bremsen < Beschleunigung:** `Max(acc, Min(brake, v))`: Die tatsächliche Verzögerung je Schritt ist nie kleiner
+  als die Beschleunigung. Geplant (Haltepunkte, Kurven, Spurreservierung) wird aber mit dem niedrigen Bremswert, das
+  Fahrzeug bremst also früher als nötig. Bremswert darum ≥ Beschleunigung setzen.
+  (Korrigiert am 01.12.2026; vorher stand hier „wirkungslos“.)
 - **Blaulicht verdoppelt beides.** `Emergency2` → `num *= 2; num2 *= 2` (CarAI Z. 284). Einsatzfahrzeuge also mit
   normalen Fahrwerten belegen; mit Sonderrechten fahren sie dann doppelt so „scharf“.
 - **Hubschrauber ignorieren `m_braking`.** `HelicopterAI` bremst mit `m_acceleration * 0.9`.
