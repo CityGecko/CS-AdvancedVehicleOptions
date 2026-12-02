@@ -486,6 +486,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 m_presetWindowRequested = false;
                 if (!isVisible) TogglePanel();
+                // The caller may have its own window (e.g. RVM's panel) - it stays open, AVO goes on top of it and
+                // after the presets were loaded the player is back there
+                BringToFront();
                 UISlotWindow.Open(true);
             }
 
