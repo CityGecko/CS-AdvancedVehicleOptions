@@ -495,6 +495,12 @@ namespace AdvancedVehicleOptionsUID.GUI
                 CloseWindow();
             }
 
+            if (m_returnToCallerRequested)
+            {
+                m_returnToCallerRequested = false;
+                DoReturnToCaller();
+            }
+
             if (!isVisible || m_followStatus == null || !m_followStatus.isVisible) return;
 
             float now = Time.realtimeSinceStartup;
@@ -555,6 +561,37 @@ namespace AdvancedVehicleOptionsUID.GUI
         private bool m_reopenAfterOptions;
         private bool m_presetWindowRequested;
 
+        // What was open when another mod opened the preset window - reopened after its presets were loaded
+        private bool m_callerOptions;
+        private bool m_callerPauseMenu;
+        private bool m_returnToCallerRequested;
+
+        /// <summary>
+        /// After the presets of the calling mod were loaded (OK of the message): close AVO and reopen the pause menu
+        /// and the game options as they were - the player is back at that mod's options (next Update).
+        /// </summary>
+        internal void ReturnToCaller()
+        {
+            m_returnToCallerRequested = true;
+        }
+
+        private void DoReturnToCaller()
+        {
+            CloseWindow();
+            try
+            {
+                if (m_callerPauseMenu) UIView.library.ShowModal("PauseMenu");
+                if (m_callerOptions) UIView.library.ShowModal("OptionsPanel");
+                Logging.Message("preset window closed, back to the calling mod's options");
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception reopening the game options after the preset window");
+            }
+            m_callerOptions = false;
+            m_callerPauseMenu = false;
+        }
+
         /// <summary>
         /// ExternalApi: open the save slot window with the mod presets highlighted. A button of another mod usually
         /// sits in the game options - they are closed (with the pause menu), the windows open in the next Update.
@@ -562,10 +599,20 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal void RequestPresetWindow()
         {
             m_presetWindowRequested = true;
+            m_callerOptions = false;
+            m_callerPauseMenu = false;
             try
             {
-                if (UIView.library?.Get("OptionsPanel") is UIComponent options && options.isVisible) UIView.library.Hide("OptionsPanel");
-                if (UIView.library?.Get("PauseMenu") is UIComponent pauseMenu && pauseMenu.isVisible) UIView.library.Hide("PauseMenu");
+                if (UIView.library?.Get("OptionsPanel") is UIComponent options && options.isVisible)
+                {
+                    m_callerOptions = true;
+                    UIView.library.Hide("OptionsPanel");
+                }
+                if (UIView.library?.Get("PauseMenu") is UIComponent pauseMenu && pauseMenu.isVisible)
+                {
+                    m_callerPauseMenu = true;
+                    UIView.library.Hide("PauseMenu");
+                }
             }
             catch (Exception e)
             {

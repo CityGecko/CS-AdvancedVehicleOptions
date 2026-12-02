@@ -78,11 +78,12 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
         /// <summary>Shows a message with OK - by default not modal (information only, blocks nothing). A warning gets a red title bar.</summary>
-        public static void ShowMessage(string title, string message, bool showCopy = true, bool modal = false, bool warning = false)
+        public static void ShowMessage(string title, string message, bool showCopy = true, bool modal = false, bool warning = false, Action closed = null)
         {
             // While another AVO window is modal (e.g. the save slots), a non-modal message would stay behind it and
             // could only be reached after closing that window - then it is modal too, on top
-            Create(title, message, false, showCopy, modal || UIView.HasModalInput(), null, warning);
+            Create(title, message, false, showCopy, modal || UIView.HasModalInput(),
+                closed == null ? (Action<bool>)null : _ => closed(), warning);
         }
 
         private static UIConfirmModal Create(string title, string message, bool yesNo, bool showCopy, bool modal, Action<bool> callback, bool warning)

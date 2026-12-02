@@ -43,6 +43,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private static UISlotWindow s_instance;
 
         private static bool s_highlightModPresets;
+        private bool m_openedByMod;
 
         /// <summary>
         /// Opens the window (only once at a time). <paramref name="highlightModPresets"/>: opened by another mod
@@ -53,6 +54,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (s_instance != null) return;
             s_highlightModPresets = highlightModPresets;
             s_instance = UIView.GetAView().AddUIComponent(typeof(UISlotWindow)) as UISlotWindow;
+            s_instance.m_openedByMod = highlightModPresets;
         }
 
         public override void Start()
@@ -366,7 +368,15 @@ namespace AdvancedVehicleOptionsUID.GUI
                         ? string.Format(Translations.Translate("AVO_MOD_MP128"), file.Source, changed, mainPanel.SelectedCategoryName)
                         : string.Format(Translations.Translate("AVO_MOD_MP127"), file.Source, changed);
                     if (skipped > 0) done += "\n\n" + string.Format(Translations.Translate("AVO_MOD_MP131"), skipped);
-                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", done, showCopy: false, modal: true);
+
+                    // Opened by the other mod (ExternalApi): OK closes AVO and returns to that mod's options
+                    bool returnToCaller = m_openedByMod;
+                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", done, showCopy: false, modal: true, closed: () =>
+                    {
+                        if (!returnToCaller) return;
+                        Close();
+                        AdvancedVehicleOptions.m_mainPanel?.ReturnToCaller();
+                    });
                 }
                 catch (Exception e)
                 {
