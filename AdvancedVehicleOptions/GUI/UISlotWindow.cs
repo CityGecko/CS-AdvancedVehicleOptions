@@ -240,9 +240,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (s_highlightModPresets)
             {
                 highlight = AddUIComponent<UISlicedSprite>();
-                highlight.spriteName = "ButtonMenuFocused";
-                highlight.color = new Color32(70, 150, 220, 255);
-                highlight.opacity = 0.35f;
+                // Same blue as the selected vehicle in the list ("selected")
+                highlight.spriteName = "ListItemHighlight";
+                highlight.color = new Color32(255, 255, 255, 255);
+                highlight.opacity = 0.55f;
                 highlight.relativePosition = new Vector3(MARGIN - 8f, y - 6f);
             }
 

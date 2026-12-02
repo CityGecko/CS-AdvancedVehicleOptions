@@ -1113,6 +1113,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                     AdvancedVehicleOptions.ResetVehicleDataConfig();
                     optionList = AdvancedVehicleOptions.config.options;
 
+                    // Autosave (if on) like every other change - before, slot 1 kept the old values and they came
+                    // back with the next start
+                    AdvancedVehicleOptions.ExportVehicleDataConfig(false);
+
                     UIConfirmModal.ShowMessage("Advanced Vehicle Options", Translations.Translate("AVO_MOD_MP59"), showCopy: false);
                 }, showCopy: false);
 
