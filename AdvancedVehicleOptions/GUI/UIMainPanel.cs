@@ -480,6 +480,15 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (!isVisible) TogglePanel();
             }
 
+            // Requested by another mod (ExternalApi): once the game options are closed, open this window and the
+            // save slots with the mod presets highlighted
+            if (m_presetWindowRequested && !IsGameOptionsVisible())
+            {
+                m_presetWindowRequested = false;
+                if (!isVisible) TogglePanel();
+                UISlotWindow.Open(true);
+            }
+
             if (m_closeRequested)
             {
                 m_closeRequested = false;
@@ -544,6 +553,26 @@ namespace AdvancedVehicleOptionsUID.GUI
         // Taken over from s_pendingState in Start, applied in the first Update
         private PanelState m_restoreState;
         private bool m_reopenAfterOptions;
+        private bool m_presetWindowRequested;
+
+        /// <summary>
+        /// ExternalApi: open the save slot window with the mod presets highlighted. A button of another mod usually
+        /// sits in the game options - they are closed (with the pause menu), the windows open in the next Update.
+        /// </summary>
+        internal void RequestPresetWindow()
+        {
+            m_presetWindowRequested = true;
+            try
+            {
+                if (UIView.library?.Get("OptionsPanel") is UIComponent options && options.isVisible) UIView.library.Hide("OptionsPanel");
+                if (UIView.library?.Get("PauseMenu") is UIComponent pauseMenu && pauseMenu.isVisible) UIView.library.Hide("PauseMenu");
+            }
+            catch (Exception e)
+            {
+                // The windows then open when the player closes the options
+                Logging.LogException(e, "exception closing the game options for the preset window");
+            }
+        }
 
         private static bool IsGameOptionsVisible()
         {

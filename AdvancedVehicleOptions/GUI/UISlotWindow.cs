@@ -42,10 +42,16 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private static UISlotWindow s_instance;
 
-        /// <summary>Opens the window (only once at a time).</summary>
-        public static void Open()
+        private static bool s_highlightModPresets;
+
+        /// <summary>
+        /// Opens the window (only once at a time). <paramref name="highlightModPresets"/>: opened by another mod
+        /// (ExternalApi) - its preset entry is highlighted.
+        /// </summary>
+        public static void Open(bool highlightModPresets = false)
         {
             if (s_instance != null) return;
+            s_highlightModPresets = highlightModPresets;
             s_instance = UIView.GetAView().AddUIComponent(typeof(UISlotWindow)) as UISlotWindow;
         }
 
@@ -229,6 +235,17 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             Compatibility.ModPresets.PresetFile file = m_modPresets;
 
+            // Opened from the other mod: frame the entry so it is found at once
+            UISlicedSprite highlight = null;
+            if (s_highlightModPresets)
+            {
+                highlight = AddUIComponent<UISlicedSprite>();
+                highlight.spriteName = "ButtonMenuFocused";
+                highlight.color = new Color32(70, 150, 220, 255);
+                highlight.opacity = 0.35f;
+                highlight.relativePosition = new Vector3(MARGIN - 8f, y - 6f);
+            }
+
             UISprite icon = AddUIComponent<UISprite>();
             icon.spriteName = "InfoIconTrafficCongestion";
             icon.size = new Vector2(24f, 24f);
@@ -284,6 +301,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             line.color = new Color32(90, 90, 90, 255);
             line.size = new Vector2(WIDTH - 2 * MARGIN, 1f);
             line.relativePosition = new Vector3(MARGIN, y + rowHeight - 6f);
+
+            if (highlight != null)
+            {
+                highlight.size = new Vector2(WIDTH - 2 * MARGIN + 16f, rowHeight + 2f);
+                highlight.SendToBack();
+            }
 
             return rowHeight + 4f;
         }
