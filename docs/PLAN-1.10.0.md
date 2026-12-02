@@ -230,3 +230,5 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
   Zip fürs GitHub-Issue: `AVO-RvmProbe\AVO-RvmProbe.zip`.
 - „Reset All“ schreibt bei Autosave jetzt auch Slot 1 (vorher kamen die alten Werte beim nächsten Start zurück).
 - **Vom User getestet (2.12.2026), alles ok.**
+- Nachtrag: Nach dem Laden der Presets des aufrufenden Mods schließt OK AVO ganz und öffnet Pausenmenü/Optionen
+  wieder (nur bei Aufruf über die API); ein eigenes Fenster des Mods bleibt offen, AVO kommt davor. Getestet, ok.
