@@ -455,6 +455,13 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// </summary>
         public override void Update()
         {
+            // Detailed logging: once, when the window is shown, measure the text widths (1.10.0 layout check)
+            if (!s_textWidthsLogged && isVisible && Logging.detailLogging)
+            {
+                s_textWidthsLogged = true;
+                LogTextWidths();
+            }
+
             base.Update();
 
             if (m_restoreState != null)
@@ -1650,6 +1657,83 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             VehicleOptions.Category? category = itemIndex < m_categoryOfItem.Count ? m_categoryOfItem[itemIndex] : null;
             return category.HasValue ? CategoryWarnings.HasProblem(category.Value) : CategoryWarnings.HasAnyProblem;
+        }
+
+        private static bool s_textWidthsLogged;
+
+        /// <summary>
+        /// Layout check (detailed logging only): pixel widths of the category names in all languages and of the
+        /// vehicle names in the current language, compared with the room the dropdown and the list give them.
+        /// </summary>
+        private void LogTextWidths()
+        {
+            UILabel probe = null;
+            try
+            {
+                probe = AddUIComponent<UILabel>();
+                probe.isVisible = false;
+                probe.autoSize = true;
+                probe.processMarkup = false;
+
+                // Category names, dropdown font and scale
+                probe.font = m_category.font;
+                probe.textScale = m_category.textScale;
+                var categories = new List<KeyValuePair<float, string>>();
+                for (int i = 0; i < 60; i++)
+                {
+                    string key = "AVO_MOD_CAT" + (i < 10 ? "0" : string.Empty) + i;
+                    foreach (KeyValuePair<string, string> text in Translations.AllLanguages(key))
+                    {
+                        probe.text = text.Value;
+                        categories.Add(new KeyValuePair<float, string>(probe.width, text.Key + " " + key + " '" + text.Value + "'"));
+                    }
+                }
+                categories.Sort((a, b) => b.Key.CompareTo(a.Key));
+                float dropdownRoom = m_category.width - m_category.textFieldPadding.horizontal - 30f;   // 30 = arrow
+                var sb = new System.Text.StringBuilder();
+                sb.Append("text widths: dropdown width ").Append(m_category.width).Append(", room for the text about ").Append(dropdownRoom)
+                  .Append(", category names measured ").Append(categories.Count).Append(", widest:");
+                for (int i = 0; i < Math.Min(8, categories.Count); i++) sb.Append("\n  ").Append(Mathf.Ceil(categories[i].Key)).Append(" px  ").Append(categories[i].Value);
+                Logging.Message(sb.ToString());
+
+                // Vehicle names, list font and scale (UIVehicleRow: 0.8)
+                probe.font = null;
+                probe.font = GetUIView().defaultFont;
+                probe.textScale = 0.8f;
+                var names = new List<KeyValuePair<float, string>>();
+                if (AdvancedVehicleOptions.config?.options != null)
+                {
+                    foreach (VehicleOptions options in AdvancedVehicleOptions.config.options)
+                    {
+                        if (options?.prefab == null) continue;
+                        probe.text = options.localizedName;
+                        names.Add(new KeyValuePair<float, string>(probe.width, "'" + options.localizedName + "'" + (options.prefab.name.Contains(".") ? " (asset)" : string.Empty)));
+                    }
+                }
+                names.Sort((a, b) => b.Key.CompareTo(a.Key));
+                float listRoom = m_vehicleList.width - 55f - 25f - 20f - 10f;   // UIVehicleRow: NameX, Steam icon, scrollbar, gap
+                sb = new System.Text.StringBuilder();
+                sb.Append("text widths: vehicle list width ").Append(m_vehicleList.width).Append(", room for the name about ").Append(listRoom)
+                  .Append(", names measured ").Append(names.Count).Append(" (language ").Append(Translations.CurrentLanguage).Append(")");
+                if (names.Count > 0)
+                {
+                    sb.Append(", 50% / 90% / 99% / max: ")
+                      .Append(Mathf.Ceil(names[names.Count / 2].Key)).Append(" / ")
+                      .Append(Mathf.Ceil(names[names.Count / 10].Key)).Append(" / ")
+                      .Append(Mathf.Ceil(names[names.Count / 100].Key)).Append(" / ")
+                      .Append(Mathf.Ceil(names[0].Key)).Append(" px, widest:");
+                    for (int i = 0; i < Math.Min(12, names.Count); i++) sb.Append("\n  ").Append(Mathf.Ceil(names[i].Key)).Append(" px  ").Append(names[i].Value);
+                }
+                Logging.Message(sb.ToString());
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception measuring text widths");
+            }
+            finally
+            {
+                if (probe != null) Destroy(probe.gameObject);
+            }
         }
 
         private void UpdateCategoryWarningIcon()
