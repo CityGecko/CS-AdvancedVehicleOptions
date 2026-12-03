@@ -124,3 +124,13 @@ Vollständige Notiz: `avo-crowdin-stand.md` im gemeinsamen Notizordner.
 
 - Neu: `AVO_MOD_MP119`–`AVO_MOD_MP132` (Zeile „Realistic Vehicle Motion“ im Slot-Fenster, Rückfrage, Meldungen). en + de.
 - Geändert (Quelltext, 1.10-eigene Keys, daher unkritisch): `AVO_MOD_MP105` und `AVO_MOD_MP114` beginnen mit „AVO presets:“.
+
+## Nachtrag 3.12.2026: Texte und Knöpfe
+
+- Englisch geändert (Zeilenumbrüche, eine Aussage pro Zeile): MP58, MP63, MP80, MP96, MP99, MP102, MP106, MP115, MP132,
+  OP52, OP53 – Übersetzungen dieser Keys sind veraltet und werden in P6 neu gemacht.
+- Übersetzungen im Repo direkt geändert (beim Crowdin-Import nicht überschreiben lassen, sondern nach Crowdin übernehmen):
+  - de-DE OP38/OP40: „Fahrende entfernen“ / „Parkende entfernen“ (statt Abkürzungen)
+  - es-ES OP38/OP40: „Quitar en circulación“ / „Quitar estacionados“ (zu lang für den Knopf)
+- Knöpfe wachsen jetzt mit dem Text (ButtonRow); Verkleinerung nur, wenn die Reihe voll ist. Stand nach Messung:
+  leicht verkleinert bleiben fr OP38/OP40, nl OP40, pl OP38, ru OP40, uk OP40 – kürzere Übersetzungen auf Crowdin lösen das.
