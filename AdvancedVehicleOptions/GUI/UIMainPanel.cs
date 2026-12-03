@@ -1027,7 +1027,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_categoryWarning.relativePosition = new Vector3(rightEdge - CATEGORY_WARNING_SIZE, offset + Mathf.Floor((m_category.height - CATEGORY_WARNING_SIZE) / 2));
 
             searchLabel.relativePosition = new Vector3(2 * MARGIN, searchY);
-            m_search.width = rightEdge - fieldX;
+            m_search.width = m_category.width;   // same width as the dropdown: both fields line up left and right
+            m_search.horizontalAlignment = UIHorizontalAlignment.Left;
             m_search.relativePosition = new Vector3(fieldX, searchY);
             m_clearSearch.relativePosition = new Vector3(fieldX - MARGIN - CLEAR_SEARCH_SIZE, searchY + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2));
 
