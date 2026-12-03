@@ -123,6 +123,17 @@ namespace AdvancedVehicleOptionsUID
 
                 float labelWidth = group.width - checkBox.relativePosition.x - label.relativePosition.x - 20f;
                 if (labelWidth <= 50f) continue;
+
+                // The box is anchored to the vertical centre - keep it level with the first line when the text wraps
+                foreach (UIComponent child in checkBox.components)
+                {
+                    if (child == label) continue;
+                    Vector3 position = child.relativePosition;
+                    child.anchor = UIAnchorStyle.Left | UIAnchorStyle.Top;
+                    child.relativePosition = position;
+                }
+                label.anchor = UIAnchorStyle.Left | UIAnchorStyle.Top;
+
                 label.autoSize = false;
                 label.wordWrap = true;
                 label.autoHeight = true;
