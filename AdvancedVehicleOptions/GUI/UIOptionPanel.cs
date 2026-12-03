@@ -421,9 +421,11 @@ namespace AdvancedVehicleOptionsUID.GUI
                 y += GROUP_GAP;
             }
 
-            if (y > BACKGROUND_HEIGHT)
+            // The gap after the last group is not content (it made a full area look 10 px too high, 3.12.2026)
+            float content = y - GROUP_GAP;
+            if (content > BACKGROUND_HEIGHT)
             {
-                Logging.Error("options area content (", y.ToString(), ") is higher than the area (", BACKGROUND_HEIGHT.ToString(), ")");
+                Logging.Error("options area content (", content.ToString(), ") is higher than the area (", BACKGROUND_HEIGHT.ToString(), ")");
             }
         }
 
