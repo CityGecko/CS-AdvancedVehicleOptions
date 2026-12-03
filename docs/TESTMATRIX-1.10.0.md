@@ -1,0 +1,73 @@
+# Testmatrix AVO 1.10.0 (P6)
+
+Stand 3.12.2026. Abhaken mit `[x]`, Auffälligkeiten mit Stichwort dahinter (z. B. `[!] Knopf abgeschnitten`).
+Die Punkte sind so gewählt, dass jeder einen ganzen Bereich abdeckt. Was in P0–P5e schon getestet wurde, steht hier
+nur, wenn es mit anderen Einstellungen (DLC, Mods, Auflösung) noch nicht geprüft ist.
+
+## A. Spielumgebung
+
+- [ ] A1 Frisches Spiel ohne Settings-Datei: AVO startet mit Standardwerten, What's New erscheint einmal
+- [ ] A2 Upgrade von 1.9.16: vorhandene `AdvancedVehicleOptions_Settings.xml` und `_VehicleData.xml` werden gelesen, nichts geht verloren
+- [ ] A3 Spielstand mit AVO-Daten aus 1.9.16 laden: Werte stimmen
+- [ ] A4 Ohne Workshop-Mods (`--noWorkshop`) und mit Workshop-Mods je einmal starten
+- [ ] A5 Hauptmenü → Spielstand → Hauptmenü → anderer Spielstand: kein Fehler im Log, Fenster funktioniert
+
+## B. DLC-Kombinationen (Kategorien und Felder)
+
+Regel im Code (`UIMainPanel.CategoryAvailability`): Eine Kategorie erscheint nur, wenn ihr DLC da ist. Geprüft wird je
+DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Paradox Launcher).
+
+- [ ] B1 Alle DLCs: alle Kategorien vorhanden, Warnzeichen nur bei leeren Klassen
+- [ ] B2 Sunset Harbor fehlt: keine Kategorien Angeln, Lokaler Luftverkehr, Trolleybus, Hubschrauber, Intercity-Bus, Müllumladung
+- [ ] B3 Mass Transit fehlt: keine Monorail, Seilbahn, Fähre, Blimp
+- [ ] B4 Industries fehlt: keine Spieler-Industrie, kein Post-Dienst; Frachtflugzeuge nur mit Industries oder Airports
+- [ ] B5 Snowfall fehlt: keine Tram; Wartung nur mit Snowfall oder Parklife
+- [ ] B6 Parklife / Financial Districts / Race Day fehlen: keine Touren / Geldtransporte / Rennwagen und Rennräder
+- [ ] B7 Frachtfähren und Frachthubschrauber nur mit dem Mod Additional Freight Transporters
+- [ ] B8 Natural Disasters fehlt: keine Katastrophen-Kategorien
+
+## C. Hauptfenster
+
+- [ ] C1 Öffnen per Knopf und per Hotkey, Schließen per X, Escape und Hotkey
+- [ ] C2 „Schaltfläche ausblenden“ an: nur Hotkey öffnet das Fenster
+- [ ] C3 Fenster verschieben, Spiel neu starten: Position bleibt
+- [ ] C4 Auflösungen 1920×1080, 2560×1440, 3440×1440 (21:9) und UI-Skalierung 80 % / 100 % / 120 %: nichts ragt aus dem Bildschirm
+- [ ] C5 Suche, (X), Tastatur in der Liste (Pfeile, Leertaste, Escape, Enter)
+- [ ] C6 Vorschau drehen/zoomen, Standort-Knopf mit Statuszeile
+- [ ] C7 Workshop-Knopf in der Fahrzeugliste (nur mit Workshop-Mods, offen aus P3)
+
+## D. Optionsfeld und Werte
+
+- [ ] D1 Je ein Fahrzeug pro Fahrzeugtyp (Auto, Bus, Zug, Schiff, Flugzeug, Hubschrauber, Fahrrad): passende Felder sichtbar
+- [ ] D2 Werte ändern, Spiel speichern und laden: Werte bleiben
+- [ ] D3 „Standardwerte“, „Reset All“ (mit und ohne Autosave), „Fahrende/Parkende entfernen“
+- [ ] D4 Anhänger-Sync, Kapazität, Farben, „Erscheinen“ aus/an
+- [ ] D5 Letztes Fahrzeug einer Klasse abwählen: Warnung OP52/OP53, „trotzdem“ und „nein“
+
+## E. Speicherplätze und Presets
+
+- [ ] E1 Slots 1–5: Speichern, Laden, Umbenennen, Löschen; Meldungen liegen vorn
+- [ ] E2 Realistic values mittel/hoch, mit und ohne „nur aktuelle Kategorie“
+- [ ] E3 Mod-Presets (RVM) laden, Revision-Hinweis, Aufruf über AVO RVM Probe mit Rückkehr
+
+## F. Mod-Kompatibilität
+
+- [ ] F1 Improved Public Transport aktiv: betroffene Felder rot, Status „aktiv“ im Reiter
+- [ ] F2 Transport Lines Manager aktiv: dito
+- [ ] F3 Vehicle/Asset Color Expander aktiv: Farb-Option gesperrt, Status „aktiv“
+- [ ] F4 No Big Truck Revisited aktiv: „Large Vehicle“-Häkchen wirkt im Spielablauf (kleine Geschäfte nur Lieferwagen, offen aus P3)
+- [ ] F5 Altes No Big Truck aktiv: Hinweis im Hauptmenü, „Nicht mehr anzeigen“
+- [ ] F6 TM:PE aktiv: NullProbe mit leerer Klasse ResidentialLow/Level1 (Sedan-Klasse), ohne und mit TM:PE – 0 Fehler mit AVO
+- [ ] F7 Realistic Vehicle Motion aktiv: Presets-Zeile, kein Konflikt beim Laden
+
+## G. Sprachen
+
+- [ ] G1 Jede Sprache einmal: Hauptfenster, Optionsfeld, Slot-Fenster, Mod-Optionen (drei Reiter) – nichts abgeschnitten
+- [ ] G2 Sprachwechsel bei offenem AVO-Fenster und in den Optionen: Neuaufbau ohne Fehler, Reiter starten auf „Allgemein“
+- [ ] G3 Spielsprache „System“ (Option „Sprache des Spiels“): AVO folgt der Spielsprache
+- [ ] G4 Nach der Format-Umstellung (en-EN.csv): gespeicherte Sprache aus 1.9.16 wird übernommen
+
+## H. Log
+
+- [ ] H1 Nach einer normalen Spielrunde: keine Exceptions von AVO im `output_log.txt`
+- [ ] H2 Mit detailliertem Logging: Textbreiten-Messung erscheint, keine Fehler
