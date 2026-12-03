@@ -108,13 +108,38 @@ namespace AdvancedVehicleOptionsUID
             if (HarmonyHelper.IsHarmonyInstalled) Patcher.UnpatchAll();
         }
 
+        /// <summary>
+        /// 1.10.0: long check box texts (translations) wrap onto a second line instead of running out of the options
+        /// page; the check box grows with its text.
+        /// </summary>
+        private static void WrapCheckBoxLabels(UIComponent root)
+        {
+            if (root == null) return;
+            foreach (UICheckBox checkBox in root.GetComponentsInChildren<UICheckBox>())
+            {
+                UILabel label = checkBox.label;
+                UIComponent group = checkBox.parent;
+                if (label == null || group == null || group.width <= 0f) continue;
+
+                float labelWidth = group.width - checkBox.relativePosition.x - label.relativePosition.x - 20f;
+                if (labelWidth <= 50f) continue;
+                label.autoSize = false;
+                label.wordWrap = true;
+                label.autoHeight = true;
+                label.width = labelWidth;
+                checkBox.width = label.relativePosition.x + labelWidth;
+                checkBox.height = Mathf.Max(checkBox.height, label.relativePosition.y + label.height + 2f);
+            }
+        }
+
         public void OnSettingsUI(UIHelperBase helper)
         {
             try
             {
                 // Section for General Settings
 
-                UIHelperBase Group_General = helper.AddGroup(Translations.Translate("AVO_OPT_GEN") + " - " + Name);
+                // Short title: the long version (beta, date, game patch) is shown in the mod list on the left
+                UIHelperBase Group_General = helper.AddGroup(Translations.Translate("AVO_OPT_GEN") + " - " + ModName + " " + GUI.WhatsNew.CurrentVersion);
 
                 // Checkbox for Autosave Config
 
@@ -333,6 +358,8 @@ namespace AdvancedVehicleOptionsUID
                     Application.OpenURL("https://crowdin.com/project/cs-advancedvehicleoptions");
                 });
                 Crowdin_Button.textScale = 0.8f;
+
+                WrapCheckBoxLabels(((UIHelper)helper).self as UIComponent);
             }
             catch (Exception e)
             {
