@@ -14,7 +14,7 @@ namespace AdvancedVehicleOptionsUID
         /// <summary>
         /// Gets the translation key that identifies the file's readable language name.
         /// </summary>
-        public static string NameKey => "NAME";
+        public static string NameKey => "LANGUAGE";   // 1.10.0: AlgernonCommons key (was NAME)
 
         /// <summary>
         /// Gets or sets the language's language code.

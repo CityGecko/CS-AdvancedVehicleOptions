@@ -1,9 +1,9 @@
-"NAME","Français"
+"LANGUAGE","Français"
 "AVO_DESC","Personnalisez vos véhicules (prend en charge l'extension Cities Skylines 1.21.2-f5)."
 "TRN_CHOICE","Definir la langue utilisée"
 "TRN_TOOLTIP","Sélectionnez la langue à utiliser pour ce mod. Nécessite
 le redémarrage du jeu. (par défaut: Utiliser la langue du jeu)"
-"TRN_SYS","Utiliser la langue du jeu"
+"LANGUAGE_GAME","Utiliser la langue du jeu"
 "KEY_KEY","Raccourci clavier en jeu"
 "KEY_KEY_TT","Définir un raccourci clavier pour l'interface utilisateur AVO."
 "KEY_PRS","Appuyez sur n'importe quelle touche"

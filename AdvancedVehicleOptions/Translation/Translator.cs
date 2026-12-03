@@ -20,8 +20,8 @@ namespace AdvancedVehicleOptionsUID
     /// </summary>
     public class Translator
     {
-        // Default language. Matches the language code derived from en.csv's filename.
-        private readonly string _defaultLanguage = "en";
+        // Default language. Matches the language code derived from en-EN.csv's filename.
+        private readonly string _defaultLanguage = "en-EN";   // 1.10.0: AlgernonCommons file names (was en.csv); a saved "en" finds en-EN by its first two letters
 
         // Language management variables.
         private readonly SortedList<string, Language> _languages;
@@ -78,7 +78,7 @@ namespace AdvancedVehicleOptionsUID
                 List<string> readableNames = _languages.Values.Select((language) => language.Name).ToList();
 
                 // Insert system settings item at the start.
-                readableNames.Insert(0, Translate("TRN_SYS"));
+                readableNames.Insert(0, Translate("LANGUAGE_GAME"));
 
                 // Return out list as a string array.
                 return readableNames.ToArray();

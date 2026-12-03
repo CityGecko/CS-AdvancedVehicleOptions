@@ -1,9 +1,9 @@
-"NAME","日本語"
+"LANGUAGE","日本語"
 "AVO_DESC","車両をカスタマイズしましょう (Cities Skylines 1.21.2-f5 をサポート)"
 "TRN_CHOICE","言語設定"
 "TRN_TOOLTIP","MODの使用言語を選択します (変更時は要再起動)
 デフォルトはゲーム言語を使用します"
-"TRN_SYS","ゲームの言語を使用"
+"LANGUAGE_GAME","ゲームの言語を使用"
 "KEY_KEY","ゲーム内のホットキー"
 "KEY_KEY_TT","AVOのUIで使うホットキーを定義します"
 "KEY_PRS","何かキーを押してください"

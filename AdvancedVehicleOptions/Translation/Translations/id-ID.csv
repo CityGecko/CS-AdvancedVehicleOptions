@@ -1,9 +1,9 @@
-"NAME","Bahasa Indonesia"
+"LANGUAGE","Bahasa Indonesia"
 "AVO_DESC","Sesuaikan kendaraanmu (mendukung Cities: Skylines 1.21.2-f5)."
 "TRN_CHOICE","Atur Bahasa"
 "TRN_TOOLTIP","Pilih bahasa yang digunakan untuk mod ini. Memerlukan
 restart game. (default: Gunakan bahasa game)"
-"TRN_SYS","Gunakan bahasa game"
+"LANGUAGE_GAME","Gunakan bahasa game"
 "KEY_KEY","Tombol pintas dalam game"
 "KEY_KEY_TT","Tentukan tombol pintas untuk antarmuka AVO."
 "KEY_PRS","Tekan tombol apa saja"

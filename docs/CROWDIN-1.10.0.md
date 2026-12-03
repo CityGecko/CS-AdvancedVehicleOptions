@@ -134,3 +134,13 @@ Vollständige Notiz: `avo-crowdin-stand.md` im gemeinsamen Notizordner.
   - es-ES OP38/OP40: „Quitar en circulación“ / „Quitar estacionados“ (zu lang für den Knopf)
 - Knöpfe wachsen jetzt mit dem Text (ButtonRow); Verkleinerung nur, wenn die Reihe voll ist. Stand nach Messung:
   leicht verkleinert bleiben fr OP38/OP40, nl OP40, pl OP38, ru OP40, uk OP40 – kürzere Übersetzungen auf Crowdin lösen das.
+
+## Sprachformat umgestellt (3.12.2026, dev/1.10.0)
+
+- `en.csv` → `en-EN.csv` (git mv), Key `NAME` → `LANGUAGE`, `TRN_SYS` → `LANGUAGE_GAME` in allen 24 Dateien.
+- Translator: Standard `en-EN`, Namens-Key `LANGUAGE`. Gespeichertes `en` aus 1.9.x findet `en-EN` über die ersten
+  zwei Buchstaben (kein eigenes Mapping nötig); beim nächsten Speichern steht `en-EN` in den Settings.
+- `crowdin.yml`: Quelle `en-EN.csv`.
+- **Vor dem Push nach master:** In Crowdin die Quelldatei `en.csv` in `en-EN.csv` umbenennen (Files → Rename),
+  sonst legt Crowdin eine neue Datei an und die Übersetzungen der alten gehen verloren. In Crowdin sind die Keys
+  `NAME`/`TRN_SYS` dann neu (`LANGUAGE`/`LANGUAGE_GAME`) – die Sprachnamen kommen aus dem Repo mit.

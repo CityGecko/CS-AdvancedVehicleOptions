@@ -1,9 +1,9 @@
-"NAME","Italiano"
+"LANGUAGE","Italiano"
 "AVO_DESC","Personalizza i tuoi veicoli (supporta Cities Skylines 1.21.2-f5)."
 "TRN_CHOICE","Imposta lingua"
 "TRN_TOOLTIP","Seleziona la lingua da usare per questa mod. Richiederà
 il riavvio del gioco. (predefinito: Usa la lingua di gioco)"
-"TRN_SYS","Usa la lingua del gioco"
+"LANGUAGE_GAME","Usa la lingua del gioco"
 "KEY_KEY","Scorciatoia In-Game"
 "KEY_KEY_TT","Definisci un tasto di scelta rapida per l'interfaccia utente AVO."
 "KEY_PRS","Premi un tasto qualsiasi"

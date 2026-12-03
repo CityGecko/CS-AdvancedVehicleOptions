@@ -1,9 +1,9 @@
-"NAME","繁體中文"
+"LANGUAGE","繁體中文"
 "AVO_DESC","自訂你的車輛（支援 Cities: Skylines 1.21.2-f5）"
 "TRN_CHOICE","設定語言"
 "TRN_TOOLTIP","選擇此模組使用的語言。需要
 重新啟動遊戲。（預設：使用遊戲語言）"
-"TRN_SYS","使用遊戲語言"
+"LANGUAGE_GAME","使用遊戲語言"
 "KEY_KEY","遊戲內快捷鍵"
 "KEY_KEY_TT","為 AVO 介面設定快捷鍵。"
 "KEY_PRS","按下任意鍵"

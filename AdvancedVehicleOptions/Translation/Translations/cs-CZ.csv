@@ -1,9 +1,9 @@
-"NAME","Čeština"
+"LANGUAGE","Čeština"
 "AVO_DESC","Přizpůsobte si svá vozidla (podporuje Cities Skylines 1.21.2-f5)."
 "TRN_CHOICE","Nastavit jazyk"
 "TRN_TOOLTIP","Vyberte jazyk, který se má použít pro tento mod. Bude vyžadovat
 restartování hry. (výchozí: Použít jazyk hry)"
-"TRN_SYS","Použijte jazyk hry"
+"LANGUAGE_GAME","Použijte jazyk hry"
 "KEY_KEY","Klávesová zkratka ve hře"
 "KEY_KEY_TT","Definujte klávesovou zkratku pro uživatelské rozhraní AVO."
 "KEY_PRS","Stiskněte libovolnou klávesu"

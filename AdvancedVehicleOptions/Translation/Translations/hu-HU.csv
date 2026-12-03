@@ -1,9 +1,9 @@
-"NAME","Magyar"
+"LANGUAGE","Magyar"
 "AVO_DESC","Szabd testre a járműveidet (támogatott: Cities: Skylines 1.21.2-f5)."
 "TRN_CHOICE","Nyelv beállítása"
 "TRN_TOOLTIP","Válaszd ki, milyen nyelvet használjon ez a mod. A játékot
 újra kell indítani. (alapértelmezett: A játék nyelve)"
-"TRN_SYS","A játék nyelve"
+"LANGUAGE_GAME","A játék nyelve"
 "KEY_KEY","Gyorsbillentyű a játékban"
 "KEY_KEY_TT","Gyorsbillentyű megadása az AVO felületéhez."
 "KEY_PRS","Nyomj meg egy billentyűt"

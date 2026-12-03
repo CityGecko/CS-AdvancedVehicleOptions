@@ -1,9 +1,9 @@
-"NAME","Nederlands"
+"LANGUAGE","Nederlands"
 "AVO_DESC","Pas je voertuigen aan (ondersteunt Cities Skylines 1.21.2-f5)."
 "TRN_CHOICE","Taal instellen"
 "TRN_TOOLTIP","Selecteer de taal die gebruikt word voor deze mod. Een herstart
 van het spel is vereist (standaard: Gebruik speltaal)"
-"TRN_SYS","Gebruik speltaal"
+"LANGUAGE_GAME","Gebruik speltaal"
 "KEY_KEY","Sneltoets in spel"
 "KEY_KEY_TT","Definieer een sneltoets voor de AVO gebruikersinterface."
 "KEY_PRS","Druk op een willekeurige toets"

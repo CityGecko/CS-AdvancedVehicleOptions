@@ -1,9 +1,9 @@
-"NAME","Română"
+"LANGUAGE","Română"
 "AVO_DESC","Personalizează-ți vehiculele (compatibil cu Cities: Skylines 1.21.2-f5)."
 "TRN_CHOICE","Setează limba"
 "TRN_TOOLTIP","Alege limba folosită de acest mod. Necesită
 repornirea jocului. (implicit: Folosește limba jocului)"
-"TRN_SYS","Folosește limba jocului"
+"LANGUAGE_GAME","Folosește limba jocului"
 "KEY_KEY","Tastă rapidă în joc"
 "KEY_KEY_TT","Definește o tastă rapidă pentru interfața AVO."
 "KEY_PRS","Apasă orice tastă"
