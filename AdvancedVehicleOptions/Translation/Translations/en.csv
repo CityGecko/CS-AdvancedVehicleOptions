@@ -132,11 +132,17 @@ AVO_MOD_MP55,"Click here to cycle through the existing vehicles of that type.
 Hold down Shift Key for zooming directly to vehicle."
 AVO_MOD_MP56,Click here to remove the selected vehicle.
 AVO_MOD_MP57,Confirm Reset Configuration
-AVO_MOD_MP58,Customized settings for all vehicles will be reset. Proceed with Configuration reset ?
+AVO_MOD_MP58,"Reset all vehicles to the game's values?
+
+All your changes to the vehicles are removed.
+
+With autosave on, slot 1 (Standard) is overwritten too."
 AVO_MOD_MP59,All vehicle configuration and customized settings have been reset to the Game Defaults.
 AVO_MOD_MP60,Search :
 AVO_MOD_MP61,Category :
-AVO_MOD_MP63,"The saved vehicle configuration will be loaded and replace the current settings of all vehicles. Proceed with import?"
+AVO_MOD_MP63,"Load the saved vehicle configuration?
+
+It replaces the current settings of all vehicles."
 AVO_MOD_MP62,"Select a vehicle category to display - Tip: Use the
 mouse wheel to switch between categories faster."
 AVO_MOD_OP01,km/h
@@ -207,8 +213,16 @@ AVO_MOD_OP48,Synchronize Engine with Trailer
 AVO_MOD_OP49,"If enabled, the engine properties are synchronize to all trailers."
 AVO_MOD_OP50,Selection defines the stand position size.
 AVO_MOD_OP51,Click for User Guide: City Service Buildings only spawn Vanilla vehicles
-AVO_MOD_OP52,"No vehicle of this vehicle class is enabled anymore. Citizens and tourists who would use it will walk or take public transport instead. To keep this vehicle type in your city, enable at least one vehicle of this class or subscribe to replacement assets."
-AVO_MOD_OP53,"No vehicle of this vehicle class is enabled anymore. Buildings and services that need it cannot send out vehicles of this type. Enable at least one vehicle of this class or subscribe to replacement assets."
+AVO_MOD_OP52,"No vehicle of this vehicle class is enabled anymore.
+
+Citizens and tourists who would use it walk or take public transport instead.
+
+To keep this vehicle type in your city, enable at least one vehicle of this class or subscribe to replacement assets."
+AVO_MOD_OP53,"No vehicle of this vehicle class is enabled anymore.
+
+Buildings and services that need it cannot send out vehicles of this type.
+
+Enable at least one vehicle of this class or subscribe to replacement assets."
 AVO_MOD_OP54,"Disable this vehicle anyway?"
 AVO_MOD_OP55,"Warning: No vehicle of a vehicle class active"
 AVO_MOD_OP56,"Affected vehicles:"
@@ -240,7 +254,11 @@ AVO_MOD_MP76,Show {0} match(es) in all categories
 AVO_MOD_MP77,(Trailer)
 AVO_MOD_MP78,Show this vehicle in Advanced Vehicle Options
 AVO_MOD_MP79,This vehicle is not listed in Advanced Vehicle Options
-AVO_MOD_MP80,"You are using the original No Big Truck. No Big Truck Revisited is an updated version for the current game version that also works with AVO's ""Large Vehicle"" option. To switch, unsubscribe from the original and subscribe to No Big Truck Revisited."
+AVO_MOD_MP80,"You are using an older version of No Big Truck. It may still work, but this is not guaranteed.
+
+No Big Truck Revisited is the updated version for the current game and also works with AVO's ""Large Vehicle"" option.
+
+To switch, unsubscribe from the older version and subscribe to No Big Truck Revisited."
 AVO_MOD_MP81,Open in Steam Workshop
 AVO_MOD_MP82,Don't show again
 AVO_MOD_MP83,"What's new in Advanced Vehicle Options {0}"
@@ -266,17 +284,34 @@ AVO_MOD_MP92,Rename
 AVO_MOD_MP93,Delete
 AVO_MOD_MP94,Open folder
 AVO_MOD_MP95,Close
-AVO_MOD_MP96,Load slot {0} '{1}'? The vehicle settings of this game and slot 1 (Standard) are overwritten with it - from now on they are the new standard. Slot {0} itself stays unchanged.
+AVO_MOD_MP96,"Load slot {0} '{1}'?
+
+The vehicle settings of this game and slot 1 (Standard) are overwritten and become the new standard.
+Slot {0} itself stays unchanged."
 AVO_MOD_MP97,Slot {0} '{1}' already contains a configuration. Overwrite it with the current vehicle settings?
 AVO_MOD_MP98,Delete slot {0} '{1}' for good? This cannot be undone.
-AVO_MOD_MP99,{0} of {1} vehicles in this file do not exist in your game (e.g. assets that are not subscribed). Their settings were skipped.
+AVO_MOD_MP99,"{0} of {1} vehicles in this file do not exist in your game, e.g. assets that are not subscribed.
+
+Their settings were skipped."
 AVO_MOD_MP100,"Name of this save slot - it is stored in the file, so whoever gets the file sees it too."
 AVO_MOD_MP101,Slot {0}
-AVO_MOD_MP102,Shows the folder with the configuration files. A file shared by someone else goes there as AdvancedVehicleOptions_VehicleData_2.xml to _5.xml.
+AVO_MOD_MP102,"Shows the folder with the configuration files.
+A file shared by someone else goes there under one of these names:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
 AVO_MOD_MP103,Slot 1 is used in the game: the savegame and the autosave use it.
 AVO_MOD_MP104,Realistic values - difficulty: moderate
 AVO_MOD_MP105,"AVO presets: road vehicles get a realistic maximum speed only; rail, ships and planes also acceleration and braking - capacity, colors and spawning stay."
-AVO_MOD_MP106,"Apply realistic values with difficulty moderate? Road vehicles get a realistic maximum speed (acceleration, braking and turning stay the game's); rail, ships and planes also realistic acceleration and braking. Capacity, colors and spawning stay. In a test city the traffic flow fell by about 5 percentage points. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values."
+AVO_MOD_MP106,"Apply realistic values (difficulty: moderate)?
+
+Road vehicles get a realistic maximum speed only.
+Rail, ships and planes also get realistic acceleration and braking.
+Capacity, colors and spawning stay unchanged.
+
+In a test city with 150,000 citizens, traffic flow fell by about 5 percentage points.
+
+The result is written to slot 1 (Standard).
+'Default Values' and 'Reset All' restore the game's values."
 AVO_MOD_MP107,Only the current category ({0})
 AVO_MOD_MP108,Realistic values applied to {0} vehicles.
 AVO_MOD_MP109,Import / Export
@@ -285,7 +320,16 @@ AVO_MOD_MP111,Realistic values applied to {0} vehicles in category {1}.
 AVO_MOD_MP112,On an emergency run - speed limit doubled ({0})
 AVO_MOD_MP113,Realistic values - difficulty: high
 AVO_MOD_MP114,"AVO presets: also acceleration, braking and turning of road vehicles - less traffic flow, junctions stay blocked longer."
-AVO_MOD_MP115,"Apply realistic values with difficulty high? All vehicles also get realistic acceleration, braking and turning. Road vehicles brake earlier and block junctions longer - in a test city the traffic flow fell by about 10 percentage points. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values."
+AVO_MOD_MP115,"Apply realistic values (difficulty: high)?
+
+All vehicles get realistic speed, acceleration, braking and turning.
+Capacity, colors and spawning stay unchanged.
+
+Road vehicles brake earlier and block junctions longer.
+In a test city with 150,000 citizens, traffic flow fell by about 10 percentage points.
+
+The result is written to slot 1 (Standard).
+'Default Values' and 'Reset All' restore the game's values."
 AVO_MOD_MP116,Realistic values
 AVO_MOD_MP117,Difficulty: moderate
 AVO_MOD_MP118,Difficulty: high
@@ -302,4 +346,13 @@ AVO_MOD_MP128,{0} presets applied to {1} vehicles in category {2}.
 AVO_MOD_MP129,The preset file can't be read (details in the log).
 AVO_MOD_MP130,Load presets from {0}
 AVO_MOD_MP131,{0} lines of the file were skipped (details in the log).
-AVO_MOD_MP132,"Load the vehicle presets of {0} (version {1}, created {2}, author: {3})? Maximum speed, acceleration, braking, turning, springs, dampers, lean and nod are taken over exactly as provided by the mod maintainer; capacity, colors and spawning stay. Your own changes to these values are overwritten. The result is written to slot 1 (Standard). 'Default Values' and 'Reset All' still restore the game's values."
+AVO_MOD_MP132,"Load the vehicle presets of {0}?
+Version {1}, created {2}, author: {3}
+
+Exactly the values of the mod maintainer are taken over: maximum speed, acceleration, braking, turning, springs, dampers, lean and nod.
+Capacity, colors and spawning stay unchanged.
+
+Your own changes to these values are overwritten.
+
+The result is written to slot 1 (Standard).
+'Default Values' and 'Reset All' restore the game's values."
