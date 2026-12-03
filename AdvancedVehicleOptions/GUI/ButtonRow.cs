@@ -30,6 +30,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
             finally
             {
+                button.parent.RemoveUIComponent(probe);   // a destroyed child left in the list breaks the UI
                 Object.Destroy(probe.gameObject);
             }
         }

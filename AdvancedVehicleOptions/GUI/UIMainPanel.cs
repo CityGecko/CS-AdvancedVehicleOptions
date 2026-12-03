@@ -270,6 +270,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 TooltipPlacement.Attach(this);
 
                 Logging.Message("UI initialized.");
+                Started = true;
             }
             catch (Exception e)
             {
@@ -283,6 +284,9 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
 		// Hide the GUI Button from Mainpanel
+        /// <summary>Start has run (controls exist). A rebuild before that is not needed - the window is built in the new language anyway.</summary>
+        internal bool Started { get; private set; }
+
         public override void OnDestroy()
         {
             // No UIView lookups during teardown (see below), so the position is stored without clamping.
@@ -330,7 +334,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
 
             if (m_button != null) GameObject.Destroy(m_button.gameObject);
-            GameObject.Destroy(m_optionPanel.gameObject);
+            if (m_optionPanel != null) GameObject.Destroy(m_optionPanel.gameObject);   // null if destroyed before Start
 
             m_toolStrip = null;
         }
@@ -1751,7 +1755,11 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
             finally
             {
-                if (probe != null) Destroy(probe.gameObject);
+                if (probe != null)
+                {
+                    RemoveUIComponent(probe);   // a destroyed child left in the list breaks the UI (render/raycast errors)
+                    Destroy(probe.gameObject);
+                }
             }
         }
 

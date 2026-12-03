@@ -773,6 +773,14 @@ namespace AdvancedVehicleOptionsUID
         {
             if (!isGameLoaded || m_mainPanel == null) return;
 
+            // The game reports one language change several times: a window created by the first report and not started
+            // yet is built in the new language anyway - destroying it before its Start broke the UI (3.12.2026, Korean)
+            if (!m_mainPanel.Started)
+            {
+                Logging.Message("AVO window not started yet - no second rebuild");
+                return;
+            }
+
             try
             {
                 // A rebuild still waiting for the new window's Start keeps its state (several events in a row)
