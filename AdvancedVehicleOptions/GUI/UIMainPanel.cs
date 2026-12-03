@@ -489,7 +489,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 // The caller may have its own window (e.g. RVM's panel) - it stays open, AVO goes on top of it and
                 // after the presets were loaded the player is back there
                 BringToFront();
-                UISlotWindow.Open(true);
+                UISlotWindow.Open(true, m_callerPath);
             }
 
             if (m_closeRequested)
@@ -563,6 +563,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private PanelState m_restoreState;
         private bool m_reopenAfterOptions;
         private bool m_presetWindowRequested;
+        private string m_callerPath;   // mod folder of the caller, or null (then the first mod preset entry is highlighted)
 
         // What was open when another mod opened the preset window - reopened after its presets were loaded
         private bool m_callerOptions;
@@ -599,9 +600,10 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// ExternalApi: open the save slot window with the mod presets highlighted. A button of another mod usually
         /// sits in the game options - they are closed (with the pause menu), the windows open in the next Update.
         /// </summary>
-        internal void RequestPresetWindow()
+        internal void RequestPresetWindow(string callerPath)
         {
             m_presetWindowRequested = true;
+            m_callerPath = callerPath;
             m_callerOptions = false;
             m_callerPauseMenu = false;
             try

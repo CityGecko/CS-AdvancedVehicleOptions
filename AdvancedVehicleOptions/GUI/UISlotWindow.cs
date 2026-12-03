@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ColossalFramework;
 using ColossalFramework.UI;
 using UnityEngine;
@@ -42,19 +43,21 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private static UISlotWindow s_instance;
 
-        private static bool s_highlightModPresets;
-        private bool m_openedByMod;
+        // Set by Open before Start runs
+        private static bool s_openedByMod;
+        private static string s_callerPath;
 
         /// <summary>
-        /// Opens the window (only once at a time). <paramref name="highlightModPresets"/>: opened by another mod
-        /// (ExternalApi) - its preset entry is highlighted.
+        /// Opens the window (only once at a time). <paramref name="openedByMod"/>: opened by another mod (ExternalApi) -
+        /// the preset entry of <paramref name="callerPath"/> (its mod folder) is highlighted; without a folder the
+        /// first mod preset entry.
         /// </summary>
-        public static void Open(bool highlightModPresets = false)
+        public static void Open(bool openedByMod = false, string callerPath = null)
         {
             if (s_instance != null) return;
-            s_highlightModPresets = highlightModPresets;
+            s_openedByMod = openedByMod;
+            s_callerPath = callerPath;
             s_instance = UIView.GetAView().AddUIComponent(typeof(UISlotWindow)) as UISlotWindow;
-            s_instance.m_openedByMod = highlightModPresets;
         }
 
         public override void Start()
@@ -80,10 +83,21 @@ namespace AdvancedVehicleOptionsUID.GUI
                 y += ROW_HEIGHT;
             }
 
-            // Presets provided by another mod (Realistic Vehicle Motion), only when that mod is active and has the
-            // file - placed before AVO's own realistic values
-            m_modPresets = Compatibility.ModPresets.Find();
-            if (m_modPresets != null) y += AddModPresetRow(y);
+            // Presets provided by other mods (e.g. Realistic Vehicle Motion), one entry per active mod with the file -
+            // placed before AVO's own realistic values. Opened by a mod: its entry is highlighted.
+            List<Compatibility.ModPresets.PresetFile> files = Compatibility.ModPresets.FindAll();
+            Compatibility.ModPresets.PresetFile highlighted = null;
+            if (s_openedByMod && files.Count > 0)
+            {
+                highlighted = string.IsNullOrEmpty(s_callerPath)
+                    ? files[0]
+                    : files.FirstOrDefault(f => Compatibility.ModPresets.SamePath(f.ModPath, s_callerPath));
+                if (highlighted == null) Logging.Message("the calling mod has no ", Compatibility.ModPresets.FileName, " - no entry highlighted");
+            }
+            foreach (Compatibility.ModPresets.PresetFile file in files)
+            {
+                y += AddModPresetRow(y, file, file == highlighted);
+            }
 
             // Built-in entry: realistic driving values (load only)
             y += AddRealisticRow(y, false);
@@ -225,21 +239,28 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private static readonly Color32 MaintainerColor = new Color32(255, 255, 255, 255);   // white (the difficulty colours stay for AVO's own entries)
 
-        private Compatibility.ModPresets.PresetFile m_modPresets;
-        private UILabel m_modPresetStatus;
-        private UIButton m_modPresetLoad;
+        private sealed class ModPresetRow
+        {
+            internal Compatibility.ModPresets.PresetFile File;
+            internal bool Highlighted;      // entry of the mod that opened the window
+            internal UIButton Load;
+            internal UILabel Status;
+        }
+
+        private readonly List<ModPresetRow> m_modPresetRows = new List<ModPresetRow>();
 
         /// <summary>
         /// Entry for the preset file of another mod: its name, "Load", "Provided by mod maintainer" behind it, below
         /// version, creation date and author from the file, and the last loaded revision or a hint on a newer one.
         /// </summary>
-        private float AddModPresetRow(float y)
+        private float AddModPresetRow(float y, Compatibility.ModPresets.PresetFile file, bool highlighted)
         {
-            Compatibility.ModPresets.PresetFile file = m_modPresets;
+            ModPresetRow row = new ModPresetRow { File = file, Highlighted = highlighted };
+            m_modPresetRows.Add(row);
 
-            // Opened from the other mod: frame the entry so it is found at once
+            // Opened from this mod: frame the entry so it is found at once
             UISlicedSprite highlight = null;
-            if (s_highlightModPresets)
+            if (highlighted)
             {
                 highlight = AddUIComponent<UISlicedSprite>();
                 // Same blue as the selected vehicle in the list ("selected")
@@ -255,9 +276,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             icon.relativePosition = new Vector3(MARGIN - 4f, y + 2f);
 
             float x = WIDTH - MARGIN - 4 * BUTTON_WIDTH - 3 * BUTTON_GAP;
-            m_modPresetLoad = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
-            m_modPresetLoad.relativePosition = new Vector3(x, y);
-            m_modPresetLoad.eventClick += (c, p) => OnLoadModPresets();
+            row.Load = CreateButton(Translations.Translate("AVO_MOD_MP90"), BUTTON_WIDTH);
+            row.Load.relativePosition = new Vector3(x, y);
+            row.Load.eventClick += (c, p) => OnLoadModPresets(row);
 
             float nameX = MARGIN + 32f;
             UILabel name = AddUIComponent<UILabel>();
@@ -292,10 +313,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             info.tooltip = file.Path;
             info.relativePosition = new Vector3(nameX, y + 31f);
 
-            m_modPresetStatus = AddUIComponent<UILabel>();
-            m_modPresetStatus.textScale = 0.7f;
-            m_modPresetStatus.relativePosition = new Vector3(nameX, y + 31f + info.height + 3f);
-            RefreshModPresetRow();
+            row.Status = AddUIComponent<UILabel>();
+            row.Status.textScale = 0.7f;
+            row.Status.relativePosition = new Vector3(nameX, y + 31f + info.height + 3f);
+            RefreshModPresetRow(row);
 
             float rowHeight = 31f + info.height + 3f + 14f + 10f;
 
@@ -314,38 +335,38 @@ namespace AdvancedVehicleOptionsUID.GUI
             return rowHeight + 4f;
         }
 
-        private void RefreshModPresetRow()
+        private void RefreshModPresetRow(ModPresetRow row)
         {
-            Compatibility.ModPresets.PresetFile file = m_modPresets;
-            if (file == null || m_modPresetStatus == null) return;
+            Compatibility.ModPresets.PresetFile file = row.File;
+            Compatibility.ModPresetLoadedState last = file.LastLoaded;
 
-            m_modPresetLoad.isEnabled = file.Error == null;
+            row.Load.isEnabled = file.Error == null;
             if (file.Error != null)
             {
-                m_modPresetStatus.text = file.Error;
-                m_modPresetStatus.textColor = HighColor;
+                row.Status.text = file.Error;
+                row.Status.textColor = HighColor;
             }
-            else if (file.IsNewer && Compatibility.ModPresets.LastRevision > 0)
+            else if (file.IsNewer)
             {
-                m_modPresetStatus.text = string.Format(Translations.Translate("AVO_MOD_MP125"), file.Revision, file.Generated ?? "?");
-                m_modPresetStatus.textColor = ModerateColor;
+                row.Status.text = string.Format(Translations.Translate("AVO_MOD_MP125"), file.Revision, file.Generated ?? "?");
+                row.Status.textColor = ModerateColor;
             }
-            else if (Compatibility.ModPresets.LastRevision > 0)
+            else if (last != null)
             {
-                m_modPresetStatus.text = string.Format(Translations.Translate("AVO_MOD_MP124"), Compatibility.ModPresets.LastRevision,
-                    string.IsNullOrEmpty(Compatibility.ModPresets.LastGenerated) ? "?" : Compatibility.ModPresets.LastGenerated);
-                m_modPresetStatus.textColor = new Color32(185, 185, 185, 255);
+                row.Status.text = string.Format(Translations.Translate("AVO_MOD_MP124"), last.Revision,
+                    string.IsNullOrEmpty(last.Generated) ? "?" : last.Generated);
+                row.Status.textColor = new Color32(185, 185, 185, 255);
             }
             else
             {
-                m_modPresetStatus.text = Translations.Translate("AVO_MOD_MP126");
-                m_modPresetStatus.textColor = new Color32(185, 185, 185, 255);
+                row.Status.text = Translations.Translate("AVO_MOD_MP126");
+                row.Status.textColor = new Color32(185, 185, 185, 255);
             }
         }
 
-        private void OnLoadModPresets()
+        private void OnLoadModPresets(ModPresetRow row)
         {
-            Compatibility.ModPresets.PresetFile file = m_modPresets;
+            Compatibility.ModPresets.PresetFile file = row.File;
             if (file == null || file.Error != null) return;
 
             UIMainPanel mainPanel = AdvancedVehicleOptions.m_mainPanel;
@@ -369,8 +390,8 @@ namespace AdvancedVehicleOptionsUID.GUI
                         : string.Format(Translations.Translate("AVO_MOD_MP127"), file.Source, changed);
                     if (skipped > 0) done += "\n\n" + string.Format(Translations.Translate("AVO_MOD_MP131"), skipped);
 
-                    // Opened by the other mod (ExternalApi): OK closes AVO and returns to that mod's options
-                    bool returnToCaller = m_openedByMod;
+                    // Opened by this mod (ExternalApi) and its presets loaded: OK closes AVO, back to that mod
+                    bool returnToCaller = s_openedByMod && row.Highlighted;
                     UIConfirmModal.ShowMessage("Advanced Vehicle Options", done, showCopy: false, modal: true, closed: () =>
                     {
                         if (!returnToCaller) return;
@@ -383,7 +404,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                     Logging.LogException(e, "exception applying mod presets from ", file.Path);
                     UIConfirmModal.ShowMessage("Advanced Vehicle Options", Translations.Translate("AVO_MOD_MP129") + "\n\n" + e.Message, showCopy: false, modal: true, warning: true);
                 }
-                RefreshModPresetRow();
+                RefreshModPresetRow(row);
                 RefreshRows();
             };
 

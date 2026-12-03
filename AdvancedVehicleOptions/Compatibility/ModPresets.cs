@@ -23,14 +23,26 @@ namespace AdvancedVehicleOptionsUID.Compatibility
     /// vehicleType, then Preset without. Values are taken 1:1 (no braking >= acceleration rule, Workshop assets get
     /// them too). Invalid lines are skipped and logged; a broken file or a higher formatVersion aborts.
     /// </summary>
+    /// <summary>Remembered per mod (by source name) after its last import: "last loaded" and the "new presets" hint.</summary>
+    public sealed class ModPresetLoadedState
+    {
+        [System.Xml.Serialization.XmlAttribute("source")] public string Source;
+        [System.Xml.Serialization.XmlAttribute("revision")] public int Revision;
+        [System.Xml.Serialization.XmlAttribute("generated")] public string Generated;
+    }
+
     internal static class ModPresets
     {
         internal const string FileName = "AVO_Presets.xml";
         internal const int SupportedFormatVersion = 1;
 
-        // Remembered after the last import (settings file), for "last loaded" and the "new presets" hint
-        internal static int LastRevision;
-        internal static string LastGenerated = string.Empty;
+        // Stored in the settings file (element ModPresetsLoaded)
+        internal static readonly List<ModPresetLoadedState> Loaded = new List<ModPresetLoadedState>();
+
+        internal static ModPresetLoadedState GetLoaded(string source)
+        {
+            return Loaded.FirstOrDefault(s => string.Equals(s.Source, source, StringComparison.OrdinalIgnoreCase));
+        }
 
         private sealed class Fields
         {
@@ -51,46 +63,91 @@ namespace AdvancedVehicleOptionsUID.Compatibility
             internal int Revision;          // 0 = not given
             internal int FormatVersion;
             internal string Error;          // set when the file can't be used
+            internal string ModPath;        // folder of the active mod the file belongs to (the caller passes this)
+            internal string ModName;
 
-            internal bool IsNewer => Revision > 0 && Revision > LastRevision;
+            internal ModPresetLoadedState LastLoaded => GetLoaded(Source);
+            internal bool IsNewer => Revision > 0 && LastLoaded != null && Revision > LastLoaded.Revision;
+        }
+
+        /// <summary>Same folder? (separators and case do not matter)</summary>
+        internal static bool SamePath(string a, string b)
+        {
+            if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+            try
+            {
+                return string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>Name of the mod in this folder (for the log), or null.</summary>
+        internal static string ModNameOf(string modPath)
+        {
+            try
+            {
+                PluginManager.PluginInfo plugin = PluginManager.instance.GetPluginsInfo().FirstOrDefault(p => SamePath(p.modPath, modPath));
+                if (plugin == null) return null;
+                return (plugin.userModInstance as ICities.IUserMod)?.Name ?? plugin.name;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
 
         /// <summary>
-        /// The preset file of an active mod (first found), or null. Only active mods count, so the entry disappears
-        /// when the mod is disabled; no fixed path (Workshop folder, local copy).
+        /// The preset files of all active mods (one entry per mod). Only active mods count, so an entry disappears
+        /// when its mod is disabled; no fixed path (Workshop folder, local copy).
         /// </summary>
-        internal static PresetFile Find()
+        internal static List<PresetFile> FindAll()
         {
+            List<PresetFile> found = new List<PresetFile>();
             try
             {
                 List<PluginManager.PluginInfo> plugins = PluginManager.instance.GetPluginsInfo().Where(p => !string.IsNullOrEmpty(p.modPath)).ToList();
                 foreach (PluginManager.PluginInfo plugin in plugins.Where(p => p.isEnabled))
                 {
-                    string path = Path.Combine(plugin.modPath, FileName);
-                    if (File.Exists(path)) return ReadHeader(path);
-
-                    // Local copy of the mod (e.g. Addons\Mods\RVM) without the file: take it from another copy of the
-                    // same mod - same dll name -, e.g. the Workshop subscription that is disabled meanwhile
-                    HashSet<string> dlls = DllNames(plugin.modPath);
-                    if (dlls.Count == 0) continue;
-                    foreach (PluginManager.PluginInfo other in plugins)
-                    {
-                        if (other == plugin) continue;
-                        string otherPath = Path.Combine(other.modPath, FileName);
-                        if (File.Exists(otherPath) && DllNames(other.modPath).Overlaps(dlls))
-                        {
-                            Logging.Message("preset file of active mod in ", plugin.modPath, " taken from ", other.modPath);
-                            return ReadHeader(otherPath);
-                        }
-                    }
+                    PresetFile file = FindFor(plugin, plugins);
+                    if (file == null || found.Any(f => SamePath(f.Path, file.Path))) continue;
+                    file.ModPath = plugin.modPath;
+                    file.ModName = (plugin.userModInstance as ICities.IUserMod)?.Name ?? plugin.name;
+                    if (file.Source == null) file.Source = file.ModName;
+                    found.Add(file);
                 }
             }
             catch (Exception e)
             {
                 Logging.LogException(e, "exception looking for mod preset files");
-                return null;
             }
-            Logging.Message("no ", FileName, " found in the folders of the active mods");
+            if (found.Count == 0) Logging.Message("no ", FileName, " found in the folders of the active mods");
+            return found;
+        }
+
+        /// <summary>
+        /// The preset file of one active mod: in its own folder, or - local copy (e.g. Addons\Mods\RVM) without the
+        /// file - in another copy of the same mod (same dll name), e.g. the Workshop subscription disabled meanwhile.
+        /// </summary>
+        private static PresetFile FindFor(PluginManager.PluginInfo plugin, List<PluginManager.PluginInfo> plugins)
+        {
+            string path = Path.Combine(plugin.modPath, FileName);
+            if (File.Exists(path)) return ReadHeader(path);
+
+            HashSet<string> dlls = DllNames(plugin.modPath);
+            if (dlls.Count == 0) return null;
+            foreach (PluginManager.PluginInfo other in plugins)
+            {
+                if (other == plugin) continue;
+                string otherPath = Path.Combine(other.modPath, FileName);
+                if (File.Exists(otherPath) && DllNames(other.modPath).Overlaps(dlls))
+                {
+                    Logging.Message("preset file of active mod in ", plugin.modPath, " taken from ", other.modPath);
+                    return ReadHeader(otherPath);
+                }
+            }
             return null;
         }
 
@@ -127,7 +184,7 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                     return file;
                 }
 
-                file.Source = Attr(root, "source") ?? "Realistic Vehicle Motion";
+                file.Source = Attr(root, "source");   // missing: the mod's name (FindAll)
                 file.SourceVersion = Attr(root, "sourceVersion");
                 file.Author = Attr(root, "author");
                 file.Generated = Attr(root, "generated");   // display only; an odd value is shown as it is
@@ -218,8 +275,10 @@ namespace AdvancedVehicleOptionsUID.Compatibility
                 changed++;
             }
 
-            LastRevision = file.Revision;
-            LastGenerated = file.Generated ?? string.Empty;
+            ModPresetLoadedState state = GetLoaded(file.Source);
+            if (state == null) Loaded.Add(state = new ModPresetLoadedState { Source = file.Source });
+            state.Revision = file.Revision;
+            state.Generated = file.Generated ?? string.Empty;
 
             Logging.Message("presets of ", file.Source, " ", file.SourceVersion ?? "?", " (revision ", file.Revision.ToString(), ") applied to ",
                 changed.ToString(), " vehicles", onlyCategory.HasValue ? " of category " + onlyCategory.Value : string.Empty,

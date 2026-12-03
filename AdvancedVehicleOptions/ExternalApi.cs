@@ -19,14 +19,31 @@ namespace AdvancedVehicleOptionsUID
         }
 
         /// <summary>
-        /// Opens the AVO window and on top of it the save slot window, with the entry of the mod presets highlighted.
-        /// When called from the game options, these are closed first. Returns false when not available.
+        /// Opens the AVO window and on top of it the save slot window, with the entry of the mod presets highlighted
+        /// (the first one found - use the overload with the mod folder when several mods ship presets). When called
+        /// from the game options, these are closed first. Returns false when not available.
         /// </summary>
         public static bool OpenPresetWindow()
         {
-            if (!IsAvailable()) return false;
-            Logging.Message("preset window requested by another mod");
-            AdvancedVehicleOptions.m_mainPanel.RequestPresetWindow();
+            return OpenPresetWindow(null);
+        }
+
+        /// <summary>
+        /// Like <see cref="OpenPresetWindow()"/>, but highlights the preset entry of the calling mod:
+        /// <paramref name="modPath"/> is the caller's own mod folder (PluginInfo.modPath), so AVO knows who called.
+        /// </summary>
+        public static bool OpenPresetWindow(string modPath)
+        {
+            string caller = string.IsNullOrEmpty(modPath)
+                ? "a mod (no folder given)"
+                : "'" + (Compatibility.ModPresets.ModNameOf(modPath) ?? "unknown mod") + "' (" + modPath + ")";
+            if (!IsAvailable())
+            {
+                Logging.Message("preset window requested by ", caller, " - not available (no city loaded)");
+                return false;
+            }
+            Logging.Message("preset window requested by ", caller);
+            AdvancedVehicleOptions.m_mainPanel.RequestPresetWindow(modPath);
             return true;
         }
     }
