@@ -265,17 +265,18 @@ To switch, unsubscribe from the older version and subscribe to No Big Truck Revi
 AVO_MOD_MP81,Open in Steam Workshop
 AVO_MOD_MP82,Don't show again
 AVO_MOD_MP83,"What's new in Advanced Vehicle Options {0}"
-AVO_MOD_MP84,"- New window: the options are arranged in groups (Driving, Capacity, Colors, Spawning & Compatibility), with more room and wrapped texts.
-- The window remembers its position and is placed correctly on wide screens (21:9).
-- Keyboard: arrow keys select a vehicle, Space switches spawning on or off, Escape closes the window. In the search: Escape clears it, Enter moves to the list, (X) clears it.
-- Warning sign in the category list for categories without an enabled vehicle and for emptied vehicle classes.
-- Status line in the preview: vehicle found with speed and speed limit, stopped or parked; vehicles outside the city area are mentioned.
+AVO_MOD_MP84,"- New window: options in groups (Driving, Capacity, Colors, Spawning & Compatibility), category and search in their own rows, long texts wrap.
+- Import / Export: save slot 1 (Standard) and four named slots to load, save, rename and delete.
+- Realistic values: built-in AVO presets, difficulty moderate or high.
+- Presets from other mods (e.g. Realistic Vehicle Motion), loaded only on your click.
+- Status line in the preview: speed and speed limit of the vehicle found, stopped or parked.
 - AVO button in the game's vehicle info panels: opens AVO with exactly this vehicle.
-- A change of language takes effect immediately, without a restart.
-- Hint when the vehicle list is empty, with 'Clear search' and the matches in other categories.
-- 'Large Vehicle' (No Big Truck) is available for all delivery vehicles, not only those with a trailer.
-- Notice when the original No Big Truck is used instead of No Big Truck Revisited.
-- Trailers are named in your language, e.g. '(Trailer)'."
+- Keyboard: arrow keys select a vehicle, Space switches spawning, Escape closes the window.
+- Hint when the vehicle list is empty, with the matches in other categories.
+- Warning sign for categories without an enabled vehicle.
+- Mod options in three tabs, with the status of the supported mods.
+- 'Large Vehicle' (No Big Truck) for all delivery vehicles; notice when the original No Big Truck is used.
+- A change of language takes effect immediately; all new texts in 23 languages."
 AVO_MOD_MP85,For Cities: Skylines {0} - built {1}
 AVO_MOD_MP86,Vehicle configuration - save slots
 AVO_MOD_MP87,Standard

@@ -1,6 +1,42 @@
 ## Note on AI assistance
 Since version 1.9.14, parts of the code were developed with the help of an AI coding assistant (Claude Code by Anthropic). All changes were reviewed and tested in-game by the maintainer, who decides what is included in a release. Commits with AI contributions are marked with a `Co-Authored-By: Claude` line.
 
+# CS-AdvancedVehicleOptions 1.10.0
+A new AVO window and new ways to manage your vehicle settings. Compatible with Cities: Skylines 1.21.2-f5. Settings, vehicle configuration files and savegame data from 1.9.x are kept.
+Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
+
+**New window**
+* The options are arranged in groups (Driving, Capacity, Colors, Spawning & Compatibility) with more room; long texts wrap instead of being cut off.
+* Category and search have their own rows, so long category names fit in every language. The window remembers its position and is placed correctly on wide screens (21:9).
+* Keyboard: arrow keys select a vehicle, Space switches spawning on or off, Escape closes the window. In the search: Escape clears it, Enter moves to the list, (X) clears it.
+* Hint when the vehicle list is empty, with "Clear search" and the number of matches in other categories.
+* Warning sign at the category for categories without an enabled vehicle and for emptied vehicle classes.
+* Status line in the preview: vehicle found with its speed and the speed limit (doubled on an emergency run), stopped or parked; vehicles outside the city area are mentioned.
+* AVO button in the game's vehicle info panels: opens AVO with exactly this vehicle.
+* A change of language takes effect immediately, without a restart. Trailers are named in your language, e.g. "(Trailer)".
+* Buttons grow with their text in long translations; the text only gets smaller if a row is full.
+
+**Import / Export: save slots and presets**
+* One button "Import / Export" opens the save slots: slot 1 "Standard" (used by the game and the autosave, as before) and four named slots to load, save, rename and delete. "Open folder" shows the files, e.g. to share a configuration.
+* Realistic values: built-in AVO presets with two difficulties. Moderate gives road vehicles a realistic maximum speed only; high also changes acceleration, braking and turning, which lowers the traffic flow. Rail, ships and planes get realistic values in both. Workshop assets are only slowed down, never sped up. Can be limited to the current category.
+* Presets provided by other mods: a mod can ship an "AVO_Presets.xml" next to its dll (first: Realistic Vehicle Motion). It appears as its own entry with version, date and author, and is only loaded on your click. A newer revision is pointed out.
+* Mod API for other mods: they can open the save slot window with their own entry highlighted (AdvancedVehicleOptionsUID.ExternalApi).
+* "Reset All" now also overwrites slot 1 when autosave is on, like every other change - the old values no longer come back with the next start.
+
+**Mod options**
+* Three tabs: General, Mod Compatibility and Utilities. The Mod Compatibility tab shows which supported mods are active (Improved Public Transport, Transport Lines Manager, Vehicle/Asset Color Expander, No Big Truck, Realistic Vehicle Motion); options for inactive mods are hidden without leaving a gap.
+* Window "What's new" once after an update, with the game version and the build date.
+
+**No Big Truck**
+* "Large Vehicle" is available for all delivery vehicles (Industry - Generic), not only for those with a trailer.
+* Notice in the main menu when the original No Big Truck is used instead of No Big Truck Revisited, with a button to its Workshop page and "Don't show again".
+
+**Translations**
+* All new texts are available in all 23 languages (machine translated except English and German - corrections are welcome on Crowdin).
+* The language files use the AlgernonCommons format (en-EN.csv). A language chosen in 1.9.x is kept.
+
+AI Disclaimer: With release of Advanced Vehicle Options 1.10.0, parts of this mod have been co-authored by Anthropic Claude. All commits are reviewed, confirmed and tested by myself on my own machine/in my local environment.
+
 # CS-AdvancedVehicleOptions 1.9.16
 Compatible with Cities: Skylines 1.21.2-f5 and the DLC "Mansions & Manors" (its new cars appear under "Citizen - Cars").
 Thanks to xingweixie for the detailed analysis and fixes in pull request #48, to roberto-naharro for the analysis in issue #49, and to Algernon, T1a2l and Will for testing.
