@@ -232,3 +232,6 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
 - **Vom User getestet (2.12.2026), alles ok.**
 - Nachtrag: Nach dem Laden der Presets des aufrufenden Mods schließt OK AVO ganz und öffnet Pausenmenü/Optionen
   wieder (nur bei Aufruf über die API); ein eigenes Fenster des Mods bleibt offen, AVO kommt davor. Getestet, ok.
+- Nachtrag 3.12.2026: `OpenPresetWindow(string modPath)` – AVO erkennt den Aufrufer am Mod-Ordner, markiert dessen
+  Zeile und nennt ihn im Log; jedes Mod mit `AVO_Presets.xml` hat eine eigene Zeile, Stand pro Mod (Settings
+  `ModPresetsLoaded`). Probe 0.2 mit eigener Testdatei. Vom User getestet (1–5 ok), Log geprüft.
