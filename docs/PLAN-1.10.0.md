@@ -238,3 +238,12 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
 - Für die P6-Testmatrix (3.12.2026): NullProbe mit leerer Klasse ResidentialLow/Level1 (Sedan-Klasse), einmal ohne und
   einmal mit TM:PE – greift der TouristAI-Finalizer auch, wenn TM:PE die Fahrzeugwahl der Touristen patcht? Hintergrund:
   `sedan-pflicht.md` im Notizordner (keine Pflicht für ein bestimmtes Fahrzeug, nur pro Bürger-PKW-Klasse).
+
+### P5e – Layout für lange Sprachen, Stand 3.12.2026 (vom User getestet)
+- Texte: lange Rückfragen/Hinweise mit Zeilenumbrüchen (docs/TEXT-REVIEW-1.10.0.md), EN + DE übernommen.
+- Messung der Textbreiten (nur detailliertes Logging): längster Kategoriename ~290 px (uk-UA), längster Fahrzeugname 250 px.
+- Hauptfenster: Kategorie und Suche in zwei Zeilen mit Symbolspalte (Warnzeichen / (X)), Felder und Liste rechts bündig,
+  linke Spalte 520 px, Liste schließt bündig mit dem Optionsfeld ab (17 Zeilen).
+- Knöpfe wachsen mit dem Text (`GUI/ButtonRow.cs`), Verkleinern nur bei voller Reihe; de/es OP38/OP40 gekürzt.
+- Mod-Optionen: drei Reiter (Allgemein, Mod-Kompatibilität mit Mod-Status, Werkzeuge), Häkchen-Texte brechen um,
+  Optionen inaktiver Mods werden entfernt statt deaktiviert.
