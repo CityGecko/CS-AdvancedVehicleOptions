@@ -75,7 +75,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         // Window size (1.10.0: larger than the former 710 / 470 / 390). Only movable, not resizable.
         private const float HEIGHT = 860f;
-        private const float WIDTHLEFT = 560f;
+        private const float WIDTHLEFT = 520f;           // measured 3.12.2026: widest category name ~290 px (Ukrainian), widest vehicle name 250 px
         private const float WIDTHRIGHT = 460f;
 
         // Layout
