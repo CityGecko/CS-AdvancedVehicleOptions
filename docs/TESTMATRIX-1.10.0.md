@@ -62,8 +62,8 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 
 ## G. Sprachen
 
-- [ ] G1 Jede Sprache einmal: Hauptfenster, Optionsfeld, Slot-Fenster, Mod-Optionen (drei Reiter) – nichts abgeschnitten
-- [ ] G2 Sprachwechsel bei offenem AVO-Fenster und in den Optionen: Neuaufbau ohne Fehler, Reiter starten auf „Allgemein“
+- [x] G1 Jede Sprache einmal: Hauptfenster, Optionsfeld, Slot-Fenster, Mod-Optionen (drei Reiter) – nichts abgeschnitten (3.12.2026; leicht verkleinert nur fr/es/nl/pl/ru/uk-Knöpfe im Optionsfeld)
+- [x] G2 Sprachwechsel bei offenem AVO-Fenster und in den Optionen: Neuaufbau ohne Fehler, Reiter starten auf „Allgemein“
 - [x] G3 Spielsprache „System“ (Option „Sprache des Spiels“): AVO folgt der Spielsprache (3.12.2026)
 - [x] G4 Nach der Format-Umstellung (en-EN.csv): gespeicherte Sprache wird übernommen, Spielsprache, Englisch nach Neustart (3.12.2026)
 
