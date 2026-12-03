@@ -132,11 +132,17 @@ tallennetaan heti ulkoiseen asetustiedostoon."
 Pidä Shift-näppäintä pohjassa zoomataksesi suoraan ajoneuvoon."
 "AVO_MOD_MP56","Napsauta tästä poistaaksesi valitun ajoneuvon."
 "AVO_MOD_MP57","Vahvista asetusten palautus"
-"AVO_MOD_MP58","Kaikkien ajoneuvojen mukautetut asetukset palautetaan. Jatketaanko asetusten palautusta?"
+"AVO_MOD_MP58","Palautetaanko kaikki ajoneuvot pelin arvoihin?
+
+Kaikki ajoneuvoihin tekemäsi muutokset poistetaan.
+
+Kun automaattinen tallennus on päällä, myös paikka 1 (Vakio) korvataan."
 "AVO_MOD_MP59","Kaikki ajoneuvoasetukset ja mukautetut asetukset on palautettu pelin oletuksiin."
 "AVO_MOD_MP60","Haku :"
 "AVO_MOD_MP61","Luokka :"
-"AVO_MOD_MP63","Tallennettu ajoneuvoasetus ladataan, ja se korvaa kaikkien ajoneuvojen nykyiset asetukset. Jatketaanko tuontia?"
+"AVO_MOD_MP63","Ladataanko tallennettu ajoneuvokokoonpano?
+
+Se korvaa kaikkien ajoneuvojen nykyiset asetukset."
 "AVO_MOD_MP62","Valitse näytettävä ajoneuvoluokka - Vinkki: Vaihda luokkaa
 nopeammin hiiren rullalla."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ Pidä SHIFT-näppäintä pohjassa poistaaksesi kaikki tyypit."
 "AVO_MOD_OP49","Kun käytössä, veturin ominaisuudet synkronoidaan kaikkiin perävaunuihin."
 "AVO_MOD_OP50","Valinta määrittää seisontapaikan koon."
 "AVO_MOD_OP51","Napsauta käyttöopasta: Kaupungin palvelurakennukset lähettävät vain vanilla-ajoneuvoja"
-"AVO_MOD_OP52","Tämän ajoneuvoluokan yhtään ajoneuvoa ei ole enää käytössä. Asukkaat ja turistit, jotka käyttäisivät sitä, kävelevät tai käyttävät joukkoliikennettä. Jos haluat säilyttää tämän ajoneuvotyypin kaupungissasi, ota käyttöön vähintään yksi tämän luokan ajoneuvo tai tilaa korvaavia assetteja."
-"AVO_MOD_OP53","Tämän ajoneuvoluokan yhtään ajoneuvoa ei ole enää käytössä. Rakennukset ja palvelut, jotka tarvitsevat sitä, eivät voi lähettää tämän tyypin ajoneuvoja. Ota käyttöön vähintään yksi tämän luokan ajoneuvo tai tilaa korvaavia assetteja."
+"AVO_MOD_OP52","Tässä ajoneuvoluokassa ei ole enää yhtään käytössä olevaa ajoneuvoa.
+
+Kansalaiset ja turistit, jotka käyttäisivät sitä, kävelevät tai käyttävät joukkoliikennettä.
+
+Puuttuva ajoneuvoluokka voi aiheuttaa arvaamatonta käytöstä simulaatiossa.
+Suosittelemme pitämään vähintään yhden tämän luokan ajoneuvon käytössä tai tilaamaan korvaavan assetin."
+"AVO_MOD_OP53","Tässä ajoneuvoluokassa ei ole enää yhtään käytössä olevaa ajoneuvoa.
+
+Rakennukset ja palvelut, jotka tarvitsevat sitä, eivät voi lähettää tämän tyyppisiä ajoneuvoja.
+
+Puuttuva ajoneuvoluokka voi aiheuttaa arvaamatonta käytöstä simulaatiossa.
+Suosittelemme pitämään vähintään yhden tämän luokan ajoneuvon käytössä tai tilaamaan korvaavan assetin."
 "AVO_MOD_OP54","Poistetaanko tämä ajoneuvo käytöstä silti?"
 "AVO_MOD_OP55","Varoitus: Ajoneuvoluokassa ei ole yhtään aktiivista ajoneuvoa"
 "AVO_MOD_OP56","Asia koskee ajoneuvoja:"
@@ -220,3 +236,121 @@ Pidä SHIFT-näppäintä pohjassa poistaaksesi kaikki tyypit."
 "AVO_OPT_SYNC_TT","Kun käytössä, veturin ja perävaunun välinen synkronointiasetus
 muistetaan, muuten jokainen synkronointi on kertaluonteinen. (oletus: pois käytöstä)"
 "AVO_MOD_MP77","(Perävaunu)"
+"AVO_MOD_GRP01","Ajaminen"
+"AVO_MOD_GRP02","Kapasiteetti"
+"AVO_MOD_GRP03","Värit"
+"AVO_MOD_GRP04","Esiintyminen ja yhteensopivuus"
+"AVO_MOD_MP64","Tyhjennä haku"
+"AVO_MOD_MP65","Ajoneuvo löytyi – ajaa nopeudella {0}"
+"AVO_MOD_MP66","Ajoneuvo löytyi – pysähtyneenä"
+"AVO_MOD_MP67","Ajoneuvo löytyi – pysäköity"
+"AVO_MOD_MP68","Ajoneuvo löytyi – pysäköimässä"
+"AVO_MOD_MP69","Kaupungista ei löytynyt tämän tyyppistä ajoneuvoa"
+"AVO_MOD_MP70","Ajoneuvoa ei ole enää olemassa"
+"AVO_MOD_MP71","{0} muuta tämän tyyppistä ajoneuvoa on kaupunkialueen ulkopuolella – kamera ei pääse sinne."
+"AVO_MOD_MP72","Ajoneuvo löytyi – ajaa nopeudella {0} (rajoitus {1})"
+"AVO_MOD_MP73","Hakusanalla '{0}' ei löytynyt ajoneuvoa"
+"AVO_MOD_MP74","Muuta hakutekstiä tai valitse toinen luokka."
+"AVO_MOD_MP75","Tässä luokassa ei ole ajoneuvoja."
+"AVO_MOD_MP76","Näytä {0} osumaa kaikista luokista"
+"AVO_MOD_MP78","Näytä tämä ajoneuvo Advanced Vehicle Optionsissa"
+"AVO_MOD_MP79","Tätä ajoneuvoa ei ole Advanced Vehicle Optionsin listassa"
+"AVO_MOD_MP80","Käytät No Big Truckin vanhempaa versiota. Se voi vielä toimia, mutta sitä ei taata.
+
+No Big Truck Revisited on päivitetty versio nykyiselle pelille ja toimii myös AVO:n asetuksen ""Merkitse suureksi ajoneuvoksi"" kanssa.
+
+Vaihtaaksesi peru vanhemman version tilaus ja tilaa No Big Truck Revisited.
+Alla oleva ""Avaa Steam Workshopissa"" vie sinut suoraan sinne."
+"AVO_MOD_MP81","Avaa Steam Workshopissa"
+"AVO_MOD_MP82","Älä näytä uudelleen"
+"AVO_MOD_MP83","Uutta Advanced Vehicle Optionsissa {0}"
+"AVO_MOD_MP85","Cities: Skylines {0} – käännetty {1}"
+"AVO_MOD_MP86","Ajoneuvokokoonpano – tallennuspaikat"
+"AVO_MOD_MP87","Vakio"
+"AVO_MOD_MP88","– tyhjä –"
+"AVO_MOD_MP89","{0} ajoneuvoa, tallennettu {1}"
+"AVO_MOD_MP90","Lataa"
+"AVO_MOD_MP91","Tallenna"
+"AVO_MOD_MP92","Nimeä uudelleen"
+"AVO_MOD_MP93","Poista"
+"AVO_MOD_MP94","Avaa kansio"
+"AVO_MOD_MP95","Sulje"
+"AVO_MOD_MP96","Ladataanko paikka {0} '{1}'?
+
+Tämän pelin ajoneuvoasetukset ja paikka 1 (Vakio) korvataan, ja niistä tulee uusi vakio.
+Paikka {0} itse pysyy ennallaan."
+"AVO_MOD_MP97","Paikassa {0} '{1}' on jo kokoonpano. Korvataanko se nykyisillä ajoneuvoasetuksilla?"
+"AVO_MOD_MP98","Poistetaanko paikka {0} '{1}' pysyvästi? Toimintoa ei voi kumota."
+"AVO_MOD_MP99","{0}/{1} tämän tiedoston ajoneuvoa ei ole pelissäsi, esim. assetit, joita et ole tilannut.
+
+Niiden asetukset ohitettiin."
+"AVO_MOD_MP100","Tämän tallennuspaikan nimi – se tallennetaan tiedostoon, joten tiedoston saaja näkee sen myös."
+"AVO_MOD_MP101","Paikka {0}"
+"AVO_MOD_MP102","Avaa kansion, johon AVO tallentaa ajoneuvoasetuksesi.
+Saitko tiedoston joltakulta muulta? Nimeä se yhdeksi näistä nimistä ja laita se tähän kansioon – silloin se näkyy paikkana 2–5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Paikka 1 on pelin käytössä: tallennettu peli ja automaattinen tallennus käyttävät sitä."
+"AVO_MOD_MP104","Realistiset arvot – vaikeus: kohtalainen"
+"AVO_MOD_MP105","AVO-esiasetukset: maantieajoneuvot saavat vain realistisen huippunopeuden; junat, laivat ja lentokoneet myös kiihtyvyyden ja jarrutuksen – kapasiteetti, värit ja esiintyminen säilyvät."
+"AVO_MOD_MP106","Otetaanko realistiset arvot käyttöön (vaikeus: kohtalainen)?
+
+Maantieajoneuvot saavat vain realistisen huippunopeuden.
+Junat, laivat ja lentokoneet saavat myös realistisen kiihtyvyyden ja jarrutuksen.
+Kapasiteetti, värit ja esiintyminen pysyvät ennallaan.
+
+Testikaupungissa, jossa on 150 000 asukasta, liikenteen sujuvuus laski noin 5 prosenttiyksikköä.
+
+Tulos kirjoitetaan paikkaan 1 (Vakio).
+""Oletusarvot"" ja ""Palauta kaikki"" palauttavat pelin arvot."
+"AVO_MOD_MP107","Vain nykyinen luokka ({0})"
+"AVO_MOD_MP108","Realistiset arvot otettu käyttöön {0} ajoneuvolle."
+"AVO_MOD_MP109","Tuonti / Vienti"
+"AVO_MOD_MP110","Tallennuspaikat: lataa tai tallenna ajoneuvokokoonpanoja tai ota realistiset arvot käyttöön"
+"AVO_MOD_MP111","Realistiset arvot otettu käyttöön {0} ajoneuvolle luokassa {1}."
+"AVO_MOD_MP112","Hälytysajossa – nopeusrajoitus kaksinkertaistettu ({0})"
+"AVO_MOD_MP113","Realistiset arvot – vaikeus: korkea"
+"AVO_MOD_MP114","AVO-esiasetukset: myös maantieajoneuvojen kiihtyvyys, jarrutus ja kääntyminen – heikompi liikenteen sujuvuus, risteykset pysyvät pidempään tukossa."
+"AVO_MOD_MP115","Otetaanko realistiset arvot käyttöön (vaikeus: korkea)?
+
+Kaikki ajoneuvot saavat realistisen nopeuden, kiihtyvyyden, jarrutuksen ja kääntymisen.
+Kapasiteetti, värit ja esiintyminen pysyvät ennallaan.
+
+Maantieajoneuvot jarruttavat aiemmin ja tukkivat risteyksiä pidempään.
+Testikaupungissa, jossa on 150 000 asukasta, liikenteen sujuvuus laski noin 10 prosenttiyksikköä.
+
+Tulos kirjoitetaan paikkaan 1 (Vakio).
+""Oletusarvot"" ja ""Palauta kaikki"" palauttavat pelin arvot."
+"AVO_MOD_MP116","Realistiset arvot"
+"AVO_MOD_MP117","Vaikeus: kohtalainen"
+"AVO_MOD_MP118","Vaikeus: korkea"
+"AVO_MOD_MP119","Modin tekijän toimittama"
+"AVO_MOD_MP120","Versio {0}"
+"AVO_MOD_MP121","revisio {0}"
+"AVO_MOD_MP122","luotu {0}"
+"AVO_MOD_MP123","tekijä: {0}"
+"AVO_MOD_MP124","Viimeksi ladattu: revisio {0}, {1}"
+"AVO_MOD_MP125","Uusia esiasetuksia saatavilla (revisio {0}, {1})"
+"AVO_MOD_MP126","Ei vielä ladattu – esiasetukset ladataan vain napsautuksestasi."
+"AVO_MOD_MP127","{0}-esiasetukset otettu käyttöön {1} ajoneuvolle."
+"AVO_MOD_MP128","{0}-esiasetukset otettu käyttöön {1} ajoneuvolle luokassa {2}."
+"AVO_MOD_MP129","Esiasetustiedostoa ei voi lukea (tiedot lokissa)."
+"AVO_MOD_MP130","Lataa esiasetukset: {0}"
+"AVO_MOD_MP131","Tiedostosta ohitettiin {0} riviä (tiedot lokissa)."
+"AVO_MOD_MP132","Ladataanko ajoneuvojen esiasetukset: {0}?
+Versio {1}, luotu {2}, tekijä: {3}
+
+Modin tekijän arvot otetaan käyttöön sellaisenaan: huippunopeus, kiihtyvyys, jarrutus, kääntyminen, jouset, iskunvaimentimet, kallistus ja nyökkäys.
+Kapasiteetti, värit ja esiintyminen pysyvät ennallaan.
+
+Omat muutoksesi näihin arvoihin korvataan.
+
+Tulos kirjoitetaan paikkaan 1 (Vakio).
+""Oletusarvot"" ja ""Palauta kaikki"" palauttavat pelin arvot."
+"AVO_OPT_TAB_GEN","Yleiset"
+"AVO_OPT_TAB_COMP","Modien yhteensopivuus"
+"AVO_OPT_TAB_UTIL","Työkalut"
+"AVO_OPT_COMP_ACTIVE","käytössä"
+"AVO_OPT_COMP_INACTIVE","ei käytössä"
+"AVO_OPT_COMP_RVM_TT","Tarjoaa ajoneuvojen esiasetuksia AVO:lle (AVO_Presets.xml).
+Lataa ne AVO:ssa kohdassa Tuonti / Vienti."

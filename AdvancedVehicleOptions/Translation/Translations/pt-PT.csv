@@ -137,11 +137,17 @@ no ficheiro de configuração externo."
 Mantenha premida a tecla Shift para aproximar diretamente o veículo."
 "AVO_MOD_MP56","Clique aqui para remover o veículo selecionado."
 "AVO_MOD_MP57","Confirmar Configuração de Redefinição"
-"AVO_MOD_MP58","Configurações personalizadas para todos os veículos serão redefinidas. Prosseguir com a configuração redefinir?"
+"AVO_MOD_MP58","Repor todos os veículos para os valores do jogo?
+
+Todas as suas alterações aos veículos são removidas.
+
+Com a gravação automática ativa, o espaço 1 (Padrão) também é substituído."
 "AVO_MOD_MP59","Todas as configurações do veículo e configurações personalizadas foram redefinidas para os Padrões do Jogo."
 "AVO_MOD_MP60","Pesquisar :"
 "AVO_MOD_MP61","Categoria :"
-"AVO_MOD_MP63","A configuração de veículos guardada será carregada e substituirá as definições atuais de todos os veículos. Prosseguir com a importação?"
+"AVO_MOD_MP63","Carregar a configuração de veículos guardada?
+
+Substitui as definições atuais de todos os veículos."
 "AVO_MOD_MP62","Selecione uma categoria de veículos para exibir - dica: use a 
 roda do rato para alternar entre categorias mais rapidamente."
 "AVO_MOD_OP01","km/h"
@@ -211,8 +217,18 @@ Mantenha a tecla SHIFT premida para remover todos os tipos."
 "AVO_MOD_OP49","Se ativado, as propriedades do motor são sincronizadas com todos os trailers."
 "AVO_MOD_OP50","A seleção define o tamanho da posição da paragem."
 "AVO_MOD_OP51","Clique para o guia do utilizador: os edifícios de serviços da cidade apenas geram veículos vanilla"
-"AVO_MOD_OP52","Já não há nenhum veículo ativado desta classe. Os cidadãos e turistas que o usariam vão a pé ou de transportes públicos. Para manter este tipo de veículo na tua cidade, ativa pelo menos um veículo desta classe ou subscreve assets de substituição."
-"AVO_MOD_OP53","Já não há nenhum veículo ativado desta classe. Os edifícios e serviços que precisam dele não podem enviar veículos deste tipo. Ativa pelo menos um veículo desta classe ou subscreve assets de substituição."
+"AVO_MOD_OP52","Já não há nenhum veículo ativado nesta classe de veículos.
+
+Os cidadãos e turistas que o usariam andam a pé ou usam transportes públicos.
+
+Uma classe de veículos em falta pode provocar um comportamento imprevisível da simulação.
+Recomendamos manter pelo menos um veículo desta classe ativado ou subscrever um asset de substituição."
+"AVO_MOD_OP53","Já não há nenhum veículo ativado nesta classe de veículos.
+
+Os edifícios e serviços que precisam dele não podem enviar veículos deste tipo.
+
+Uma classe de veículos em falta pode provocar um comportamento imprevisível da simulação.
+Recomendamos manter pelo menos um veículo desta classe ativado ou subscrever um asset de substituição."
 "AVO_MOD_OP54","Desativar este veículo mesmo assim?"
 "AVO_MOD_OP55","Aviso: nenhum veículo ativo de uma classe de veículos"
 "AVO_MOD_OP56","Veículos afetados:"
@@ -226,3 +242,121 @@ Mantenha a tecla SHIFT premida para remover todos os tipos."
 lembrada, caso contrário cada sincronização será apenas de uma
 vez. (predefinição: desativado)"
 "AVO_MOD_MP77","(Reboque)"
+"AVO_MOD_GRP01","Condução"
+"AVO_MOD_GRP02","Capacidade"
+"AVO_MOD_GRP03","Cores"
+"AVO_MOD_GRP04","Aparecimento e compatibilidade"
+"AVO_MOD_MP64","Limpar pesquisa"
+"AVO_MOD_MP65","Veículo encontrado – a circular a {0}"
+"AVO_MOD_MP66","Veículo encontrado – parado"
+"AVO_MOD_MP67","Veículo encontrado – estacionado"
+"AVO_MOD_MP68","Veículo encontrado – a estacionar"
+"AVO_MOD_MP69","Nenhum veículo deste tipo encontrado na cidade"
+"AVO_MOD_MP70","O veículo já não existe"
+"AVO_MOD_MP71","Mais {0} veículo(s) deste tipo está(ão) fora da área da cidade – a câmara não pode ir lá."
+"AVO_MOD_MP72","Veículo encontrado – a circular a {0} (limite {1})"
+"AVO_MOD_MP73","Nenhum veículo encontrado para '{0}'"
+"AVO_MOD_MP74","Altere o texto de pesquisa ou escolha outra categoria."
+"AVO_MOD_MP75","Esta categoria não contém veículos."
+"AVO_MOD_MP76","Mostrar {0} resultado(s) em todas as categorias"
+"AVO_MOD_MP78","Mostrar este veículo no Advanced Vehicle Options"
+"AVO_MOD_MP79","Este veículo não consta do Advanced Vehicle Options"
+"AVO_MOD_MP80","Está a usar uma versão antiga do No Big Truck. Pode ainda funcionar, mas não é garantido.
+
+O No Big Truck Revisited é a versão atualizada para o jogo atual e também funciona com a opção do AVO ""Marcar como Veículo Grande"".
+
+Para mudar, cancele a subscrição da versão antiga e subscreva o No Big Truck Revisited.
+""Abrir no Steam Workshop"" abaixo leva-o diretamente até lá."
+"AVO_MOD_MP81","Abrir no Steam Workshop"
+"AVO_MOD_MP82","Não mostrar novamente"
+"AVO_MOD_MP83","Novidades no Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Para Cities: Skylines {0} – compilado a {1}"
+"AVO_MOD_MP86","Configuração de veículos – espaços de gravação"
+"AVO_MOD_MP87","Padrão"
+"AVO_MOD_MP88","– vazio –"
+"AVO_MOD_MP89","{0} veículos, guardado {1}"
+"AVO_MOD_MP90","Carregar"
+"AVO_MOD_MP91","Guardar"
+"AVO_MOD_MP92","Mudar o nome"
+"AVO_MOD_MP93","Eliminar"
+"AVO_MOD_MP94","Abrir pasta"
+"AVO_MOD_MP95","Fechar"
+"AVO_MOD_MP96","Carregar o espaço {0} '{1}'?
+
+As definições de veículos deste jogo e o espaço 1 (Padrão) são substituídos e passam a ser o novo padrão.
+O espaço {0} em si não é alterado."
+"AVO_MOD_MP97","O espaço {0} '{1}' já contém uma configuração. Substituí-la pelas definições atuais dos veículos?"
+"AVO_MOD_MP98","Eliminar definitivamente o espaço {0} '{1}'? Não é possível anular."
+"AVO_MOD_MP99","{0} de {1} veículos deste ficheiro não existem no seu jogo, p. ex. assets que não subscreveu.
+
+As definições deles foram ignoradas."
+"AVO_MOD_MP100","Nome deste espaço de gravação – fica guardado no ficheiro, por isso quem receber o ficheiro também o vê."
+"AVO_MOD_MP101","Espaço {0}"
+"AVO_MOD_MP102","Abre a pasta onde o AVO guarda as suas definições de veículos.
+Recebeu um ficheiro de outra pessoa? Mude-lhe o nome para um destes e coloque-o nesta pasta – aparece então como espaço 2 a 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","O espaço 1 é usado no jogo: o jogo guardado e a gravação automática usam-no."
+"AVO_MOD_MP104","Valores realistas – dificuldade: moderada"
+"AVO_MOD_MP105","Predefinições do AVO: veículos rodoviários recebem apenas uma velocidade máxima realista; comboios, navios e aviões também aceleração e travagem – capacidade, cores e aparecimento mantêm-se."
+"AVO_MOD_MP106","Aplicar valores realistas (dificuldade: moderada)?
+
+Os veículos rodoviários recebem apenas uma velocidade máxima realista.
+Comboios, navios e aviões recebem também aceleração e travagem realistas.
+A capacidade, as cores e o aparecimento não mudam.
+
+Numa cidade de teste com 150 000 habitantes, a fluidez do trânsito desceu cerca de 5 pontos percentuais.
+
+O resultado é escrito no espaço 1 (Padrão).
+""Valores Default"" e ""Redefinir Tudo"" repõem os valores do jogo."
+"AVO_MOD_MP107","Apenas a categoria atual ({0})"
+"AVO_MOD_MP108","Valores realistas aplicados a {0} veículos."
+"AVO_MOD_MP109","Importar / Exportar"
+"AVO_MOD_MP110","Espaços de gravação: carregar ou guardar configurações de veículos, ou aplicar valores realistas"
+"AVO_MOD_MP111","Valores realistas aplicados a {0} veículos da categoria {1}."
+"AVO_MOD_MP112","Em serviço de emergência – limite de velocidade duplicado ({0})"
+"AVO_MOD_MP113","Valores realistas – dificuldade: alta"
+"AVO_MOD_MP114","Predefinições do AVO: também aceleração, travagem e viragem dos veículos rodoviários – trânsito menos fluido, cruzamentos ficam bloqueados mais tempo."
+"AVO_MOD_MP115","Aplicar valores realistas (dificuldade: alta)?
+
+Todos os veículos recebem velocidade, aceleração, travagem e viragem realistas.
+A capacidade, as cores e o aparecimento não mudam.
+
+Os veículos rodoviários travam mais cedo e bloqueiam os cruzamentos mais tempo.
+Numa cidade de teste com 150 000 habitantes, a fluidez do trânsito desceu cerca de 10 pontos percentuais.
+
+O resultado é escrito no espaço 1 (Padrão).
+""Valores Default"" e ""Redefinir Tudo"" repõem os valores do jogo."
+"AVO_MOD_MP116","Valores realistas"
+"AVO_MOD_MP117","Dificuldade: moderada"
+"AVO_MOD_MP118","Dificuldade: alta"
+"AVO_MOD_MP119","Fornecido pelo autor do mod"
+"AVO_MOD_MP120","Versão {0}"
+"AVO_MOD_MP121","revisão {0}"
+"AVO_MOD_MP122","criado {0}"
+"AVO_MOD_MP123","autor: {0}"
+"AVO_MOD_MP124","Último carregamento: revisão {0}, {1}"
+"AVO_MOD_MP125","Novas predefinições disponíveis (revisão {0}, {1})"
+"AVO_MOD_MP126","Ainda não carregado – as predefinições só são carregadas quando clicar."
+"AVO_MOD_MP127","Predefinições de {0} aplicadas a {1} veículos."
+"AVO_MOD_MP128","Predefinições de {0} aplicadas a {1} veículos da categoria {2}."
+"AVO_MOD_MP129","Não é possível ler o ficheiro de predefinições (detalhes no registo)."
+"AVO_MOD_MP130","Carregar predefinições de {0}"
+"AVO_MOD_MP131","{0} linhas do ficheiro foram ignoradas (detalhes no registo)."
+"AVO_MOD_MP132","Carregar as predefinições de veículos de {0}?
+Versão {1}, criado {2}, autor: {3}
+
+São aplicados exatamente os valores do autor do mod: velocidade máxima, aceleração, travagem, viragem, molas, amortecedores, inclinação e arfagem.
+A capacidade, as cores e o aparecimento não mudam.
+
+As suas próprias alterações a estes valores são substituídas.
+
+O resultado é escrito no espaço 1 (Padrão).
+""Valores Default"" e ""Redefinir Tudo"" repõem os valores do jogo."
+"AVO_OPT_TAB_GEN","Geral"
+"AVO_OPT_TAB_COMP","Compatibilidade de mods"
+"AVO_OPT_TAB_UTIL","Ferramentas"
+"AVO_OPT_COMP_ACTIVE","ativo"
+"AVO_OPT_COMP_INACTIVE","inativo"
+"AVO_OPT_COMP_RVM_TT","Fornece predefinições de veículos para o AVO (AVO_Presets.xml).
+Carregue-as no AVO em Importar / Exportar."

@@ -132,11 +132,17 @@ azonnal a külső konfigurációs fájlba kerül."
 Tartsd lenyomva a Shift billentyűt, hogy közvetlenül a járműre közelíts."
 "AVO_MOD_MP56","Kattints ide a kijelölt jármű eltávolításához."
 "AVO_MOD_MP57","Konfiguráció visszaállításának megerősítése"
-"AVO_MOD_MP58","Az összes jármű egyéni beállításai visszaállnak. Folytatod a konfiguráció visszaállítását?"
+"AVO_MOD_MP58","Visszaállítod az összes járművet a játék értékeire?
+
+A járműveken végzett összes módosításod törlődik.
+
+Bekapcsolt automatikus mentésnél az 1. hely (Alapértelmezett) is felülíródik."
 "AVO_MOD_MP59","Minden járműkonfiguráció és egyéni beállítás visszaállt a játék alapértékeire."
 "AVO_MOD_MP60","Keresés :"
 "AVO_MOD_MP61","Kategória :"
-"AVO_MOD_MP63","A mentett járműkonfiguráció betöltődik, és felülírja az összes jármű jelenlegi beállításait. Folytatod az importálást?"
+"AVO_MOD_MP63","Betöltöd a mentett járműkonfigurációt?
+
+Ez lecseréli az összes jármű jelenlegi beállításait."
 "AVO_MOD_MP62","Válaszd ki a megjelenítendő járműkategóriát - Tipp: Az egérgörgővel
 gyorsabban válthatsz a kategóriák között."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ Tartsd lenyomva a SHIFT billentyűt az összes típus eltávolításához."
 "AVO_MOD_OP49","Ha be van kapcsolva, a mozdony tulajdonságai átkerülnek az összes pótkocsira."
 "AVO_MOD_OP50","A választás határozza meg az állóhely méretét."
 "AVO_MOD_OP51","Kattints a felhasználói útmutatóért: A városi szolgáltatási épületek csak alapjáték-járműveket küldenek ki"
-"AVO_MOD_OP52","Ebben a járműosztályban már egyetlen jármű sincs engedélyezve. Azok a lakosok és turisták, akik használnák, gyalog mennek vagy tömegközlekedést használnak. Ha meg akarod tartani ezt a járműtípust a városodban, engedélyezz legalább egy járművet ebből az osztályból, vagy iratkozz fel helyettesítő assetekre."
-"AVO_MOD_OP53","Ebben a járműosztályban már egyetlen jármű sincs engedélyezve. Az ezt igénylő épületek és szolgáltatások nem tudnak ilyen típusú járművet kiküldeni. Engedélyezz legalább egy járművet ebből az osztályból, vagy iratkozz fel helyettesítő assetekre."
+"AVO_MOD_OP52","Ebben a járműosztályban már egyetlen jármű sincs engedélyezve.
+
+A polgárok és turisták, akik használnák, gyalog mennek vagy tömegközlekedést használnak helyette.
+
+Egy hiányzó járműosztály kiszámíthatatlan viselkedést okozhat a szimulációban.
+Javasoljuk, hogy ebből az osztályból legalább egy jármű maradjon engedélyezve, vagy iratkozz fel egy helyettesítő assetre."
+"AVO_MOD_OP53","Ebben a járműosztályban már egyetlen jármű sincs engedélyezve.
+
+Az épületek és szolgáltatások, amelyeknek szükségük van rá, nem tudnak ilyen típusú járművet küldeni.
+
+Egy hiányzó járműosztály kiszámíthatatlan viselkedést okozhat a szimulációban.
+Javasoljuk, hogy ebből az osztályból legalább egy jármű maradjon engedélyezve, vagy iratkozz fel egy helyettesítő assetre."
 "AVO_MOD_OP54","Mégis letiltod ezt a járművet?"
 "AVO_MOD_OP55","Figyelem: Egy járműosztályban nincs aktív jármű"
 "AVO_MOD_OP56","Érintett járművek:"
@@ -220,3 +236,121 @@ Tartsd lenyomva a SHIFT billentyűt az összes típus eltávolításához."
 "AVO_OPT_SYNC_TT","Ha be van kapcsolva, a mozdony és a pótkocsi közötti szinkronizálás beállítása
 megmarad, különben minden szinkronizálás csak egyszeri. (alapértelmezett: kikapcsolva)"
 "AVO_MOD_MP77","(Pótkocsi)"
+"AVO_MOD_GRP01","Vezetés"
+"AVO_MOD_GRP02","Kapacitás"
+"AVO_MOD_GRP03","Színek"
+"AVO_MOD_GRP04","Megjelenés és kompatibilitás"
+"AVO_MOD_MP64","Keresés törlése"
+"AVO_MOD_MP65","Jármű megtalálva – {0} sebességgel halad"
+"AVO_MOD_MP66","Jármű megtalálva – áll"
+"AVO_MOD_MP67","Jármű megtalálva – parkol"
+"AVO_MOD_MP68","Jármű megtalálva – éppen parkol"
+"AVO_MOD_MP69","Ilyen típusú jármű nem található a városban"
+"AVO_MOD_MP70","A jármű már nem létezik"
+"AVO_MOD_MP71","Még {0} ilyen típusú jármű van a város területén kívül – a kamera nem tud odamenni."
+"AVO_MOD_MP72","Jármű megtalálva – {0} sebességgel halad (korlát {1})"
+"AVO_MOD_MP73","Nem található jármű erre: '{0}'"
+"AVO_MOD_MP74","Módosítsd a keresett szöveget, vagy válassz másik kategóriát."
+"AVO_MOD_MP75","Ez a kategória nem tartalmaz járműveket."
+"AVO_MOD_MP76","{0} találat megjelenítése minden kategóriában"
+"AVO_MOD_MP78","Jármű megjelenítése az Advanced Vehicle Optionsben"
+"AVO_MOD_MP79","Ez a jármű nem szerepel az Advanced Vehicle Optionsben"
+"AVO_MOD_MP80","A No Big Truck egy régebbi verzióját használod. Lehet, hogy még működik, de ez nem garantált.
+
+A No Big Truck Revisited a jelenlegi játékhoz frissített verzió, és az AVO „Megjelölés nagy járműként” beállításával is működik.
+
+Váltáshoz iratkozz le a régebbi verzióról, és iratkozz fel a No Big Truck Revisitedre.
+Az alábbi „Megnyitás a Steam Workshopban” gomb egyenesen oda visz."
+"AVO_MOD_MP81","Megnyitás a Steam Workshopban"
+"AVO_MOD_MP82","Ne jelenjen meg többé"
+"AVO_MOD_MP83","Újdonságok az Advanced Vehicle Options {0} verzióban"
+"AVO_MOD_MP85","Cities: Skylines {0} verzióhoz – készült: {1}"
+"AVO_MOD_MP86","Járműkonfiguráció – mentési helyek"
+"AVO_MOD_MP87","Alapértelmezett"
+"AVO_MOD_MP88","– üres –"
+"AVO_MOD_MP89","{0} jármű, mentve: {1}"
+"AVO_MOD_MP90","Betöltés"
+"AVO_MOD_MP91","Mentés"
+"AVO_MOD_MP92","Átnevezés"
+"AVO_MOD_MP93","Törlés"
+"AVO_MOD_MP94","Mappa megnyitása"
+"AVO_MOD_MP95","Bezárás"
+"AVO_MOD_MP96","Betöltöd a(z) {0}. helyet ('{1}')?
+
+A játék járműbeállításai és az 1. hely (Alapértelmezett) felülíródnak, és ezek lesznek az új alapértelmezés.
+Maga a(z) {0}. hely változatlan marad."
+"AVO_MOD_MP97","A(z) {0}. hely ('{1}') már tartalmaz konfigurációt. Felülírod a jelenlegi járműbeállításokkal?"
+"AVO_MOD_MP98","Véglegesen törlöd a(z) {0}. helyet ('{1}')? Ez nem vonható vissza."
+"AVO_MOD_MP99","A fájl {1} járművéből {0} nem létezik a játékodban, pl. olyan assetek, amelyekre nem vagy feliratkozva.
+
+Azok beállításai kimaradtak."
+"AVO_MOD_MP100","A mentési hely neve – a fájlban tárolódik, így aki megkapja a fájlt, az is látja."
+"AVO_MOD_MP101","{0}. hely"
+"AVO_MOD_MP102","Megnyitja a mappát, ahová az AVO a járműbeállításaidat menti.
+Valakitől kaptál egy fájlt? Nevezd át az alábbi nevek egyikére, és tedd ebbe a mappába – ekkor a 2–5. helyen jelenik meg:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Az 1. helyet a játék használja: a mentett játék és az automatikus mentés is ezt használja."
+"AVO_MOD_MP104","Valósághű értékek – nehézség: közepes"
+"AVO_MOD_MP105","AVO-előbeállítások: a közúti járművek csak valósághű végsebességet kapnak; a vonatok, hajók és repülők gyorsulást és fékezést is – a kapacitás, a színek és a megjelenés megmarad."
+"AVO_MOD_MP106","Alkalmazod a valósághű értékeket (nehézség: közepes)?
+
+A közúti járművek csak valósághű végsebességet kapnak.
+A vonatok, hajók és repülők valósághű gyorsulást és fékezést is kapnak.
+A kapacitás, a színek és a megjelenés változatlan marad.
+
+Egy 150 000 lakosú tesztvárosban a forgalom gördülékenysége kb. 5 százalékponttal csökkent.
+
+Az eredmény az 1. helyre (Alapértelmezett) kerül.
+Az „Alapértékek” és a „Minden visszaállítása” visszaállítja a játék értékeit."
+"AVO_MOD_MP107","Csak az aktuális kategória ({0})"
+"AVO_MOD_MP108","Valósághű értékek alkalmazva {0} járműre."
+"AVO_MOD_MP109","Import / Export"
+"AVO_MOD_MP110","Mentési helyek: járműkonfigurációk betöltése vagy mentése, illetve valósághű értékek alkalmazása"
+"AVO_MOD_MP111","Valósághű értékek alkalmazva {0} járműre a(z) {1} kategóriában."
+"AVO_MOD_MP112","Riasztásban – sebességkorlát megduplázva ({0})"
+"AVO_MOD_MP113","Valósághű értékek – nehézség: magas"
+"AVO_MOD_MP114","AVO-előbeállítások: a közúti járművek gyorsulása, fékezése és kanyarodása is – rosszabb forgalom, a kereszteződések tovább maradnak blokkolva."
+"AVO_MOD_MP115","Alkalmazod a valósághű értékeket (nehézség: magas)?
+
+Minden jármű valósághű sebességet, gyorsulást, fékezést és kanyarodást kap.
+A kapacitás, a színek és a megjelenés változatlan marad.
+
+A közúti járművek korábban fékeznek, és tovább blokkolják a kereszteződéseket.
+Egy 150 000 lakosú tesztvárosban a forgalom gördülékenysége kb. 10 százalékponttal csökkent.
+
+Az eredmény az 1. helyre (Alapértelmezett) kerül.
+Az „Alapértékek” és a „Minden visszaállítása” visszaállítja a játék értékeit."
+"AVO_MOD_MP116","Valósághű értékek"
+"AVO_MOD_MP117","Nehézség: közepes"
+"AVO_MOD_MP118","Nehézség: magas"
+"AVO_MOD_MP119","A mod készítőjétől"
+"AVO_MOD_MP120","Verzió: {0}"
+"AVO_MOD_MP121","revízió: {0}"
+"AVO_MOD_MP122","létrehozva: {0}"
+"AVO_MOD_MP123","szerző: {0}"
+"AVO_MOD_MP124","Utoljára betöltve: {0}. revízió, {1}"
+"AVO_MOD_MP125","Új előbeállítások érhetők el ({0}. revízió, {1})"
+"AVO_MOD_MP126","Még nincs betöltve – az előbeállítások csak a te kattintásodra töltődnek be."
+"AVO_MOD_MP127","{0} előbeállítások alkalmazva {1} járműre."
+"AVO_MOD_MP128","{0} előbeállítások alkalmazva {1} járműre a(z) {2} kategóriában."
+"AVO_MOD_MP129","Az előbeállítás-fájl nem olvasható (részletek a naplóban)."
+"AVO_MOD_MP130","Előbeállítások betöltése innen: {0}"
+"AVO_MOD_MP131","A fájl {0} sora kimaradt (részletek a naplóban)."
+"AVO_MOD_MP132","Betöltöd a(z) {0} járműelőbeállításait?
+Verzió: {1}, létrehozva: {2}, szerző: {3}
+
+Pontosan a mod készítőjének értékei kerülnek át: végsebesség, gyorsulás, fékezés, kanyarodás, rugók, lengéscsillapítók, dőlés és bólintás.
+A kapacitás, a színek és a megjelenés változatlan marad.
+
+A saját módosításaid ezekben az értékekben felülíródnak.
+
+Az eredmény az 1. helyre (Alapértelmezett) kerül.
+Az „Alapértékek” és a „Minden visszaállítása” visszaállítja a játék értékeit."
+"AVO_OPT_TAB_GEN","Általános"
+"AVO_OPT_TAB_COMP","Mod-kompatibilitás"
+"AVO_OPT_TAB_UTIL","Eszközök"
+"AVO_OPT_COMP_ACTIVE","aktív"
+"AVO_OPT_COMP_INACTIVE","nem aktív"
+"AVO_OPT_COMP_RVM_TT","Járműelőbeállításokat biztosít az AVO számára (AVO_Presets.xml).
+Az AVO-ban az Import / Export alatt töltheted be őket."

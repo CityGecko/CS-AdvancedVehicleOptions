@@ -132,11 +132,17 @@ sunt salvate imediat în fișierul de configurare extern."
 Ține apăsată tasta Shift pentru a face zoom direct pe vehicul."
 "AVO_MOD_MP56","Fă clic aici pentru a elimina vehiculul selectat."
 "AVO_MOD_MP57","Confirmă resetarea configurației"
-"AVO_MOD_MP58","Setările personalizate ale tuturor vehiculelor vor fi resetate. Continui cu resetarea configurației?"
+"AVO_MOD_MP58","Readuci toate vehiculele la valorile jocului?
+
+Toate modificările tale ale vehiculelor sunt eliminate.
+
+Cu salvarea automată activă, este suprascris și slotul 1 (Standard)."
 "AVO_MOD_MP59","Toate configurațiile vehiculelor și setările personalizate au fost readuse la valorile implicite ale jocului."
 "AVO_MOD_MP60","Căutare :"
 "AVO_MOD_MP61","Categorie :"
-"AVO_MOD_MP63","Configurația de vehicule salvată va fi încărcată și va înlocui setările curente ale tuturor vehiculelor. Continui importul?"
+"AVO_MOD_MP63","Încarci configurația de vehicule salvată?
+
+Aceasta înlocuiește setările actuale ale tuturor vehiculelor."
 "AVO_MOD_MP62","Alege categoria de vehicule afișată - Sfat: Folosește
 rotița mouse-ului pentru a schimba mai rapid categoriile."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ de vehiculul principal. Setările trebuie făcute
 "AVO_MOD_OP49","Dacă este activat, proprietățile locomotivei sunt sincronizate cu toate remorcile."
 "AVO_MOD_OP50","Selecția stabilește mărimea poziției de staționare."
 "AVO_MOD_OP51","Fă clic pentru ghid: Clădirile serviciilor orașului trimit doar vehicule vanilla"
-"AVO_MOD_OP52","Nu mai este activat niciun vehicul din această clasă de vehicule. Cetățenii și turiștii care ar folosi-o vor merge pe jos sau vor folosi transportul public. Pentru a păstra acest tip de vehicul în orașul tău, activează cel puțin un vehicul din această clasă sau abonează-te la asset-uri înlocuitoare."
-"AVO_MOD_OP53","Nu mai este activat niciun vehicul din această clasă de vehicule. Clădirile și serviciile care au nevoie de ea nu pot trimite vehicule de acest tip. Activează cel puțin un vehicul din această clasă sau abonează-te la asset-uri înlocuitoare."
+"AVO_MOD_OP52","Niciun vehicul din această clasă de vehicule nu mai este activat.
+
+Cetățenii și turiștii care l-ar folosi merg pe jos sau folosesc transportul public.
+
+O clasă de vehicule lipsă poate duce la un comportament imprevizibil al simulării.
+Recomandăm să lași activat cel puțin un vehicul din această clasă sau să te abonezi la un asset înlocuitor."
+"AVO_MOD_OP53","Niciun vehicul din această clasă de vehicule nu mai este activat.
+
+Clădirile și serviciile care au nevoie de el nu pot trimite vehicule de acest tip.
+
+O clasă de vehicule lipsă poate duce la un comportament imprevizibil al simulării.
+Recomandăm să lași activat cel puțin un vehicul din această clasă sau să te abonezi la un asset înlocuitor."
 "AVO_MOD_OP54","Dezactivezi totuși acest vehicul?"
 "AVO_MOD_OP55","Atenție: Niciun vehicul activ într-o clasă de vehicule"
 "AVO_MOD_OP56","Vehicule afectate:"
@@ -220,3 +236,121 @@ de vehiculul principal. Setările trebuie făcute
 "AVO_OPT_SYNC_TT","Dacă este activat, setarea de sincronizare dintre locomotivă și remorcă este
 reținută, altfel fiecare sincronizare se aplică o singură dată. (implicit: dezactivat)"
 "AVO_MOD_MP77","(Remorcă)"
+"AVO_MOD_GRP01","Condus"
+"AVO_MOD_GRP02","Capacitate"
+"AVO_MOD_GRP03","Culori"
+"AVO_MOD_GRP04","Apariție și compatibilitate"
+"AVO_MOD_MP64","Șterge căutarea"
+"AVO_MOD_MP65","Vehicul găsit – rulează cu {0}"
+"AVO_MOD_MP66","Vehicul găsit – oprit"
+"AVO_MOD_MP67","Vehicul găsit – parcat"
+"AVO_MOD_MP68","Vehicul găsit – parchează"
+"AVO_MOD_MP69","Niciun vehicul de acest tip găsit în oraș"
+"AVO_MOD_MP70","Vehiculul nu mai există"
+"AVO_MOD_MP71","Încă {0} vehicul(e) de acest tip se află în afara zonei orașului – camera nu poate ajunge acolo."
+"AVO_MOD_MP72","Vehicul găsit – rulează cu {0} (limită {1})"
+"AVO_MOD_MP73","Niciun vehicul găsit pentru '{0}'"
+"AVO_MOD_MP74","Modifică textul căutării sau alege altă categorie."
+"AVO_MOD_MP75","Această categorie nu conține vehicule."
+"AVO_MOD_MP76","Arată {0} rezultat(e) în toate categoriile"
+"AVO_MOD_MP78","Arată acest vehicul în Advanced Vehicle Options"
+"AVO_MOD_MP79","Acest vehicul nu apare în Advanced Vehicle Options"
+"AVO_MOD_MP80","Folosești o versiune mai veche de No Big Truck. Poate încă funcționa, dar nu este garantat.
+
+No Big Truck Revisited este versiunea actualizată pentru jocul actual și funcționează și cu opțiunea AVO „Marchează ca vehicul mare”.
+
+Pentru a schimba, dezabonează-te de la versiunea veche și abonează-te la No Big Truck Revisited.
+Butonul „Deschide în Steam Workshop” de mai jos te duce direct acolo."
+"AVO_MOD_MP81","Deschide în Steam Workshop"
+"AVO_MOD_MP82","Nu mai afișa"
+"AVO_MOD_MP83","Noutăți în Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Pentru Cities: Skylines {0} – compilat {1}"
+"AVO_MOD_MP86","Configurație vehicule – sloturi de salvare"
+"AVO_MOD_MP87","Standard"
+"AVO_MOD_MP88","– gol –"
+"AVO_MOD_MP89","{0} vehicule, salvat {1}"
+"AVO_MOD_MP90","Încarcă"
+"AVO_MOD_MP91","Salvează"
+"AVO_MOD_MP92","Redenumește"
+"AVO_MOD_MP93","Șterge"
+"AVO_MOD_MP94","Deschide folderul"
+"AVO_MOD_MP95","Închide"
+"AVO_MOD_MP96","Încarci slotul {0} '{1}'?
+
+Setările vehiculelor din acest joc și slotul 1 (Standard) sunt suprascrise și devin noul standard.
+Slotul {0} în sine rămâne neschimbat."
+"AVO_MOD_MP97","Slotul {0} '{1}' conține deja o configurație. O suprascrii cu setările actuale ale vehiculelor?"
+"AVO_MOD_MP98","Ștergi definitiv slotul {0} '{1}'? Acțiunea nu poate fi anulată."
+"AVO_MOD_MP99","{0} din {1} vehicule din acest fișier nu există în jocul tău, de ex. asset-uri la care nu ești abonat.
+
+Setările lor au fost sărite."
+"AVO_MOD_MP100","Numele acestui slot – este salvat în fișier, deci îl vede și cine primește fișierul."
+"AVO_MOD_MP101","Slot {0}"
+"AVO_MOD_MP102","Deschide folderul în care AVO salvează setările vehiculelor tale.
+Ai primit un fișier de la altcineva? Redenumește-l cu unul dintre aceste nume și pune-l în acest folder – apare apoi ca slot 2 până la 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Slotul 1 este folosit în joc: îl folosesc salvarea jocului și salvarea automată."
+"AVO_MOD_MP104","Valori realiste – dificultate: moderată"
+"AVO_MOD_MP105","Presetări AVO: vehiculele rutiere primesc doar o viteză maximă realistă; trenurile, navele și avioanele și accelerare și frânare – capacitatea, culorile și apariția rămân."
+"AVO_MOD_MP106","Aplici valori realiste (dificultate: moderată)?
+
+Vehiculele rutiere primesc doar o viteză maximă realistă.
+Trenurile, navele și avioanele primesc și accelerare și frânare realiste.
+Capacitatea, culorile și apariția rămân neschimbate.
+
+Într-un oraș de test cu 150.000 de locuitori, fluiditatea traficului a scăzut cu aproximativ 5 puncte procentuale.
+
+Rezultatul este scris în slotul 1 (Standard).
+„Valori implicite” și „Resetează tot” restabilesc valorile jocului."
+"AVO_MOD_MP107","Doar categoria curentă ({0})"
+"AVO_MOD_MP108","Valori realiste aplicate pentru {0} vehicule."
+"AVO_MOD_MP109","Import / Export"
+"AVO_MOD_MP110","Sloturi de salvare: încarcă sau salvează configurații de vehicule, sau aplică valori realiste"
+"AVO_MOD_MP111","Valori realiste aplicate pentru {0} vehicule din categoria {1}."
+"AVO_MOD_MP112","În misiune de urgență – limită de viteză dublată ({0})"
+"AVO_MOD_MP113","Valori realiste – dificultate: ridicată"
+"AVO_MOD_MP114","Presetări AVO: și accelerarea, frânarea și virajul vehiculelor rutiere – trafic mai puțin fluid, intersecțiile rămân blocate mai mult timp."
+"AVO_MOD_MP115","Aplici valori realiste (dificultate: ridicată)?
+
+Toate vehiculele primesc viteză, accelerare, frânare și viraj realiste.
+Capacitatea, culorile și apariția rămân neschimbate.
+
+Vehiculele rutiere frânează mai devreme și blochează intersecțiile mai mult timp.
+Într-un oraș de test cu 150.000 de locuitori, fluiditatea traficului a scăzut cu aproximativ 10 puncte procentuale.
+
+Rezultatul este scris în slotul 1 (Standard).
+„Valori implicite” și „Resetează tot” restabilesc valorile jocului."
+"AVO_MOD_MP116","Valori realiste"
+"AVO_MOD_MP117","Dificultate: moderată"
+"AVO_MOD_MP118","Dificultate: ridicată"
+"AVO_MOD_MP119","Oferit de autorul modului"
+"AVO_MOD_MP120","Versiunea {0}"
+"AVO_MOD_MP121","revizia {0}"
+"AVO_MOD_MP122","creat {0}"
+"AVO_MOD_MP123","autor: {0}"
+"AVO_MOD_MP124","Ultima încărcare: revizia {0}, {1}"
+"AVO_MOD_MP125","Presetări noi disponibile (revizia {0}, {1})"
+"AVO_MOD_MP126","Încă neîncărcat – presetările se încarcă doar la clicul tău."
+"AVO_MOD_MP127","Presetările {0} aplicate pentru {1} vehicule."
+"AVO_MOD_MP128","Presetările {0} aplicate pentru {1} vehicule din categoria {2}."
+"AVO_MOD_MP129","Fișierul de presetări nu poate fi citit (detalii în jurnal)."
+"AVO_MOD_MP130","Încarcă presetări din {0}"
+"AVO_MOD_MP131","{0} rânduri din fișier au fost sărite (detalii în jurnal)."
+"AVO_MOD_MP132","Încarci presetările de vehicule din {0}?
+Versiunea {1}, creat {2}, autor: {3}
+
+Se preiau exact valorile autorului modului: viteză maximă, accelerare, frânare, viraj, arcuri, amortizoare, înclinare și tangaj.
+Capacitatea, culorile și apariția rămân neschimbate.
+
+Propriile tale modificări ale acestor valori sunt suprascrise.
+
+Rezultatul este scris în slotul 1 (Standard).
+„Valori implicite” și „Resetează tot” restabilesc valorile jocului."
+"AVO_OPT_TAB_GEN","General"
+"AVO_OPT_TAB_COMP","Compatibilitate moduri"
+"AVO_OPT_TAB_UTIL","Utilitare"
+"AVO_OPT_COMP_ACTIVE","activ"
+"AVO_OPT_COMP_INACTIVE","inactiv"
+"AVO_OPT_COMP_RVM_TT","Oferă presetări de vehicule pentru AVO (AVO_Presets.xml).
+Încarcă-le în AVO la Import / Export."

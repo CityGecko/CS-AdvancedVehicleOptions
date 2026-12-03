@@ -132,11 +132,17 @@ gemmes straks i den eksterne konfigurationsfil."
 Hold Shift-tasten nede for at zoome direkte til køretøjet."
 "AVO_MOD_MP56","Klik her for at fjerne det valgte køretøj."
 "AVO_MOD_MP57","Bekræft nulstilling af konfigurationen"
-"AVO_MOD_MP58","De tilpassede indstillinger for alle køretøjer nulstilles. Vil du fortsætte med nulstillingen?"
+"AVO_MOD_MP58","Nulstil alle køretøjer til spillets værdier?
+
+Alle dine ændringer af køretøjerne fjernes.
+
+Når autogem er slået til, overskrives plads 1 (Standard) også."
 "AVO_MOD_MP59","Al køretøjskonfiguration og alle tilpassede indstillinger er nulstillet til spillets standardværdier."
 "AVO_MOD_MP60","Søg :"
 "AVO_MOD_MP61","Kategori :"
-"AVO_MOD_MP63","Den gemte køretøjskonfiguration indlæses og erstatter de aktuelle indstillinger for alle køretøjer. Vil du fortsætte med importen?"
+"AVO_MOD_MP63","Indlæs den gemte køretøjskonfiguration?
+
+Den erstatter de aktuelle indstillinger for alle køretøjer."
 "AVO_MOD_MP62","Vælg den køretøjskategori, der skal vises - Tip: Brug
 musehjulet til at skifte hurtigere mellem kategorierne."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ Hold SHIFT-tasten nede for at fjerne alle typer."
 "AVO_MOD_OP49","Hvis aktiveret, overføres lokomotivets egenskaber til alle anhængere."
 "AVO_MOD_OP50","Valget bestemmer standpladsens størrelse."
 "AVO_MOD_OP51","Klik for brugervejledningen: Bytjenestebygninger sender kun vanilla-køretøjer ud"
-"AVO_MOD_OP52","Der er ikke længere aktiveret noget køretøj i denne køretøjsklasse. Borgere og turister, der ville bruge den, går i stedet eller tager offentlig transport. Hvis du vil beholde denne køretøjstype i din by, skal du aktivere mindst ét køretøj i denne klasse eller abonnere på erstatningsassets."
-"AVO_MOD_OP53","Der er ikke længere aktiveret noget køretøj i denne køretøjsklasse. Bygninger og tjenester, der har brug for den, kan ikke sende køretøjer af denne type ud. Aktivér mindst ét køretøj i denne klasse, eller abonnér på erstatningsassets."
+"AVO_MOD_OP52","Der er ikke længere aktiveret noget køretøj i denne køretøjsklasse.
+
+Borgere og turister, der ville bruge det, går eller tager offentlig transport i stedet.
+
+En manglende køretøjsklasse kan føre til uforudsigelig opførsel i simulationen.
+Vi anbefaler at holde mindst ét køretøj i denne klasse aktiveret eller at abonnere på et erstatningsasset."
+"AVO_MOD_OP53","Der er ikke længere aktiveret noget køretøj i denne køretøjsklasse.
+
+Bygninger og tjenester, der har brug for det, kan ikke sende køretøjer af denne type ud.
+
+En manglende køretøjsklasse kan føre til uforudsigelig opførsel i simulationen.
+Vi anbefaler at holde mindst ét køretøj i denne klasse aktiveret eller at abonnere på et erstatningsasset."
 "AVO_MOD_OP54","Deaktivér dette køretøj alligevel?"
 "AVO_MOD_OP55","Advarsel: Intet køretøj i en køretøjsklasse er aktivt"
 "AVO_MOD_OP56","Berørte køretøjer:"
@@ -220,3 +236,121 @@ Hold SHIFT-tasten nede for at fjerne alle typer."
 "AVO_OPT_SYNC_TT","Hvis aktiveret, huskes indstillingen for synkronisering mellem lokomotiv og anhænger,
 ellers gælder hver synkronisering kun én gang. (standard: deaktiveret)"
 "AVO_MOD_MP77","(Anhænger)"
+"AVO_MOD_GRP01","Kørsel"
+"AVO_MOD_GRP02","Kapacitet"
+"AVO_MOD_GRP03","Farver"
+"AVO_MOD_GRP04","Fremkomst og kompatibilitet"
+"AVO_MOD_MP64","Ryd søgning"
+"AVO_MOD_MP65","Køretøj fundet – kører med {0}"
+"AVO_MOD_MP66","Køretøj fundet – holder stille"
+"AVO_MOD_MP67","Køretøj fundet – parkeret"
+"AVO_MOD_MP68","Køretøj fundet – parkerer"
+"AVO_MOD_MP69","Der blev ikke fundet noget køretøj af denne type i byen"
+"AVO_MOD_MP70","Køretøjet findes ikke længere"
+"AVO_MOD_MP71","{0} flere køretøjer af denne type er uden for byområdet – kameraet kan ikke komme derhen."
+"AVO_MOD_MP72","Køretøj fundet – kører med {0} (grænse {1})"
+"AVO_MOD_MP73","Intet køretøj fundet for '{0}'"
+"AVO_MOD_MP74","Ret søgeteksten, eller vælg en anden kategori."
+"AVO_MOD_MP75","Denne kategori indeholder ingen køretøjer."
+"AVO_MOD_MP76","Vis {0} hit i alle kategorier"
+"AVO_MOD_MP78","Vis dette køretøj i Advanced Vehicle Options"
+"AVO_MOD_MP79","Dette køretøj findes ikke i Advanced Vehicle Options"
+"AVO_MOD_MP80","Du bruger en ældre version af No Big Truck. Den virker måske stadig, men det er ikke garanteret.
+
+No Big Truck Revisited er den opdaterede version til det aktuelle spil og virker også med AVO-indstillingen ""Markér som stort køretøj"".
+
+For at skifte skal du afmelde den ældre version og abonnere på No Big Truck Revisited.
+""Åbn i Steam Workshop"" nedenfor fører dig direkte derhen."
+"AVO_MOD_MP81","Åbn i Steam Workshop"
+"AVO_MOD_MP82","Vis ikke igen"
+"AVO_MOD_MP83","Nyt i Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Til Cities: Skylines {0} – bygget {1}"
+"AVO_MOD_MP86","Køretøjskonfiguration – gemmepladser"
+"AVO_MOD_MP87","Standard"
+"AVO_MOD_MP88","– tom –"
+"AVO_MOD_MP89","{0} køretøjer, gemt {1}"
+"AVO_MOD_MP90","Indlæs"
+"AVO_MOD_MP91","Gem"
+"AVO_MOD_MP92","Omdøb"
+"AVO_MOD_MP93","Slet"
+"AVO_MOD_MP94","Åbn mappe"
+"AVO_MOD_MP95","Luk"
+"AVO_MOD_MP96","Indlæs plads {0} '{1}'?
+
+Køretøjsindstillingerne i dette spil og plads 1 (Standard) overskrives og bliver den nye standard.
+Selve plads {0} forbliver uændret."
+"AVO_MOD_MP97","Plads {0} '{1}' indeholder allerede en konfiguration. Overskriv den med de aktuelle køretøjsindstillinger?"
+"AVO_MOD_MP98","Slet plads {0} '{1}' permanent? Det kan ikke fortrydes."
+"AVO_MOD_MP99","{0} af {1} køretøjer i denne fil findes ikke i dit spil, f.eks. assets, du ikke abonnerer på.
+
+Deres indstillinger blev sprunget over."
+"AVO_MOD_MP100","Navn på denne gemmeplads – det gemmes i filen, så den, der får filen, kan også se det."
+"AVO_MOD_MP101","Plads {0}"
+"AVO_MOD_MP102","Åbner mappen, hvor AVO gemmer dine køretøjsindstillinger.
+Har du fået en fil fra en anden? Omdøb den til et af disse navne, og læg den i denne mappe – så vises den som plads 2 til 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Plads 1 bruges i spillet: gemte spil og autogem bruger den."
+"AVO_MOD_MP104","Realistiske værdier – sværhedsgrad: moderat"
+"AVO_MOD_MP105","AVO-forudindstillinger: vejkøretøjer får kun en realistisk tophastighed; tog, skibe og fly også acceleration og bremsning – kapacitet, farver og fremkomst bevares."
+"AVO_MOD_MP106","Anvend realistiske værdier (sværhedsgrad: moderat)?
+
+Vejkøretøjer får kun en realistisk tophastighed.
+Tog, skibe og fly får også realistisk acceleration og bremsning.
+Kapacitet, farver og fremkomst forbliver uændret.
+
+I en testby med 150.000 indbyggere faldt trafikflowet med ca. 5 procentpoint.
+
+Resultatet skrives til plads 1 (Standard).
+""Standardværdier"" og ""Nulstil alt"" gendanner spillets værdier."
+"AVO_MOD_MP107","Kun den aktuelle kategori ({0})"
+"AVO_MOD_MP108","Realistiske værdier anvendt på {0} køretøjer."
+"AVO_MOD_MP109","Import / Eksport"
+"AVO_MOD_MP110","Gemmepladser: indlæs eller gem køretøjskonfigurationer, eller anvend realistiske værdier"
+"AVO_MOD_MP111","Realistiske værdier anvendt på {0} køretøjer i kategorien {1}."
+"AVO_MOD_MP112","På udrykning – hastighedsgrænse fordoblet ({0})"
+"AVO_MOD_MP113","Realistiske værdier – sværhedsgrad: høj"
+"AVO_MOD_MP114","AVO-forudindstillinger: også acceleration, bremsning og svingning for vejkøretøjer – mindre trafikflow, kryds forbliver blokeret længere."
+"AVO_MOD_MP115","Anvend realistiske værdier (sværhedsgrad: høj)?
+
+Alle køretøjer får realistisk hastighed, acceleration, bremsning og svingning.
+Kapacitet, farver og fremkomst forbliver uændret.
+
+Vejkøretøjer bremser tidligere og blokerer kryds længere.
+I en testby med 150.000 indbyggere faldt trafikflowet med ca. 10 procentpoint.
+
+Resultatet skrives til plads 1 (Standard).
+""Standardværdier"" og ""Nulstil alt"" gendanner spillets værdier."
+"AVO_MOD_MP116","Realistiske værdier"
+"AVO_MOD_MP117","Sværhedsgrad: moderat"
+"AVO_MOD_MP118","Sværhedsgrad: høj"
+"AVO_MOD_MP119","Leveret af mod-udvikleren"
+"AVO_MOD_MP120","Version {0}"
+"AVO_MOD_MP121","revision {0}"
+"AVO_MOD_MP122","oprettet {0}"
+"AVO_MOD_MP123","forfatter: {0}"
+"AVO_MOD_MP124","Sidst indlæst: revision {0}, {1}"
+"AVO_MOD_MP125","Nye forudindstillinger tilgængelige (revision {0}, {1})"
+"AVO_MOD_MP126","Ikke indlæst endnu – forudindstillinger indlæses kun, når du klikker."
+"AVO_MOD_MP127","{0}-forudindstillinger anvendt på {1} køretøjer."
+"AVO_MOD_MP128","{0}-forudindstillinger anvendt på {1} køretøjer i kategorien {2}."
+"AVO_MOD_MP129","Forudindstillingsfilen kan ikke læses (detaljer i loggen)."
+"AVO_MOD_MP130","Indlæs forudindstillinger fra {0}"
+"AVO_MOD_MP131","{0} linjer i filen blev sprunget over (detaljer i loggen)."
+"AVO_MOD_MP132","Indlæs køretøjsforudindstillingerne fra {0}?
+Version {1}, oprettet {2}, forfatter: {3}
+
+Nøjagtig mod-udviklerens værdier overtages: tophastighed, acceleration, bremsning, svingning, fjedre, dæmpere, krængning og nikning.
+Kapacitet, farver og fremkomst forbliver uændret.
+
+Dine egne ændringer af disse værdier overskrives.
+
+Resultatet skrives til plads 1 (Standard).
+""Standardværdier"" og ""Nulstil alt"" gendanner spillets værdier."
+"AVO_OPT_TAB_GEN","Generelt"
+"AVO_OPT_TAB_COMP","Mod-kompatibilitet"
+"AVO_OPT_TAB_UTIL","Værktøjer"
+"AVO_OPT_COMP_ACTIVE","aktiv"
+"AVO_OPT_COMP_INACTIVE","ikke aktiv"
+"AVO_OPT_COMP_RVM_TT","Leverer køretøjsforudindstillinger til AVO (AVO_Presets.xml).
+Indlæs dem i AVO under Import / Eksport."

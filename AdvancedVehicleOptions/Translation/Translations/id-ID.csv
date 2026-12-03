@@ -132,11 +132,17 @@ langsung disimpan ke berkas konfigurasi eksternal."
 Tahan tombol Shift untuk langsung memperbesar ke kendaraan."
 "AVO_MOD_MP56","Klik di sini untuk menghapus kendaraan yang dipilih."
 "AVO_MOD_MP57","Konfirmasi Atur Ulang Konfigurasi"
-"AVO_MOD_MP58","Pengaturan khusus untuk semua kendaraan akan diatur ulang. Lanjutkan atur ulang konfigurasi?"
+"AVO_MOD_MP58","Kembalikan semua kendaraan ke nilai game?
+
+Semua perubahan Anda pada kendaraan dihapus.
+
+Jika simpan otomatis aktif, slot 1 (Standar) juga ditimpa."
 "AVO_MOD_MP59","Semua konfigurasi kendaraan dan pengaturan khusus telah dikembalikan ke default game."
 "AVO_MOD_MP60","Cari :"
 "AVO_MOD_MP61","Kategori :"
-"AVO_MOD_MP63","Konfigurasi kendaraan yang tersimpan akan dimuat dan menggantikan pengaturan saat ini untuk semua kendaraan. Lanjutkan impor?"
+"AVO_MOD_MP63","Muat konfigurasi kendaraan yang tersimpan?
+
+Ini menggantikan pengaturan saat ini untuk semua kendaraan."
 "AVO_MOD_MP62","Pilih kategori kendaraan yang ditampilkan - Tips: Gunakan
 roda mouse untuk berpindah kategori lebih cepat."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ Tahan tombol SHIFT untuk menghapus semua tipe."
 "AVO_MOD_OP49","Jika aktif, properti lokomotif disinkronkan ke semua trailer."
 "AVO_MOD_OP50","Pilihan menentukan ukuran posisi parkir pesawat."
 "AVO_MOD_OP51","Klik untuk panduan: Bangunan layanan kota hanya memunculkan kendaraan vanilla"
-"AVO_MOD_OP52","Tidak ada lagi kendaraan yang aktif di kelas kendaraan ini. Warga dan turis yang akan menggunakannya akan berjalan kaki atau naik transportasi umum. Agar tipe kendaraan ini tetap ada di kotamu, aktifkan setidaknya satu kendaraan dari kelas ini atau berlangganan aset pengganti."
-"AVO_MOD_OP53","Tidak ada lagi kendaraan yang aktif di kelas kendaraan ini. Bangunan dan layanan yang membutuhkannya tidak dapat mengirim kendaraan tipe ini. Aktifkan setidaknya satu kendaraan dari kelas ini atau berlangganan aset pengganti."
+"AVO_MOD_OP52","Tidak ada lagi kendaraan yang diaktifkan di kelas kendaraan ini.
+
+Warga dan turis yang akan memakainya berjalan kaki atau naik transportasi umum.
+
+Kelas kendaraan yang kosong dapat menyebabkan perilaku simulasi yang tidak terduga.
+Kami sarankan tetap mengaktifkan setidaknya satu kendaraan di kelas ini atau berlangganan aset pengganti."
+"AVO_MOD_OP53","Tidak ada lagi kendaraan yang diaktifkan di kelas kendaraan ini.
+
+Bangunan dan layanan yang membutuhkannya tidak dapat mengirim kendaraan jenis ini.
+
+Kelas kendaraan yang kosong dapat menyebabkan perilaku simulasi yang tidak terduga.
+Kami sarankan tetap mengaktifkan setidaknya satu kendaraan di kelas ini atau berlangganan aset pengganti."
 "AVO_MOD_OP54","Tetap nonaktifkan kendaraan ini?"
 "AVO_MOD_OP55","Peringatan: Tidak ada kendaraan aktif di sebuah kelas kendaraan"
 "AVO_MOD_OP56","Kendaraan yang terdampak:"
@@ -220,3 +236,121 @@ Tahan tombol SHIFT untuk menghapus semua tipe."
 "AVO_OPT_SYNC_TT","Jika aktif, pengaturan sinkronisasi antara lokomotif/trailer akan
 diingat; jika tidak, setiap sinkronisasi hanya berlaku sekali. (default: nonaktif)"
 "AVO_MOD_MP77","(Gandengan)"
+"AVO_MOD_GRP01","Mengemudi"
+"AVO_MOD_GRP02","Kapasitas"
+"AVO_MOD_GRP03","Warna"
+"AVO_MOD_GRP04","Kemunculan & Kompatibilitas"
+"AVO_MOD_MP64","Hapus pencarian"
+"AVO_MOD_MP65","Kendaraan ditemukan – melaju {0}"
+"AVO_MOD_MP66","Kendaraan ditemukan – berhenti"
+"AVO_MOD_MP67","Kendaraan ditemukan – diparkir"
+"AVO_MOD_MP68","Kendaraan ditemukan – sedang parkir"
+"AVO_MOD_MP69","Tidak ada kendaraan jenis ini di kota"
+"AVO_MOD_MP70","Kendaraan sudah tidak ada"
+"AVO_MOD_MP71","{0} kendaraan lain jenis ini berada di luar area kota – kamera tidak bisa ke sana."
+"AVO_MOD_MP72","Kendaraan ditemukan – melaju {0} (batas {1})"
+"AVO_MOD_MP73","Tidak ada kendaraan untuk '{0}'"
+"AVO_MOD_MP74","Ubah teks pencarian atau pilih kategori lain."
+"AVO_MOD_MP75","Kategori ini tidak berisi kendaraan."
+"AVO_MOD_MP76","Tampilkan {0} hasil di semua kategori"
+"AVO_MOD_MP78","Tampilkan kendaraan ini di Advanced Vehicle Options"
+"AVO_MOD_MP79","Kendaraan ini tidak ada dalam daftar Advanced Vehicle Options"
+"AVO_MOD_MP80","Anda memakai versi lama No Big Truck. Mungkin masih berfungsi, tetapi tidak dijamin.
+
+No Big Truck Revisited adalah versi terbaru untuk game saat ini dan juga berfungsi dengan opsi AVO ""Tandai sebagai kendaraan besar"".
+
+Untuk beralih, berhenti berlangganan versi lama dan berlangganan No Big Truck Revisited.
+""Buka di Steam Workshop"" di bawah membawa Anda langsung ke sana."
+"AVO_MOD_MP81","Buka di Steam Workshop"
+"AVO_MOD_MP82","Jangan tampilkan lagi"
+"AVO_MOD_MP83","Yang baru di Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Untuk Cities: Skylines {0} – dibuat {1}"
+"AVO_MOD_MP86","Konfigurasi kendaraan – slot penyimpanan"
+"AVO_MOD_MP87","Standar"
+"AVO_MOD_MP88","– kosong –"
+"AVO_MOD_MP89","{0} kendaraan, disimpan {1}"
+"AVO_MOD_MP90","Muat"
+"AVO_MOD_MP91","Simpan"
+"AVO_MOD_MP92","Ganti nama"
+"AVO_MOD_MP93","Hapus"
+"AVO_MOD_MP94","Buka folder"
+"AVO_MOD_MP95","Tutup"
+"AVO_MOD_MP96","Muat slot {0} '{1}'?
+
+Pengaturan kendaraan game ini dan slot 1 (Standar) ditimpa dan menjadi standar baru.
+Slot {0} sendiri tidak berubah."
+"AVO_MOD_MP97","Slot {0} '{1}' sudah berisi konfigurasi. Timpa dengan pengaturan kendaraan saat ini?"
+"AVO_MOD_MP98","Hapus slot {0} '{1}' secara permanen? Tindakan ini tidak dapat dibatalkan."
+"AVO_MOD_MP99","{0} dari {1} kendaraan di file ini tidak ada di game Anda, mis. aset yang tidak Anda langgani.
+
+Pengaturannya dilewati."
+"AVO_MOD_MP100","Nama slot ini – disimpan di dalam file, jadi siapa pun yang menerima file juga melihatnya."
+"AVO_MOD_MP101","Slot {0}"
+"AVO_MOD_MP102","Membuka folder tempat AVO menyimpan pengaturan kendaraan Anda.
+Mendapat file dari orang lain? Ganti namanya menjadi salah satu nama ini dan letakkan di folder ini – file akan muncul sebagai slot 2 sampai 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Slot 1 dipakai oleh game: file simpanan dan simpan otomatis memakainya."
+"AVO_MOD_MP104","Nilai realistis – tingkat kesulitan: sedang"
+"AVO_MOD_MP105","Preset AVO: kendaraan jalan raya hanya mendapat kecepatan maksimum realistis; kereta, kapal, dan pesawat juga akselerasi dan pengereman – kapasitas, warna, dan kemunculan tetap."
+"AVO_MOD_MP106","Terapkan nilai realistis (tingkat kesulitan: sedang)?
+
+Kendaraan jalan raya hanya mendapat kecepatan maksimum realistis.
+Kereta, kapal, dan pesawat juga mendapat akselerasi dan pengereman realistis.
+Kapasitas, warna, dan kemunculan tidak berubah.
+
+Di kota uji dengan 150.000 penduduk, kelancaran lalu lintas turun sekitar 5 poin persentase.
+
+Hasilnya ditulis ke slot 1 (Standar).
+""Nilai Default"" dan ""Atur Ulang Semua"" mengembalikan nilai game."
+"AVO_MOD_MP107","Hanya kategori saat ini ({0})"
+"AVO_MOD_MP108","Nilai realistis diterapkan ke {0} kendaraan."
+"AVO_MOD_MP109","Impor / Ekspor"
+"AVO_MOD_MP110","Slot penyimpanan: muat atau simpan konfigurasi kendaraan, atau terapkan nilai realistis"
+"AVO_MOD_MP111","Nilai realistis diterapkan ke {0} kendaraan di kategori {1}."
+"AVO_MOD_MP112","Dalam tugas darurat – batas kecepatan digandakan ({0})"
+"AVO_MOD_MP113","Nilai realistis – tingkat kesulitan: tinggi"
+"AVO_MOD_MP114","Preset AVO: juga akselerasi, pengereman, dan belokan kendaraan jalan raya – lalu lintas kurang lancar, persimpangan tertutup lebih lama."
+"AVO_MOD_MP115","Terapkan nilai realistis (tingkat kesulitan: tinggi)?
+
+Semua kendaraan mendapat kecepatan, akselerasi, pengereman, dan belokan realistis.
+Kapasitas, warna, dan kemunculan tidak berubah.
+
+Kendaraan jalan raya mengerem lebih awal dan menutup persimpangan lebih lama.
+Di kota uji dengan 150.000 penduduk, kelancaran lalu lintas turun sekitar 10 poin persentase.
+
+Hasilnya ditulis ke slot 1 (Standar).
+""Nilai Default"" dan ""Atur Ulang Semua"" mengembalikan nilai game."
+"AVO_MOD_MP116","Nilai realistis"
+"AVO_MOD_MP117","Kesulitan: sedang"
+"AVO_MOD_MP118","Kesulitan: tinggi"
+"AVO_MOD_MP119","Disediakan oleh pembuat mod"
+"AVO_MOD_MP120","Versi {0}"
+"AVO_MOD_MP121","revisi {0}"
+"AVO_MOD_MP122","dibuat {0}"
+"AVO_MOD_MP123","pembuat: {0}"
+"AVO_MOD_MP124","Terakhir dimuat: revisi {0}, {1}"
+"AVO_MOD_MP125","Preset baru tersedia (revisi {0}, {1})"
+"AVO_MOD_MP126","Belum dimuat – preset hanya dimuat saat Anda mengklik."
+"AVO_MOD_MP127","Preset {0} diterapkan ke {1} kendaraan."
+"AVO_MOD_MP128","Preset {0} diterapkan ke {1} kendaraan di kategori {2}."
+"AVO_MOD_MP129","File preset tidak dapat dibaca (detail di log)."
+"AVO_MOD_MP130","Muat preset dari {0}"
+"AVO_MOD_MP131","{0} baris file dilewati (detail di log)."
+"AVO_MOD_MP132","Muat preset kendaraan dari {0}?
+Versi {1}, dibuat {2}, pembuat: {3}
+
+Nilai dari pembuat mod diambil persis apa adanya: kecepatan maksimum, akselerasi, pengereman, belokan, pegas, peredam, kemiringan, dan anggukan.
+Kapasitas, warna, dan kemunculan tidak berubah.
+
+Perubahan Anda sendiri pada nilai-nilai ini ditimpa.
+
+Hasilnya ditulis ke slot 1 (Standar).
+""Nilai Default"" dan ""Atur Ulang Semua"" mengembalikan nilai game."
+"AVO_OPT_TAB_GEN","Umum"
+"AVO_OPT_TAB_COMP","Kompatibilitas Mod"
+"AVO_OPT_TAB_UTIL","Utilitas"
+"AVO_OPT_COMP_ACTIVE","aktif"
+"AVO_OPT_COMP_INACTIVE","tidak aktif"
+"AVO_OPT_COMP_RVM_TT","Menyediakan preset kendaraan untuk AVO (AVO_Presets.xml).
+Muat di AVO melalui Impor / Ekspor."

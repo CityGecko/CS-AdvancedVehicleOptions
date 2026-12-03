@@ -121,11 +121,17 @@ Tüm değişiklikler hemen harici konfigürasyon dosyasına kaydedilecektir."
 Doğrudan araca yakınlaştırmak için Shift tuşunu basılı tutun."
 "AVO_MOD_MP56","Seçilen aracı kaldırmak için buraya tıklayın."
 "AVO_MOD_MP57","Konfigürasyonu Sıfırlama İşlemini Onaylayın"
-"AVO_MOD_MP58","Tüm araçlar için özelleştirilmiş ayarlar sıfırlanacaktır. Konfigürasyonu sıfırlama ile devam edilsin mi?"
+"AVO_MOD_MP58","Tüm araçlar oyunun değerlerine sıfırlansın mı?
+
+Araçlarda yaptığınız tüm değişiklikler kaldırılır.
+
+Otomatik kayıt açıksa 1. yuvanın (Standart) da üzerine yazılır."
 "AVO_MOD_MP59","Tüm araç konfigürasyonları ve özelleştirilmiş ayarlar oyun varsayılanlarına sıfırlandı."
 "AVO_MOD_MP60","Arama :"
 "AVO_MOD_MP61","Kategori :"
-"AVO_MOD_MP63","Kaydedilmiş araç yapılandırması yüklenecek ve tüm araçların mevcut ayarlarının yerini alacak. İçe aktarmaya devam edilsin mi?"
+"AVO_MOD_MP63","Kaydedilmiş araç yapılandırması yüklensin mi?
+
+Tüm araçların mevcut ayarlarının yerini alır."
 "AVO_MOD_MP62","Görüntülemek için bir araç kategorisi seçin - İpucu: Kategoriler
 arasında daha hızlı geçiş yapmak için fare tekerleğini kullanın."
 "AVO_MOD_OP01","km/s"
@@ -188,8 +194,18 @@ panelinden yapılandırılmalıdır."
 "AVO_MOD_OP49","Etkinleştirilirse, motorun özellikleri tüm römorklarla senkronize edilir."
 "AVO_MOD_OP50","Yapılan seçim, durma pozisyonundaki konumun boyutunu tanımlar."
 "AVO_MOD_OP51","Kullanım Kılavuzu için tıklayın: Şehir hizmet binaları yalnızca Vanilla araçları oluşturur"
-"AVO_MOD_OP52","Bu araç sınıfında artık etkin bir araç yok. Bu aracı kullanacak vatandaşlar ve turistler bunun yerine yürüyecek veya toplu taşımayı kullanacak. Bu araç türünü şehrinde tutmak için bu sınıftan en az bir aracı etkinleştir veya yedek varlıklara abone ol."
-"AVO_MOD_OP53","Bu araç sınıfında artık etkin bir araç yok. Buna ihtiyaç duyan binalar ve hizmetler bu türde araç gönderemez. Bu sınıftan en az bir aracı etkinleştir veya yedek varlıklara abone ol."
+"AVO_MOD_OP52","Bu araç sınıfında artık etkin araç yok.
+
+Bunu kullanacak vatandaşlar ve turistler bunun yerine yürür veya toplu taşımayı kullanır.
+
+Eksik bir araç sınıfı simülasyonda öngörülemeyen davranışlara yol açabilir.
+Bu sınıftan en az bir aracı etkin tutmanızı veya yerine geçecek bir asset'e abone olmanızı öneririz."
+"AVO_MOD_OP53","Bu araç sınıfında artık etkin araç yok.
+
+Buna ihtiyaç duyan binalar ve hizmetler bu türde araç gönderemez.
+
+Eksik bir araç sınıfı simülasyonda öngörülemeyen davranışlara yol açabilir.
+Bu sınıftan en az bir aracı etkin tutmanızı veya yerine geçecek bir asset'e abone olmanızı öneririz."
 "AVO_MOD_OP54","Bu araç yine de devre dışı bırakılsın mı?"
 "AVO_MOD_OP55","Uyarı: Bir araç sınıfında etkin araç yok"
 "AVO_MOD_OP56","Etkilenen araçlar:"
@@ -201,3 +217,121 @@ panelinden yapılandırılmalıdır."
 "AVO_OPT_SYNC","Motor/Römork Senkronizasyon ayarını hatırla"
 "AVO_OPT_SYNC_TT","Etkinleştirilirse, Motor/Römork arasındaki senkronizasyon ayarı şu şekilde olacaktır: hatırlanacaktır fakat aksi takdirde her senkronizasyon yalnızca bir seferliktir. (varsayılan ayar: devre dışı)"
 "AVO_MOD_MP77","(Römork)"
+"AVO_MOD_GRP01","Sürüş"
+"AVO_MOD_GRP02","Kapasite"
+"AVO_MOD_GRP03","Renkler"
+"AVO_MOD_GRP04","Ortaya çıkma ve uyumluluk"
+"AVO_MOD_MP64","Aramayı temizle"
+"AVO_MOD_MP65","Araç bulundu – {0} hızla gidiyor"
+"AVO_MOD_MP66","Araç bulundu – duruyor"
+"AVO_MOD_MP67","Araç bulundu – park halinde"
+"AVO_MOD_MP68","Araç bulundu – park ediyor"
+"AVO_MOD_MP69","Şehirde bu türde araç bulunamadı"
+"AVO_MOD_MP70","Araç artık mevcut değil"
+"AVO_MOD_MP71","Bu türden {0} araç daha şehir alanının dışında – kamera oraya gidemez."
+"AVO_MOD_MP72","Araç bulundu – {0} hızla gidiyor (sınır {1})"
+"AVO_MOD_MP73","'{0}' için araç bulunamadı"
+"AVO_MOD_MP74","Arama metnini değiştirin veya başka bir kategori seçin."
+"AVO_MOD_MP75","Bu kategoride araç yok."
+"AVO_MOD_MP76","Tüm kategorilerde {0} sonucu göster"
+"AVO_MOD_MP78","Bu aracı Advanced Vehicle Options'da göster"
+"AVO_MOD_MP79","Bu araç Advanced Vehicle Options listesinde yok"
+"AVO_MOD_MP80","No Big Truck'ın eski bir sürümünü kullanıyorsunuz. Hâlâ çalışabilir, ancak bu garanti değildir.
+
+No Big Truck Revisited, güncel oyun için güncellenmiş sürümdür ve AVO'nun ""Büyük Araç olarak işaretle"" seçeneğiyle de çalışır.
+
+Geçmek için eski sürümün aboneliğinden çıkın ve No Big Truck Revisited'a abone olun.
+Aşağıdaki ""Steam Atölyesi'nde aç"" sizi doğrudan oraya götürür."
+"AVO_MOD_MP81","Steam Atölyesi'nde aç"
+"AVO_MOD_MP82","Bir daha gösterme"
+"AVO_MOD_MP83","Advanced Vehicle Options {0} sürümündeki yenilikler"
+"AVO_MOD_MP85","Cities: Skylines {0} için – derleme {1}"
+"AVO_MOD_MP86","Araç yapılandırması – kayıt yuvaları"
+"AVO_MOD_MP87","Standart"
+"AVO_MOD_MP88","– boş –"
+"AVO_MOD_MP89","{0} araç, kaydedildi {1}"
+"AVO_MOD_MP90","Yükle"
+"AVO_MOD_MP91","Kaydet"
+"AVO_MOD_MP92","Yeniden adlandır"
+"AVO_MOD_MP93","Sil"
+"AVO_MOD_MP94","Klasörü aç"
+"AVO_MOD_MP95","Kapat"
+"AVO_MOD_MP96","{0}. yuva '{1}' yüklensin mi?
+
+Bu oyunun araç ayarları ve 1. yuva (Standart) üzerine yazılır ve yeni standart olur.
+{0}. yuvanın kendisi değişmez."
+"AVO_MOD_MP97","{0}. yuva '{1}' zaten bir yapılandırma içeriyor. Mevcut araç ayarlarıyla üzerine yazılsın mı?"
+"AVO_MOD_MP98","{0}. yuva '{1}' kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+"AVO_MOD_MP99","Bu dosyadaki {1} aracın {0} tanesi oyununuzda yok, örn. abone olmadığınız asset'ler.
+
+Bunların ayarları atlandı."
+"AVO_MOD_MP100","Bu kayıt yuvasının adı – dosyada saklanır, bu yüzden dosyayı alan kişi de görür."
+"AVO_MOD_MP101","{0}. yuva"
+"AVO_MOD_MP102","AVO'nun araç ayarlarınızı sakladığı klasörü açar.
+Başkasından bir dosya mı aldınız? Dosyayı bu adlardan biriyle yeniden adlandırıp bu klasöre koyun – 2 ile 5 arasındaki yuva olarak görünür:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","1. yuva oyunda kullanılır: kayıtlı oyun ve otomatik kayıt bunu kullanır."
+"AVO_MOD_MP104","Gerçekçi değerler – zorluk: orta"
+"AVO_MOD_MP105","AVO ön ayarları: karayolu araçları yalnızca gerçekçi azami hız alır; tren, gemi ve uçaklar ayrıca hızlanma ve frenleme – kapasite, renkler ve ortaya çıkma korunur."
+"AVO_MOD_MP106","Gerçekçi değerler uygulansın mı (zorluk: orta)?
+
+Karayolu araçları yalnızca gerçekçi bir azami hız alır.
+Tren, gemi ve uçaklar ayrıca gerçekçi hızlanma ve frenleme alır.
+Kapasite, renkler ve ortaya çıkma değişmez.
+
+150.000 nüfuslu bir test şehrinde trafik akışı yaklaşık 5 yüzde puan düştü.
+
+Sonuç 1. yuvaya (Standart) yazılır.
+""Varsayılan Değerler"" ve ""Hepsini Sıfırla"" oyunun değerlerini geri yükler."
+"AVO_MOD_MP107","Yalnızca mevcut kategori ({0})"
+"AVO_MOD_MP108","Gerçekçi değerler {0} araca uygulandı."
+"AVO_MOD_MP109","İçe / Dışa Aktar"
+"AVO_MOD_MP110","Kayıt yuvaları: araç yapılandırmalarını yükleyin veya kaydedin ya da gerçekçi değerleri uygulayın"
+"AVO_MOD_MP111","Gerçekçi değerler {1} kategorisindeki {0} araca uygulandı."
+"AVO_MOD_MP112","Acil görevde – hız sınırı iki katı ({0})"
+"AVO_MOD_MP113","Gerçekçi değerler – zorluk: yüksek"
+"AVO_MOD_MP114","AVO ön ayarları: karayolu araçlarının hızlanması, frenlemesi ve dönüşü de – daha az trafik akışı, kavşaklar daha uzun süre tıkalı kalır."
+"AVO_MOD_MP115","Gerçekçi değerler uygulansın mı (zorluk: yüksek)?
+
+Tüm araçlar gerçekçi hız, hızlanma, frenleme ve dönüş alır.
+Kapasite, renkler ve ortaya çıkma değişmez.
+
+Karayolu araçları daha erken fren yapar ve kavşakları daha uzun süre tıkar.
+150.000 nüfuslu bir test şehrinde trafik akışı yaklaşık 10 yüzde puan düştü.
+
+Sonuç 1. yuvaya (Standart) yazılır.
+""Varsayılan Değerler"" ve ""Hepsini Sıfırla"" oyunun değerlerini geri yükler."
+"AVO_MOD_MP116","Gerçekçi değerler"
+"AVO_MOD_MP117","Zorluk: orta"
+"AVO_MOD_MP118","Zorluk: yüksek"
+"AVO_MOD_MP119","Mod geliştiricisi tarafından sağlanır"
+"AVO_MOD_MP120","Sürüm {0}"
+"AVO_MOD_MP121","revizyon {0}"
+"AVO_MOD_MP122","oluşturuldu {0}"
+"AVO_MOD_MP123","yazar: {0}"
+"AVO_MOD_MP124","Son yükleme: revizyon {0}, {1}"
+"AVO_MOD_MP125","Yeni ön ayarlar mevcut (revizyon {0}, {1})"
+"AVO_MOD_MP126","Henüz yüklenmedi – ön ayarlar yalnızca tıkladığınızda yüklenir."
+"AVO_MOD_MP127","{0} ön ayarları {1} araca uygulandı."
+"AVO_MOD_MP128","{0} ön ayarları {2} kategorisindeki {1} araca uygulandı."
+"AVO_MOD_MP129","Ön ayar dosyası okunamıyor (ayrıntılar günlükte)."
+"AVO_MOD_MP130","{0} ön ayarlarını yükle"
+"AVO_MOD_MP131","Dosyanın {0} satırı atlandı (ayrıntılar günlükte)."
+"AVO_MOD_MP132","{0} araç ön ayarları yüklensin mi?
+Sürüm {1}, oluşturuldu {2}, yazar: {3}
+
+Mod geliştiricisinin değerleri aynen alınır: azami hız, hızlanma, frenleme, dönüş, yaylar, amortisörler, yatma ve yunuslama.
+Kapasite, renkler ve ortaya çıkma değişmez.
+
+Bu değerlerde yaptığınız kendi değişiklikleriniz üzerine yazılır.
+
+Sonuç 1. yuvaya (Standart) yazılır.
+""Varsayılan Değerler"" ve ""Hepsini Sıfırla"" oyunun değerlerini geri yükler."
+"AVO_OPT_TAB_GEN","Genel"
+"AVO_OPT_TAB_COMP","Mod uyumluluğu"
+"AVO_OPT_TAB_UTIL","Araçlar"
+"AVO_OPT_COMP_ACTIVE","etkin"
+"AVO_OPT_COMP_INACTIVE","etkin değil"
+"AVO_OPT_COMP_RVM_TT","AVO için araç ön ayarları sağlar (AVO_Presets.xml).
+Bunları AVO'da İçe / Dışa Aktar bölümünden yükleyin."

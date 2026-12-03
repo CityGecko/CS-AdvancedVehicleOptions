@@ -130,11 +130,17 @@ Alle wijzigingen worden onmiddellijk in het configuratiebestand opgeslagen."
 Houd de Shift-toets ingedrukt, om direct op het voertuig in te zoomen."
 "AVO_MOD_MP56","Klik hier om het geselecteerde voertuig te verwijderen."
 "AVO_MOD_MP57","Bevestiging vereist"
-"AVO_MOD_MP58","Alle gewijzigde voertuigwaarden worden gereset. Moet de configuratie opnieuw worden ingesteld?"
+"AVO_MOD_MP58","Alle voertuigen terugzetten naar de waarden van het spel?
+
+Al je wijzigingen aan de voertuigen worden verwijderd.
+
+Met automatisch opslaan aan wordt plaats 1 (Standaard) ook overschreven."
 "AVO_MOD_MP59","De voertuigconfiguratie en alle gewijzigde waarden werden teruggezet op de standaardinstellingen van het spel."
 "AVO_MOD_MP60","Zoeken:"
 "AVO_MOD_MP61","Categorie:"
-"AVO_MOD_MP63","De opgeslagen voertuigconfiguratie wordt geladen en vervangt de huidige instellingen van alle voertuigen. Doorgaan met importeren?"
+"AVO_MOD_MP63","De opgeslagen voertuigconfiguratie laden?
+
+Deze vervangt de huidige instellingen van alle voertuigen."
 "AVO_MOD_MP62","Selecteer een categorie om weer te geven - Tip: Gebruik
 het muiswiel om sneller tussen categorieën te wisselen."
 "AVO_MOD_OP01","km/u"
@@ -206,8 +212,18 @@ Trekker/aanhangwagen"
 "AVO_MOD_OP49","Indien ingeschakeld, worden de eigenschappen van de trekker naar alle aanhangwagens gesynchroniseerd."
 "AVO_MOD_OP50","De selectie bepaalt de grootte van de standpositie."
 "AVO_MOD_OP51","Klik voor Gebruikershandleiding: City Service Gebouwen spawnen alleen Vanilla voertuigen"
-"AVO_MOD_OP52","Er is geen voertuig van deze voertuigklasse meer ingeschakeld. Burgers en toeristen die het zouden gebruiken, gaan in plaats daarvan lopen of nemen het openbaar vervoer. Schakel minstens één voertuig van deze klasse in of abonneer je op vervangende assets om dit voertuigtype in je stad te houden."
-"AVO_MOD_OP53","Er is geen voertuig van deze voertuigklasse meer ingeschakeld. Gebouwen en diensten die het nodig hebben, kunnen geen voertuigen van dit type meer sturen. Schakel minstens één voertuig van deze klasse in of abonneer je op vervangende assets."
+"AVO_MOD_OP52","In deze voertuigklasse is geen enkel voertuig meer ingeschakeld.
+
+Burgers en toeristen die het zouden gebruiken, gaan in plaats daarvan lopen of met het openbaar vervoer.
+
+Een ontbrekende voertuigklasse kan tot onvoorspelbaar gedrag in de simulatie leiden.
+We raden aan minstens één voertuig van deze klasse ingeschakeld te laten of je te abonneren op een vervangend asset."
+"AVO_MOD_OP53","In deze voertuigklasse is geen enkel voertuig meer ingeschakeld.
+
+Gebouwen en diensten die het nodig hebben, kunnen geen voertuigen van dit type meer uitsturen.
+
+Een ontbrekende voertuigklasse kan tot onvoorspelbaar gedrag in de simulatie leiden.
+We raden aan minstens één voertuig van deze klasse ingeschakeld te laten of je te abonneren op een vervangend asset."
 "AVO_MOD_OP54","Dit voertuig toch uitschakelen?"
 "AVO_MOD_OP55","Waarschuwing: geen voertuig van een voertuigklasse actief"
 "AVO_MOD_OP56","Betreffende voertuigen:"
@@ -220,3 +236,121 @@ Trekker/aanhangwagen"
 "AVO_OPT_SYNC_TT","Indien ingeschakeld, wordt de synchronisatie tussen trekker/aanhangwagen
 onthouden, anders is elke synchronisatie uniek. (Standaard: uitgeschakeld)"
 "AVO_MOD_MP77","(Aanhanger)"
+"AVO_MOD_GRP01","Rijden"
+"AVO_MOD_GRP02","Capaciteit"
+"AVO_MOD_GRP03","Kleuren"
+"AVO_MOD_GRP04","Verschijnen & compatibiliteit"
+"AVO_MOD_MP64","Zoekopdracht wissen"
+"AVO_MOD_MP65","Voertuig gevonden – rijdt {0}"
+"AVO_MOD_MP66","Voertuig gevonden – staat stil"
+"AVO_MOD_MP67","Voertuig gevonden – geparkeerd"
+"AVO_MOD_MP68","Voertuig gevonden – aan het parkeren"
+"AVO_MOD_MP69","Geen voertuig van dit type gevonden in de stad"
+"AVO_MOD_MP70","Voertuig bestaat niet meer"
+"AVO_MOD_MP71","Nog {0} voertuig(en) van dit type bevinden zich buiten het stadsgebied – de camera kan daar niet komen."
+"AVO_MOD_MP72","Voertuig gevonden – rijdt {0} (limiet {1})"
+"AVO_MOD_MP73","Geen voertuig gevonden voor '{0}'"
+"AVO_MOD_MP74","Pas de zoektekst aan of kies een andere categorie."
+"AVO_MOD_MP75","Deze categorie bevat geen voertuigen."
+"AVO_MOD_MP76","{0} resultaat/resultaten in alle categorieën tonen"
+"AVO_MOD_MP78","Dit voertuig tonen in Advanced Vehicle Options"
+"AVO_MOD_MP79","Dit voertuig staat niet in Advanced Vehicle Options"
+"AVO_MOD_MP80","Je gebruikt een oudere versie van No Big Truck. Die kan nog werken, maar dat is niet gegarandeerd.
+
+No Big Truck Revisited is de bijgewerkte versie voor het huidige spel en werkt ook met de AVO-optie ""Markeer as groot voertuig"".
+
+Om over te stappen: zeg je abonnement op de oudere versie op en abonneer je op No Big Truck Revisited.
+""Openen in Steam Workshop"" hieronder brengt je er direct naartoe."
+"AVO_MOD_MP81","Openen in Steam Workshop"
+"AVO_MOD_MP82","Niet meer tonen"
+"AVO_MOD_MP83","Nieuw in Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Voor Cities: Skylines {0} – gebouwd {1}"
+"AVO_MOD_MP86","Voertuigconfiguratie – opslagplaatsen"
+"AVO_MOD_MP87","Standaard"
+"AVO_MOD_MP88","– leeg –"
+"AVO_MOD_MP89","{0} voertuigen, opgeslagen {1}"
+"AVO_MOD_MP90","Laden"
+"AVO_MOD_MP91","Opslaan"
+"AVO_MOD_MP92","Hernoemen"
+"AVO_MOD_MP93","Verwijderen"
+"AVO_MOD_MP94","Map openen"
+"AVO_MOD_MP95","Sluiten"
+"AVO_MOD_MP96","Plaats {0} '{1}' laden?
+
+De voertuiginstellingen van dit spel en plaats 1 (Standaard) worden overschreven en worden de nieuwe standaard.
+Plaats {0} zelf blijft ongewijzigd."
+"AVO_MOD_MP97","Plaats {0} '{1}' bevat al een configuratie. Overschrijven met de huidige voertuiginstellingen?"
+"AVO_MOD_MP98","Plaats {0} '{1}' definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP99","{0} van de {1} voertuigen in dit bestand bestaan niet in je spel, bijv. assets waarop je niet geabonneerd bent.
+
+Hun instellingen zijn overgeslagen."
+"AVO_MOD_MP100","Naam van deze opslagplaats – wordt in het bestand opgeslagen, dus wie het bestand krijgt, ziet hem ook."
+"AVO_MOD_MP101","Plaats {0}"
+"AVO_MOD_MP102","Opent de map waarin AVO je voertuiginstellingen opslaat.
+Een bestand van iemand anders gekregen? Geef het een van deze namen en zet het in deze map – dan verschijnt het als plaats 2 tot 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Plaats 1 wordt in het spel gebruikt: de savegame en het automatisch opslaan gebruiken hem."
+"AVO_MOD_MP104","Realistische waarden – moeilijkheid: gemiddeld"
+"AVO_MOD_MP105","AVO-presets: wegvoertuigen krijgen alleen een realistische topsnelheid; treinen, schepen en vliegtuigen ook acceleratie en remmen – capaciteit, kleuren en verschijnen blijven."
+"AVO_MOD_MP106","Realistische waarden toepassen (moeilijkheid: gemiddeld)?
+
+Wegvoertuigen krijgen alleen een realistische topsnelheid.
+Treinen, schepen en vliegtuigen krijgen ook realistische acceleratie en remmen.
+Capaciteit, kleuren en verschijnen blijven ongewijzigd.
+
+In een teststad met 150.000 inwoners daalde de verkeersdoorstroming met ongeveer 5 procentpunten.
+
+Het resultaat wordt in plaats 1 (Standaard) geschreven.
+""Standaardwaarden"" en ""Reset Alles"" herstellen de waarden van het spel."
+"AVO_MOD_MP107","Alleen de huidige categorie ({0})"
+"AVO_MOD_MP108","Realistische waarden toegepast op {0} voertuigen."
+"AVO_MOD_MP109","Import / Export"
+"AVO_MOD_MP110","Opslagplaatsen: voertuigconfiguraties laden of opslaan, of realistische waarden toepassen"
+"AVO_MOD_MP111","Realistische waarden toegepast op {0} voertuigen in categorie {1}."
+"AVO_MOD_MP112","Op een spoedrit – snelheidslimiet verdubbeld ({0})"
+"AVO_MOD_MP113","Realistische waarden – moeilijkheid: hoog"
+"AVO_MOD_MP114","AVO-presets: ook acceleratie, remmen en draaien van wegvoertuigen – minder doorstroming, kruispunten blijven langer geblokkeerd."
+"AVO_MOD_MP115","Realistische waarden toepassen (moeilijkheid: hoog)?
+
+Alle voertuigen krijgen realistische snelheid, acceleratie, remmen en draaien.
+Capaciteit, kleuren en verschijnen blijven ongewijzigd.
+
+Wegvoertuigen remmen eerder en blokkeren kruispunten langer.
+In een teststad met 150.000 inwoners daalde de verkeersdoorstroming met ongeveer 10 procentpunten.
+
+Het resultaat wordt in plaats 1 (Standaard) geschreven.
+""Standaardwaarden"" en ""Reset Alles"" herstellen de waarden van het spel."
+"AVO_MOD_MP116","Realistische waarden"
+"AVO_MOD_MP117","Moeilijkheid: gemiddeld"
+"AVO_MOD_MP118","Moeilijkheid: hoog"
+"AVO_MOD_MP119","Geleverd door de mod-maker"
+"AVO_MOD_MP120","Versie {0}"
+"AVO_MOD_MP121","revisie {0}"
+"AVO_MOD_MP122","gemaakt {0}"
+"AVO_MOD_MP123","auteur: {0}"
+"AVO_MOD_MP124","Laatst geladen: revisie {0}, {1}"
+"AVO_MOD_MP125","Nieuwe presets beschikbaar (revisie {0}, {1})"
+"AVO_MOD_MP126","Nog niet geladen – presets worden alleen geladen als je klikt."
+"AVO_MOD_MP127","Presets van {0} toegepast op {1} voertuigen."
+"AVO_MOD_MP128","Presets van {0} toegepast op {1} voertuigen in categorie {2}."
+"AVO_MOD_MP129","Het presetbestand kan niet worden gelezen (details in het logboek)."
+"AVO_MOD_MP130","Presets laden van {0}"
+"AVO_MOD_MP131","{0} regels van het bestand zijn overgeslagen (details in het logboek)."
+"AVO_MOD_MP132","Voertuigpresets van {0} laden?
+Versie {1}, gemaakt {2}, auteur: {3}
+
+Precies de waarden van de mod-maker worden overgenomen: topsnelheid, acceleratie, remmen, draaien, veren, dempers, overhellen en knikken.
+Capaciteit, kleuren en verschijnen blijven ongewijzigd.
+
+Je eigen wijzigingen aan deze waarden worden overschreven.
+
+Het resultaat wordt in plaats 1 (Standaard) geschreven.
+""Standaardwaarden"" en ""Reset Alles"" herstellen de waarden van het spel."
+"AVO_OPT_TAB_GEN","Algemeen"
+"AVO_OPT_TAB_COMP","Mod-compatibiliteit"
+"AVO_OPT_TAB_UTIL","Hulpmiddelen"
+"AVO_OPT_COMP_ACTIVE","actief"
+"AVO_OPT_COMP_INACTIVE","niet actief"
+"AVO_OPT_COMP_RVM_TT","Levert voertuigpresets voor AVO (AVO_Presets.xml).
+Laad ze in AVO via Import / Export."

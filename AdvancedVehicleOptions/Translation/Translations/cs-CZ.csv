@@ -133,11 +133,17 @@ změny se okamžitě uloží do externího konfiguračního souboru."
 Podržte klávesu Shift pro přiblížení přímo na vozidlo."
 "AVO_MOD_MP56","Klikněte sem pro odstranění vybraného vozidla."
 "AVO_MOD_MP57","Potvrdit obnovení konfigurace"
-"AVO_MOD_MP58","Upravená nastavení pro všechna vozidla budou obnovena. Pokračovat v obnovení konfigurace?"
+"AVO_MOD_MP58","Obnovit u všech vozidel hodnoty hry?
+
+Všechny vaše změny vozidel budou odstraněny.
+
+Při zapnutém automatickém ukládání se přepíše také slot 1 (Standard)."
 "AVO_MOD_MP59","Veškerá konfigurace vozidel a vlastní nastavení byla obnovena na výchozí hodnoty hry."
 "AVO_MOD_MP60","Hledat :"
 "AVO_MOD_MP61","Kategorie :"
-"AVO_MOD_MP63","Uložená konfigurace vozidel bude načtena a nahradí aktuální nastavení všech vozidel. Pokračovat v importu?"
+"AVO_MOD_MP63","Načíst uloženou konfiguraci vozidel?
+
+Nahradí aktuální nastavení všech vozidel."
 "AVO_MOD_MP62","Vyberte kategorii vozidel k zobrazení – tip: pro 
 rychlejší přepínání kategorií použijte kolečko myši."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ Podržením klávesy SHIFT odeberete všechny typy."
 "AVO_MOD_OP49","Pokud je zapnuto, vlastnosti motoru se synchronizují na všechny přívěsy."
 "AVO_MOD_OP50","Výběr určuje velikost pozice stání."
 "AVO_MOD_OP51","Klikněte pro uživatelskou příručku: Budovy městských služeb vytvářejí pouze základní (vanilla) vozidla"
-"AVO_MOD_OP52","Pro tuto třídu vozidel již není povoleno žádné vozidlo. Občané a turisté, kteří by ho použili, půjdou místo toho pěšky nebo pojedou MHD. Aby tento typ vozidla ve městě zůstal, povolte alespoň jedno vozidlo této třídy nebo si odeberte náhradní assety."
-"AVO_MOD_OP53","Pro tuto třídu vozidel již není povoleno žádné vozidlo. Budovy a služby, které ho potřebují, nemohou vysílat vozidla tohoto typu. Povolte alespoň jedno vozidlo této třídy nebo si odeberte náhradní assety."
+"AVO_MOD_OP52","Pro tuto třídu vozidel už není povoleno žádné vozidlo.
+
+Občané a turisté, kteří by ho použili, půjdou pěšky nebo pojedou veřejnou dopravou.
+
+Chybějící třída vozidel může vést k nepředvídatelnému chování simulace.
+Doporučujeme ponechat povolené alespoň jedno vozidlo této třídy nebo odebírat náhradní asset."
+"AVO_MOD_OP53","Pro tuto třídu vozidel už není povoleno žádné vozidlo.
+
+Budovy a služby, které ho potřebují, nemohou vysílat vozidla tohoto typu.
+
+Chybějící třída vozidel může vést k nepředvídatelnému chování simulace.
+Doporučujeme ponechat povolené alespoň jedno vozidlo této třídy nebo odebírat náhradní asset."
 "AVO_MOD_OP54","Přesto toto vozidlo zakázat?"
 "AVO_MOD_OP55","Varování: Žádné aktivní vozidlo třídy vozidel"
 "AVO_MOD_OP56","Dotčená vozidla:"
@@ -220,3 +236,121 @@ Podržením klávesy SHIFT odeberete všechny typy."
 "AVO_OPT_SYNC_TT","Pokud je zapnuto, nastavení synchronizace mezi motorem a přívěsem
 se uloží, jinak je každá synchronizace pouze jednorázová. (výchozí: vypnuto)"
 "AVO_MOD_MP77","(Přívěs)"
+"AVO_MOD_GRP01","Jízda"
+"AVO_MOD_GRP02","Kapacita"
+"AVO_MOD_GRP03","Barvy"
+"AVO_MOD_GRP04","Výskyt a kompatibilita"
+"AVO_MOD_MP64","Vymazat hledání"
+"AVO_MOD_MP65","Vozidlo nalezeno – jede rychlostí {0}"
+"AVO_MOD_MP66","Vozidlo nalezeno – stojí"
+"AVO_MOD_MP67","Vozidlo nalezeno – zaparkováno"
+"AVO_MOD_MP68","Vozidlo nalezeno – parkuje"
+"AVO_MOD_MP69","Ve městě nebylo nalezeno žádné vozidlo tohoto typu"
+"AVO_MOD_MP70","Vozidlo už neexistuje"
+"AVO_MOD_MP71","{0} dalších vozidel tohoto typu je mimo oblast města – kamera tam nemůže."
+"AVO_MOD_MP72","Vozidlo nalezeno – jede rychlostí {0} (limit {1})"
+"AVO_MOD_MP73","Pro '{0}' nebylo nalezeno žádné vozidlo"
+"AVO_MOD_MP74","Změňte hledaný text nebo zvolte jinou kategorii."
+"AVO_MOD_MP75","Tato kategorie neobsahuje žádná vozidla."
+"AVO_MOD_MP76","Zobrazit {0} shod ve všech kategoriích"
+"AVO_MOD_MP78","Zobrazit toto vozidlo v Advanced Vehicle Options"
+"AVO_MOD_MP79","Toto vozidlo není v Advanced Vehicle Options uvedeno"
+"AVO_MOD_MP80","Používáte starší verzi No Big Truck. Může stále fungovat, ale není to zaručeno.
+
+No Big Truck Revisited je aktualizovaná verze pro současnou hru a funguje také s volbou AVO „Označit jako velké vozidlo“.
+
+Pro přechod odhlaste odběr starší verze a přihlaste odběr No Big Truck Revisited.
+Tlačítko „Otevřít ve Steam Workshopu“ níže vás tam přímo zavede."
+"AVO_MOD_MP81","Otevřít ve Steam Workshopu"
+"AVO_MOD_MP82","Už nezobrazovat"
+"AVO_MOD_MP83","Co je nového v Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Pro Cities: Skylines {0} – sestaveno {1}"
+"AVO_MOD_MP86","Konfigurace vozidel – sloty pro uložení"
+"AVO_MOD_MP87","Standard"
+"AVO_MOD_MP88","– prázdné –"
+"AVO_MOD_MP89","{0} vozidel, uloženo {1}"
+"AVO_MOD_MP90","Načíst"
+"AVO_MOD_MP91","Uložit"
+"AVO_MOD_MP92","Přejmenovat"
+"AVO_MOD_MP93","Smazat"
+"AVO_MOD_MP94","Otevřít složku"
+"AVO_MOD_MP95","Zavřít"
+"AVO_MOD_MP96","Načíst slot {0} '{1}'?
+
+Nastavení vozidel v této hře a slot 1 (Standard) budou přepsány a stanou se novým standardem.
+Samotný slot {0} zůstane beze změny."
+"AVO_MOD_MP97","Slot {0} '{1}' už obsahuje konfiguraci. Přepsat ji aktuálním nastavením vozidel?"
+"AVO_MOD_MP98","Trvale smazat slot {0} '{1}'? Tuto akci nelze vrátit."
+"AVO_MOD_MP99","{0} z {1} vozidel v tomto souboru ve vaší hře neexistuje, např. assety, které nemáte odebírané.
+
+Jejich nastavení byla přeskočena."
+"AVO_MOD_MP100","Název tohoto slotu – ukládá se do souboru, takže ho uvidí i ten, kdo soubor dostane."
+"AVO_MOD_MP101","Slot {0}"
+"AVO_MOD_MP102","Otevře složku, do které AVO ukládá vaše nastavení vozidel.
+Dostali jste soubor od někoho jiného? Přejmenujte ho na jeden z těchto názvů a vložte ho do této složky – pak se zobrazí jako slot 2 až 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Slot 1 používá hra: používá ho uložená hra i automatické ukládání."
+"AVO_MOD_MP104","Realistické hodnoty – obtížnost: střední"
+"AVO_MOD_MP105","Předvolby AVO: silniční vozidla dostanou jen realistickou maximální rychlost; železnice, lodě a letadla také zrychlení a brzdění – kapacita, barvy a výskyt zůstávají."
+"AVO_MOD_MP106","Použít realistické hodnoty (obtížnost: střední)?
+
+Silniční vozidla dostanou jen realistickou maximální rychlost.
+Železnice, lodě a letadla dostanou také realistické zrychlení a brzdění.
+Kapacita, barvy a výskyt zůstávají beze změny.
+
+V testovacím městě se 150 000 obyvateli klesla plynulost dopravy asi o 5 procentních bodů.
+
+Výsledek se zapíše do slotu 1 (Standard).
+„Výchozí hodnoty“ a „Resetovat vše“ obnoví hodnoty hry."
+"AVO_MOD_MP107","Jen aktuální kategorie ({0})"
+"AVO_MOD_MP108","Realistické hodnoty použity na {0} vozidel."
+"AVO_MOD_MP109","Import / Export"
+"AVO_MOD_MP110","Sloty pro uložení: načíst nebo uložit konfigurace vozidel, nebo použít realistické hodnoty"
+"AVO_MOD_MP111","Realistické hodnoty použity na {0} vozidel v kategorii {1}."
+"AVO_MOD_MP112","Na zásahu – rychlostní limit zdvojnásoben ({0})"
+"AVO_MOD_MP113","Realistické hodnoty – obtížnost: vysoká"
+"AVO_MOD_MP114","Předvolby AVO: také zrychlení, brzdění a zatáčení silničních vozidel – horší plynulost dopravy, křižovatky zůstávají déle blokované."
+"AVO_MOD_MP115","Použít realistické hodnoty (obtížnost: vysoká)?
+
+Všechna vozidla dostanou realistickou rychlost, zrychlení, brzdění a zatáčení.
+Kapacita, barvy a výskyt zůstávají beze změny.
+
+Silniční vozidla brzdí dříve a blokují křižovatky déle.
+V testovacím městě se 150 000 obyvateli klesla plynulost dopravy asi o 10 procentních bodů.
+
+Výsledek se zapíše do slotu 1 (Standard).
+„Výchozí hodnoty“ a „Resetovat vše“ obnoví hodnoty hry."
+"AVO_MOD_MP116","Realistické hodnoty"
+"AVO_MOD_MP117","Obtížnost: střední"
+"AVO_MOD_MP118","Obtížnost: vysoká"
+"AVO_MOD_MP119","Poskytuje autor modu"
+"AVO_MOD_MP120","Verze {0}"
+"AVO_MOD_MP121","revize {0}"
+"AVO_MOD_MP122","vytvořeno {0}"
+"AVO_MOD_MP123","autor: {0}"
+"AVO_MOD_MP124","Naposledy načteno: revize {0}, {1}"
+"AVO_MOD_MP125","Jsou k dispozici nové předvolby (revize {0}, {1})"
+"AVO_MOD_MP126","Zatím nenačteno – předvolby se načtou jen po vašem kliknutí."
+"AVO_MOD_MP127","Předvolby {0} použity na {1} vozidel."
+"AVO_MOD_MP128","Předvolby {0} použity na {1} vozidel v kategorii {2}."
+"AVO_MOD_MP129","Soubor s předvolbami nelze přečíst (podrobnosti v logu)."
+"AVO_MOD_MP130","Načíst předvolby z {0}"
+"AVO_MOD_MP131","{0} řádků souboru bylo přeskočeno (podrobnosti v logu)."
+"AVO_MOD_MP132","Načíst předvolby vozidel z {0}?
+Verze {1}, vytvořeno {2}, autor: {3}
+
+Převezmou se přesně hodnoty autora modu: maximální rychlost, zrychlení, brzdění, zatáčení, pružiny, tlumiče, náklon a kývání.
+Kapacita, barvy a výskyt zůstávají beze změny.
+
+Vaše vlastní změny těchto hodnot budou přepsány.
+
+Výsledek se zapíše do slotu 1 (Standard).
+„Výchozí hodnoty“ a „Resetovat vše“ obnoví hodnoty hry."
+"AVO_OPT_TAB_GEN","Obecné"
+"AVO_OPT_TAB_COMP","Kompatibilita modů"
+"AVO_OPT_TAB_UTIL","Nástroje"
+"AVO_OPT_COMP_ACTIVE","aktivní"
+"AVO_OPT_COMP_INACTIVE","neaktivní"
+"AVO_OPT_COMP_RVM_TT","Poskytuje předvolby vozidel pro AVO (AVO_Presets.xml).
+Načtěte je v AVO přes Import / Export."

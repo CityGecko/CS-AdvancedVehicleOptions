@@ -144,3 +144,13 @@ Vollständige Notiz: `avo-crowdin-stand.md` im gemeinsamen Notizordner.
 - **Vor dem Push nach master:** In Crowdin die Quelldatei `en.csv` in `en-EN.csv` umbenennen (Files → Rename),
   sonst legt Crowdin eine neue Datei an und die Übersetzungen der alten gehen verloren. In Crowdin sind die Keys
   `NAME`/`TRN_SYS` dann neu (`LANGUAGE`/`LANGUAGE_GAME`) – die Sprachnamen kommen aus dem Repo mit.
+
+## Übersetzungen 1.10 (3.12.2026)
+
+- 81 Keys in alle 21 übrigen Sprachen übersetzt (maschinell durch Claude, Platzhalter und Zeilenumbrüche geprüft):
+  GRP01–04, MP64–MP132 (ohne MP77 – gab es schon –, ohne MP84 What's New), AVO_OPT_TAB_*, AVO_OPT_COMP_ACTIVE/INACTIVE/RVM_TT,
+  dazu die geänderten MP58, MP63, OP52, OP53 neu übersetzt. en-GB aus dem Englischen (Colours, behaviour).
+- Begriffe in Rückfragen („Standardwerte“, „Reset All“, „Großes Fahrzeug“) aus den vorhandenen Knopftexten der jeweiligen
+  Sprache übernommen, damit Rückfrage und Knopf gleich heißen.
+- In Crowdin als „unapproved“ importieren (wie die 10 neuen Sprachen); Muttersprachler können sie dort korrigieren.
+- Offen: MP84 (What's New) – wird mit dem README-Schritt neu geschrieben und dann übersetzt.

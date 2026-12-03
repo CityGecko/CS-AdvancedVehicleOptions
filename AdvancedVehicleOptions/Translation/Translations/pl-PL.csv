@@ -129,11 +129,17 @@ zostaną natychmiast zapisane do zewnętrznego pliku konfiguracyjnego."
 Przytrzymaj klawisz Shift, aby zbliżyć bezpośrednio do pojazdu."
 "AVO_MOD_MP56","Kliknij tutaj, aby usunąć zaznaczony pojazd."
 "AVO_MOD_MP57","Potwierdź resetowanie konfiguracji"
-"AVO_MOD_MP58","Dostosowane ustawienia dla wszystkich pojazdów zostaną zresetowane. Czy kontynuować resetowanie konfiguracji?"
+"AVO_MOD_MP58","Przywrócić wszystkim pojazdom wartości gry?
+
+Wszystkie twoje zmiany pojazdów zostaną usunięte.
+
+Przy włączonym autozapisie nadpisane zostanie też miejsce 1 (Standard)."
 "AVO_MOD_MP59","Wszystkie konfiguracje pojazdu i dostosowane ustawienia zostały przywrócone do ustawień domyślnych gry."
 "AVO_MOD_MP60","Szukaj :"
 "AVO_MOD_MP61","Kategoria :"
-"AVO_MOD_MP63","Zapisana konfiguracja pojazdów zostanie wczytana i zastąpi bieżące ustawienia wszystkich pojazdów. Czy kontynuować import?"
+"AVO_MOD_MP63","Wczytać zapisaną konfigurację pojazdów?
+
+Zastąpi ona bieżące ustawienia wszystkich pojazdów."
 "AVO_MOD_MP62","Wybierz kategorię pojazdu do wyświetlenia - Wskazówka: Użyj
 kółka myszy, aby szybciej przełączać się między kategoriami."
 "AVO_MOD_OP01","km/h"
@@ -203,8 +209,18 @@ z przyczepą"
 "AVO_MOD_OP49","Jeśli włączone, właściwości silnika są synchronizowane ze wszystkimi przyczepami."
 "AVO_MOD_OP50","Zaznaczenie definiuje rozmiar pozycji parkowania."
 "AVO_MOD_OP51","Kliknij po Przewodnik Użytkownika: Budynki Usług Miasta pojawiają się tylko pojazdy Vanilla"
-"AVO_MOD_OP52","W tej klasie pojazdów nie ma już żadnego włączonego pojazdu. Mieszkańcy i turyści, którzy by z niego korzystali, pójdą pieszo lub pojadą komunikacją miejską. Aby zachować ten typ pojazdu w mieście, włącz co najmniej jeden pojazd tej klasy lub zasubskrybuj zastępcze assety."
-"AVO_MOD_OP53","W tej klasie pojazdów nie ma już żadnego włączonego pojazdu. Budynki i usługi, które go potrzebują, nie mogą wysyłać pojazdów tego typu. Włącz co najmniej jeden pojazd tej klasy lub zasubskrybuj zastępcze assety."
+"AVO_MOD_OP52","W tej klasie pojazdów nie jest już włączony żaden pojazd.
+
+Mieszkańcy i turyści, którzy by z niego korzystali, pójdą pieszo lub pojadą komunikacją miejską.
+
+Brakująca klasa pojazdów może prowadzić do nieprzewidywalnego zachowania symulacji.
+Zalecamy pozostawić włączony co najmniej jeden pojazd tej klasy lub zasubskrybować asset zastępczy."
+"AVO_MOD_OP53","W tej klasie pojazdów nie jest już włączony żaden pojazd.
+
+Budynki i usługi, które go potrzebują, nie mogą wysyłać pojazdów tego typu.
+
+Brakująca klasa pojazdów może prowadzić do nieprzewidywalnego zachowania symulacji.
+Zalecamy pozostawić włączony co najmniej jeden pojazd tej klasy lub zasubskrybować asset zastępczy."
 "AVO_MOD_OP54","Czy mimo to wyłączyć ten pojazd?"
 "AVO_MOD_OP55","Ostrzeżenie: brak aktywnego pojazdu w klasie pojazdów"
 "AVO_MOD_OP56","Dotknięte pojazdy:"
@@ -217,3 +233,121 @@ z przyczepą"
 "AVO_OPT_SYNC_TT","Jeśli opcja jest włączona, ustawienie synchronizacji pomiędzy silnikami/przyczepą zostanie zapamiętane,
 w przeciwnym razie każda synchronizacja jest tylko jednorazowa. (domyślnie: wyłączona)"
 "AVO_MOD_MP77","(Przyczepa)"
+"AVO_MOD_GRP01","Jazda"
+"AVO_MOD_GRP02","Pojemność"
+"AVO_MOD_GRP03","Kolory"
+"AVO_MOD_GRP04","Pojawianie się i zgodność"
+"AVO_MOD_MP64","Wyczyść wyszukiwanie"
+"AVO_MOD_MP65","Znaleziono pojazd – jedzie z prędkością {0}"
+"AVO_MOD_MP66","Znaleziono pojazd – stoi"
+"AVO_MOD_MP67","Znaleziono pojazd – zaparkowany"
+"AVO_MOD_MP68","Znaleziono pojazd – parkuje"
+"AVO_MOD_MP69","W mieście nie znaleziono pojazdu tego typu"
+"AVO_MOD_MP70","Pojazd już nie istnieje"
+"AVO_MOD_MP71","Jeszcze {0} pojazd(ów) tego typu jest poza obszarem miasta – kamera nie może tam dotrzeć."
+"AVO_MOD_MP72","Znaleziono pojazd – jedzie z prędkością {0} (limit {1})"
+"AVO_MOD_MP73","Nie znaleziono pojazdu dla '{0}'"
+"AVO_MOD_MP74","Zmień tekst wyszukiwania lub wybierz inną kategorię."
+"AVO_MOD_MP75","Ta kategoria nie zawiera pojazdów."
+"AVO_MOD_MP76","Pokaż {0} wynik(ów) we wszystkich kategoriach"
+"AVO_MOD_MP78","Pokaż ten pojazd w Advanced Vehicle Options"
+"AVO_MOD_MP79","Tego pojazdu nie ma na liście Advanced Vehicle Options"
+"AVO_MOD_MP80","Używasz starszej wersji No Big Truck. Może nadal działać, ale nie jest to gwarantowane.
+
+No Big Truck Revisited to zaktualizowana wersja dla obecnej gry, która działa też z opcją AVO „Oznacz jako duży pojazd”.
+
+Aby przejść, anuluj subskrypcję starszej wersji i zasubskrybuj No Big Truck Revisited.
+Przycisk „Otwórz w Warsztacie Steam” poniżej zaprowadzi cię tam bezpośrednio."
+"AVO_MOD_MP81","Otwórz w Warsztacie Steam"
+"AVO_MOD_MP82","Nie pokazuj ponownie"
+"AVO_MOD_MP83","Nowości w Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Dla Cities: Skylines {0} – zbudowano {1}"
+"AVO_MOD_MP86","Konfiguracja pojazdów – miejsca zapisu"
+"AVO_MOD_MP87","Standard"
+"AVO_MOD_MP88","– puste –"
+"AVO_MOD_MP89","{0} pojazdów, zapisano {1}"
+"AVO_MOD_MP90","Wczytaj"
+"AVO_MOD_MP91","Zapisz"
+"AVO_MOD_MP92","Zmień nazwę"
+"AVO_MOD_MP93","Usuń"
+"AVO_MOD_MP94","Otwórz folder"
+"AVO_MOD_MP95","Zamknij"
+"AVO_MOD_MP96","Wczytać miejsce {0} '{1}'?
+
+Ustawienia pojazdów w tej grze i miejsce 1 (Standard) zostaną nadpisane i staną się nowym standardem.
+Samo miejsce {0} pozostanie bez zmian."
+"AVO_MOD_MP97","Miejsce {0} '{1}' zawiera już konfigurację. Nadpisać ją bieżącymi ustawieniami pojazdów?"
+"AVO_MOD_MP98","Trwale usunąć miejsce {0} '{1}'? Tego nie można cofnąć."
+"AVO_MOD_MP99","{0} z {1} pojazdów z tego pliku nie istnieje w twojej grze, np. assety, których nie subskrybujesz.
+
+Ich ustawienia zostały pominięte."
+"AVO_MOD_MP100","Nazwa tego miejsca zapisu – jest zapisywana w pliku, więc widzi ją też ten, kto otrzyma plik."
+"AVO_MOD_MP101","Miejsce {0}"
+"AVO_MOD_MP102","Otwiera folder, w którym AVO zapisuje twoje ustawienia pojazdów.
+Dostałeś plik od kogoś innego? Zmień jego nazwę na jedną z poniższych i umieść go w tym folderze – pojawi się jako miejsce od 2 do 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Miejsce 1 jest używane w grze: korzysta z niego zapis gry i autozapis."
+"AVO_MOD_MP104","Realistyczne wartości – trudność: umiarkowana"
+"AVO_MOD_MP105","Ustawienia AVO: pojazdy drogowe dostają tylko realistyczną prędkość maksymalną; pociągi, statki i samoloty także przyspieszenie i hamowanie – pojemność, kolory i pojawianie się pozostają."
+"AVO_MOD_MP106","Zastosować realistyczne wartości (trudność: umiarkowana)?
+
+Pojazdy drogowe dostają tylko realistyczną prędkość maksymalną.
+Pociągi, statki i samoloty dostają także realistyczne przyspieszenie i hamowanie.
+Pojemność, kolory i pojawianie się pozostają bez zmian.
+
+W mieście testowym liczącym 150 000 mieszkańców płynność ruchu spadła o około 5 punktów procentowych.
+
+Wynik zostanie zapisany w miejscu 1 (Standard).
+„Wartości domyślne” i „Zresetuj wszystko” przywracają wartości gry."
+"AVO_MOD_MP107","Tylko bieżąca kategoria ({0})"
+"AVO_MOD_MP108","Realistyczne wartości zastosowano do {0} pojazdów."
+"AVO_MOD_MP109","Import / Eksport"
+"AVO_MOD_MP110","Miejsca zapisu: wczytaj lub zapisz konfiguracje pojazdów albo zastosuj realistyczne wartości"
+"AVO_MOD_MP111","Realistyczne wartości zastosowano do {0} pojazdów w kategorii {1}."
+"AVO_MOD_MP112","W akcji ratunkowej – limit prędkości podwojony ({0})"
+"AVO_MOD_MP113","Realistyczne wartości – trudność: wysoka"
+"AVO_MOD_MP114","Ustawienia AVO: także przyspieszenie, hamowanie i skręcanie pojazdów drogowych – gorsza płynność ruchu, skrzyżowania dłużej zablokowane."
+"AVO_MOD_MP115","Zastosować realistyczne wartości (trudność: wysoka)?
+
+Wszystkie pojazdy dostają realistyczną prędkość, przyspieszenie, hamowanie i skręcanie.
+Pojemność, kolory i pojawianie się pozostają bez zmian.
+
+Pojazdy drogowe hamują wcześniej i dłużej blokują skrzyżowania.
+W mieście testowym liczącym 150 000 mieszkańców płynność ruchu spadła o około 10 punktów procentowych.
+
+Wynik zostanie zapisany w miejscu 1 (Standard).
+„Wartości domyślne” i „Zresetuj wszystko” przywracają wartości gry."
+"AVO_MOD_MP116","Realistyczne wartości"
+"AVO_MOD_MP117","Trudność: umiarkowana"
+"AVO_MOD_MP118","Trudność: wysoka"
+"AVO_MOD_MP119","Dostarczone przez autora moda"
+"AVO_MOD_MP120","Wersja {0}"
+"AVO_MOD_MP121","rewizja {0}"
+"AVO_MOD_MP122","utworzono {0}"
+"AVO_MOD_MP123","autor: {0}"
+"AVO_MOD_MP124","Ostatnio wczytano: rewizja {0}, {1}"
+"AVO_MOD_MP125","Dostępne nowe ustawienia (rewizja {0}, {1})"
+"AVO_MOD_MP126","Jeszcze nie wczytano – ustawienia wczytują się tylko po twoim kliknięciu."
+"AVO_MOD_MP127","Ustawienia {0} zastosowano do {1} pojazdów."
+"AVO_MOD_MP128","Ustawienia {0} zastosowano do {1} pojazdów w kategorii {2}."
+"AVO_MOD_MP129","Nie można odczytać pliku ustawień (szczegóły w logu)."
+"AVO_MOD_MP130","Wczytaj ustawienia z {0}"
+"AVO_MOD_MP131","Pominięto {0} wierszy pliku (szczegóły w logu)."
+"AVO_MOD_MP132","Wczytać ustawienia pojazdów z {0}?
+Wersja {1}, utworzono {2}, autor: {3}
+
+Przejmowane są dokładnie wartości autora moda: prędkość maksymalna, przyspieszenie, hamowanie, skręcanie, sprężyny, amortyzatory, przechył i pochylenie.
+Pojemność, kolory i pojawianie się pozostają bez zmian.
+
+Twoje własne zmiany tych wartości zostaną nadpisane.
+
+Wynik zostanie zapisany w miejscu 1 (Standard).
+„Wartości domyślne” i „Zresetuj wszystko” przywracają wartości gry."
+"AVO_OPT_TAB_GEN","Ogólne"
+"AVO_OPT_TAB_COMP","Zgodność modów"
+"AVO_OPT_TAB_UTIL","Narzędzia"
+"AVO_OPT_COMP_ACTIVE","aktywny"
+"AVO_OPT_COMP_INACTIVE","nieaktywny"
+"AVO_OPT_COMP_RVM_TT","Dostarcza ustawienia pojazdów dla AVO (AVO_Presets.xml).
+Wczytaj je w AVO w Import / Eksport."

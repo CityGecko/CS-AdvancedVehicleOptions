@@ -132,11 +132,17 @@ verranno salvate immediatamente nel file di configurazione esterno."
 Tieni premuto il tasto Maiusc per ingrandire direttamente il veicolo."
 "AVO_MOD_MP56","Clicca qui per rimuovere il veicolo selezionato."
 "AVO_MOD_MP57","Conferma Ripristina Configurazione"
-"AVO_MOD_MP58","Le impostazioni personalizzate per tutti i veicoli verranno resettate. Procedere con il ripristino della configurazione?"
+"AVO_MOD_MP58","Ripristinare tutti i veicoli ai valori del gioco?
+
+Tutte le tue modifiche ai veicoli vengono rimosse.
+
+Con il salvataggio automatico attivo viene sovrascritto anche lo slot 1 (Standard)."
 "AVO_MOD_MP59","Tutte le configurazioni del veicolo e le impostazioni personalizzate sono state reimpostate ai valori predefiniti del gioco."
 "AVO_MOD_MP60","Cerca:"
 "AVO_MOD_MP61","Categoria:"
-"AVO_MOD_MP63","La configurazione dei veicoli salvata verrà caricata e sostituirà le impostazioni attuali di tutti i veicoli. Procedere con l'importazione?"
+"AVO_MOD_MP63","Caricare la configurazione dei veicoli salvata?
+
+Sostituisce le impostazioni attuali di tutti i veicoli."
 "AVO_MOD_MP62","Seleziona una categoria veicolo da visualizzare - Suggerimento: Usa la rotellina del mouse
 per passare più velocemente tra le categorie."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ con il rimorchio"
 "AVO_MOD_OP49","Se abilitato, le proprietà della motrice vengono sincronizzate con tutti i rimorchi."
 "AVO_MOD_OP50","La selezione definisce la dimensione della posizione del supporto."
 "AVO_MOD_OP51","Clicca per la guida all'utente: City Service Buildings solo generano veicoli Vanilla"
-"AVO_MOD_OP52","Nessun veicolo di questa classe è più attivato. Cittadini e turisti che lo userebbero andranno a piedi o con i mezzi pubblici. Per mantenere questo tipo di veicolo nella tua città, attiva almeno un veicolo di questa classe o iscriviti ad asset sostitutivi."
-"AVO_MOD_OP53","Nessun veicolo di questa classe è più attivato. Edifici e servizi che ne hanno bisogno non possono inviare veicoli di questo tipo. Attiva almeno un veicolo di questa classe o iscriviti ad asset sostitutivi."
+"AVO_MOD_OP52","In questa classe di veicoli non è più abilitato alcun veicolo.
+
+I cittadini e i turisti che lo userebbero vanno a piedi o usano i mezzi pubblici.
+
+Una classe di veicoli mancante può causare un comportamento imprevedibile nella simulazione.
+Ti consigliamo di lasciare abilitato almeno un veicolo di questa classe o di iscriverti a un asset sostitutivo."
+"AVO_MOD_OP53","In questa classe di veicoli non è più abilitato alcun veicolo.
+
+Gli edifici e i servizi che ne hanno bisogno non possono inviare veicoli di questo tipo.
+
+Una classe di veicoli mancante può causare un comportamento imprevedibile nella simulazione.
+Ti consigliamo di lasciare abilitato almeno un veicolo di questa classe o di iscriverti a un asset sostitutivo."
 "AVO_MOD_OP54","Disattivare comunque questo veicolo?"
 "AVO_MOD_OP55","Attenzione: nessun veicolo attivo in una classe di veicoli"
 "AVO_MOD_OP56","Veicoli interessati:"
@@ -220,3 +236,121 @@ con il rimorchio"
 "AVO_OPT_SYNC_TT","Se abilitata, l'impostazione per la sincronizzazione tra Motrice/Rimorchio sarà
 ricordata, altrimenti ogni sincronizzazione sarà valida solo una volta (predefinito: disabilitato)"
 "AVO_MOD_MP77","(Rimorchio)"
+"AVO_MOD_GRP01","Guida"
+"AVO_MOD_GRP02","Capacità"
+"AVO_MOD_GRP03","Colori"
+"AVO_MOD_GRP04","Comparsa e compatibilità"
+"AVO_MOD_MP64","Cancella ricerca"
+"AVO_MOD_MP65","Veicolo trovato – viaggia a {0}"
+"AVO_MOD_MP66","Veicolo trovato – fermo"
+"AVO_MOD_MP67","Veicolo trovato – parcheggiato"
+"AVO_MOD_MP68","Veicolo trovato – sta parcheggiando"
+"AVO_MOD_MP69","Nessun veicolo di questo tipo trovato in città"
+"AVO_MOD_MP70","Il veicolo non esiste più"
+"AVO_MOD_MP71","Altri {0} veicoli di questo tipo sono fuori dall'area della città – la telecamera non può andarci."
+"AVO_MOD_MP72","Veicolo trovato – viaggia a {0} (limite {1})"
+"AVO_MOD_MP73","Nessun veicolo trovato per '{0}'"
+"AVO_MOD_MP74","Modifica il testo di ricerca o scegli un'altra categoria."
+"AVO_MOD_MP75","Questa categoria non contiene veicoli."
+"AVO_MOD_MP76","Mostra {0} risultati in tutte le categorie"
+"AVO_MOD_MP78","Mostra questo veicolo in Advanced Vehicle Options"
+"AVO_MOD_MP79","Questo veicolo non è elencato in Advanced Vehicle Options"
+"AVO_MOD_MP80","Stai usando una versione precedente di No Big Truck. Potrebbe ancora funzionare, ma non è garantito.
+
+No Big Truck Revisited è la versione aggiornata per il gioco attuale e funziona anche con l'opzione AVO ""Contrassegna come veicolo di grandi dimensioni"".
+
+Per passare, annulla l'iscrizione alla versione precedente e iscriviti a No Big Truck Revisited.
+""Apri nello Steam Workshop"" qui sotto ti porta direttamente lì."
+"AVO_MOD_MP81","Apri nello Steam Workshop"
+"AVO_MOD_MP82","Non mostrare più"
+"AVO_MOD_MP83","Novità di Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Per Cities: Skylines {0} – compilato il {1}"
+"AVO_MOD_MP86","Configurazione veicoli – slot di salvataggio"
+"AVO_MOD_MP87","Standard"
+"AVO_MOD_MP88","– vuoto –"
+"AVO_MOD_MP89","{0} veicoli, salvato {1}"
+"AVO_MOD_MP90","Carica"
+"AVO_MOD_MP91","Salva"
+"AVO_MOD_MP92","Rinomina"
+"AVO_MOD_MP93","Elimina"
+"AVO_MOD_MP94","Apri cartella"
+"AVO_MOD_MP95","Chiudi"
+"AVO_MOD_MP96","Caricare lo slot {0} '{1}'?
+
+Le impostazioni dei veicoli di questa partita e lo slot 1 (Standard) vengono sovrascritti e diventano il nuovo standard.
+Lo slot {0} stesso resta invariato."
+"AVO_MOD_MP97","Lo slot {0} '{1}' contiene già una configurazione. Sovrascriverla con le impostazioni attuali dei veicoli?"
+"AVO_MOD_MP98","Eliminare definitivamente lo slot {0} '{1}'? L'operazione non può essere annullata."
+"AVO_MOD_MP99","{0} dei {1} veicoli di questo file non esistono nella tua partita, ad es. asset a cui non sei iscritto.
+
+Le loro impostazioni sono state saltate."
+"AVO_MOD_MP100","Nome di questo slot – viene salvato nel file, quindi lo vede anche chi riceve il file."
+"AVO_MOD_MP101","Slot {0}"
+"AVO_MOD_MP102","Apre la cartella in cui AVO salva le impostazioni dei tuoi veicoli.
+Hai ricevuto un file da qualcun altro? Rinominalo con uno di questi nomi e mettilo in questa cartella – comparirà come slot da 2 a 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Lo slot 1 è quello usato nel gioco: lo usano il salvataggio e il salvataggio automatico."
+"AVO_MOD_MP104","Valori realistici – difficoltà: moderata"
+"AVO_MOD_MP105","Preset AVO: i veicoli stradali ricevono solo una velocità massima realistica; treni, navi e aerei anche accelerazione e frenata – capacità, colori e comparsa restano."
+"AVO_MOD_MP106","Applicare valori realistici (difficoltà: moderata)?
+
+I veicoli stradali ricevono solo una velocità massima realistica.
+Treni, navi e aerei ricevono anche accelerazione e frenata realistiche.
+Capacità, colori e comparsa restano invariati.
+
+In una città di prova con 150.000 abitanti, la fluidità del traffico è calata di circa 5 punti percentuali.
+
+Il risultato viene scritto nello slot 1 (Standard).
+""Valori predefiniti"" e ""Resetta Tutto"" ripristinano i valori del gioco."
+"AVO_MOD_MP107","Solo la categoria attuale ({0})"
+"AVO_MOD_MP108","Valori realistici applicati a {0} veicoli."
+"AVO_MOD_MP109","Importa / Esporta"
+"AVO_MOD_MP110","Slot di salvataggio: carica o salva configurazioni dei veicoli, oppure applica valori realistici"
+"AVO_MOD_MP111","Valori realistici applicati a {0} veicoli nella categoria {1}."
+"AVO_MOD_MP112","In intervento d'emergenza – limite di velocità raddoppiato ({0})"
+"AVO_MOD_MP113","Valori realistici – difficoltà: alta"
+"AVO_MOD_MP114","Preset AVO: anche accelerazione, frenata e sterzata dei veicoli stradali – traffico meno fluido, gli incroci restano bloccati più a lungo."
+"AVO_MOD_MP115","Applicare valori realistici (difficoltà: alta)?
+
+Tutti i veicoli ricevono velocità, accelerazione, frenata e sterzata realistiche.
+Capacità, colori e comparsa restano invariati.
+
+I veicoli stradali frenano prima e bloccano gli incroci più a lungo.
+In una città di prova con 150.000 abitanti, la fluidità del traffico è calata di circa 10 punti percentuali.
+
+Il risultato viene scritto nello slot 1 (Standard).
+""Valori predefiniti"" e ""Resetta Tutto"" ripristinano i valori del gioco."
+"AVO_MOD_MP116","Valori realistici"
+"AVO_MOD_MP117","Difficoltà: moderata"
+"AVO_MOD_MP118","Difficoltà: alta"
+"AVO_MOD_MP119","Fornito dall'autore della mod"
+"AVO_MOD_MP120","Versione {0}"
+"AVO_MOD_MP121","revisione {0}"
+"AVO_MOD_MP122","creato {0}"
+"AVO_MOD_MP123","autore: {0}"
+"AVO_MOD_MP124","Ultimo caricamento: revisione {0}, {1}"
+"AVO_MOD_MP125","Nuovi preset disponibili (revisione {0}, {1})"
+"AVO_MOD_MP126","Non ancora caricato – i preset vengono caricati solo con un tuo clic."
+"AVO_MOD_MP127","Preset di {0} applicati a {1} veicoli."
+"AVO_MOD_MP128","Preset di {0} applicati a {1} veicoli nella categoria {2}."
+"AVO_MOD_MP129","Impossibile leggere il file dei preset (dettagli nel log)."
+"AVO_MOD_MP130","Carica preset da {0}"
+"AVO_MOD_MP131","{0} righe del file sono state saltate (dettagli nel log)."
+"AVO_MOD_MP132","Caricare i preset dei veicoli di {0}?
+Versione {1}, creato {2}, autore: {3}
+
+Vengono ripresi esattamente i valori dell'autore della mod: velocità massima, accelerazione, frenata, sterzata, molle, ammortizzatori, rollio e beccheggio.
+Capacità, colori e comparsa restano invariati.
+
+Le tue modifiche a questi valori vengono sovrascritte.
+
+Il risultato viene scritto nello slot 1 (Standard).
+""Valori predefiniti"" e ""Resetta Tutto"" ripristinano i valori del gioco."
+"AVO_OPT_TAB_GEN","Generale"
+"AVO_OPT_TAB_COMP","Compatibilità mod"
+"AVO_OPT_TAB_UTIL","Strumenti"
+"AVO_OPT_COMP_ACTIVE","attiva"
+"AVO_OPT_COMP_INACTIVE","non attiva"
+"AVO_OPT_COMP_RVM_TT","Fornisce preset di veicoli per AVO (AVO_Presets.xml).
+Caricali in AVO da Importa / Esporta."

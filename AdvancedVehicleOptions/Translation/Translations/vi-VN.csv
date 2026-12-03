@@ -132,11 +132,17 @@ sẽ được lưu ngay vào tệp cấu hình bên ngoài."
 Giữ phím Shift để phóng to thẳng đến phương tiện."
 "AVO_MOD_MP56","Nhấn vào đây để xóa phương tiện đã chọn."
 "AVO_MOD_MP57","Xác nhận đặt lại cấu hình"
-"AVO_MOD_MP58","Các cài đặt tùy chỉnh cho tất cả phương tiện sẽ bị đặt lại. Tiếp tục đặt lại cấu hình?"
+"AVO_MOD_MP58","Đặt lại tất cả xe về giá trị của trò chơi?
+
+Mọi thay đổi của bạn đối với xe sẽ bị xóa.
+
+Khi bật lưu tự động, ô 1 (Chuẩn) cũng bị ghi đè."
 "AVO_MOD_MP59","Toàn bộ cấu hình phương tiện và cài đặt tùy chỉnh đã được đặt lại về mặc định của game."
 "AVO_MOD_MP60","Tìm kiếm :"
 "AVO_MOD_MP61","Danh mục :"
-"AVO_MOD_MP63","Cấu hình phương tiện đã lưu sẽ được tải và thay thế cài đặt hiện tại của tất cả phương tiện. Tiếp tục nhập?"
+"AVO_MOD_MP63","Tải cấu hình xe đã lưu?
+
+Nó thay thế cài đặt hiện tại của tất cả xe."
 "AVO_MOD_MP62","Chọn danh mục phương tiện để hiển thị - Mẹo: Dùng
 con lăn chuột để chuyển danh mục nhanh hơn."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ Giữ phím SHIFT để xóa tất cả các loại."
 "AVO_MOD_OP49","Nếu bật, thuộc tính của đầu máy sẽ được đồng bộ cho tất cả rơ-moóc."
 "AVO_MOD_OP50","Lựa chọn quyết định kích thước vị trí đỗ."
 "AVO_MOD_OP51","Nhấn để xem hướng dẫn: Công trình dịch vụ thành phố chỉ tạo phương tiện gốc (vanilla)"
-"AVO_MOD_OP52","Không còn phương tiện nào được bật trong lớp phương tiện này. Cư dân và du khách vốn sẽ dùng nó sẽ đi bộ hoặc đi phương tiện công cộng thay thế. Để giữ loại phương tiện này trong thành phố, hãy bật ít nhất một phương tiện của lớp này hoặc đăng ký asset thay thế."
-"AVO_MOD_OP53","Không còn phương tiện nào được bật trong lớp phương tiện này. Các tòa nhà và dịch vụ cần đến nó không thể điều phương tiện loại này đi. Hãy bật ít nhất một phương tiện của lớp này hoặc đăng ký asset thay thế."
+"AVO_MOD_OP52","Lớp xe này không còn xe nào được bật.
+
+Cư dân và du khách vốn dùng nó sẽ đi bộ hoặc dùng giao thông công cộng thay thế.
+
+Thiếu một lớp xe có thể khiến mô phỏng hoạt động khó lường.
+Chúng tôi khuyên nên bật ít nhất một xe của lớp này hoặc đăng ký một asset thay thế."
+"AVO_MOD_OP53","Lớp xe này không còn xe nào được bật.
+
+Các tòa nhà và dịch vụ cần nó không thể điều xe loại này.
+
+Thiếu một lớp xe có thể khiến mô phỏng hoạt động khó lường.
+Chúng tôi khuyên nên bật ít nhất một xe của lớp này hoặc đăng ký một asset thay thế."
 "AVO_MOD_OP54","Vẫn tắt phương tiện này?"
 "AVO_MOD_OP55","Cảnh báo: Một lớp phương tiện không có phương tiện nào hoạt động"
 "AVO_MOD_OP56","Phương tiện bị ảnh hưởng:"
@@ -220,3 +236,121 @@ Giữ phím SHIFT để xóa tất cả các loại."
 "AVO_OPT_SYNC_TT","Nếu bật, cài đặt đồng bộ giữa đầu máy/rơ-moóc sẽ được
 ghi nhớ, nếu không mỗi lần đồng bộ chỉ áp dụng một lần. (mặc định: tắt)"
 "AVO_MOD_MP77","(Rơ-moóc)"
+"AVO_MOD_GRP01","Lái xe"
+"AVO_MOD_GRP02","Sức chứa"
+"AVO_MOD_GRP03","Màu sắc"
+"AVO_MOD_GRP04","Xuất hiện & tương thích"
+"AVO_MOD_MP64","Xóa tìm kiếm"
+"AVO_MOD_MP65","Đã tìm thấy xe – đang chạy {0}"
+"AVO_MOD_MP66","Đã tìm thấy xe – đang dừng"
+"AVO_MOD_MP67","Đã tìm thấy xe – đã đỗ"
+"AVO_MOD_MP68","Đã tìm thấy xe – đang đỗ"
+"AVO_MOD_MP69","Không tìm thấy xe loại này trong thành phố"
+"AVO_MOD_MP70","Xe không còn tồn tại"
+"AVO_MOD_MP71","Còn {0} xe loại này ở ngoài khu vực thành phố – camera không thể đến đó."
+"AVO_MOD_MP72","Đã tìm thấy xe – đang chạy {0} (giới hạn {1})"
+"AVO_MOD_MP73","Không tìm thấy xe nào cho '{0}'"
+"AVO_MOD_MP74","Hãy đổi từ khóa tìm kiếm hoặc chọn danh mục khác."
+"AVO_MOD_MP75","Danh mục này không có xe nào."
+"AVO_MOD_MP76","Hiện {0} kết quả trong tất cả danh mục"
+"AVO_MOD_MP78","Hiện xe này trong Advanced Vehicle Options"
+"AVO_MOD_MP79","Xe này không có trong danh sách của Advanced Vehicle Options"
+"AVO_MOD_MP80","Bạn đang dùng phiên bản cũ của No Big Truck. Nó có thể vẫn hoạt động, nhưng không được đảm bảo.
+
+No Big Truck Revisited là phiên bản cập nhật cho trò chơi hiện tại và cũng hoạt động với tùy chọn AVO ""Đánh dấu là phương tiện lớn"".
+
+Để chuyển, hãy hủy đăng ký phiên bản cũ và đăng ký No Big Truck Revisited.
+""Mở trong Steam Workshop"" bên dưới đưa bạn đến thẳng đó."
+"AVO_MOD_MP81","Mở trong Steam Workshop"
+"AVO_MOD_MP82","Không hiển thị lại"
+"AVO_MOD_MP83","Có gì mới trong Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","Cho Cities: Skylines {0} – bản dựng {1}"
+"AVO_MOD_MP86","Cấu hình xe – ô lưu"
+"AVO_MOD_MP87","Chuẩn"
+"AVO_MOD_MP88","– trống –"
+"AVO_MOD_MP89","{0} xe, đã lưu {1}"
+"AVO_MOD_MP90","Tải"
+"AVO_MOD_MP91","Lưu"
+"AVO_MOD_MP92","Đổi tên"
+"AVO_MOD_MP93","Xóa"
+"AVO_MOD_MP94","Mở thư mục"
+"AVO_MOD_MP95","Đóng"
+"AVO_MOD_MP96","Tải ô {0} '{1}'?
+
+Cài đặt xe của trò chơi này và ô 1 (Chuẩn) sẽ bị ghi đè và trở thành chuẩn mới.
+Bản thân ô {0} không thay đổi."
+"AVO_MOD_MP97","Ô {0} '{1}' đã có cấu hình. Ghi đè bằng cài đặt xe hiện tại?"
+"AVO_MOD_MP98","Xóa vĩnh viễn ô {0} '{1}'? Không thể hoàn tác."
+"AVO_MOD_MP99","{0} trong {1} xe của tệp này không có trong trò chơi của bạn, ví dụ asset bạn chưa đăng ký.
+
+Cài đặt của chúng đã bị bỏ qua."
+"AVO_MOD_MP100","Tên của ô lưu này – được lưu trong tệp, nên người nhận tệp cũng thấy."
+"AVO_MOD_MP101","Ô {0}"
+"AVO_MOD_MP102","Mở thư mục nơi AVO lưu cài đặt xe của bạn.
+Nhận được tệp từ người khác? Đổi tên thành một trong các tên này và đặt vào thư mục này – tệp sẽ hiện thành ô 2 đến 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Ô 1 được dùng trong trò chơi: bản lưu và lưu tự động đều dùng nó."
+"AVO_MOD_MP104","Giá trị thực tế – độ khó: vừa"
+"AVO_MOD_MP105","Thiết lập sẵn AVO: xe đường bộ chỉ nhận tốc độ tối đa thực tế; tàu hỏa, tàu thủy và máy bay còn nhận gia tốc và phanh – sức chứa, màu sắc và xuất hiện giữ nguyên."
+"AVO_MOD_MP106","Áp dụng giá trị thực tế (độ khó: vừa)?
+
+Xe đường bộ chỉ nhận tốc độ tối đa thực tế.
+Tàu hỏa, tàu thủy và máy bay còn nhận gia tốc và phanh thực tế.
+Sức chứa, màu sắc và xuất hiện không thay đổi.
+
+Trong một thành phố thử nghiệm 150.000 dân, lưu lượng giao thông giảm khoảng 5 điểm phần trăm.
+
+Kết quả được ghi vào ô 1 (Chuẩn).
+""Giá trị mặc định"" và ""Đặt lại tất cả"" khôi phục giá trị của trò chơi."
+"AVO_MOD_MP107","Chỉ danh mục hiện tại ({0})"
+"AVO_MOD_MP108","Đã áp dụng giá trị thực tế cho {0} xe."
+"AVO_MOD_MP109","Nhập / Xuất"
+"AVO_MOD_MP110","Ô lưu: tải hoặc lưu cấu hình xe, hoặc áp dụng giá trị thực tế"
+"AVO_MOD_MP111","Đã áp dụng giá trị thực tế cho {0} xe trong danh mục {1}."
+"AVO_MOD_MP112","Đang làm nhiệm vụ khẩn cấp – giới hạn tốc độ tăng gấp đôi ({0})"
+"AVO_MOD_MP113","Giá trị thực tế – độ khó: cao"
+"AVO_MOD_MP114","Thiết lập sẵn AVO: cả gia tốc, phanh và rẽ của xe đường bộ – giao thông kém lưu thông, giao lộ bị chặn lâu hơn."
+"AVO_MOD_MP115","Áp dụng giá trị thực tế (độ khó: cao)?
+
+Tất cả xe nhận tốc độ, gia tốc, phanh và rẽ thực tế.
+Sức chứa, màu sắc và xuất hiện không thay đổi.
+
+Xe đường bộ phanh sớm hơn và chặn giao lộ lâu hơn.
+Trong một thành phố thử nghiệm 150.000 dân, lưu lượng giao thông giảm khoảng 10 điểm phần trăm.
+
+Kết quả được ghi vào ô 1 (Chuẩn).
+""Giá trị mặc định"" và ""Đặt lại tất cả"" khôi phục giá trị của trò chơi."
+"AVO_MOD_MP116","Giá trị thực tế"
+"AVO_MOD_MP117","Độ khó: vừa"
+"AVO_MOD_MP118","Độ khó: cao"
+"AVO_MOD_MP119","Do tác giả mod cung cấp"
+"AVO_MOD_MP120","Phiên bản {0}"
+"AVO_MOD_MP121","bản sửa đổi {0}"
+"AVO_MOD_MP122","tạo {0}"
+"AVO_MOD_MP123","tác giả: {0}"
+"AVO_MOD_MP124","Lần tải gần nhất: bản sửa đổi {0}, {1}"
+"AVO_MOD_MP125","Có thiết lập sẵn mới (bản sửa đổi {0}, {1})"
+"AVO_MOD_MP126","Chưa tải – thiết lập sẵn chỉ được tải khi bạn nhấp."
+"AVO_MOD_MP127","Đã áp dụng thiết lập sẵn {0} cho {1} xe."
+"AVO_MOD_MP128","Đã áp dụng thiết lập sẵn {0} cho {1} xe trong danh mục {2}."
+"AVO_MOD_MP129","Không thể đọc tệp thiết lập sẵn (chi tiết trong nhật ký)."
+"AVO_MOD_MP130","Tải thiết lập sẵn từ {0}"
+"AVO_MOD_MP131","Đã bỏ qua {0} dòng của tệp (chi tiết trong nhật ký)."
+"AVO_MOD_MP132","Tải thiết lập sẵn xe của {0}?
+Phiên bản {1}, tạo {2}, tác giả: {3}
+
+Giá trị của tác giả mod được dùng nguyên vẹn: tốc độ tối đa, gia tốc, phanh, rẽ, lò xo, giảm chấn, nghiêng và chúi.
+Sức chứa, màu sắc và xuất hiện không thay đổi.
+
+Các thay đổi của riêng bạn với những giá trị này sẽ bị ghi đè.
+
+Kết quả được ghi vào ô 1 (Chuẩn).
+""Giá trị mặc định"" và ""Đặt lại tất cả"" khôi phục giá trị của trò chơi."
+"AVO_OPT_TAB_GEN","Chung"
+"AVO_OPT_TAB_COMP","Tương thích mod"
+"AVO_OPT_TAB_UTIL","Công cụ"
+"AVO_OPT_COMP_ACTIVE","đang bật"
+"AVO_OPT_COMP_INACTIVE","không bật"
+"AVO_OPT_COMP_RVM_TT","Cung cấp thiết lập sẵn xe cho AVO (AVO_Presets.xml).
+Tải chúng trong AVO tại Nhập / Xuất."

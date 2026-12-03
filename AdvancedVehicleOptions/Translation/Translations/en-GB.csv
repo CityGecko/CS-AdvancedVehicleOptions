@@ -132,11 +132,17 @@ will be saved immediately to the external configuration file."
 Hold down the Shift key to zoom directly to the vehicle."
 "AVO_MOD_MP56","Click here to remove the selected vehicle."
 "AVO_MOD_MP57","Confirm Reset Configuration"
-"AVO_MOD_MP58","Customised settings for all vehicles will be reset. Proceed with the configuration reset?"
+"AVO_MOD_MP58","Reset all vehicles to the game's values?
+
+All your changes to the vehicles are removed.
+
+With autosave on, slot 1 (Standard) is overwritten too."
 "AVO_MOD_MP59","All vehicle configuration and customised settings have been reset to the game defaults."
 "AVO_MOD_MP60","Search :"
 "AVO_MOD_MP61","Category :"
-"AVO_MOD_MP63","The saved vehicle configuration will be loaded and replace the current settings of all vehicles. Proceed with import?"
+"AVO_MOD_MP63","Load the saved vehicle configuration?
+
+It replaces the current settings of all vehicles."
 "AVO_MOD_MP62","Select a vehicle category to display - Tip: Use the
 mouse wheel to switch between categories faster."
 "AVO_MOD_OP01","km/h"
@@ -206,8 +212,18 @@ Hold the SHIFT key to remove all types."
 "AVO_MOD_OP49","If enabled, the engine properties are synchronised to all trailers."
 "AVO_MOD_OP50","Selection defines the stand position size."
 "AVO_MOD_OP51","Click for User Guide: City Service Buildings only spawn Vanilla vehicles"
-"AVO_MOD_OP52","No vehicle of this vehicle class is enabled any more. Citizens and tourists who would use it will walk or take public transport instead. To keep this vehicle type in your city, enable at least one vehicle of this class or subscribe to replacement assets."
-"AVO_MOD_OP53","No vehicle of this vehicle class is enabled any more. Buildings and services that need it cannot send out vehicles of this type. Enable at least one vehicle of this class or subscribe to replacement assets."
+"AVO_MOD_OP52","No vehicle of this vehicle class is enabled anymore.
+
+Citizens and tourists who would use it walk or take public transport instead.
+
+A missing vehicle class can lead to unpredictable behaviour in the simulation.
+We recommend keeping at least one vehicle of this class enabled or subscribing to a replacement asset."
+"AVO_MOD_OP53","No vehicle of this vehicle class is enabled anymore.
+
+Buildings and services that need it cannot send out vehicles of this type.
+
+A missing vehicle class can lead to unpredictable behaviour in the simulation.
+We recommend keeping at least one vehicle of this class enabled or subscribing to a replacement asset."
 "AVO_MOD_OP54","Disable this vehicle anyway?"
 "AVO_MOD_OP55","Warning: No vehicle of a vehicle class active"
 "AVO_MOD_OP56","Affected vehicles:"
@@ -219,3 +235,122 @@ Hold the SHIFT key to remove all types."
 "AVO_OPT_SYNC","Remember Engine/Trailer Synchronisation setting"
 "AVO_OPT_SYNC_TT","If enabled, the setting for synchronisation between Engine/Trailer will be
 remembered, otherwise each synchronisation is one-time only. (default: disabled)"
+"AVO_MOD_GRP01","Driving"
+"AVO_MOD_GRP02","Capacity"
+"AVO_MOD_GRP03","Colours"
+"AVO_MOD_GRP04","Spawning & Compatibility"
+"AVO_MOD_MP64","Clear search"
+"AVO_MOD_MP65","Vehicle found - driving at {0}"
+"AVO_MOD_MP66","Vehicle found - stopped"
+"AVO_MOD_MP67","Vehicle found - parked"
+"AVO_MOD_MP68","Vehicle found - parking"
+"AVO_MOD_MP69","No vehicle of this type found in the city"
+"AVO_MOD_MP70","Vehicle no longer exists"
+"AVO_MOD_MP71","{0} more vehicle(s) of this type are outside the city area - the camera cannot go there."
+"AVO_MOD_MP72","Vehicle found - driving at {0} (limit {1})"
+"AVO_MOD_MP73","No vehicle found for '{0}'"
+"AVO_MOD_MP74","Change the search text or choose another category."
+"AVO_MOD_MP75","This category contains no vehicles."
+"AVO_MOD_MP76","Show {0} match(es) in all categories"
+"AVO_MOD_MP77","(Trailer)"
+"AVO_MOD_MP78","Show this vehicle in Advanced Vehicle Options"
+"AVO_MOD_MP79","This vehicle is not listed in Advanced Vehicle Options"
+"AVO_MOD_MP80","You are using an older version of No Big Truck. It may still work, but this is not guaranteed.
+
+No Big Truck Revisited is the updated version for the current game and also works with AVO's ""Large Vehicle"" option.
+
+To switch, unsubscribe from the older version and subscribe to No Big Truck Revisited.
+'Open in Steam Workshop' below takes you straight there."
+"AVO_MOD_MP81","Open in Steam Workshop"
+"AVO_MOD_MP82","Don't show again"
+"AVO_MOD_MP83","What's new in Advanced Vehicle Options {0}"
+"AVO_MOD_MP85","For Cities: Skylines {0} - built {1}"
+"AVO_MOD_MP86","Vehicle configuration - save slots"
+"AVO_MOD_MP87","Standard"
+"AVO_MOD_MP88","- empty -"
+"AVO_MOD_MP89","{0} vehicles, saved {1}"
+"AVO_MOD_MP90","Load"
+"AVO_MOD_MP91","Save"
+"AVO_MOD_MP92","Rename"
+"AVO_MOD_MP93","Delete"
+"AVO_MOD_MP94","Open folder"
+"AVO_MOD_MP95","Close"
+"AVO_MOD_MP96","Load slot {0} '{1}'?
+
+The vehicle settings of this game and slot 1 (Standard) are overwritten and become the new standard.
+Slot {0} itself stays unchanged."
+"AVO_MOD_MP97","Slot {0} '{1}' already contains a configuration. Overwrite it with the current vehicle settings?"
+"AVO_MOD_MP98","Delete slot {0} '{1}' for good? This cannot be undone."
+"AVO_MOD_MP99","{0} of {1} vehicles in this file do not exist in your game, e.g. assets that are not subscribed.
+
+Their settings were skipped."
+"AVO_MOD_MP100","Name of this save slot - it is stored in the file, so whoever gets the file sees it too."
+"AVO_MOD_MP101","Slot {0}"
+"AVO_MOD_MP102","Opens the folder where AVO stores your vehicle settings.
+Got a file from someone else? Rename it to one of these names and put it in this folder – it then shows up as slot 2 to 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
+"AVO_MOD_MP103","Slot 1 is used in the game: the savegame and the autosave use it."
+"AVO_MOD_MP104","Realistic values - difficulty: moderate"
+"AVO_MOD_MP105","AVO presets: road vehicles get a realistic maximum speed only; rail, ships and planes also acceleration and braking - capacity, colours and spawning stay."
+"AVO_MOD_MP106","Apply realistic values (difficulty: moderate)?
+
+Road vehicles get a realistic maximum speed only.
+Rail, ships and planes also get realistic acceleration and braking.
+Capacity, colours and spawning stay unchanged.
+
+In a test city with 150,000 citizens, traffic flow fell by about 5 percentage points.
+
+The result is written to slot 1 (Standard).
+'Default Values' and 'Reset All' restore the game's values."
+"AVO_MOD_MP107","Only the current category ({0})"
+"AVO_MOD_MP108","Realistic values applied to {0} vehicles."
+"AVO_MOD_MP109","Import / Export"
+"AVO_MOD_MP110","Save slots: load or save vehicle configurations, or apply realistic values"
+"AVO_MOD_MP111","Realistic values applied to {0} vehicles in category {1}."
+"AVO_MOD_MP112","On an emergency run - speed limit doubled ({0})"
+"AVO_MOD_MP113","Realistic values - difficulty: high"
+"AVO_MOD_MP114","AVO presets: also acceleration, braking and turning of road vehicles - less traffic flow, junctions stay blocked longer."
+"AVO_MOD_MP115","Apply realistic values (difficulty: high)?
+
+All vehicles get realistic speed, acceleration, braking and turning.
+Capacity, colours and spawning stay unchanged.
+
+Road vehicles brake earlier and block junctions longer.
+In a test city with 150,000 citizens, traffic flow fell by about 10 percentage points.
+
+The result is written to slot 1 (Standard).
+'Default Values' and 'Reset All' restore the game's values."
+"AVO_MOD_MP116","Realistic values"
+"AVO_MOD_MP117","Difficulty: moderate"
+"AVO_MOD_MP118","Difficulty: high"
+"AVO_MOD_MP119","Provided by mod maintainer"
+"AVO_MOD_MP120","Version {0}"
+"AVO_MOD_MP121","revision {0}"
+"AVO_MOD_MP122","created {0}"
+"AVO_MOD_MP123","author: {0}"
+"AVO_MOD_MP124","Last loaded: revision {0}, {1}"
+"AVO_MOD_MP125","New presets available (revision {0}, {1})"
+"AVO_MOD_MP126","Not loaded yet - presets are only loaded on your click."
+"AVO_MOD_MP127","{0} presets applied to {1} vehicles."
+"AVO_MOD_MP128","{0} presets applied to {1} vehicles in category {2}."
+"AVO_MOD_MP129","The preset file can't be read (details in the log)."
+"AVO_MOD_MP130","Load presets from {0}"
+"AVO_MOD_MP131","{0} lines of the file were skipped (details in the log)."
+"AVO_MOD_MP132","Load the vehicle presets of {0}?
+Version {1}, created {2}, author: {3}
+
+Exactly the values of the mod maintainer are taken over: maximum speed, acceleration, braking, turning, springs, dampers, lean and nod.
+Capacity, colours and spawning stay unchanged.
+
+Your own changes to these values are overwritten.
+
+The result is written to slot 1 (Standard).
+'Default Values' and 'Reset All' restore the game's values."
+"AVO_OPT_TAB_GEN","General"
+"AVO_OPT_TAB_COMP","Mod Compatibility"
+"AVO_OPT_TAB_UTIL","Utilities"
+"AVO_OPT_COMP_ACTIVE","active"
+"AVO_OPT_COMP_INACTIVE","not active"
+"AVO_OPT_COMP_RVM_TT","Provides vehicle presets for AVO (AVO_Presets.xml).
+Load them in AVO under Import / Export."
