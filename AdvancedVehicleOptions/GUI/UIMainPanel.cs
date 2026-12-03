@@ -81,10 +81,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         // Layout
         private const float MARGIN = 5f;
         private const float TITLE_HEIGHT = 40f;          // top of the content below the title bar
-        private const float TOOLBAR_HEIGHT = 35f;        // row with category dropdown and search field
-        private const float BOTTOM_HEIGHT = 75f;         // import / export / reset area below the list
-        private const float SEARCH_WIDTH = 145f;
-        private const float MIN_CATEGORY_WIDTH = 150f;
+        private const float TOOLBAR_HEIGHT = 35f;        // one row above the list: category dropdown, then search field
 
         // Camera distance of the preview, relative to the vehicle size (larger = vehicle appears smaller).
         // 1.10.0: 4 instead of 3 (vehicle at 75 % of its former size) - it filled the larger preview too much.
@@ -973,9 +970,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_categoryWarning.size = new Vector2(CATEGORY_WARNING_SIZE, CATEGORY_WARNING_SIZE);
             m_categoryWarning.isVisible = false;
 
-            // Search (right-aligned above the list)
+            // Search (own row below the category; long category names in all languages need the dropdown's width)
             m_search = UIUtils.CreateTextField(this);
-            m_search.width = SEARCH_WIDTH;
             m_search.height = 30f;
             m_search.padding = new RectOffset(6, 6, 6, 6);
             m_search.tooltip = Translations.Translate("AVO_MOD_MP45");
@@ -987,19 +983,14 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (box != null && box.isVisible) box.Hide();
             };
             m_search.eventLostFocus += (c, p) => m_search.tooltip = Translations.Translate("AVO_MOD_MP45");
-            m_search.relativePosition = new Vector3(WIDTHLEFT - MARGIN - m_search.width, offset);
-            m_search.padding = new RectOffset(6, 6 + (int)CLEAR_SEARCH_SIZE, 6, 6);   // room for the (X) button
 
-            // (X) inside the search field: clears the search and gives the keyboard to the list (same as Escape)
+            // (X) in front of the search field: clears the search and gives the keyboard to the list (same as Escape)
             m_clearSearch = AddUIComponent<UIButton>();
             m_clearSearch.normalBgSprite = "buttonclose";
             m_clearSearch.hoveredBgSprite = "buttonclosehover";
             m_clearSearch.pressedBgSprite = "buttonclosepressed";
             m_clearSearch.size = new Vector2(CLEAR_SEARCH_SIZE, CLEAR_SEARCH_SIZE);
             m_clearSearch.tooltip = Translations.Translate("AVO_MOD_MP64");
-            m_clearSearch.relativePosition = new Vector3(
-                m_search.relativePosition.x + m_search.width - CLEAR_SEARCH_SIZE - 4f,
-                offset + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2) - 3f);   // 3 px up: level with the text (measured in game)
             m_clearSearch.isVisible = false;
             m_clearSearch.eventClick += (c, p) => ClearSearch();
 
@@ -1023,17 +1014,28 @@ namespace AdvancedVehicleOptionsUID.GUI
             searchLabel.textScale = 0.8f;
             searchLabel.padding = new RectOffset(0, 0, 8, 0);
             searchLabel.text = Translations.Translate("AVO_MOD_MP60");
-            searchLabel.relativePosition = new Vector3(m_search.relativePosition.x - searchLabel.width - 2 * MARGIN, offset);
 
-            // The category dropdown takes the free width between its label and the search label (long translations).
-            float categoryX = categoryLabel.relativePosition.x + categoryLabel.width + 2 * MARGIN;
-            m_category.width = Mathf.Max(MIN_CATEGORY_WIDTH, searchLabel.relativePosition.x - 4 * MARGIN - CATEGORY_WARNING_SIZE - categoryX);
-            m_category.relativePosition = new Vector3(categoryX, offset);
-            m_categoryWarning.relativePosition = new Vector3(categoryX + m_category.width + MARGIN, offset + Mathf.Floor((m_category.height - CATEGORY_WARNING_SIZE) / 2));
+            // Two rows: "Category" + dropdown (+ warning marker at the right end), below "Search" + (X) + search field.
+            // Dropdown and search field start at the same x, after the longer label and the (X); the dropdown gets the
+            // whole width - the longest category name (Ukrainian, ~290 px, measured 3.12.2026) fits without shrinking.
+            float searchY = offset + TOOLBAR_HEIGHT;
+            float fieldX = 2 * MARGIN + Mathf.Max(categoryLabel.width, searchLabel.width) + 2 * MARGIN + CLEAR_SEARCH_SIZE + MARGIN;
+            float rightEdge = WIDTHLEFT - MARGIN;
 
-            // Vehicle list (AlgernonCommons UIList); height is a whole number of rows so the last row is never cut off.
-            float listTop = offset + TOOLBAR_HEIGHT;
-            float listHeight = Mathf.Floor((HEIGHT - listTop - BOTTOM_HEIGHT) / UIVehicleRow.Height) * UIVehicleRow.Height;
+            m_category.width = rightEdge - CATEGORY_WARNING_SIZE - MARGIN - fieldX;
+            m_category.relativePosition = new Vector3(fieldX, offset);
+            m_categoryWarning.relativePosition = new Vector3(rightEdge - CATEGORY_WARNING_SIZE, offset + Mathf.Floor((m_category.height - CATEGORY_WARNING_SIZE) / 2));
+
+            searchLabel.relativePosition = new Vector3(2 * MARGIN, searchY);
+            m_search.width = rightEdge - fieldX;
+            m_search.relativePosition = new Vector3(fieldX, searchY);
+            m_clearSearch.relativePosition = new Vector3(fieldX - MARGIN - CLEAR_SEARCH_SIZE, searchY + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2));
+
+            // Vehicle list (AlgernonCommons UIList): ends flush with the option area on the right (its background), and
+            // its height is a whole number of rows so the last row is never cut off.
+            float listTop = searchY + TOOLBAR_HEIGHT;
+            float optionAreaBottom = HEIGHT - UIOptionPanel.PanelHeight + UIOptionPanel.BackgroundHeight;
+            float listHeight = Mathf.Floor((optionAreaBottom - listTop) / UIVehicleRow.Height) * UIVehicleRow.Height;
             m_vehicleList = UIList.AddUIList<UIVehicleRow>(this, MARGIN, listTop, WIDTHLEFT - MARGIN, listHeight, UIVehicleRow.Height);
             m_vehicleList.BackgroundSprite = "UnlockingPanel";
 

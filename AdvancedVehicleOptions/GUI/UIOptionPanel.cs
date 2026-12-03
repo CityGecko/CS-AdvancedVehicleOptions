@@ -49,6 +49,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private const float BACKGROUND_WIDTH = PanelWidth - 2 * MARGIN;
         private const float BACKGROUND_HEIGHT = PanelHeight - ACTION_HEIGHT;
+        internal const float BackgroundHeight = BACKGROUND_HEIGHT;   // the main window lines the vehicle list up with it
         private const float CONTENT_WIDTH = BACKGROUND_WIDTH - 2 * PADDING;
         private const float COLUMN_WIDTH = (CONTENT_WIDTH - COLUMN_GAP) / 2;
         private const float COLUMN2_X = COLUMN_WIDTH + COLUMN_GAP;
