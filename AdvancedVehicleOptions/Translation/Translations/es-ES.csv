@@ -189,10 +189,10 @@ Los ajustes deben configurarse desde el panel resumen de la líneas de transport
 "AVO_MOD_OP35","Valores por defecto"
 "AVO_MOD_OP36","Restaurar todos los valores por defecto"
 "AVO_MOD_OP37","Acciones globales para: "
-"AVO_MOD_OP38","Eliminar vehículos en conducción"
+"AVO_MOD_OP38","Quitar en circulación"
 "AVO_MOD_OP39","Elimina todos los vehículos de este tipo.
 Mantén pulsada la tecla SHIFT para eliminar todos los tipos."
-"AVO_MOD_OP40","Remover estacionados"
+"AVO_MOD_OP40","Quitar estacionados"
 "AVO_MOD_OP41","Elimina todos los vehículos de este tipo que están estacionados.
 Mantén pulsada la tecla SHIFT para eliminar todos los tipos."
 "AVO_MOD_OP42"," puede no funcionar correctamente porque no se permite aparecer ningún vehículo de este tipo."
