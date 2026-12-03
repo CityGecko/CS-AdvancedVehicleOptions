@@ -197,7 +197,14 @@ namespace AdvancedVehicleOptionsUID
                 tallest = Mathf.Max(tallest, height + 10f);
             }
             container.height = tallest;
-            foreach (UIComponent page in container.components) page.height = tallest;
+            for (int i = 0; i < container.components.Count; i++)
+            {
+                UIComponent page = container.components[i];
+                page.height = tallest;
+                // The tabstrip hides the other pages only on the first click - at the start all three were shown on top
+                // of each other
+                page.isVisible = i == 0;
+            }
         }
 
         /// <summary>One line in the compatibility tab: a mod AVO works with and whether it is active.</summary>
