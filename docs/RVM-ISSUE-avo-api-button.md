@@ -31,7 +31,8 @@ Public static class `AdvancedVehicleOptionsUID.ExternalApi` in AVO 1.10.0 and ne
 |---|---|
 | `const int Version = 1` | API version |
 | `bool IsAvailable()` | AVO is enabled and a city is loaded |
-| `bool OpenPresetWindow()` | Opens AVO's window in front, with "Import / Export" on top and RVM's entry highlighted. Closes the game's options and pause menu if they are open (and reopens them after a load). Returns `false` when that isn't possible (main menu, AVO missing or older than 1.10.0) |
+| `bool OpenPresetWindow(string modPath)` | Opens AVO's window in front, with "Import / Export" on top. `modPath` is the caller's own mod folder: AVO highlights that mod's entry and names the caller in its log. Closes the game's options and pause menu if they are open (and reopens them after a load). Returns `false` when that isn't possible (main menu, AVO missing or older than 1.10.0) |
+| `bool OpenPresetWindow()` | Same without a caller (first preset entry highlighted) |
 
 ## How to add it to RVM
 
@@ -39,7 +40,9 @@ Everything you need is in the attached `AVO-RvmProbe.zip`:
 
 - **`BUILD_AI.md`:** step-by-step instructions written for an AI coding assistant. Give it this file together with
   `AvoLink.cs`, `RvmProbeMod.cs` and RVM's source. It covers the task, the steps, the rules and a test.
-- **`source/AvoLink.cs`:** a ready-made helper with `AvoLink.IsAvailable()` and `AvoLink.OpenPresetWindow()`. It is
+- **`source/AvoLink.cs`:** a ready-made helper with `AvoLink.IsAvailable()` and `AvoLink.OpenPresetWindow()`. It finds
+  RVM's own mod folder and passes it to AVO, so AVO knows who called – if several mods ship presets, each gets its own
+  entry and RVM's is the highlighted one. It is
   public domain (CC0): use it however you like, with no copyright, no notice and no conditions. Just change the
   namespace.
 - **`source/RvmProbeMod.cs`:** an example with a button, a status hint and a text link in the mod options.
