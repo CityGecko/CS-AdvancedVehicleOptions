@@ -143,6 +143,13 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
+        /// <summary>Takes an option out of its group, so the group closes up (a disabled component keeps its space).</summary>
+        private static void RemoveOption(UIComponent component)
+        {
+            component.parent?.RemoveUIComponent(component);
+            UnityEngine.Object.Destroy(component.gameObject);
+        }
+
         public void OnSettingsUI(UIHelperBase helper)
         {
             try
@@ -299,7 +306,7 @@ namespace AdvancedVehicleOptionsUID
 
                 if (!VCXCompatibilityPatch.IsVCXActive() | !VCXCompatibilityPatch.IsACXActive())
                 {
-                    OverrideVCX_Box.enabled = false;    //Do not show the option Checkbox, if Vehicle Color Expander / Asset Color Expander is not active.
+                    RemoveOption(OverrideVCX_Box);   // mod not active: no check box and no gap (disabled ones kept their space)
                 }
 
                 // Checkbox for No Big Trucks
@@ -317,7 +324,7 @@ namespace AdvancedVehicleOptionsUID
                 // were active at the same time, so the option could never be changed)
                 if (!NoBigTruckCompatibilityPatch.IsNBTActive() && !NoBigTruckCompatibilityPatch.IsNBTBetaActive())
                 {
-                    NoBigTrucks_Box.enabled = false;   //Do not show the option Checkbox, if No Big Trucks is not active.
+                    RemoveOption(NoBigTrucks_Box);   // mod not active: no check box and no gap (disabled ones kept their space)
                 }
 
                 // XML Editor Section / XML created by Steam Workshop user @Testicle https://steamcommunity.com/profiles/76561198058010907
