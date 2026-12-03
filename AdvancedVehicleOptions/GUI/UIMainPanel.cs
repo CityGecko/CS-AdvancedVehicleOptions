@@ -1076,7 +1076,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             // 1.10.0: one button for the save slots (Import and Export opened the same window)
             m_import = UIUtils.CreateButton(this);
             m_import.text = Translations.Translate("AVO_MOD_MP109");
-            m_import.width = 165;
+            m_import.width = 130;   // minimum - grows for longer texts, see ButtonRow below
             m_import.tooltip = Translations.Translate("AVO_MOD_MP110");
             m_import.relativePosition = new Vector3(10, height - 45);
 
@@ -1095,6 +1095,16 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_autosave.textColor = Color.green;
             m_autosave.tooltip = Translations.Translate("AVO_MOD_MP54");
             m_autosave.isVisible = AdvancedVehicleOptions.AutoSaveVehicleConfig;
+
+            // Buttons as wide as their texts need (long translations), the autosave note right after them; it gets
+            // smaller only if it would not fit up to the list's right edge
+            float buttonsRight = ButtonRow.Layout(new[] { m_import, m_resetall }, 10f, WIDTHLEFT - 150f, 5f, false);
+            float noteX = buttonsRight + 10f;
+            if (noteX + m_autosave.width > WIDTHLEFT)
+            {
+                m_autosave.textScale = Mathf.Max(0.45f, m_autosave.textScale * (WIDTHLEFT - noteX) / m_autosave.width);
+            }
+            m_autosave.relativePosition = new Vector3(noteX, height - 40 + Mathf.Floor((30f - m_autosave.height) / 2) - 5f);
 
             // Option panel (bottom right)
             float optionPanelY = HEIGHT - UIOptionPanel.PanelHeight;

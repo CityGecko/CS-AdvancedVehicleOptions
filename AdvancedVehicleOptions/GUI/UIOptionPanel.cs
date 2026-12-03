@@ -48,6 +48,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float MIN_LABEL_SCALE = 0.6f;      // long translations are shrunk down to this scale
 
         private const float BACKGROUND_WIDTH = PanelWidth - 2 * MARGIN;
+        private const float MIN_ACTION_BUTTON = 100f;    // vehicle action buttons grow for longer texts (ButtonRow)
         private const float BACKGROUND_HEIGHT = PanelHeight - ACTION_HEIGHT;
         internal const float BackgroundHeight = BACKGROUND_HEIGHT;   // the main window lines the vehicle list up with it
         private const float CONTENT_WIDTH = BACKGROUND_WIDTH - 2 * PADDING;
@@ -647,7 +648,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_isLargeVehicle = AddCheckBox(m_rowLargeVehicle, "AVO_MOD_OP25", "AVO_MOD_OP26", CONTENT_WIDTH);
 
             // ===== Vehicle actions (below the background panel) =====
-            float buttonWidth = Mathf.Floor((BACKGROUND_WIDTH - 2 * FIELD_GAP) / 3);
             float buttonY = PanelHeight - 40f;
 
             m_removeLabel = AddUIComponent<UILabel>();
@@ -655,9 +655,13 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_removeLabel.relativePosition = new Vector3(MARGIN + 5f, buttonY - 22f);
             FitLabel(m_removeLabel, BACKGROUND_WIDTH - 10f);
 
-            m_clearVehicles = AddActionButton("AVO_MOD_OP38", "AVO_MOD_OP39", MARGIN, buttonY, buttonWidth);
-            m_clearParked = AddActionButton("AVO_MOD_OP40", "AVO_MOD_OP41", MARGIN + buttonWidth + FIELD_GAP, buttonY, buttonWidth);
-            m_restore = AddActionButton("AVO_MOD_OP35", "AVO_MOD_OP36", MARGIN + 2 * (buttonWidth + FIELD_GAP), buttonY, buttonWidth);
+            m_clearVehicles = AddActionButton("AVO_MOD_OP38", "AVO_MOD_OP39", MARGIN, buttonY, MIN_ACTION_BUTTON);
+            m_clearParked = AddActionButton("AVO_MOD_OP40", "AVO_MOD_OP41", MARGIN, buttonY, MIN_ACTION_BUTTON);
+            m_restore = AddActionButton("AVO_MOD_OP35", "AVO_MOD_OP36", MARGIN, buttonY, MIN_ACTION_BUTTON);
+
+            // Each button as wide as its text needs, the free room shared out over the full width (long translations);
+            // smaller text only if the three do not fit side by side
+            ButtonRow.Layout(new[] { m_clearVehicles, m_clearParked, m_restore }, MARGIN, MARGIN + BACKGROUND_WIDTH, FIELD_GAP, true);
 
             m_background.BringToFront();
             Relayout();
