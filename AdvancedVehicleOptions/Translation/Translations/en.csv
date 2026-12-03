@@ -359,3 +359,10 @@ Your own changes to these values are overwritten.
 
 The result is written to slot 1 (Standard).
 'Default Values' and 'Reset All' restore the game's values."
+AVO_OPT_TAB_GEN,General
+AVO_OPT_TAB_COMP,Mod Compatibility
+AVO_OPT_TAB_UTIL,Utilities
+AVO_OPT_COMP_ACTIVE,active
+AVO_OPT_COMP_INACTIVE,not active
+AVO_OPT_COMP_RVM_TT,"Provides vehicle presets for AVO (AVO_Presets.xml).
+Load them in AVO under Import / Export."

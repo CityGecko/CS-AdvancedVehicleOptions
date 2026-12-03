@@ -373,3 +373,10 @@ Deine eigenen Änderungen an diesen Werten werden überschrieben.
 
 Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben.
 „Standardwerte“ und „Reset“ stellen die Werte des Spiels wieder her."
+"AVO_OPT_TAB_GEN","Allgemein"
+"AVO_OPT_TAB_COMP","Mod-Kompatibilität"
+"AVO_OPT_TAB_UTIL","Werkzeuge"
+"AVO_OPT_COMP_ACTIVE","aktiv"
+"AVO_OPT_COMP_INACTIVE","nicht aktiv"
+"AVO_OPT_COMP_RVM_TT","Stellt Fahrzeug-Presets für AVO bereit (AVO_Presets.xml).
+Laden in AVO unter Import / Export."

@@ -150,14 +150,92 @@ namespace AdvancedVehicleOptionsUID
             UnityEngine.Object.Destroy(component.gameObject);
         }
 
+        /// <summary>
+        /// 1.10.0: the options page in three tabs (General, Mod compatibility, Utilities). Each tab panel gets its own
+        /// UIHelper, so the groups are built as before. Returns false (one page as before) if the tabs can't be built.
+        /// </summary>
+        private static bool AddOptionTabs(UIHelperBase helper, out UIHelperBase general, out UIHelperBase compatibility,
+            out UIHelperBase utilities, out UITabContainer container)
+        {
+            general = compatibility = utilities = helper;
+            container = null;
+            try
+            {
+                UIComponent root = ((UIHelper)helper).self as UIComponent;
+                if (root == null) return false;
+                float width = Mathf.Floor(root.width - 20f);
+                UITabstrip strip = AlgernonCommons.UI.UITabstrips.AddTabstrip(root, 0f, 0f, width, 40f, out container, 32f);
+                float tabWidth = Mathf.Floor(width / 3f) - 2f;
+                general = new UIHelper(AlgernonCommons.UI.UITabstrips.AddTextTab(strip, Translations.Translate("AVO_OPT_TAB_GEN"), 0, out _, tabWidth, true));
+                compatibility = new UIHelper(AlgernonCommons.UI.UITabstrips.AddTextTab(strip, Translations.Translate("AVO_OPT_TAB_COMP"), 1, out _, tabWidth, true));
+                utilities = new UIHelper(AlgernonCommons.UI.UITabstrips.AddTextTab(strip, Translations.Translate("AVO_OPT_TAB_UTIL"), 2, out _, tabWidth, true));
+                strip.selectedIndex = 0;
+                return true;
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception building the option tabs - one page instead");
+                general = compatibility = utilities = helper;
+                container = null;
+                return false;
+            }
+        }
+
+        /// <summary>The tab pages lay out their groups themselves but do not grow: size them (and the container) to the content.</summary>
+        private static void FitOptionTabs(UITabContainer container)
+        {
+            if (container == null) return;
+            float tallest = 0f;
+            foreach (UIComponent page in container.components)
+            {
+                float height = 0f;
+                UIPanel panel = page as UIPanel;
+                foreach (UIComponent child in page.components)
+                {
+                    height += child.height + (panel != null ? panel.autoLayoutPadding.vertical : 0);
+                }
+                tallest = Mathf.Max(tallest, height + 10f);
+            }
+            container.height = tallest;
+            foreach (UIComponent page in container.components) page.height = tallest;
+        }
+
+        /// <summary>One line in the compatibility tab: a mod AVO works with and whether it is active.</summary>
+        private static void AddModStatus(UIHelperBase group, string modName, bool active, string tooltip)
+        {
+            UIComponent panel = ((UIHelper)group).self as UIComponent;
+            if (panel == null) return;
+            UILabel label = panel.AddUIComponent<UILabel>();
+            label.text = modName + ": " + Translations.Translate(active ? "AVO_OPT_COMP_ACTIVE" : "AVO_OPT_COMP_INACTIVE");
+            label.textColor = active ? new Color32(120, 205, 120, 255) : new Color32(150, 150, 150, 255);
+            label.tooltip = tooltip;
+            label.padding = new RectOffset(4, 0, 2, 2);
+        }
+
+        /// <summary>Is a mod with this name active (Realistic Vehicle Motion has no other check in AVO)?</summary>
+        private static bool IsModActive(string name)
+        {
+            try
+            {
+                return PluginManager.instance.GetPluginsInfo().Any(p => p.isEnabled
+                    && ((p.userModInstance as IUserMod)?.Name ?? string.Empty).IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0);
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
         public void OnSettingsUI(UIHelperBase helper)
         {
             try
             {
+                AddOptionTabs(helper, out UIHelperBase tabGeneral, out UIHelperBase tabCompatibility, out UIHelperBase tabUtilities, out UITabContainer tabContainer);
+
                 // Section for General Settings
 
                 // Short title: the long version (beta, date, game patch) is shown in the mod list on the left
-                UIHelperBase Group_General = helper.AddGroup(Translations.Translate("AVO_OPT_GEN") + " - " + ModName + " " + GUI.WhatsNew.CurrentVersion);
+                UIHelperBase Group_General = tabGeneral.AddGroup(Translations.Translate("AVO_OPT_GEN") + " - " + ModName + " " + GUI.WhatsNew.CurrentVersion);
 
                 // Checkbox for Autosave Config
 
@@ -250,7 +328,7 @@ namespace AdvancedVehicleOptionsUID
 
                 // Section for Game Balancing
 
-                UIHelperBase Group_Balance = helper.AddGroup(Translations.Translate("AVO_OPT_BAL"));
+                UIHelperBase Group_Balance = tabGeneral.AddGroup(Translations.Translate("AVO_OPT_BAL"));
 
                 // Checkbox for SpeedUnitOption kmh vs mph	
 
@@ -275,7 +353,7 @@ namespace AdvancedVehicleOptionsUID
 
                 // Section for Compatibility
 
-                UIHelperBase Group_Compatibility = helper.AddGroup(Translations.Translate("AVO_OPT_COMP"));
+                UIHelperBase Group_Compatibility = tabCompatibility.AddGroup(Translations.Translate("AVO_OPT_COMP"));
 
                 // Checkbox for Overriding Incompability Warnings
 
@@ -286,6 +364,16 @@ namespace AdvancedVehicleOptionsUID
                 });
 
                 DisplayCompatibility_Box.tooltip = Translations.Translate("AVO_OPT_COMP_MODS_TT");
+
+                // 1.10.0: the mods AVO works with and whether they are active; the setting for a mod follows below
+                // only while it is active
+                Group_Compatibility.AddSpace(6);
+                AddModStatus(Group_Compatibility, "Improved Public Transport", IPTCompatibilityPatch.IsIPTActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"));
+                AddModStatus(Group_Compatibility, "Transport Lines Manager", TLMCompatibilityPatch.IsTLMActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"));
+                AddModStatus(Group_Compatibility, "Vehicle / Asset Color Expander", VCXCompatibilityPatch.IsVCXActive() && VCXCompatibilityPatch.IsACXActive(), Translations.Translate("AVO_OPT_COMP_VCX_TT"));
+                AddModStatus(Group_Compatibility, "No Big Truck", NoBigTruckCompatibilityPatch.IsNBTActive() || NoBigTruckCompatibilityPatch.IsNBTBetaActive(), Translations.Translate("AVO_OPT_COMP_NBT_TT"));
+                AddModStatus(Group_Compatibility, "Realistic Vehicle Motion", IsModActive("Realistic Vehicle Motion"), Translations.Translate("AVO_OPT_COMP_RVM_TT"));
+                Group_Compatibility.AddSpace(6);
 
                 // Default = True, as AVO shall color shared mod setting values in red.
 
@@ -329,7 +417,7 @@ namespace AdvancedVehicleOptionsUID
 
                 // XML Editor Section / XML created by Steam Workshop user @Testicle https://steamcommunity.com/profiles/76561198058010907
 
-                UIHelperBase Group_XMLEdit = helper.AddGroup(Translations.Translate("AVO_OPT_SUP_XMLEDIT"));
+                UIHelperBase Group_XMLEdit = tabUtilities.AddGroup(Translations.Translate("AVO_OPT_SUP_XMLEDIT"));
 
                 UIButton XMLEditor_Button = (UIButton)Group_XMLEdit.AddButton(Translations.Translate("AVO_OPT_SUP_OPENXML"), () =>
                 {
@@ -347,7 +435,7 @@ namespace AdvancedVehicleOptionsUID
 
                 // Support Section with Wiki and Output-Log	
 
-                UIHelperBase Group_Support = helper.AddGroup(Translations.Translate("AVO_OPT_SUP"));
+                UIHelperBase Group_Support = tabUtilities.AddGroup(Translations.Translate("AVO_OPT_SUP"));
 
                 UIButton Wikipedia_Button = (UIButton)Group_Support.AddButton(Translations.Translate("AVO_OPT_SUP_WIKI"), () =>
                 {
@@ -378,6 +466,7 @@ namespace AdvancedVehicleOptionsUID
                 Crowdin_Button.textScale = 0.8f;
 
                 WrapCheckBoxLabels(((UIHelper)helper).self as UIComponent);
+                FitOptionTabs(tabContainer);
             }
             catch (Exception e)
             {
