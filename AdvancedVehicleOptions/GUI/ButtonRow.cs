@@ -11,7 +11,7 @@ namespace AdvancedVehicleOptionsUID.GUI
     /// </summary>
     internal static class ButtonRow
     {
-        private const float TEXT_PADDING = 16f;   // left + right inside the button
+        private const float TEXT_PADDING = 10f;   // left + right inside the button (16 shrank texts that still fitted, 3.12.2026)
         private const float MIN_TEXT_SCALE = 0.6f;
 
         /// <summary>Width of a text in the button's font and scale.</summary>
@@ -89,7 +89,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                     if (text + TEXT_PADDING > longShare)
                     {
                         buttons[i].textScale = Mathf.Max(MIN_TEXT_SCALE, buttons[i].textScale * (longShare - TEXT_PADDING) / text);
-                        Logging.Message("button text '", buttons[i].text, "' made smaller to fit (", longShare.ToString(), " px)");
+                        Logging.Message("button text '", buttons[i].text, "' (", Mathf.Ceil(text).ToString(), " px) made smaller to fit (", longShare.ToString(), " px)");
                     }
                 }
             }
