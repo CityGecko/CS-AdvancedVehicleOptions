@@ -217,12 +217,14 @@ AVO_MOD_OP52,"No vehicle of this vehicle class is enabled anymore.
 
 Citizens and tourists who would use it walk or take public transport instead.
 
-To keep this vehicle type in your city, enable at least one vehicle of this class or subscribe to replacement assets."
+A missing vehicle class can lead to unpredictable behavior in the simulation.
+We recommend keeping at least one vehicle of this class enabled or subscribing to a replacement asset."
 AVO_MOD_OP53,"No vehicle of this vehicle class is enabled anymore.
 
 Buildings and services that need it cannot send out vehicles of this type.
 
-Enable at least one vehicle of this class or subscribe to replacement assets."
+A missing vehicle class can lead to unpredictable behavior in the simulation.
+We recommend keeping at least one vehicle of this class enabled or subscribing to a replacement asset."
 AVO_MOD_OP54,"Disable this vehicle anyway?"
 AVO_MOD_OP55,"Warning: No vehicle of a vehicle class active"
 AVO_MOD_OP56,"Affected vehicles:"
@@ -258,7 +260,8 @@ AVO_MOD_MP80,"You are using an older version of No Big Truck. It may still work,
 
 No Big Truck Revisited is the updated version for the current game and also works with AVO's ""Large Vehicle"" option.
 
-To switch, unsubscribe from the older version and subscribe to No Big Truck Revisited."
+To switch, unsubscribe from the older version and subscribe to No Big Truck Revisited.
+'Open in Steam Workshop' below takes you straight there."
 AVO_MOD_MP81,Open in Steam Workshop
 AVO_MOD_MP82,Don't show again
 AVO_MOD_MP83,"What's new in Advanced Vehicle Options {0}"
@@ -295,8 +298,8 @@ AVO_MOD_MP99,"{0} of {1} vehicles in this file do not exist in your game, e.g. a
 Their settings were skipped."
 AVO_MOD_MP100,"Name of this save slot - it is stored in the file, so whoever gets the file sees it too."
 AVO_MOD_MP101,Slot {0}
-AVO_MOD_MP102,"Shows the folder with the configuration files.
-A file shared by someone else goes there under one of these names:
+AVO_MOD_MP102,"Opens the folder where AVO stores your vehicle settings.
+Got a file from someone else? Rename it to one of these names and put it in this folder – it then shows up as slot 2 to 5:
 
 AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
 AVO_MOD_MP103,Slot 1 is used in the game: the savegame and the autosave use it.

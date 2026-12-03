@@ -137,11 +137,17 @@ befinden, die dem Spieler gehören. Shift Key gedrückt halten,
 um direkt zu jedem Fahrzeug zu zoomen."
 "AVO_MOD_MP56","Hier klicken, um das ausgewählte Fahrzeug aus der Spielwelt zu entfernen."
 "AVO_MOD_MP57","Bestätigung erforderlich"
-"AVO_MOD_MP58","Alle geänderten Fahrzeugwerte werden zurückgesetzt. Fortfahren ?"
+"AVO_MOD_MP58","Alle Fahrzeuge auf die Werte des Spiels zurücksetzen?
+
+Alle deine Änderungen an den Fahrzeugen werden entfernt.
+
+Bei aktivem Autosave wird auch Speicherplatz 1 (Standard) überschrieben."
 "AVO_MOD_MP59","Die Fahrzeugkonfiguration und alle geänderten Werte wurden auf die Standardeinstellungen der Fahrzeugeinheiten zurückgesetzt."
 "AVO_MOD_MP60","Suche :"
 "AVO_MOD_MP61","Kategorie:"
-"AVO_MOD_MP63","Die gespeicherte Fahrzeugkonfiguration wird geladen und ersetzt die aktuellen Einstellungen aller Fahrzeuge. Import fortsetzen?"
+"AVO_MOD_MP63","Gespeicherte Fahrzeugkonfiguration laden?
+
+Sie ersetzt die aktuellen Einstellungen aller Fahrzeuge."
 "AVO_MOD_MP62","Wählen Sie eine Kategorie für die Anzeige aus - Tipp: Benutze
 das Mausrad um schneller zwischen den Kategorien zu wechseln."
 "AVO_MOD_OP01","km/h"
@@ -221,8 +227,18 @@ unabhängig vom gewählten Fahrzeugtyp zu entfernen."
 "AVO_MOD_OP49","Wenn aktiviert, werden die Eigenschaften der Zugmaschine auf alle Anhänger übertragen."
 "AVO_MOD_OP50","Auswahl definiert die Größe der Parkposition."
 "AVO_MOD_OP51","Klick für Benutzerhandbuch: City Service Buildings spawnen nur Vanilla Fahrzeuge"
-"AVO_MOD_OP52","Für diese Fahrzeugklasse ist kein Fahrzeug mehr aktiviert. Bürger und Touristen, die es nutzen würden, gehen stattdessen zu Fuß oder fahren mit dem ÖPNV. Damit dieser Fahrzeugtyp in deiner Stadt bleibt, aktiviere mindestens ein Fahrzeug dieser Klasse oder abonniere Ersatz-Assets."
-"AVO_MOD_OP53","Für diese Fahrzeugklasse ist kein Fahrzeug mehr aktiviert. Gebäude und Dienste, die es benötigen, können keine Fahrzeuge dieses Typs mehr losschicken. Aktiviere mindestens ein Fahrzeug dieser Klasse oder abonniere Ersatz-Assets."
+"AVO_MOD_OP52","Für diese Fahrzeugklasse ist kein Fahrzeug mehr aktiviert.
+
+Bürger und Touristen, die es nutzen würden, gehen stattdessen zu Fuß oder fahren mit dem ÖPNV.
+
+Fehlende Fahrzeugklassen können zu unvorhersehbarem Verhalten in der Simulation führen.
+Es wird empfohlen, mindestens ein Fahrzeug dieser Klasse aktiv zu lassen oder ein Ersatz-Asset zu abonnieren."
+"AVO_MOD_OP53","Für diese Fahrzeugklasse ist kein Fahrzeug mehr aktiviert.
+
+Gebäude und Dienste, die es benötigen, können keine Fahrzeuge dieses Typs mehr losschicken.
+
+Fehlende Fahrzeugklassen können zu unvorhersehbarem Verhalten in der Simulation führen.
+Es wird empfohlen, mindestens ein Fahrzeug dieser Klasse aktiv zu lassen oder ein Ersatz-Asset zu abonnieren."
 "AVO_MOD_OP54","Dieses Fahrzeug trotzdem deaktivieren?"
 "AVO_MOD_OP55","Warnung: Kein Fahrzeug einer Fahrzeugklasse aktiv"
 "AVO_MOD_OP56","Betroffene Fahrzeuge:"
@@ -254,7 +270,12 @@ Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: 
 "AVO_MOD_MP77","(Anhänger)"
 "AVO_MOD_MP78","Dieses Fahrzeug in Advanced Vehicle Options anzeigen"
 "AVO_MOD_MP79","Dieses Fahrzeug ist in Advanced Vehicle Options nicht aufgeführt"
-"AVO_MOD_MP80","Du verwendest das ursprüngliche No Big Truck. No Big Truck Revisited ist eine aktualisierte Version für die aktuelle Spielversion und arbeitet ebenfalls mit der AVO-Option „Großes Fahrzeug“. Zum Wechseln das Original deabonnieren und No Big Truck Revisited abonnieren."
+"AVO_MOD_MP80","Du verwendest eine ältere Version von No Big Truck. Sie kann noch funktionieren, das ist aber nicht garantiert.
+
+No Big Truck Revisited ist die aktualisierte Version für das aktuelle Spiel und arbeitet auch mit der AVO-Option „Großes Fahrzeug“.
+
+Zum Wechseln die ältere Version deabonnieren und No Big Truck Revisited abonnieren.
+„Im Steam Workshop öffnen“ unten bringt dich direkt hin."
 "AVO_MOD_MP81","Im Steam Workshop öffnen"
 "AVO_MOD_MP82","Nicht mehr anzeigen"
 "AVO_MOD_MP83","Neu in Advanced Vehicle Options {0}"
@@ -280,17 +301,34 @@ Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: 
 "AVO_MOD_MP93","Löschen"
 "AVO_MOD_MP94","Ordner öffnen"
 "AVO_MOD_MP95","Schließen"
-"AVO_MOD_MP96","Speicherplatz {0} „{1}“ laden? Die Fahrzeugeinstellungen dieses Spiels und Speicherplatz 1 (Standard) werden damit überschrieben – ab jetzt sind sie der neue Standard. Speicherplatz {0} selbst bleibt unverändert."
+"AVO_MOD_MP96","Speicherplatz {0} „{1}“ laden?
+
+Die Fahrzeugeinstellungen dieses Spiels und Speicherplatz 1 (Standard) werden überschrieben und sind ab jetzt der neue Standard.
+Speicherplatz {0} selbst bleibt unverändert."
 "AVO_MOD_MP97","Speicherplatz {0} „{1}“ enthält bereits eine Konfiguration. Mit den aktuellen Fahrzeugeinstellungen überschreiben?"
 "AVO_MOD_MP98","Speicherplatz {0} „{1}“ endgültig löschen? Das kann nicht rückgängig gemacht werden."
-"AVO_MOD_MP99","{0} von {1} Fahrzeugen aus dieser Datei gibt es in deinem Spiel nicht (z. B. nicht abonnierte Assets). Ihre Einstellungen wurden übersprungen."
+"AVO_MOD_MP99","{0} von {1} Fahrzeugen aus dieser Datei gibt es in deinem Spiel nicht, z. B. nicht abonnierte Assets.
+
+Ihre Einstellungen wurden übersprungen."
 "AVO_MOD_MP100","Name dieses Speicherplatzes – er steht in der Datei, so sieht ihn auch, wer die Datei bekommt."
 "AVO_MOD_MP101","Speicherplatz {0}"
-"AVO_MOD_MP102","Zeigt den Ordner mit den Konfigurationsdateien. Eine Datei von jemand anderem kommt dort als AdvancedVehicleOptions_VehicleData_2.xml bis _5.xml hinein."
+"AVO_MOD_MP102","Öffnet den Ordner, in dem AVO deine Fahrzeug-Einstellungen speichert.
+Du hast eine Datei von jemand anderem? Benenne sie in einen dieser Namen um und lege sie in diesen Ordner – dann erscheint sie als Speicherplatz 2 bis 5:
+
+AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
 "AVO_MOD_MP103","Speicherplatz 1 wird im Spiel verwendet: Spielstand und automatisches Speichern nutzen ihn."
 "AVO_MOD_MP104","Realistische Werte – Schwierigkeit: mittel"
 "AVO_MOD_MP105","AVO-Presets: Straßenfahrzeuge bekommen nur ein realistisches Höchsttempo, Schiene, Schiff und Flugzeug auch Beschleunigung und Bremsen – Kapazität, Farben und Erscheinen bleiben."
-"AVO_MOD_MP106","Realistische Werte mit mittlerer Schwierigkeit übernehmen? Straßenfahrzeuge bekommen ein realistisches Höchsttempo (Beschleunigung, Bremsen und Kurven bleiben die des Spiels), Schiene, Schiff und Flugzeug zusätzlich realistische Beschleunigung und Bremsen. Kapazität, Farben und Erscheinen bleiben. In einer Test-Stadt sank der Verkehrsfluss um rund 5 Prozentpunkte. Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben. „Standardwerte“ und „Reset“ stellen weiterhin die Werte des Spiels her."
+"AVO_MOD_MP106","Realistische Werte übernehmen (Schwierigkeit: mittel)?
+
+Straßenfahrzeuge bekommen nur ein realistisches Höchsttempo.
+Schiene, Schiff und Flugzeug bekommen zusätzlich realistische Beschleunigung und Bremsen.
+Kapazität, Farben und Erscheinen bleiben unverändert.
+
+In einer Test-Stadt mit 150.000 Einwohnern sank der Verkehrsfluss um rund 5 Prozentpunkte.
+
+Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben.
+„Standardwerte“ und „Reset“ stellen die Werte des Spiels wieder her."
 "AVO_MOD_MP107","Nur die aktuelle Kategorie ({0})"
 "AVO_MOD_MP108","Realistische Werte für {0} Fahrzeuge übernommen."
 "AVO_MOD_MP109","Import / Export"
@@ -299,7 +337,16 @@ Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: 
 "AVO_MOD_MP112","Im Einsatz – Tempolimit verdoppelt ({0})"
 "AVO_MOD_MP113","Realistische Werte – Schwierigkeit: hoch"
 "AVO_MOD_MP114","AVO-Presets: auch Beschleunigung, Bremsen und Kurven der Straßenfahrzeuge – weniger Verkehrsfluss, Kreuzungen bleiben länger blockiert."
-"AVO_MOD_MP115","Realistische Werte mit hoher Schwierigkeit übernehmen? Alle Fahrzeuge bekommen zusätzlich realistische Beschleunigung, Bremsen und Kurvenverhalten. Straßenfahrzeuge bremsen früher und blockieren Kreuzungen länger – in einer Test-Stadt sank der Verkehrsfluss um rund 10 Prozentpunkte. Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben. „Standardwerte“ und „Reset“ stellen weiterhin die Werte des Spiels her."
+"AVO_MOD_MP115","Realistische Werte übernehmen (Schwierigkeit: hoch)?
+
+Alle Fahrzeuge bekommen realistisches Tempo, Beschleunigung, Bremsen und Kurvenverhalten.
+Kapazität, Farben und Erscheinen bleiben unverändert.
+
+Straßenfahrzeuge bremsen früher und blockieren Kreuzungen länger.
+In einer Test-Stadt mit 150.000 Einwohnern sank der Verkehrsfluss um rund 10 Prozentpunkte.
+
+Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben.
+„Standardwerte“ und „Reset“ stellen die Werte des Spiels wieder her."
 "AVO_MOD_MP116","Realistische Werte"
 "AVO_MOD_MP117","Schwierigkeit: mittel"
 "AVO_MOD_MP118","Schwierigkeit: hoch"
@@ -316,4 +363,13 @@ Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: 
 "AVO_MOD_MP129","Die Preset-Datei kann nicht gelesen werden (Details im Log)."
 "AVO_MOD_MP130","Presets von {0} laden"
 "AVO_MOD_MP131","{0} Zeilen der Datei wurden übersprungen (Details im Log)."
-"AVO_MOD_MP132","Fahrzeug-Presets von {0} laden (Version {1}, erstellt {2}, Autor: {3})? Höchstgeschwindigkeit, Beschleunigung, Bremsen, Kurvenverhalten, Federung, Dämpfung, Neigen und Nicken werden genau so übernommen, wie der Mod-Autor sie bereitstellt; Kapazität, Farben und Spawn bleiben. Deine eigenen Änderungen an diesen Werten werden überschrieben. Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben. „Standardwerte“ und „Reset“ stellen weiterhin die Werte des Spiels her."
+"AVO_MOD_MP132","Fahrzeug-Presets von {0} laden?
+Version {1}, erstellt {2}, Autor: {3}
+
+Übernommen werden genau die Werte des Mod-Autors: Höchstgeschwindigkeit, Beschleunigung, Bremsen, Kurvenverhalten, Federung, Dämpfung, Neigen und Nicken.
+Kapazität, Farben und Erscheinen bleiben unverändert.
+
+Deine eigenen Änderungen an diesen Werten werden überschrieben.
+
+Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben.
+„Standardwerte“ und „Reset“ stellen die Werte des Spiels wieder her."

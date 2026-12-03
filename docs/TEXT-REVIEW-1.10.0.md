@@ -68,6 +68,7 @@ You are using an older version of No Big Truck. It may still work, but this is n
 No Big Truck Revisited is the updated version for the current game and also works with AVO's "Large Vehicle" option.
 
 To switch, unsubscribe from the older version and subscribe to No Big Truck Revisited.
+'Open in Steam Workshop' below takes you straight there.
 ```
 
 ## AVO_MOD_MP99 – Meldung fehlende Fahrzeuge beim Laden
@@ -79,8 +80,8 @@ Their settings were skipped.
 
 ## AVO_MOD_MP102 – Tooltip „Open folder“
 ```
-Shows the folder with the configuration files.
-A file shared by someone else goes there under one of these names:
+Opens the folder where AVO stores your vehicle settings.
+Got a file from someone else? Rename it to one of these names and put it in this folder – it then shows up as slot 2 to 5:
 
 AdvancedVehicleOptions_VehicleData_2.xml … _5.xml
 ```
@@ -111,7 +112,8 @@ No vehicle of this vehicle class is enabled anymore.
 
 Citizens and tourists who would use it walk or take public transport instead.
 
-To keep this vehicle type in your city, enable at least one vehicle of this class or subscribe to replacement assets.
+A missing vehicle class can lead to unpredictable behavior in the simulation.
+We recommend keeping at least one vehicle of this class enabled or subscribing to a replacement asset.
 ```
 
 ## AVO_MOD_OP53 – Hinweis Fahrzeugklasse leer (Dienste)
@@ -120,7 +122,8 @@ No vehicle of this vehicle class is enabled anymore.
 
 Buildings and services that need it cannot send out vehicles of this type.
 
-Enable at least one vehicle of this class or subscribe to replacement assets.
+A missing vehicle class can lead to unpredictable behavior in the simulation.
+We recommend keeping at least one vehicle of this class enabled or subscribing to a replacement asset.
 ```
 
 ---
@@ -186,6 +189,7 @@ Du verwendest eine ältere Version von No Big Truck. Sie kann noch funktionieren
 No Big Truck Revisited ist die aktualisierte Version für das aktuelle Spiel und arbeitet auch mit der AVO-Option „Großes Fahrzeug“.
 
 Zum Wechseln die ältere Version deabonnieren und No Big Truck Revisited abonnieren.
+„Im Steam Workshop öffnen“ unten bringt dich direkt hin.
 ```
 
 ## de-DE AVO_MOD_MP99
@@ -197,8 +201,8 @@ Ihre Einstellungen wurden übersprungen.
 
 ## de-DE AVO_MOD_MP102
 ```
-Zeigt den Ordner mit den Konfigurationsdateien.
-Eine Datei von jemand anderem kommt dort unter einem dieser Namen hinein:
+Öffnet den Ordner, in dem AVO deine Fahrzeug-Einstellungen speichert.
+Du hast eine Datei von jemand anderem? Benenne sie in einen dieser Namen um und lege sie in diesen Ordner – dann erscheint sie als Speicherplatz 2 bis 5:
 
 AdvancedVehicleOptions_VehicleData_2.xml … _5.xml
 ```
@@ -225,7 +229,8 @@ Für diese Fahrzeugklasse ist kein Fahrzeug mehr aktiviert.
 
 Bürger und Touristen, die es nutzen würden, gehen stattdessen zu Fuß oder fahren mit dem ÖPNV.
 
-Damit dieser Fahrzeugtyp in deiner Stadt bleibt, aktiviere mindestens ein Fahrzeug dieser Klasse oder abonniere Ersatz-Assets.
+Fehlende Fahrzeugklassen können zu unvorhersehbarem Verhalten in der Simulation führen.
+Es wird empfohlen, mindestens ein Fahrzeug dieser Klasse aktiv zu lassen oder ein Ersatz-Asset zu abonnieren.
 ```
 
 ## de-DE AVO_MOD_OP53
@@ -234,5 +239,6 @@ Für diese Fahrzeugklasse ist kein Fahrzeug mehr aktiviert.
 
 Gebäude und Dienste, die es benötigen, können keine Fahrzeuge dieses Typs mehr losschicken.
 
-Aktiviere mindestens ein Fahrzeug dieser Klasse oder abonniere Ersatz-Assets.
+Fehlende Fahrzeugklassen können zu unvorhersehbarem Verhalten in der Simulation führen.
+Es wird empfohlen, mindestens ein Fahrzeug dieser Klasse aktiv zu lassen oder ein Ersatz-Asset zu abonnieren.
 ```
