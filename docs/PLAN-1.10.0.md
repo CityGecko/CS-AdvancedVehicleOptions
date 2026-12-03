@@ -235,3 +235,6 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
 - Nachtrag 3.12.2026: `OpenPresetWindow(string modPath)` – AVO erkennt den Aufrufer am Mod-Ordner, markiert dessen
   Zeile und nennt ihn im Log; jedes Mod mit `AVO_Presets.xml` hat eine eigene Zeile, Stand pro Mod (Settings
   `ModPresetsLoaded`). Probe 0.2 mit eigener Testdatei. Vom User getestet (1–5 ok), Log geprüft.
+- Für die P6-Testmatrix (3.12.2026): NullProbe mit leerer Klasse ResidentialLow/Level1 (Sedan-Klasse), einmal ohne und
+  einmal mit TM:PE – greift der TouristAI-Finalizer auch, wenn TM:PE die Fahrzeugwahl der Touristen patcht? Hintergrund:
+  `sedan-pflicht.md` im Notizordner (keine Pflicht für ein bestimmtes Fahrzeug, nur pro Bürger-PKW-Klasse).
