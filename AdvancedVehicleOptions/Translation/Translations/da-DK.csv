@@ -354,3 +354,15 @@ Resultatet skrives til plads 1 (Standard).
 "AVO_OPT_COMP_INACTIVE","ikke aktiv"
 "AVO_OPT_COMP_RVM_TT","Leverer køretøjsforudindstillinger til AVO (AVO_Presets.xml).
 Indlæs dem i AVO under Import / Eksport."
+"AVO_MOD_MP84","- Nyt vindue: indstillinger i grupper (Kørsel, Kapacitet, Farver, Fremkomst og kompatibilitet), kategori og søgning på egne linjer, lange tekster ombrydes.
+- Import / Eksport: plads 1 (Standard) og fire navngivne pladser til indlæsning, gemning, omdøbning og sletning.
+- Realistiske værdier: indbyggede AVO-forudindstillinger, sværhedsgrad moderat eller høj.
+- Forudindstillinger fra andre mods (f.eks. Realistic Vehicle Motion), indlæses kun, når du klikker.
+- Statuslinje i forhåndsvisningen: hastighed og hastighedsgrænse for det fundne køretøj, holder stille eller parkeret.
+- AVO-knap i spillets køretøjsinfopaneler: åbner AVO med præcis dette køretøj.
+- Tastatur: piletasterne vælger et køretøj, mellemrum slår fremkomst til/fra, Escape lukker vinduet.
+- Hjælpetekst, når køretøjslisten er tom, med hit i andre kategorier.
+- Advarselstegn for kategorier uden aktiveret køretøj.
+- Mod-indstillinger i tre faner med status for de understøttede mods.
+- ""Markér som stort køretøj"" (No Big Truck) for alle leveringskøretøjer; besked, når den oprindelige No Big Truck bruges.
+- Sprogskift virker med det samme; alle nye tekster på 23 sprog."

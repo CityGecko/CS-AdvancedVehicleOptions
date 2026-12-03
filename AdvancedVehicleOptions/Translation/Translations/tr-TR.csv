@@ -335,3 +335,15 @@ Sonuç 1. yuvaya (Standart) yazılır.
 "AVO_OPT_COMP_INACTIVE","etkin değil"
 "AVO_OPT_COMP_RVM_TT","AVO için araç ön ayarları sağlar (AVO_Presets.xml).
 Bunları AVO'da İçe / Dışa Aktar bölümünden yükleyin."
+"AVO_MOD_MP84","- Yeni pencere: seçenekler gruplar halinde (Sürüş, Kapasite, Renkler, Ortaya çıkma ve uyumluluk), kategori ve arama ayrı satırlarda, uzun metinler alt satıra geçer.
+- İçe / Dışa Aktar: 1. yuva (Standart) ve yükleme, kaydetme, yeniden adlandırma ve silme için dört adlandırılmış yuva.
+- Gerçekçi değerler: yerleşik AVO ön ayarları, zorluk orta veya yüksek.
+- Diğer modların ön ayarları (örn. Realistic Vehicle Motion), yalnızca tıkladığınızda yüklenir.
+- Önizlemede durum satırı: bulunan aracın hızı ve hız sınırı, duruyor veya park halinde.
+- Oyunun araç bilgi panellerinde AVO düğmesi: AVO'yu tam olarak bu araçla açar.
+- Klavye: ok tuşları araç seçer, Boşluk ortaya çıkmayı açar/kapatır, Escape pencereyi kapatır.
+- Araç listesi boşken diğer kategorilerdeki sonuçlarla birlikte ipucu.
+- Etkin aracı olmayan kategoriler için uyarı işareti.
+- Mod seçenekleri üç sekmede, desteklenen modların durumuyla.
+- ""Büyük Araç olarak işaretle"" (No Big Truck) tüm teslimat araçları için; orijinal No Big Truck kullanılırken bildirim.
+- Dil değişikliği hemen geçerli olur; tüm yeni metinler 23 dilde."

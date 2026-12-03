@@ -354,3 +354,15 @@ Hasilnya ditulis ke slot 1 (Standar).
 "AVO_OPT_COMP_INACTIVE","tidak aktif"
 "AVO_OPT_COMP_RVM_TT","Menyediakan preset kendaraan untuk AVO (AVO_Presets.xml).
 Muat di AVO melalui Impor / Ekspor."
+"AVO_MOD_MP84","- Jendela baru: opsi dalam grup (Mengemudi, Kapasitas, Warna, Kemunculan & Kompatibilitas), kategori dan pencarian di baris sendiri, teks panjang dibungkus.
+- Impor / Ekspor: slot 1 (Standar) dan empat slot bernama untuk memuat, menyimpan, mengganti nama, dan menghapus.
+- Nilai realistis: preset AVO bawaan, tingkat kesulitan sedang atau tinggi.
+- Preset dari mod lain (mis. Realistic Vehicle Motion), hanya dimuat saat Anda mengklik.
+- Baris status di pratinjau: kecepatan dan batas kecepatan kendaraan yang ditemukan, berhenti atau diparkir.
+- Tombol AVO di panel info kendaraan game: membuka AVO dengan kendaraan tersebut.
+- Keyboard: tombol panah memilih kendaraan, Spasi mengaktifkan kemunculan, Escape menutup jendela.
+- Petunjuk saat daftar kendaraan kosong, dengan hasil di kategori lain.
+- Tanda peringatan untuk kategori tanpa kendaraan yang aktif.
+- Opsi mod dalam tiga tab, dengan status mod yang didukung.
+- ""Tandai sebagai kendaraan besar"" (No Big Truck) untuk semua kendaraan pengiriman; pemberitahuan saat No Big Truck asli dipakai.
+- Pergantian bahasa langsung berlaku; semua teks baru dalam 23 bahasa."

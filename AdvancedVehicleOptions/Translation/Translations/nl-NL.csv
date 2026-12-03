@@ -354,3 +354,15 @@ Het resultaat wordt in plaats 1 (Standaard) geschreven.
 "AVO_OPT_COMP_INACTIVE","niet actief"
 "AVO_OPT_COMP_RVM_TT","Levert voertuigpresets voor AVO (AVO_Presets.xml).
 Laad ze in AVO via Import / Export."
+"AVO_MOD_MP84","- Nieuw venster: opties in groepen (Rijden, Capaciteit, Kleuren, Verschijnen & compatibiliteit), categorie en zoeken op eigen regels, lange teksten lopen door op de volgende regel.
+- Import / Export: plaats 1 (Standaard) en vier plaatsen met een naam om te laden, op te slaan, te hernoemen en te verwijderen.
+- Realistische waarden: ingebouwde AVO-presets, moeilijkheid gemiddeld of hoog.
+- Presets van andere mods (bijv. Realistic Vehicle Motion), alleen geladen als je klikt.
+- Statusregel in het voorbeeld: snelheid en snelheidslimiet van het gevonden voertuig, staat stil of geparkeerd.
+- AVO-knop in de voertuiginfopanelen van het spel: opent AVO met precies dit voertuig.
+- Toetsenbord: pijltjestoetsen kiezen een voertuig, spatie schakelt verschijnen, Escape sluit het venster.
+- Hint als de voertuiglijst leeg is, met de resultaten in andere categorieën.
+- Waarschuwingsteken voor categorieën zonder ingeschakeld voertuig.
+- Mod-opties in drie tabbladen, met de status van de ondersteunde mods.
+- ""Markeer as groot voertuig"" (No Big Truck) voor alle bezorgvoertuigen; melding als de originele No Big Truck wordt gebruikt.
+- Een taalwissel werkt meteen; alle nieuwe teksten in 23 talen."

@@ -354,3 +354,15 @@ Výsledek se zapíše do slotu 1 (Standard).
 "AVO_OPT_COMP_INACTIVE","neaktivní"
 "AVO_OPT_COMP_RVM_TT","Poskytuje předvolby vozidel pro AVO (AVO_Presets.xml).
 Načtěte je v AVO přes Import / Export."
+"AVO_MOD_MP84","- Nové okno: volby ve skupinách (Jízda, Kapacita, Barvy, Výskyt a kompatibilita), kategorie a hledání na vlastních řádcích, dlouhé texty se zalamují.
+- Import / Export: slot 1 (Standard) a čtyři pojmenované sloty pro načtení, uložení, přejmenování a smazání.
+- Realistické hodnoty: vestavěné předvolby AVO, obtížnost střední nebo vysoká.
+- Předvolby z jiných modů (např. Realistic Vehicle Motion), načtou se jen po vašem kliknutí.
+- Stavový řádek v náhledu: rychlost a rychlostní limit nalezeného vozidla, stojí nebo parkuje.
+- Tlačítko AVO v informačních panelech vozidel ve hře: otevře AVO přesně s tímto vozidlem.
+- Klávesnice: šipky vybírají vozidlo, mezerník přepíná výskyt, Escape zavírá okno.
+- Nápověda při prázdném seznamu vozidel se shodami v jiných kategoriích.
+- Varovná značka u kategorií bez povoleného vozidla.
+- Nastavení modu ve třech záložkách se stavem podporovaných modů.
+- „Označit jako velké vozidlo“ (No Big Truck) pro všechna dodávková vozidla; upozornění při použití původního No Big Truck.
+- Změna jazyka platí okamžitě; všechny nové texty ve 23 jazycích."

@@ -354,3 +354,15 @@ Rezultatul este scris în slotul 1 (Standard).
 "AVO_OPT_COMP_INACTIVE","inactiv"
 "AVO_OPT_COMP_RVM_TT","Oferă presetări de vehicule pentru AVO (AVO_Presets.xml).
 Încarcă-le în AVO la Import / Export."
+"AVO_MOD_MP84","- Fereastră nouă: opțiuni în grupuri (Condus, Capacitate, Culori, Apariție și compatibilitate), categoria și căutarea pe rânduri proprii, textele lungi se încadrează pe mai multe rânduri.
+- Import / Export: slotul 1 (Standard) și patru sloturi cu nume pentru încărcare, salvare, redenumire și ștergere.
+- Valori realiste: presetări AVO integrate, dificultate moderată sau ridicată.
+- Presetări din alte moduri (de ex. Realistic Vehicle Motion), încărcate doar la clicul tău.
+- Linie de stare în previzualizare: viteza și limita vehiculului găsit, oprit sau parcat.
+- Buton AVO în panourile de informații ale vehiculelor din joc: deschide AVO exact cu acest vehicul.
+- Tastatură: săgețile aleg un vehicul, Spațiu comută apariția, Escape închide fereastra.
+- Indiciu când lista de vehicule e goală, cu rezultatele din alte categorii.
+- Semn de avertizare pentru categoriile fără vehicul activat.
+- Opțiunile modului în trei file, cu starea modurilor suportate.
+- „Marchează ca vehicul mare” (No Big Truck) pentru toate vehiculele de livrare; notificare când se folosește No Big Truck original.
+- Schimbarea limbii are efect imediat; toate textele noi în 23 de limbi."

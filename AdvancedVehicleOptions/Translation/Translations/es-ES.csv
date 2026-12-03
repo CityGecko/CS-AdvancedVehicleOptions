@@ -353,3 +353,15 @@ El resultado se escribe en la ranura 1 (Estándar).
 "AVO_OPT_COMP_INACTIVE","no activo"
 "AVO_OPT_COMP_RVM_TT","Proporciona preajustes de vehículos para AVO (AVO_Presets.xml).
 Cárgalos en AVO en Importar / Exportar."
+"AVO_MOD_MP84","- Nueva ventana: opciones en grupos (Conducción, Capacidad, Colores, Aparición y compatibilidad), categoría y búsqueda en filas propias, los textos largos se ajustan.
+- Importar / Exportar: ranura 1 (Estándar) y cuatro ranuras con nombre para cargar, guardar, renombrar y eliminar.
+- Valores realistas: preajustes de AVO integrados, dificultad moderada o alta.
+- Preajustes de otros mods (p. ej. Realistic Vehicle Motion), solo se cargan cuando haces clic.
+- Línea de estado en la vista previa: velocidad y límite del vehículo encontrado, detenido o estacionado.
+- Botón de AVO en los paneles de información de vehículos del juego: abre AVO con ese mismo vehículo.
+- Teclado: las flechas seleccionan un vehículo, Espacio activa o desactiva la aparición, Escape cierra la ventana.
+- Aviso cuando la lista de vehículos está vacía, con las coincidencias en otras categorías.
+- Señal de advertencia en categorías sin ningún vehículo activado.
+- Opciones del mod en tres pestañas, con el estado de los mods compatibles.
+- ""Marcar como vehículo grande"" (No Big Truck) para todos los vehículos de reparto; aviso cuando se usa el No Big Truck original.
+- El cambio de idioma se aplica al instante; todos los textos nuevos en 23 idiomas."

@@ -354,3 +354,15 @@ Kết quả được ghi vào ô 1 (Chuẩn).
 "AVO_OPT_COMP_INACTIVE","không bật"
 "AVO_OPT_COMP_RVM_TT","Cung cấp thiết lập sẵn xe cho AVO (AVO_Presets.xml).
 Tải chúng trong AVO tại Nhập / Xuất."
+"AVO_MOD_MP84","- Cửa sổ mới: tùy chọn theo nhóm (Lái xe, Sức chứa, Màu sắc, Xuất hiện & tương thích), danh mục và tìm kiếm ở hàng riêng, văn bản dài tự xuống dòng.
+- Nhập / Xuất: ô 1 (Chuẩn) và bốn ô có tên để tải, lưu, đổi tên và xóa.
+- Giá trị thực tế: thiết lập sẵn AVO tích hợp, độ khó vừa hoặc cao.
+- Thiết lập sẵn từ mod khác (ví dụ Realistic Vehicle Motion), chỉ tải khi bạn nhấp.
+- Dòng trạng thái trong xem trước: tốc độ và giới hạn tốc độ của xe tìm thấy, đang dừng hoặc đã đỗ.
+- Nút AVO trong bảng thông tin xe của trò chơi: mở AVO với đúng xe đó.
+- Bàn phím: phím mũi tên chọn xe, phím cách bật/tắt xuất hiện, Escape đóng cửa sổ.
+- Gợi ý khi danh sách xe trống, kèm kết quả trong các danh mục khác.
+- Dấu cảnh báo cho danh mục không có xe nào được bật.
+- Tùy chọn mod trong ba thẻ, kèm trạng thái của các mod được hỗ trợ.
+- ""Đánh dấu là phương tiện lớn"" (No Big Truck) cho mọi xe giao hàng; thông báo khi dùng No Big Truck bản gốc.
+- Đổi ngôn ngữ có hiệu lực ngay; mọi văn bản mới có ở 23 ngôn ngữ."

@@ -354,3 +354,15 @@ Az „Alapértékek” és a „Minden visszaállítása” visszaállítja a j�
 "AVO_OPT_COMP_INACTIVE","nem aktív"
 "AVO_OPT_COMP_RVM_TT","Járműelőbeállításokat biztosít az AVO számára (AVO_Presets.xml).
 Az AVO-ban az Import / Export alatt töltheted be őket."
+"AVO_MOD_MP84","- Új ablak: beállítások csoportokban (Vezetés, Kapacitás, Színek, Megjelenés és kompatibilitás), kategória és keresés külön sorban, a hosszú szövegek tördelődnek.
+- Import / Export: 1. hely (Alapértelmezett) és négy elnevezhető hely betöltéshez, mentéshez, átnevezéshez és törléshez.
+- Valósághű értékek: beépített AVO-előbeállítások, közepes vagy magas nehézség.
+- Más modok előbeállításai (pl. Realistic Vehicle Motion), csak a te kattintásodra töltődnek be.
+- Állapotsor az előnézetben: a megtalált jármű sebessége és a sebességkorlát, áll vagy parkol.
+- AVO gomb a játék járműinformációs paneljein: pontosan ezzel a járművel nyitja meg az AVO-t.
+- Billentyűzet: a nyilak járművet választanak, a szóköz váltja a megjelenést, az Escape bezárja az ablakot.
+- Tipp üres járműlistánál, a más kategóriákban talált egyezésekkel.
+- Figyelmeztető jel azoknál a kategóriáknál, ahol nincs engedélyezett jármű.
+- Mod-beállítások három fülön, a támogatott modok állapotával.
+- „Megjelölés nagy járműként” (No Big Truck) minden szállítójárműhöz; értesítés, ha az eredeti No Big Truck van használatban.
+- A nyelvváltás azonnal érvényes; minden új szöveg 23 nyelven."

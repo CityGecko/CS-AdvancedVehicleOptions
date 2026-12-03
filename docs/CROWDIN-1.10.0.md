@@ -153,4 +153,4 @@ Vollständige Notiz: `avo-crowdin-stand.md` im gemeinsamen Notizordner.
 - Begriffe in Rückfragen („Standardwerte“, „Reset All“, „Großes Fahrzeug“) aus den vorhandenen Knopftexten der jeweiligen
   Sprache übernommen, damit Rückfrage und Knopf gleich heißen.
 - In Crowdin als „unapproved“ importieren (wie die 10 neuen Sprachen); Muttersprachler können sie dort korrigieren.
-- Offen: MP84 (What's New) – wird mit dem README-Schritt neu geschrieben und dann übersetzt.
+- MP84 (What's New) neu geschrieben (EN/DE) und in alle 21 Sprachen + en-GB übersetzt. Alle 24 Sprachdateien haben jetzt alle 262 Keys.

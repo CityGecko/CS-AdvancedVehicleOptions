@@ -351,3 +351,15 @@ Wynik zostanie zapisany w miejscu 1 (Standard).
 "AVO_OPT_COMP_INACTIVE","nieaktywny"
 "AVO_OPT_COMP_RVM_TT","Dostarcza ustawienia pojazdów dla AVO (AVO_Presets.xml).
 Wczytaj je w AVO w Import / Eksport."
+"AVO_MOD_MP84","- Nowe okno: opcje w grupach (Jazda, Pojemność, Kolory, Pojawianie się i zgodność), kategoria i wyszukiwanie w osobnych wierszach, długie teksty są zawijane.
+- Import / Eksport: miejsce 1 (Standard) i cztery nazwane miejsca do wczytywania, zapisywania, zmiany nazwy i usuwania.
+- Realistyczne wartości: wbudowane ustawienia AVO, trudność umiarkowana lub wysoka.
+- Ustawienia z innych modów (np. Realistic Vehicle Motion), wczytywane tylko po twoim kliknięciu.
+- Pasek stanu w podglądzie: prędkość i limit znalezionego pojazdu, stoi lub zaparkowany.
+- Przycisk AVO w panelach informacji o pojazdach w grze: otwiera AVO z tym właśnie pojazdem.
+- Klawiatura: strzałki wybierają pojazd, spacja przełącza pojawianie się, Escape zamyka okno.
+- Wskazówka przy pustej liście pojazdów, z wynikami w innych kategoriach.
+- Znak ostrzegawczy przy kategoriach bez włączonego pojazdu.
+- Opcje moda w trzech zakładkach, ze stanem obsługiwanych modów.
+- „Oznacz jako duży pojazd” (No Big Truck) dla wszystkich pojazdów dostawczych; informacja, gdy używany jest oryginalny No Big Truck.
+- Zmiana języka działa od razu; wszystkie nowe teksty w 23 językach."

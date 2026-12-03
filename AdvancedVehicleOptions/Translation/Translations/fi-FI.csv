@@ -354,3 +354,15 @@ Tulos kirjoitetaan paikkaan 1 (Vakio).
 "AVO_OPT_COMP_INACTIVE","ei käytössä"
 "AVO_OPT_COMP_RVM_TT","Tarjoaa ajoneuvojen esiasetuksia AVO:lle (AVO_Presets.xml).
 Lataa ne AVO:ssa kohdassa Tuonti / Vienti."
+"AVO_MOD_MP84","- Uusi ikkuna: asetukset ryhmissä (Ajaminen, Kapasiteetti, Värit, Esiintyminen ja yhteensopivuus), luokka ja haku omilla riveillään, pitkät tekstit rivittyvät.
+- Tuonti / Vienti: paikka 1 (Vakio) ja neljä nimettyä paikkaa lataamiseen, tallentamiseen, uudelleennimeämiseen ja poistamiseen.
+- Realistiset arvot: sisäänrakennetut AVO-esiasetukset, vaikeus kohtalainen tai korkea.
+- Muiden modien esiasetukset (esim. Realistic Vehicle Motion), ladataan vain napsautuksestasi.
+- Esikatselun tilarivi: löydetyn ajoneuvon nopeus ja nopeusrajoitus, pysähtyneenä tai pysäköitynä.
+- AVO-painike pelin ajoneuvojen tietopaneeleissa: avaa AVO:n juuri tällä ajoneuvolla.
+- Näppäimistö: nuolinäppäimet valitsevat ajoneuvon, välilyönti vaihtaa esiintymisen, Escape sulkee ikkunan.
+- Vihje, kun ajoneuvolista on tyhjä, osumineen muissa luokissa.
+- Varoitusmerkki luokille, joissa ei ole käytössä olevaa ajoneuvoa.
+- Modin asetukset kolmella välilehdellä, tuettujen modien tila näkyvissä.
+- ""Merkitse suureksi ajoneuvoksi"" (No Big Truck) kaikille jakeluajoneuvoille; ilmoitus, kun alkuperäistä No Big Truckia käytetään.
+- Kielen vaihto toimii heti; kaikki uudet tekstit 23 kielellä."
