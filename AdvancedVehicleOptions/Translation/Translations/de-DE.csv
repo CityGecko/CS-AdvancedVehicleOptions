@@ -208,12 +208,12 @@ für Busse müssen in der Transportlinien-Übersicht konfiguriert werden."
 "AVO_MOD_OP35","Standardwerte"
 "AVO_MOD_OP36","Alle Fahrzeugwerte für dieses Fahrzeug auf Standard zurücksetzen"
 "AVO_MOD_OP37","Globale Aktion für: "
-"AVO_MOD_OP38","Entf. fahrende"
+"AVO_MOD_OP38","Fahrende entfernen"
 "AVO_MOD_OP39","Entferne alle fahrenden Fahrzeuge dieses Fahrzeugtyps.
 
 SHIFT Taste gedrückt halten, um alle fahrenden Fahrzeuge
 unabhängig vom gewählten Typ zu entfernen."
-"AVO_MOD_OP40","Entf. geparkte"
+"AVO_MOD_OP40","Parkende entfernen"
 "AVO_MOD_OP41","Entferne alle geparkten Fahrzeuge dieses Fahrzeugtyps.
 
 SHIFT Taste gedrückt halten, um alle fahrenden Fahrzeuge 

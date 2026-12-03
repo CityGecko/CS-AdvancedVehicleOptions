@@ -61,16 +61,35 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
             else
             {
-                // Emergency: the row is full. Equal share for all, the texts that do not fit get smaller.
-                float share = Mathf.Floor(room / count);
+                // Emergency: the row is full. Short texts keep what they need, the long ones share the rest - only
+                // their text gets smaller, and only as much as needed.
+                bool[] fixedWidth = new bool[count];
+                float rest = room;
+                int open = count;
+                bool changed = true;
+                while (changed && open > 0)
+                {
+                    changed = false;
+                    float share = Mathf.Floor(rest / open);
+                    for (int i = 0; i < count; i++)
+                    {
+                        if (fixedWidth[i] || width[i] > share) continue;
+                        fixedWidth[i] = true;
+                        rest -= width[i];
+                        open--;
+                        changed = true;
+                    }
+                }
+                float longShare = open > 0 ? Mathf.Floor(rest / open) : 0f;
                 for (int i = 0; i < count; i++)
                 {
-                    width[i] = share;
+                    if (fixedWidth[i]) continue;
+                    width[i] = longShare;
                     float text = TextWidth(buttons[i]);
-                    if (text + TEXT_PADDING > share)
+                    if (text + TEXT_PADDING > longShare)
                     {
-                        buttons[i].textScale = Mathf.Max(MIN_TEXT_SCALE, buttons[i].textScale * (share - TEXT_PADDING) / text);
-                        Logging.Message("button text '", buttons[i].text, "' made smaller to fit (", share.ToString(), " px)");
+                        buttons[i].textScale = Mathf.Max(MIN_TEXT_SCALE, buttons[i].textScale * (longShare - TEXT_PADDING) / text);
+                        Logging.Message("button text '", buttons[i].text, "' made smaller to fit (", longShare.ToString(), " px)");
                     }
                 }
             }
