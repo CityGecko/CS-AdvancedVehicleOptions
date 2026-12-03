@@ -1015,22 +1015,28 @@ namespace AdvancedVehicleOptionsUID.GUI
             searchLabel.padding = new RectOffset(0, 0, 8, 0);
             searchLabel.text = Translations.Translate("AVO_MOD_MP60");
 
-            // Two rows: "Category" + dropdown (+ warning marker at the right end), below "Search" + (X) + search field.
-            // Dropdown and search field start at the same x, after the longer label and the (X); the dropdown gets the
-            // whole width - the longest category name (Ukrainian, ~290 px, measured 3.12.2026) fits without shrinking.
+            // Grid of two rows above the list:  label | icon column | field up to the list's right edge
+            //   "Category" | warning marker | dropdown
+            //   "Search"   | (X)            | search field
+            // The dropdown gets the whole width - the longest category name (Ukrainian, ~290 px, measured 3.12.2026)
+            // fits without shrinking; dropdown, search field and list end at the same right edge.
             float searchY = offset + TOOLBAR_HEIGHT;
-            float fieldX = 2 * MARGIN + Mathf.Max(categoryLabel.width, searchLabel.width) + 2 * MARGIN + CLEAR_SEARCH_SIZE + MARGIN;
-            float rightEdge = WIDTHLEFT - MARGIN;
+            float iconColumn = Mathf.Max(CATEGORY_WARNING_SIZE, CLEAR_SEARCH_SIZE);
+            float iconX = 2 * MARGIN + Mathf.Max(categoryLabel.width, searchLabel.width) + 2 * MARGIN;
+            float fieldX = iconX + iconColumn + MARGIN;
+            float rightEdge = WIDTHLEFT;   // right edge of the vehicle list
 
-            m_category.width = rightEdge - CATEGORY_WARNING_SIZE - MARGIN - fieldX;
+            m_category.width = rightEdge - fieldX;
             m_category.relativePosition = new Vector3(fieldX, offset);
-            m_categoryWarning.relativePosition = new Vector3(rightEdge - CATEGORY_WARNING_SIZE, offset + Mathf.Floor((m_category.height - CATEGORY_WARNING_SIZE) / 2));
+            m_categoryWarning.relativePosition = new Vector3(iconX + Mathf.Floor((iconColumn - CATEGORY_WARNING_SIZE) / 2),
+                offset + Mathf.Floor((m_category.height - CATEGORY_WARNING_SIZE) / 2));
 
             searchLabel.relativePosition = new Vector3(2 * MARGIN, searchY);
-            m_search.width = m_category.width;   // same width as the dropdown: both fields line up left and right
+            m_search.width = m_category.width;
             m_search.horizontalAlignment = UIHorizontalAlignment.Left;
             m_search.relativePosition = new Vector3(fieldX, searchY);
-            m_clearSearch.relativePosition = new Vector3(fieldX - MARGIN - CLEAR_SEARCH_SIZE, searchY + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2));
+            m_clearSearch.relativePosition = new Vector3(iconX + Mathf.Floor((iconColumn - CLEAR_SEARCH_SIZE) / 2),
+                searchY + Mathf.Floor((m_search.height - CLEAR_SEARCH_SIZE) / 2));
 
             // Vehicle list (AlgernonCommons UIList): ends flush with the option area on the right (its background), and
             // its height is a whole number of rows so the last row is never cut off.
