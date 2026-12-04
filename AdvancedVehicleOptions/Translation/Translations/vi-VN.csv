@@ -407,3 +407,7 @@ Khi bật lưu tự động, ô 1 (Chuẩn) cũng bị ghi đè."
 "AVO_OPT_GEN_ASKREMOVE_TT","Hỏi trước khi xóa xe đang chạy hoặc đang đỗ và cho biết số xe bị ảnh hưởng."
 "AVO_OPT_GRP_DISPLAY","Hiển thị"
 "AVO_OPT_GRP_BEHAVIOUR","Hành vi"
+"AVO_MOD_MP148","Rơ-moóc xuất hiện cùng với đầu kéo của nó.
+Cho phép hoặc cấm xuất hiện ở đầu kéo."
+"AVO_MOD_MP149","Tàu khách địa phương chạy trên tuyến của bạn: chọn phương tiện trong tổng quan tuyến (nhấp vào đây).
+Tàu liên tỉnh từ kết nối bên ngoài dùng ""Cho phép phương tiện này xuất hiện""."

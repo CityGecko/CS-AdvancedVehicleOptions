@@ -407,3 +407,7 @@ Met automatisch opslaan aan wordt plaats 1 (Standaard) ook overschreven."
 "AVO_OPT_GEN_ASKREMOVE_TT","Vraagt eerst bij het verwijderen van rijdende en geparkeerde voertuigen en toont hoeveel voertuigen het betreft."
 "AVO_OPT_GRP_DISPLAY","Weergave"
 "AVO_OPT_GRP_BEHAVIOUR","Gedrag"
+"AVO_MOD_MP148","Aanhangers verschijnen samen met hun trekkende voertuig.
+Sta verschijnen toe of verbied het bij het trekkende voertuig."
+"AVO_MOD_MP149","Lokale passagierstreinen rijden op je eigen lijnen: kies hun voertuigen in het lijnenoverzicht (klik hier).
+Intercitytreinen van externe verbindingen gebruiken ""Voertuig verschijnt in het spel""."

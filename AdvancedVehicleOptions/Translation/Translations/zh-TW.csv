@@ -406,3 +406,7 @@ AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
 "AVO_OPT_GEN_ASKREMOVE_TT","在移除行駛中或停放的車輛前詢問，並顯示受影響的車輛數量。"
 "AVO_OPT_GRP_DISPLAY","顯示"
 "AVO_OPT_GRP_BEHAVIOUR","行為"
+"AVO_MOD_MP148","拖車會與其牽引車一起出現。
+請在牽引車上允許或禁止出現。"
+"AVO_MOD_MP149","本地客運列車在你自己的路線上行駛：在路線概覽中選擇其車輛（點擊此處）。
+外部連線的城際列車使用「允許此車輛出現」。"

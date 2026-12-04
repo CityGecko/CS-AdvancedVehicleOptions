@@ -32,6 +32,7 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 
 **Fixes**
 * The info button next to the capacity field opens the user guide (it did nothing before).
+* Trailers of trucks, trains and other vehicles no longer show their own "Allow this vehicle to spawn" - they spawn with their engine, as noted now. Passenger trains get an info button: local trains are chosen per line (opens the Transport Line Overview), intercity trains use the spawn setting.
 
 **No Big Truck**
 * "Large Vehicle" is available for all delivery vehicles (Industry - Generic), not only for those with a trailer.

@@ -407,3 +407,7 @@ Jika simpan otomatis aktif, slot 1 (Standar) juga ditimpa."
 "AVO_OPT_GEN_ASKREMOVE_TT","Bertanya sebelum menghapus kendaraan yang melaju atau diparkir dan menunjukkan berapa banyak yang terdampak."
 "AVO_OPT_GRP_DISPLAY","Tampilan"
 "AVO_OPT_GRP_BEHAVIOUR","Perilaku"
+"AVO_MOD_MP148","Gandengan muncul bersama kendaraan penariknya.
+Izinkan atau larang kemunculan pada kendaraan penarik."
+"AVO_MOD_MP149","Kereta penumpang lokal berjalan di jalur Anda sendiri: pilih kendaraannya di ikhtisar jalur (klik di sini).
+Kereta antarkota dari koneksi luar memakai ""Izinkan kendaraan ini muncul""."

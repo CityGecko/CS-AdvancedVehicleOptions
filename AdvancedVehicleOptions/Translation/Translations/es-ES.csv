@@ -406,3 +406,7 @@ Con el autoguardado activado, también se sobrescribe la ranura 1 (Estándar)."
 "AVO_OPT_GEN_ASKREMOVE_TT","Pregunta antes de eliminar vehículos en circulación o estacionados y muestra cuántos se verían afectados."
 "AVO_OPT_GRP_DISPLAY","Visualización"
 "AVO_OPT_GRP_BEHAVIOUR","Comportamiento"
+"AVO_MOD_MP148","Los remolques aparecen junto con su vehículo tractor.
+Permite o prohíbe la aparición en el vehículo tractor."
+"AVO_MOD_MP149","Los trenes de pasajeros locales circulan en tus propias líneas: elige sus vehículos en el resumen de líneas (haz clic aquí).
+Los trenes interurbanos de las conexiones exteriores usan ""Permitir que este vehículo aparezca""."

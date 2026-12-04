@@ -88,6 +88,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIButton m_restore;
         private UIButton m_lineoverview;
         private UIButton m_userguidespawn;
+        private UIButton m_trainLines;   // 1.10.0: passenger trains - local trains are chosen per line
         private UILabel m_removeLabel;
         private UIButton m_clearVehicles;
         private UIButton m_clearParked;
@@ -260,10 +261,20 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 m_enabled.Hide();
                 m_userguidespawn.Show();
+                trailerLabel.text = Translations.Translate("AVO_MOD_OP34");
                 trailerLabel.isVisible = options.isTrailer;
                 m_lineoverview.isVisible = !options.isTrailer;
 
                 LineOverviewType = options.ReturnLineOverviewType;
+            }
+            else if (options.isTrailer)
+            {
+                // 1.10.0: trailers of trucks, trains, ... spawn with their engine - no own "allow spawn"
+                m_enabled.Hide();
+                m_userguidespawn.Hide();
+                m_lineoverview.Hide();
+                trailerLabel.text = Translations.Translate("AVO_MOD_MP148");
+                trailerLabel.Show();
             }
             else
             {
@@ -272,6 +283,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_lineoverview.Hide();
                 m_userguidespawn.Hide();
             }
+            m_trainLines.isVisible = m_enabled.isVisibleSelf && options.category == VehicleOptions.Category.TransportTrain;
 
             // User guide for city service buildings that only spawn vanilla vehicles
             ItemClass.Service service = m_options.prefab.m_class.m_service;
@@ -288,6 +300,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 ? m_enabled.label.relativePosition.x + m_enabled.label.width + FIELD_GAP
                 : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
             m_userguidespawn.relativePosition = new Vector3(guideX, -2f);
+            m_trainLines.relativePosition = new Vector3(guideX, -2f);
             m_userguidebuilding.relativePosition = new Vector3(guideX, -5f);
 
             // The trailer note has several lines (translations differ) - the row grows with it.
@@ -677,6 +690,15 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_userguidespawn = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_OP33", CONTENT_WIDTH - GUIDE_SIZE, 1f);
             m_userguidebuilding = AddGuideButton(m_rowSpawn, "InfoIconLevel", BUILDING_GUIDE_SIZE, "AVO_MOD_OP51", CONTENT_WIDTH - BUILDING_GUIDE_SIZE, -2f);
+
+            // 1.10.0: passenger trains - "i" after "allow spawn": local trains run on the player's lines (vehicles chosen
+            // in the Transport Line Overview, opened on click), intercity trains use this setting
+            m_trainLines = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_MP149", CONTENT_WIDTH - GUIDE_SIZE, 1f);
+            m_trainLines.eventClick += (c, p) =>
+            {
+                LineOverviewType = 4;   // trains tab
+                OnlineoverviewClicked(c, p);
+            };
 
             m_rowBackEngine = AddRow(spawning, CHECKBOX_HEIGHT);
             m_addBackEngine = AddCheckBox(m_rowBackEngine, "AVO_MOD_OP23", "AVO_MOD_OP24", CONTENT_WIDTH);

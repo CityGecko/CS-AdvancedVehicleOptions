@@ -407,3 +407,7 @@ Bekapcsolt automatikus mentésnél az 1. hely (Alapértelmezett) is felülíród
 "AVO_OPT_GEN_ASKREMOVE_TT","Rákérdez a mozgó és parkoló járművek eltávolítása előtt, és megmutatja, hány járművet érint."
 "AVO_OPT_GRP_DISPLAY","Megjelenítés"
 "AVO_OPT_GRP_BEHAVIOUR","Működés"
+"AVO_MOD_MP148","A pótkocsik a vontatójárművükkel együtt jelennek meg.
+A megjelenést a vontatójárműnél engedélyezd vagy tiltsd."
+"AVO_MOD_MP149","A helyi személyvonatok a saját vonalaidon közlekednek: járműveiket a vonaláttekintésben választod ki (kattints ide).
+A külső kapcsolatok távolsági vonatai a(z) „A jármű megjelenhet” beállítást használják."

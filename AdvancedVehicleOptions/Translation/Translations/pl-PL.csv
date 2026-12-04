@@ -404,3 +404,7 @@ Przy włączonym autozapisie nadpisane zostanie też miejsce 1 (Standard)."
 "AVO_OPT_GEN_ASKREMOVE_TT","Pyta przed usunięciem jadących i zaparkowanych pojazdów i pokazuje, ilu pojazdów to dotyczy."
 "AVO_OPT_GRP_DISPLAY","Wyświetlanie"
 "AVO_OPT_GRP_BEHAVIOUR","Działanie"
+"AVO_MOD_MP148","Przyczepy pojawiają się razem ze swoim pojazdem ciągnącym.
+Pojawianie się włączasz lub wyłączasz w pojeździe ciągnącym."
+"AVO_MOD_MP149","Lokalne pociągi pasażerskie jeżdżą po twoich własnych liniach: ich pojazdy wybierasz w przeglądzie linii (kliknij tutaj).
+Pociągi międzymiastowe z połączeń zewnętrznych używają „Zezwól temu pojazdowi na pojawianie się”."

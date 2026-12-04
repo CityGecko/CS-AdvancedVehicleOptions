@@ -407,3 +407,7 @@ With autosave on, slot 1 (Standard) is overwritten too."
 "AVO_OPT_GEN_ASKREMOVE_TT","Asks before 'Remove Driving' and 'Remove Parked' and shows how many vehicles are affected."
 "AVO_OPT_GRP_DISPLAY","Display"
 "AVO_OPT_GRP_BEHAVIOUR","Behaviour"
+"AVO_MOD_MP148","Trailers spawn together with their engine.
+Allow or forbid spawning on the engine."
+"AVO_MOD_MP149","Local passenger trains run on your own lines: choose their vehicles in the Transport Line Overview (click here).
+Intercity trains of outside connections use 'Allow this vehicle to spawn'."

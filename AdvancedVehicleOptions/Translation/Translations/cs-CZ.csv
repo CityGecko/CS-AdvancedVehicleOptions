@@ -407,3 +407,7 @@ Při zapnutém automatickém ukládání se přepíše také slot 1 (Standard)."
 "AVO_OPT_GEN_ASKREMOVE_TT","Zeptá se před odstraněním jedoucích a zaparkovaných vozidel a ukáže, kolika vozidel se to týká."
 "AVO_OPT_GRP_DISPLAY","Zobrazení"
 "AVO_OPT_GRP_BEHAVIOUR","Chování"
+"AVO_MOD_MP148","Přívěsy se objevují spolu se svým tažným vozidlem.
+Výskyt povolte nebo zakažte u tažného vozidla."
+"AVO_MOD_MP149","Místní osobní vlaky jezdí na vašich vlastních linkách: jejich vozidla zvolíte v přehledu linek (klikněte sem).
+Meziměstské vlaky z vnějších spojení používají „Povolit tomuto vozidlu spawn“."

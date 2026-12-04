@@ -407,3 +407,7 @@ Cu salvarea automată activă, este suprascris și slotul 1 (Standard)."
 "AVO_OPT_GEN_ASKREMOVE_TT","Întreabă înainte de eliminarea vehiculelor în mers sau parcate și arată câte vehicule sunt afectate."
 "AVO_OPT_GRP_DISPLAY","Afișare"
 "AVO_OPT_GRP_BEHAVIOUR","Comportament"
+"AVO_MOD_MP148","Remorcile apar împreună cu vehiculul lor tractor.
+Permite sau interzice apariția la vehiculul tractor."
+"AVO_MOD_MP149","Trenurile locale de pasageri circulă pe propriile tale linii: alegi vehiculele în prezentarea liniilor (clic aici).
+Trenurile interurbane ale conexiunilor externe folosesc „Permite apariția acestui vehicul”."
