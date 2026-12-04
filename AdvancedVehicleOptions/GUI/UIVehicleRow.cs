@@ -21,7 +21,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float NameX = 55f;
         private const float SteamIconSize = 25f;
         private const float ScrollbarSpace = 20f;
-        private const float TrailerIndent = 26f;       // 1.10.0: trailers indented under their engine
+        private const float TrailerIndent = 27f;       // 1.10.0: trailers indented under their engine (icon right after the arrow)
         private const float TrailerIconSize = 26f;
         private const float WarningSize = 20f;          // 1.10.0: trailer differs from its engine
         private static readonly Color32 ConnectorColor = new Color32(140, 140, 140, 255);
@@ -88,14 +88,15 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (trailer)
             {
                 // thin "└" (1 px wide lines from the borderless EmptySprite) ending in a small white arrow
-                float lineX = IconX + 4f;
+                // vertical line centred under the engine's icon (the icon is centred in its IconSize box)
+                float lineX = IconX + Mathf.Floor(IconSize / 2);
                 float middle = Mathf.Floor(height / 2);
                 m_connectorDown.size = new Vector2(1f, middle + 1f);
                 m_connectorDown.relativePosition = new Vector3(lineX, 0f);
-                m_connectorRight.size = new Vector2(8f, 1f);
+                m_connectorRight.size = new Vector2(6f, 1f);
                 m_connectorRight.relativePosition = new Vector3(lineX, middle);
                 m_connectorArrow.size = new Vector2(6f, 9f);
-                m_connectorArrow.relativePosition = new Vector3(lineX + 8f, middle - 4f);   // centred on the 1 px line
+                m_connectorArrow.relativePosition = new Vector3(lineX + 6f, middle - 4f);   // centred on the 1 px line, 2 px before the icon
             }
             else
             {
