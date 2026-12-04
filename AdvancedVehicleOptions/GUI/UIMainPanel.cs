@@ -1073,29 +1073,30 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (!m_keyCatcher.hasFocus) m_keyCatcher.Focus();
             };
 
-            // Configuration file buttons
+            // Configuration file buttons - on the same line as the vehicle actions of the option panel (bottom right)
+            float actionsY = HEIGHT - UIOptionPanel.PanelHeight + UIOptionPanel.ActionButtonsY;
             UILabel configLabel = this.AddUIComponent<UILabel>();
             configLabel.text = Translations.Translate("AVO_MOD_MP46");
             configLabel.textScale = 0.8f;
-            configLabel.relativePosition = new Vector3(16, height - 65);
+            configLabel.relativePosition = new Vector3(16, actionsY - UIOptionPanel.ActionLabelAbove);
 
             // 1.10.0: one button for the save slots (Import and Export opened the same window)
             m_import = UIUtils.CreateButton(this);
             m_import.text = Translations.Translate("AVO_MOD_MP109");
             m_import.width = 130;   // minimum - grows for longer texts, see ButtonRow below
             m_import.tooltip = Translations.Translate("AVO_MOD_MP110");
-            m_import.relativePosition = new Vector3(10, height - 45);
+            m_import.relativePosition = new Vector3(10, actionsY);
 
             m_resetall = UIUtils.CreateButton(this);
             m_resetall.text = Translations.Translate("AVO_MOD_MP140");   // "Reset ..." - asks All or Category
             m_resetall.width = 80;
             m_resetall.tooltip = Translations.Translate("AVO_MOD_MP52");
-            m_resetall.relativePosition = new Vector3(180, height - 45);
+            m_resetall.relativePosition = new Vector3(180, actionsY);
 
             m_autosave = AddUIComponent<UILabel>();
             m_autosave.textScale = 0.6f;
             m_autosave.text = Translations.Translate("AVO_MOD_MP53");
-            m_autosave.relativePosition = new Vector3(275, height - 40);
+            m_autosave.relativePosition = new Vector3(275, actionsY);
             m_autosave.autoSize = true;
             m_autosave.textAlignment = UIHorizontalAlignment.Center;
             m_autosave.textColor = Color.green;
@@ -1110,7 +1111,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 m_autosave.textScale = Mathf.Max(0.45f, m_autosave.textScale * (WIDTHLEFT - noteX) / m_autosave.width);
             }
-            m_autosave.relativePosition = new Vector3(noteX, height - 40 + Mathf.Floor((30f - m_autosave.height) / 2) - 5f);
+            m_autosave.relativePosition = new Vector3(noteX, actionsY + Mathf.Floor((m_import.height - m_autosave.height) / 2));
 
             // Option panel (bottom right)
             float optionPanelY = HEIGHT - UIOptionPanel.PanelHeight;
