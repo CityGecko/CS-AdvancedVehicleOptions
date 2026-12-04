@@ -405,3 +405,5 @@ Bekapcsolt automatikus mentésnél az 1. hely (Alapértelmezett) is felülíród
 "AVO_OPT_GEN_GROUPTRAILERS_TT","A pótkocsik közvetlenül a vontatójárművük alatt állnak egy összekötő vonallal. Ki: egy betűrendes lista, mint korábban."
 "AVO_OPT_GEN_ASKREMOVE","Kérdezzen a járművek eltávolítása előtt"
 "AVO_OPT_GEN_ASKREMOVE_TT","Rákérdez a mozgó és parkoló járművek eltávolítása előtt, és megmutatja, hány járművet érint."
+"AVO_OPT_GRP_DISPLAY","Megjelenítés"
+"AVO_OPT_GRP_BEHAVIOUR","Működés"

@@ -405,3 +405,5 @@ Con il salvataggio automatico attivo viene sovrascritto anche lo slot 1 (Standar
 "AVO_OPT_GEN_GROUPTRAILERS_TT","I rimorchi sono elencati subito sotto la loro motrice con una linea di collegamento. Disattivato: un unico elenco alfabetico come prima."
 "AVO_OPT_GEN_ASKREMOVE","Chiedi prima di rimuovere i veicoli"
 "AVO_OPT_GEN_ASKREMOVE_TT","Chiede conferma prima di rimuovere veicoli in circolazione o parcheggiati e mostra quanti ne sono coinvolti."
+"AVO_OPT_GRP_DISPLAY","Visualizzazione"
+"AVO_OPT_GRP_BEHAVIOUR","Comportamento"

@@ -405,3 +405,5 @@ Avec la sauvegarde automatique activée, l'emplacement 1 (Standard) est aussi é
 "AVO_OPT_GEN_GROUPTRAILERS_TT","Les remorques sont listées juste sous leur motrice avec une ligne de liaison. Désactivé : une liste alphabétique comme avant."
 "AVO_OPT_GEN_ASKREMOVE","Demander avant de supprimer des véhicules"
 "AVO_OPT_GEN_ASKREMOVE_TT","Demande avant de supprimer les véhicules en circulation ou stationnés et indique combien sont concernés."
+"AVO_OPT_GRP_DISPLAY","Affichage"
+"AVO_OPT_GRP_BEHAVIOUR","Comportement"

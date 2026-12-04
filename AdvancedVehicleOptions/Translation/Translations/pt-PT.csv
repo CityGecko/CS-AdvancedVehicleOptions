@@ -411,3 +411,5 @@ Com a gravação automática ativa, o espaço 1 (Padrão) também é substituíd
 "AVO_OPT_GEN_GROUPTRAILERS_TT","Os reboques aparecem logo abaixo do seu veículo trator com uma linha de ligação. Desligado: uma lista alfabética como antes."
 "AVO_OPT_GEN_ASKREMOVE","Perguntar antes de remover veículos"
 "AVO_OPT_GEN_ASKREMOVE_TT","Pergunta antes de remover veículos em circulação ou estacionados e mostra quantos são afetados."
+"AVO_OPT_GRP_DISPLAY","Apresentação"
+"AVO_OPT_GRP_BEHAVIOUR","Comportamento"
