@@ -184,25 +184,59 @@ namespace AdvancedVehicleOptionsUID
         private static void FitOptionTabs(UITabContainer container)
         {
             if (container == null) return;
-            float tallest = 0f;
-            foreach (UIComponent page in container.components)
-            {
-                float height = 0f;
-                UIPanel panel = page as UIPanel;
-                foreach (UIComponent child in page.components)
-                {
-                    height += child.height + (panel != null ? panel.autoLayoutPadding.vertical : 0);
-                }
-                tallest = Mathf.Max(tallest, height + 10f);
-            }
-            container.height = tallest;
+            SizeOptionTabs(container);
             for (int i = 0; i < container.components.Count; i++)
             {
-                UIComponent page = container.components[i];
-                page.height = tallest;
                 // The tabstrip hides the other pages only on the first click - at the start all three were shown on top
                 // of each other
-                page.isVisible = i == 0;
+                container.components[i].isVisible = i == 0;
+            }
+
+            // The groups get their final size only later (in a loaded city e.g. after the layout of the options
+            // panel), so the pages were too short and the last group was cut off: size again on every change and
+            // whenever the options are shown.
+            foreach (UIComponent page in container.components)
+            {
+                foreach (UIComponent group in page.components)
+                {
+                    group.eventSizeChanged += (c, size) => SizeOptionTabs(container);
+                }
+            }
+            if (container.parent != null) container.parent.eventVisibilityChanged += (c, visible) => { if (visible) SizeOptionTabs(container); };
+        }
+
+        private static bool s_sizingTabs;
+
+        /// <summary>Container and pages as high as the tallest page (largest of: sum of the groups, lowest group edge).</summary>
+        private static void SizeOptionTabs(UITabContainer container)
+        {
+            if (s_sizingTabs || container == null) return;
+            s_sizingTabs = true;
+            try
+            {
+                float tallest = 0f;
+                foreach (UIComponent page in container.components)
+                {
+                    float sum = 0f, bottom = 0f;
+                    UIPanel panel = page as UIPanel;
+                    foreach (UIComponent child in page.components)
+                    {
+                        sum += child.height + (panel != null ? panel.autoLayoutPadding.vertical : 0);
+                        bottom = Mathf.Max(bottom, child.relativePosition.y + child.height);
+                    }
+                    tallest = Mathf.Max(tallest, Mathf.Max(sum, bottom) + 10f);
+                }
+                if (Mathf.Abs(container.height - tallest) < 0.5f) return;
+                container.height = tallest;
+                foreach (UIComponent page in container.components) page.height = tallest;
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception sizing the option tabs");
+            }
+            finally
+            {
+                s_sizingTabs = false;
             }
         }
 
