@@ -36,7 +36,29 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UISprite m_trailerWarning;
         private UISprite m_connectorDown;   // "└" in front of a trailer
         private UISprite m_connectorRight;
-        private UISprite m_connectorArrow;  // small white arrow at the end of the line
+        private UITextureSprite m_connectorArrow;  // small white triangle at the end of the line (drawn here)
+
+        private static Texture2D s_triangle;
+
+        /// <summary>A small triangle pointing right (6 x 9 px), drawn once - the game's arrow sprites have empty
+        /// borders and did not sit on the line.</summary>
+        private static Texture2D Triangle
+        {
+            get
+            {
+                if (s_triangle != null) return s_triangle;
+                const int w = 6, h = 9;
+                s_triangle = new Texture2D(w, h, TextureFormat.ARGB32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+                for (int x = 0; x < w; x++)
+                {
+                    float half = 4f - x * 4f / w;   // full height on the left, a point on the right
+                    for (int y = 0; y < h; y++)
+                        s_triangle.SetPixel(x, y, Mathf.Abs(y - 4) <= half + 0.01f ? Color.white : Color.clear);
+                }
+                s_triangle.Apply();
+                return s_triangle;
+            }
+        }
 
         private VehicleOptions m_options;
 
@@ -72,8 +94,8 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_connectorDown.relativePosition = new Vector3(lineX, 0f);
                 m_connectorRight.size = new Vector2(8f, 1f);
                 m_connectorRight.relativePosition = new Vector3(lineX, middle);
-                m_connectorArrow.size = new Vector2(12f, 12f);
-                m_connectorArrow.relativePosition = new Vector3(lineX + 7f, middle - 6f);
+                m_connectorArrow.size = new Vector2(6f, 9f);
+                m_connectorArrow.relativePosition = new Vector3(lineX + 8f, middle - 4f);   // centred on the 1 px line
             }
             else
             {
@@ -178,8 +200,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_connectorRight.spriteName = "EmptySprite";
             m_connectorRight.color = ConnectorColor;
             m_connectorRight.isInteractive = false;
-            m_connectorArrow = AddUIComponent<UISprite>();
-            m_connectorArrow.spriteName = "RightResourceArrow";
+            m_connectorArrow = AddUIComponent<UITextureSprite>();
+            m_connectorArrow.texture = Triangle;
+            m_connectorArrow.color = new Color32(220, 220, 220, 255);
             m_connectorArrow.isInteractive = false;
 
             m_trailerWarning = AddUIComponent<UISprite>();
