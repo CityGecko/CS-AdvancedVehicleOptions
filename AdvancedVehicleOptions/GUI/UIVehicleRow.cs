@@ -21,7 +21,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float NameX = 55f;
         private const float SteamIconSize = 25f;
         private const float ScrollbarSpace = 20f;
-        private const float TrailerIndent = 27f;       // 1.10.0: trailers indented under their engine (icon right after the arrow)
+        private const float TrailerIndent = 29f;       // 1.10.0: trailers indented under their engine (icon right after the arrow)
         private const float TrailerIconSize = 26f;
         private const float WarningSize = 20f;          // 1.10.0: trailer differs from its engine
         private static readonly Color32 ConnectorColor = new Color32(140, 140, 140, 255);
@@ -40,20 +40,20 @@ namespace AdvancedVehicleOptionsUID.GUI
 
         private static Texture2D s_triangle;
 
-        /// <summary>A small triangle pointing right (6 x 9 px), drawn once - the game's arrow sprites have empty
+        /// <summary>A small triangle pointing right (5 x 9 px: columns 9, 7, 5, 3, 1 px high - even steps), drawn once - the game's arrow sprites have empty
         /// borders and did not sit on the line.</summary>
         private static Texture2D Triangle
         {
             get
             {
                 if (s_triangle != null) return s_triangle;
-                const int w = 6, h = 9;
+                const int w = 5, h = 9;
                 s_triangle = new Texture2D(w, h, TextureFormat.ARGB32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
                 for (int x = 0; x < w; x++)
                 {
-                    float half = 4f - x * 4f / w;   // full height on the left, a point on the right
+                    int half = 4 - x;   // full height on the left, one pixel on the right
                     for (int y = 0; y < h; y++)
-                        s_triangle.SetPixel(x, y, Mathf.Abs(y - 4) <= half + 0.01f ? Color.white : Color.clear);
+                        s_triangle.SetPixel(x, y, Mathf.Abs(y - 4) <= half ? Color.white : Color.clear);
                 }
                 s_triangle.Apply();
                 return s_triangle;
@@ -95,8 +95,8 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_connectorDown.relativePosition = new Vector3(lineX, 0f);
                 m_connectorRight.size = new Vector2(6f, 1f);
                 m_connectorRight.relativePosition = new Vector3(lineX, middle);
-                m_connectorArrow.size = new Vector2(6f, 9f);
-                m_connectorArrow.relativePosition = new Vector3(lineX + 6f, middle - 4f);   // centred on the 1 px line, 2 px before the icon
+                m_connectorArrow.size = new Vector2(5f, 9f);
+                m_connectorArrow.relativePosition = new Vector3(lineX + 6f, middle - 4f);   // centred on the 1 px line, 5 px before the icon
             }
             else
             {
@@ -203,7 +203,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_connectorRight.isInteractive = false;
             m_connectorArrow = AddUIComponent<UITextureSprite>();
             m_connectorArrow.texture = Triangle;
-            m_connectorArrow.color = new Color32(220, 220, 220, 255);
+            m_connectorArrow.color = ConnectorColor;   // grey like the line
             m_connectorArrow.isInteractive = false;
 
             m_trailerWarning = AddUIComponent<UISprite>();
