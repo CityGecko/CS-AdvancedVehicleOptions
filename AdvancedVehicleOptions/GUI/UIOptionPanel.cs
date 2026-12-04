@@ -312,8 +312,11 @@ namespace AdvancedVehicleOptionsUID.GUI
                 ? m_enabled.label.relativePosition.x + m_enabled.label.width + FIELD_GAP
                 : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
             m_userguidespawn.relativePosition = new Vector3(guideX, -2f);
-            m_trainLines.relativePosition = new Vector3(guideX, -2f);
-            m_camperInfo.relativePosition = new Vector3(guideX, -2f);
+            // the "i" icons centred on the checkbox text
+            float textCentre = m_enabled.relativePosition.y + m_enabled.label.relativePosition.y + m_enabled.label.height / 2f;
+            float infoY = Mathf.Round(textCentre - GUIDE_SIZE / 2f);
+            m_trainLines.relativePosition = new Vector3(guideX, infoY);
+            m_camperInfo.relativePosition = new Vector3(guideX, infoY);
             // vertically centred on the "i" (same centre line as the checkbox text)
             float iCentre = m_trainLines.relativePosition.y + m_trainLines.height / 2f;
             m_trainLineOverview.relativePosition = new Vector3(guideX + GUIDE_SIZE + FIELD_GAP,
