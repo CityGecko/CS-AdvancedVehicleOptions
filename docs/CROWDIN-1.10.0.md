@@ -156,3 +156,4 @@ Vollständige Notiz: `avo-crowdin-stand.md` im gemeinsamen Notizordner.
   Sprache übernommen, damit Rückfrage und Knopf gleich heißen.
 - In Crowdin als „unapproved“ importieren (wie die 10 neuen Sprachen); Muttersprachler können sie dort korrigieren.
 - MP84 (What's New) neu geschrieben (EN/DE) und in alle 21 Sprachen + en-GB übersetzt. Alle 24 Sprachdateien haben jetzt alle 262 Keys.
+- 4.12.2026: neu `AVO_MOD_MP151` (Tooltip "i" bei Wohnwagen/Camper Trailer: zufällig an Touristenautos gehängt), alle 24 Sprachen maschinell.
