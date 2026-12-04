@@ -262,7 +262,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 m_enabled.Hide();
                 m_userguidespawn.Show();
-                trailerLabel.text = Translations.Translate("AVO_MOD_OP34");
+                trailerLabel.text = OneParagraph(Translations.Translate("AVO_MOD_OP34"));
                 trailerLabel.isVisible = options.isTrailer;
                 m_lineoverview.isVisible = !options.isTrailer;
 
@@ -525,6 +525,18 @@ namespace AdvancedVehicleOptionsUID.GUI
             return checkBox;
         }
 
+        /// <summary>
+        /// 1.10.0: old texts with hard line breaks from the narrow layout (e.g. the bus trailer note) - joined into one
+        /// paragraph, so the label wraps them to its width.
+        /// </summary>
+        private static string OneParagraph(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            string joined = text.Replace("\r", string.Empty).Replace("\n", " ");
+            while (joined.Contains("  ")) joined = joined.Replace("  ", " ");
+            return joined.Trim();
+        }
+
         private static UIButton AddGuideButton(UIComponent row, string sprite, float size, string tooltipKey, float x, float y)
         {
             UIButton button = UIUtils.CreateButton(row);
@@ -688,7 +700,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             trailerLabel.autoHeight = true;
             trailerLabel.wordWrap = true;
             trailerLabel.width = spawnWidth;
-            trailerLabel.text = Translations.Translate("AVO_MOD_OP34");
+            trailerLabel.text = OneParagraph(Translations.Translate("AVO_MOD_OP34"));
             trailerLabel.relativePosition = new Vector3(0f, 2f);
 
             m_userguidespawn = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_OP33", CONTENT_WIDTH - GUIDE_SIZE, 1f);
