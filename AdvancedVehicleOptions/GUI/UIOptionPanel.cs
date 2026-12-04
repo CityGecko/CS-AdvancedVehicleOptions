@@ -303,7 +303,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                 : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
             m_userguidespawn.relativePosition = new Vector3(guideX, -2f);
             m_trainLines.relativePosition = new Vector3(guideX, -2f);
-            m_trainLineOverview.relativePosition = new Vector3(guideX + GUIDE_SIZE + FIELD_GAP, 1f);
+            // vertically centred on the "i" (same centre line as the checkbox text)
+            float iCentre = m_trainLines.relativePosition.y + m_trainLines.height / 2f;
+            m_trainLineOverview.relativePosition = new Vector3(guideX + GUIDE_SIZE + FIELD_GAP,
+                Mathf.Round(iCentre - m_trainLineOverview.height / 2f));
             m_userguidebuilding.relativePosition = new Vector3(guideX, -5f);
 
             // The trailer note has several lines (translations differ) - the row grows with it.
