@@ -332,6 +332,19 @@ namespace AdvancedVehicleOptionsUID
                 Language_DropDown.autoSize = false;
                 Language_DropDown.width = 350f;
 
+                // 1.10.0: order of the categories in the AVO window
+                UIDropDown CategoryOrder_DropDown = (UIDropDown)Group_General.AddDropdown(Translations.Translate("AVO_OPT_GEN_CATORDER"),
+                    new[] { Translations.Translate("AVO_OPT_GEN_CATORDER_STD"), Translations.Translate("AVO_OPT_GEN_CATORDER_ABC") },
+                    AdvancedVehicleOptions.CategoryOrderAlphabetical ? 1 : 0, (value) =>
+                {
+                    AdvancedVehicleOptions.CategoryOrderAlphabetical = value == 1;
+                    ModSettings.Save();
+                    AdvancedVehicleOptions.RebuildGUI();   // the window keeps the chosen category and vehicle
+                });
+                CategoryOrder_DropDown.tooltip = Translations.Translate("AVO_OPT_GEN_CATORDER_TT");
+                CategoryOrder_DropDown.autoSize = false;
+                CategoryOrder_DropDown.width = 350f;
+
                 // Section for Game Balancing
 
                 UIHelperBase Group_Balance = tabGeneral.AddGroup(Translations.Translate("AVO_OPT_BAL"));
@@ -630,6 +643,7 @@ namespace AdvancedVehicleOptionsUID
         internal static bool OnLoadValidateServices;
         internal static bool SpeedUnitOption;
         internal static bool ShowMoreVehicleOptions;
+        internal static bool CategoryOrderAlphabetical;   // 1.10.0: category list alphabetical instead of AVO's order
         internal static bool OverrideVCX ;
         internal static bool OverrideCompatibilityWarnings;
         internal static bool ControlTruckDelivery;

@@ -179,6 +179,15 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
+        // 1.10.0: category list alphabetical (by the translated names) instead of AVO's order
+        [XmlElement("CategoryOrderAlphabetical")]
+        public bool CategoryOrderAlphabetical
+        {
+            get => AdvancedVehicleOptions.CategoryOrderAlphabetical;
+
+            set => AdvancedVehicleOptions.CategoryOrderAlphabetical = value;
+        }
+
         // General: Validate Services
         [XmlElement("ValidateServices")]
         public bool ValidateServices

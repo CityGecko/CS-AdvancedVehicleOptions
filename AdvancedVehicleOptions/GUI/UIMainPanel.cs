@@ -471,7 +471,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_restoreState = null;
                 try
                 {
-                    SelectVehicle(state.category, state.search, state.prefab);
+                    SelectVehicle(Math.Max(0, m_categoryOfItem.IndexOf(state.categoryValue)), state.search, state.prefab);
                     m_reopenAfterOptions = state.visible;
                 }
                 catch (Exception e)
@@ -559,6 +559,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal sealed class PanelState
         {
             internal int category;
+            internal VehicleOptions.Category? categoryValue;   // the category itself - its index changes with the order option
             internal string search;
             internal VehicleInfo prefab;
             internal bool visible;
@@ -670,6 +671,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             return new PanelState
             {
                 category = m_category != null ? m_category.selectedIndex : 0,
+                categoryValue = SelectedCategory,
                 search = m_search != null ? m_search.text : string.Empty,
                 prefab = (m_vehicleList?.SelectedItem as VehicleOptions)?.prefab,
                 visible = isVisible,
@@ -898,6 +900,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
 
+        private static string CategoryKey(int i) => "AVO_MOD_CAT" + (i < 10 ? "0" : string.Empty) + i;
+
         internal void SetupControls()
         {
             float offset = TITLE_HEIGHT;
@@ -916,29 +920,25 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_category = UIUtils.CreateDropDown(this);
 
+            // Available categories in AVO's order; 1.10.0: optionally alphabetical by the translated name ("All Vehicles"
+            // stays first)
+            var available = new List<int>();
             for (int i = 0; i < categoryList.Length; i++)
             {
-                if (!CategoryAvailability(categoryList[i]))
-                {
-                    continue;
-                }
-                string name = "";
-                if (i < 10)
-                {
-                    name = "AVO_MOD_CAT0" + i;
-                }
-                else
-                {
-                    name = "AVO_MOD_CAT" + i;
-                }
-                if(i == 0)
-                {
-                    englishCategory.Add("All");
-                }
-                else
-                {
-                    englishCategory.Add(categoryList[i]);
-                }
+                if (CategoryAvailability(categoryList[i])) available.Add(i);
+            }
+            if (AdvancedVehicleOptions.CategoryOrderAlphabetical && available.Count > 2)
+            {
+                List<int> rest = available.GetRange(1, available.Count - 1);
+                rest.Sort((a, b) => string.Compare(Translations.Translate(CategoryKey(a)), Translations.Translate(CategoryKey(b)), StringComparison.CurrentCultureIgnoreCase));
+                available = new List<int> { available[0] };
+                available.AddRange(rest);
+            }
+
+            foreach (int i in available)
+            {
+                string name = CategoryKey(i);
+                englishCategory.Add(i == 0 ? "All" : categoryList[i]);
                 m_category.AddItem(Translations.Translate(name));
                 m_categoryNames.Add(Translations.Translate(name));
                 m_categoryOfItem.Add(i == 0 ? (VehicleOptions.Category?)null : (VehicleOptions.Category)(i - 1));
