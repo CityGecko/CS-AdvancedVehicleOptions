@@ -804,6 +804,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_lineoverview.eventClick += OnlineoverviewClicked;
             m_userguidespawn.eventClick += OnUserGuideSpawnClicked;
             m_userguidespecialcapacity.eventClick += OnUserGuideSpecialCapacityClicked;
+            m_userguidecapacity.eventClick += OnUserGuideSpecialCapacityClicked;   // 1.10.0: had no click action (its tooltip promises the user guide)
             m_userguidebuilding.eventClick += OnUserGuideBuildingClicked;
         }
 
