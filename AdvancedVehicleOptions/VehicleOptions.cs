@@ -629,6 +629,9 @@ namespace AdvancedVehicleOptionsUID
             get { return m_prefab; }
         }
 
+        /// <summary>Engine prefab of this trailer, or null (1.10.0: grouping and trailer check).</summary>
+        internal VehicleInfo engineInfo => m_engine;
+
         public VehicleOptions engine
         {
             get { return new VehicleOptions(m_engine); }
@@ -1492,6 +1495,19 @@ namespace AdvancedVehicleOptionsUID
         /// Whether the colours of a prefab (color0..3, colour variations) differ from the game defaults stored on load -
         /// i.e. were changed in AVO. Compared as hex values (the precision AVO stores colours with).
         /// </summary>
+        /// <summary>Driving values of the game (speed, acceleration, braking, turning, springs, dampers, lean, nod), or null.</summary>
+        internal static float[] DefaultDriving(VehicleInfo prefab)
+        {
+            if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions s)) return null;
+            return new[] { s.m_maxSpeed, s.m_acceleration, s.m_braking, s.m_turning, s.m_springs, s.m_dampers, s.m_leanMultiplier, s.m_nodMultiplier };
+        }
+
+        /// <summary>Current driving values of a prefab, in the order of <see cref="DefaultDriving"/>.</summary>
+        internal static float[] CurrentDriving(VehicleInfo p)
+        {
+            return new[] { p.m_maxSpeed, p.m_acceleration, p.m_braking, p.m_turning, p.m_springs, p.m_dampers, p.m_leanMultiplier, p.m_nodMultiplier };
+        }
+
         internal static bool HasCustomColors(VehicleInfo prefab)
         {
             if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions stored)) return false;

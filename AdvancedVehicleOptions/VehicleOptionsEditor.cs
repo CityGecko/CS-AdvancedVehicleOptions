@@ -382,6 +382,7 @@ namespace AdvancedVehicleOptionsUID
         private static void Save()
         {
             AdvancedVehicleOptions.ExportVehicleDataConfig(false);
+            AdvancedVehicleOptions.m_mainPanel?.RefreshTrailerMarkers();   // 1.10.0: trailer differs from its engine?
         }
     }
 }

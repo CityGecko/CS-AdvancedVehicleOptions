@@ -125,6 +125,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 m_optionsList = value;
                 Array.Sort(m_optionsList);
+                // 1.10.0: trailers right after their engine (indented in the list)
+                m_optionsList = TrailerCheck.GroupTrailers(m_optionsList);
 
                 PopulateList();
                 RefreshCategoryWarnings();   // start, import, reset
@@ -899,6 +901,20 @@ namespace AdvancedVehicleOptionsUID.GUI
             return true;
         }
 
+
+        /// <summary>After a value change: trailer markers in the list and the hint in the options area.</summary>
+        internal void RefreshTrailerMarkers()
+        {
+            try
+            {
+                m_vehicleList?.Refresh();
+                m_optionPanel?.RefreshTrailerHint();
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception refreshing the trailer markers");
+            }
+        }
 
         private static string CategoryKey(int i) => "AVO_MOD_CAT" + (i < 10 ? "0" : string.Empty) + i;
 

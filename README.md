@@ -10,6 +10,8 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 * Category and search have their own rows, so long category names fit in every language. The window remembers its position and is placed correctly on wide screens (21:9).
 * Keyboard: arrow keys select a vehicle, Space switches spawning on or off, Escape closes the window. In the search: Escape clears it, Enter moves to the list, (X) clears it.
 * Hint when the vehicle list is empty, with "Clear search" and the number of matches in other categories.
+* Trailers are listed right below their engine, indented with a connecting line. A warning sign marks a trailer whose driving values differ from its engine after a change (tooltip and options area name the differing values).
+* Option "Order of categories": AVO standard or alphabetical in your language.
 * Warning sign at the category for categories without an enabled vehicle and for emptied vehicle classes.
 * Status line in the preview: vehicle found with its speed and the speed limit (doubled on an emergency run), stopped or parked; vehicles outside the city area are mentioned.
 * AVO button in the game's vehicle info panels: opens AVO with exactly this vehicle.

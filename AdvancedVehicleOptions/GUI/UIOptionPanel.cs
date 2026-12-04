@@ -108,6 +108,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIPanel m_background;
         private readonly List<Group> m_groups = new List<Group>();
         private UIPanel m_rowDriving1;
+        private UIPanel m_rowTrailerHint;   // 1.10.0: "differs from its engine"
+        private UILabel m_trailerHint;
         private UIPanel m_rowDriving2;
         private UIPanel m_rowCapacity;
         private UIPanel m_rowStandSize;
@@ -223,6 +225,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             FitLabel(specialcapacityLabel, COLUMN_WIDTH);
 
             m_rowCapacity.isVisible = capacityAllowed && (options.hasCapacity || options.hasSpecialCapacity);
+
+            UpdateTrailerHint();
 
             // Sync trailers (passenger, cargo and metro trains)
             m_syncTrailers.isChecked = VehicleOptionsEditor.InitialSyncTrailersSetting();
@@ -429,6 +433,31 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
         }
 
+        /// <summary>Hint row "differs from its engine" for the shown vehicle (hidden for engines and matching trailers).</summary>
+        private void UpdateTrailerHint()
+        {
+            System.Collections.Generic.List<string> keys = m_options != null && m_options.isTrailer ? TrailerCheck.Differences(m_options) : null;
+            m_rowTrailerHint.isVisible = keys != null;
+            if (keys == null) return;
+
+            string text = TrailerCheck.Describe(keys);
+            VehicleInfo engine = m_options.engineInfo;
+            if (engine != null && VehicleOptionsEditor.CanSyncTrailers(new VehicleOptions(engine)))
+                text += " " + Translations.Translate("AVO_MOD_MP139");
+            m_trailerHint.text = text;
+            m_rowTrailerHint.height = m_trailerHint.height + 4f;
+        }
+
+        /// <summary>After a value change (here or on the engine): update the hint and the layout.</summary>
+        internal void RefreshTrailerHint()
+        {
+            if (m_options == null || m_trailerHint == null) return;
+            bool wasVisible = m_rowTrailerHint.isVisibleSelf;
+            float oldHeight = m_rowTrailerHint.height;
+            UpdateTrailerHint();
+            if (wasVisible != m_rowTrailerHint.isVisibleSelf || oldHeight != m_rowTrailerHint.height) Relayout();
+        }
+
         private UIPanel AddRow(Group group, float rowHeight)
         {
             UIPanel row = m_background.AddUIComponent<UIPanel>();
@@ -517,6 +546,18 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             // ===== Driving =====
             Group driving = AddGroup("AVO_MOD_GRP01");
+
+            // 1.10.0: hint above the values when this trailer differs from its engine (only then visible)
+            m_rowTrailerHint = AddRow(driving, 20f);
+            m_trailerHint = m_rowTrailerHint.AddUIComponent<UILabel>();
+            m_trailerHint.textScale = 0.75f;
+            m_trailerHint.textColor = WarningTextColor;
+            m_trailerHint.autoSize = false;
+            m_trailerHint.wordWrap = true;
+            m_trailerHint.autoHeight = true;
+            m_trailerHint.width = CONTENT_WIDTH;
+            m_trailerHint.relativePosition = Vector3.zero;
+            m_rowTrailerHint.isVisible = false;
 
             m_rowDriving1 = AddRow(driving, FIELD_ROW_HEIGHT);
 
