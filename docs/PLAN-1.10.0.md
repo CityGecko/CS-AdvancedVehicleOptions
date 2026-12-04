@@ -247,3 +247,14 @@ Nächster Schritt: P5b (Speicherplätze + „Realistische Werte“), danach P6.
 - Knöpfe wachsen mit dem Text (`GUI/ButtonRow.cs`), Verkleinern nur bei voller Reihe; de/es OP38/OP40 gekürzt.
 - Mod-Optionen: drei Reiter (Allgemein, Mod-Kompatibilität mit Mod-Status, Werkzeuge), Häkchen-Texte brechen um,
   Optionen inaktiver Mods werden entfernt statt deaktiviert.
+
+## Entfernte Mess-Werkzeuge (4.12.2026, für später aufheben)
+
+Vor dem Release aus dem Code genommen, liegen vollständig in Commit **888edba** (letzter Stand mit den Werkzeugen):
+- `UIMainPanel.LogTextWidths()` + `Translator.AllLanguages()`/`Translations.AllLanguages()`: misst bei Debug-Logging
+  einmal die Pixelbreiten aller Kategorienamen in allen Sprachen (Dropdown) und aller Fahrzeugnamen (Liste, 50/90/99 %/max).
+  Wichtig: Probe-Label vor `Destroy` mit `RemoveUIComponent` aus dem Elternteil nehmen.
+- `VehicleInfoButtons.LogLayout()`: listet die Kinder eines Info-Panels (Name, Typ, Position, Größe) – zum Platzieren
+  des AVO-Knopfs neben Knöpfen anderer Mods.
+- Logzeilen: ButtonRow „made smaller to fit“, Fensterposition beim Öffnen/Schließen, Breite des Fahrzeugnamen-Felds.
+Zurückholen: `git show 888edba:AdvancedVehicleOptions/GUI/UIMainPanel.cs` (bzw. die anderen Dateien).

@@ -64,8 +64,5 @@ namespace AdvancedVehicleOptionsUID
         /// <param name="key">Key to translate.</param>
         /// <returns>Translation (or key if translation failed).</returns>
         public static string Translate(string key) => Instance.Translate(key);
-
-        /// <summary>The text of a key in every loaded language (code, text).</summary>
-        internal static System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string, string>> AllLanguages(string key) => Instance.AllLanguages(key);
     }
 }

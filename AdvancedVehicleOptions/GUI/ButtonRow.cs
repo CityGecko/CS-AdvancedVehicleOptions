@@ -90,7 +90,6 @@ namespace AdvancedVehicleOptionsUID.GUI
                     if (text + TEXT_PADDING > longShare)
                     {
                         buttons[i].textScale = Mathf.Max(MIN_TEXT_SCALE, buttons[i].textScale * (longShare - TEXT_PADDING) / text);
-                        Logging.Message("button text '", buttons[i].text, "' (", Mathf.Ceil(text).ToString(), " px) made smaller to fit (", longShare.ToString(), " px)");
                     }
                 }
             }
