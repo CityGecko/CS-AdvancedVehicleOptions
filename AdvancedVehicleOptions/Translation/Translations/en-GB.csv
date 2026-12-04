@@ -412,3 +412,5 @@ Allow or forbid spawning on the engine."
 "AVO_MOD_MP149","Local passenger trains run on your own lines: choose their vehicles in the Transport Line Overview (click here).
 Intercity trains of outside connections use 'Allow this vehicle to spawn'."
 "AVO_MOD_MP150","Line Overview"
+"AVO_MOD_MP151","Camper trailers belong to no engine: the game hitches them at random to the cars of arriving tourists.
+Without camper trailers, tourists use camper vans or ordinary cars."

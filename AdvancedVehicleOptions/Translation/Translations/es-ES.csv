@@ -411,3 +411,5 @@ Permite o prohíbe la aparición en el vehículo tractor."
 "AVO_MOD_MP149","Los trenes de pasajeros locales circulan en tus propias líneas: elige sus vehículos en el resumen de líneas (haz clic aquí).
 Los trenes interurbanos de las conexiones exteriores usan ""Permitir que este vehículo aparezca""."
 "AVO_MOD_MP150","Resumen de líneas"
+"AVO_MOD_MP151","Las caravanas no pertenecen a ningún vehículo tractor: el juego las engancha al azar a los coches de los turistas que llegan.
+Sin caravanas, los turistas usan autocaravanas o coches normales."

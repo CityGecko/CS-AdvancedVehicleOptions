@@ -418,3 +418,5 @@ Permita ou proíba o aparecimento no veículo trator."
 "AVO_MOD_MP149","Os comboios de passageiros locais circulam nas suas próprias linhas: escolha os veículos na vista geral das linhas (clique aqui).
 Os comboios intercidades das ligações exteriores usam ""Permitir que este veículo seja gerado""."
 "AVO_MOD_MP150","Vista de linhas"
+"AVO_MOD_MP151","As caravanas não pertencem a nenhum veículo trator: o jogo atrela-as ao acaso aos carros dos turistas que chegam.
+Sem caravanas, os turistas usam autocaravanas ou carros normais."

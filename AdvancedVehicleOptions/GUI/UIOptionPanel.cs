@@ -95,6 +95,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIButton m_userguidespawn;
         private UIButton m_trainLines;   // 1.10.0: passenger trains - local trains are chosen per line
         private UIButton m_trainLineOverview;
+        private UIButton m_camperInfo;   // 1.10.0: camper trailers are hitched to tourists' cars at random
         private UILabel m_removeLabel;
         private UIButton m_clearVehicles;
         private UIButton m_clearParked;
@@ -292,6 +293,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_trainLines.isVisible = m_enabled.isVisibleSelf && options.category == VehicleOptions.Category.TransportTrain;
             m_trainLineOverview.isVisible = m_trainLines.isVisibleSelf;
 
+            // Camper trailers belong to no engine: the game hitches them to the car of an arriving tourist at random
+            // (TouristAI.GetVehicleInfo) - they keep their own "allow spawn", an "i" explains it
+            m_camperInfo.isVisible = m_enabled.isVisibleSelf && options.prefab.m_vehicleAI is CarTrailerAI;
+
             // User guide for city service buildings that only spawn vanilla vehicles
             ItemClass.Service service = m_options.prefab.m_class.m_service;
             m_userguidebuilding.isVisible = service == ItemClass.Service.PoliceDepartment ||
@@ -308,6 +313,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
             m_userguidespawn.relativePosition = new Vector3(guideX, -2f);
             m_trainLines.relativePosition = new Vector3(guideX, -2f);
+            m_camperInfo.relativePosition = new Vector3(guideX, -2f);
             // vertically centred on the "i" (same centre line as the checkbox text)
             float iCentre = m_trainLines.relativePosition.y + m_trainLines.height / 2f;
             m_trainLineOverview.relativePosition = new Vector3(guideX + GUIDE_SIZE + FIELD_GAP,
@@ -713,6 +719,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_userguidespawn = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_OP33", CONTENT_WIDTH - GUIDE_SIZE, 1f);
             m_userguidebuilding = AddGuideButton(m_rowSpawn, "InfoIconLevel", BUILDING_GUIDE_SIZE, "AVO_MOD_OP51", CONTENT_WIDTH - BUILDING_GUIDE_SIZE, -2f);
+            m_camperInfo = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_MP151", CONTENT_WIDTH - GUIDE_SIZE, -2f);
 
             // 1.10.0: passenger trains - "i" after "allow spawn": local trains run on the player's lines (vehicles chosen
             // in the Transport Line Overview, opened on click), intercity trains use this setting
