@@ -50,38 +50,68 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             if (string.IsNullOrEmpty(text)) return text;
 
-            StringBuilder result = new StringBuilder();
-            string[] lines = text.Split('\n');
-            for (int l = 0; l < lines.Length; l++)
+            string[] paragraphs = text.Split('\n');
+
+            // 1.10.0: balanced lines - one common width for the whole tooltip: the narrowest width that still needs
+            // no more lines than the maximum width. All paragraphs form one even block instead of full lines with
+            // a short rest (e.g. "... vehicles in" / "the Transport Line Overview ...") or paragraphs of
+            // different widths.
+            int lineCount = CountLines(paragraphs, maxLineLength);
+            int width = maxLineLength;
+            for (int w = 1; w < maxLineLength; w++)
             {
-                if (l > 0) result.Append('\n');
-
-                // 1.10.0: balanced lines - a long sentence is split into lines of about equal length instead of
-                // full lines and a short rest (e.g. "... vehicles in" / "the Transport Line Overview ...")
-                int length = lines[l].Length;
-                int count = (length + maxLineLength - 1) / maxLineLength;
-                int target = count > 1 ? Mathf.Min(maxLineLength, (length + count - 1) / count + 6) : maxLineLength;
-
-                int lineLength = 0;
-                foreach (string word in lines[l].Split(' '))
+                if (CountLines(paragraphs, w) <= lineCount)
                 {
-                    if (lineLength > 0 && lineLength + 1 + word.Length > target)
-                    {
-                        result.Append('\n');
-                        lineLength = 0;
-                    }
-                    else if (lineLength > 0)
-                    {
-                        result.Append(' ');
-                        lineLength++;
-                    }
-
-                    result.Append(word);
-                    lineLength += word.Length;
+                    width = w;
+                    break;
                 }
             }
 
+            StringBuilder result = new StringBuilder();
+            for (int l = 0; l < paragraphs.Length; l++)
+            {
+                if (l > 0) result.Append('\n');
+                WrapParagraph(paragraphs[l], width, result);
+            }
+
             return result.ToString();
+        }
+
+        private static int CountLines(string[] paragraphs, int width)
+        {
+            int count = 0;
+            foreach (string paragraph in paragraphs)
+            {
+                count += WrapParagraph(paragraph, width, null);
+            }
+
+            return count;
+        }
+
+        /// <summary>Greedy word wrap of one paragraph; appends to <paramref name="result"/> if given, returns the line count.</summary>
+        private static int WrapParagraph(string paragraph, int width, StringBuilder result)
+        {
+            int lines = 1;
+            int lineLength = 0;
+            foreach (string word in paragraph.Split(' '))
+            {
+                if (lineLength > 0 && lineLength + 1 + word.Length > width)
+                {
+                    result?.Append('\n');
+                    lines++;
+                    lineLength = 0;
+                }
+                else if (lineLength > 0)
+                {
+                    result?.Append(' ');
+                    lineLength++;
+                }
+
+                result?.Append(word);
+                lineLength += word.Length;
+            }
+
+            return lines;
         }
 
         private static void OnTooltipTextChanged(UIComponent component, string text) => WrapTooltip(component);
