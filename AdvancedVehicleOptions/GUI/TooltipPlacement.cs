@@ -37,6 +37,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             // Subscribe only once
             component.eventTooltipShow -= OnTooltipShow;
             component.eventTooltipShow += OnTooltipShow;
+            component.eventTooltipHide -= OnTooltipHide;
+            component.eventTooltipHide += OnTooltipHide;
             component.eventTooltipTextChanged -= OnTooltipTextChanged;
             component.eventTooltipTextChanged += OnTooltipTextChanged;
 
@@ -54,10 +56,16 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 if (l > 0) result.Append('\n');
 
+                // 1.10.0: balanced lines - a long sentence is split into lines of about equal length instead of
+                // full lines and a short rest (e.g. "... vehicles in" / "the Transport Line Overview ...")
+                int length = lines[l].Length;
+                int count = (length + maxLineLength - 1) / maxLineLength;
+                int target = count > 1 ? Mathf.Min(maxLineLength, (length + count - 1) / count + 6) : maxLineLength;
+
                 int lineLength = 0;
                 foreach (string word in lines[l].Split(' '))
                 {
-                    if (lineLength > 0 && lineLength + 1 + word.Length > maxLineLength)
+                    if (lineLength > 0 && lineLength + 1 + word.Length > target)
                     {
                         result.Append('\n');
                         lineLength = 0;
@@ -112,6 +120,25 @@ namespace AdvancedVehicleOptionsUID.GUI
             float x = Mathf.Clamp(element.x, 0f, Mathf.Max(0f, screen.x - box.width));
 
             box.absolutePosition = new Vector3(Mathf.Floor(x), Mathf.Floor(y));
+
+            // 1.10.0: AVO's tooltips with several lines left-aligned (the game centres every line); the game's own
+            // tooltips get their alignment back when ours is hidden
+            if (box is UILabel label)
+            {
+                s_previousAlignment = label.textAlignment;
+                label.textAlignment = UIHorizontalAlignment.Left;
+                s_aligned = label;
+            }
+        }
+
+        private static UILabel s_aligned;
+        private static UIHorizontalAlignment s_previousAlignment;
+
+        private static void OnTooltipHide(UIComponent component, UITooltipEventParameter p)
+        {
+            if (s_aligned == null) return;
+            s_aligned.textAlignment = s_previousAlignment;
+            s_aligned = null;
         }
     }
 }

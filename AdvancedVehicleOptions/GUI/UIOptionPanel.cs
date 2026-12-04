@@ -89,6 +89,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIButton m_lineoverview;
         private UIButton m_userguidespawn;
         private UIButton m_trainLines;   // 1.10.0: passenger trains - local trains are chosen per line
+        private UIButton m_trainLineOverview;
         private UILabel m_removeLabel;
         private UIButton m_clearVehicles;
         private UIButton m_clearParked;
@@ -284,6 +285,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_userguidespawn.Hide();
             }
             m_trainLines.isVisible = m_enabled.isVisibleSelf && options.category == VehicleOptions.Category.TransportTrain;
+            m_trainLineOverview.isVisible = m_trainLines.isVisibleSelf;
 
             // User guide for city service buildings that only spawn vanilla vehicles
             ItemClass.Service service = m_options.prefab.m_class.m_service;
@@ -301,6 +303,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
             m_userguidespawn.relativePosition = new Vector3(guideX, -2f);
             m_trainLines.relativePosition = new Vector3(guideX, -2f);
+            m_trainLineOverview.relativePosition = new Vector3(guideX + GUIDE_SIZE + FIELD_GAP, 1f);
             m_userguidebuilding.relativePosition = new Vector3(guideX, -5f);
 
             // The trailer note has several lines (translations differ) - the row grows with it.
@@ -695,6 +698,21 @@ namespace AdvancedVehicleOptionsUID.GUI
             // in the Transport Line Overview, opened on click), intercity trains use this setting
             m_trainLines = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_MP149", CONTENT_WIDTH - GUIDE_SIZE, 1f);
             m_trainLines.eventClick += (c, p) =>
+            {
+                LineOverviewType = 4;   // trains tab
+                OnlineoverviewClicked(c, p);
+            };
+
+            // ... and a "Line Overview" button right after it, like for buses and trams
+            m_trainLineOverview = UIUtils.CreateButton(m_rowSpawn);
+            m_trainLineOverview.Hide();
+            m_trainLineOverview.textScale = LABEL_SCALE;
+            m_trainLineOverview.height = 18;
+            m_trainLineOverview.textVerticalAlignment = UIVerticalAlignment.Bottom;
+            m_trainLineOverview.text = Translations.Translate("AVO_MOD_MP150");
+            m_trainLineOverview.width = Mathf.Ceil(ButtonRow.TextWidth(m_trainLineOverview) + 16f);
+            m_trainLineOverview.tooltip = Translations.Translate("AVO_MOD_OP32");
+            m_trainLineOverview.eventClick += (c, p) =>
             {
                 LineOverviewType = 4;   // trains tab
                 OnlineoverviewClicked(c, p);
