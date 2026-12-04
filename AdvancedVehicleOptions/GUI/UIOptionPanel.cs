@@ -753,13 +753,32 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_restore.eventClick += (c, p) =>
             {
-                m_initialized = false;
-                bool enabledChanged = VehicleOptionsEditor.RestoreDefaults(m_options);
+                if (m_options == null) return;
+                VehicleOptions options = m_options;
+                Action restore = () =>
+                {
+                    if (m_options != options) return;   // another vehicle chosen meanwhile
+                    m_initialized = false;
+                    bool enabledChanged = VehicleOptionsEditor.RestoreDefaults(m_options);
 
-                Show(m_options);
+                    Show(m_options);
 
-                if (enabledChanged)
-                    eventEnableCheckChanged(this, m_options.enabled);
+                    if (enabledChanged)
+                        eventEnableCheckChanged(this, m_options.enabled);
+                };
+
+                // 1.10.0: ask only if this vehicle has changed values (with autosave they are gone for good)
+                List<string> changed = DefaultOptions.ChangedGroups(options);
+                if (changed != null && changed.Count == 0)
+                {
+                    restore();
+                    return;
+                }
+                var names = new List<string>();
+                if (changed != null) foreach (string key in changed) names.Add(Translations.Translate(key));
+                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_OP35"),
+                    string.Format(Translations.Translate("AVO_MOD_MP147"), options.localizedName, string.Join(", ", names.ToArray())),
+                    yes => { if (yes) restore(); }, showCopy: false);
             };
 
             m_parkposition_size.eventSelectedIndexChanged += (c, t) =>
@@ -957,7 +976,25 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (m_options == null) return;
 
             bool allVehicles = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-            VehicleOptionsEditor.RemoveVehicles(m_options, component == m_clearParked, allVehicles);
+            bool parked = component == m_clearParked;
+            VehicleOptions options = m_options;
+
+            // 1.10.0: question with the number of vehicles (can be switched off in the mod options)
+            int count = AdvancedVehicleOptions.CountVehicles(allVehicles ? null : options.prefab, parked);
+            if (count == 0)
+            {
+                UIConfirmModal.ShowMessage("Advanced Vehicle Options", Translations.Translate(parked ? "AVO_MOD_MP146" : "AVO_MOD_MP145"), showCopy: false);
+                return;
+            }
+            if (!AdvancedVehicleOptions.AskBeforeRemoving)
+            {
+                VehicleOptionsEditor.RemoveVehicles(options, parked, allVehicles);
+                return;
+            }
+            string key = allVehicles ? (parked ? "AVO_MOD_MP144" : "AVO_MOD_MP143") : (parked ? "AVO_MOD_MP142" : "AVO_MOD_MP141");
+            UIConfirmModal.ShowQuestion(Translations.Translate(parked ? "AVO_MOD_OP40" : "AVO_MOD_OP38"),
+                string.Format(Translations.Translate(key), count, options.localizedName),
+                yes => { if (yes) VehicleOptionsEditor.RemoveVehicles(options, parked, allVehicles); }, showCopy: false, warning: true);
         }
 
         protected void OnlineoverviewClicked(UIComponent component, UIMouseEventParameter p)

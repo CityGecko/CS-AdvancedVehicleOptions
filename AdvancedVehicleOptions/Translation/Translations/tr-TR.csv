@@ -360,3 +360,29 @@ Bunları AVO'da İçe / Dışa Aktar bölümünden yükleyin."
 "AVO_OPT_GEN_CATORDER_TT","AVO penceresindeki kategorilerin sırası: AVO'nun kendi sırası veya dilinizdeki ada göre alfabetik (""Tüm Araçlar"" en üstte kalır)."
 "AVO_MOD_MP138","Çekici araçtan farklı: {0}"
 "AVO_MOD_MP139","Çekici araçta ""Motoru römork ile senkronize et"" değerleri eşitler."
+"AVO_MOD_MP140","Sıfırla …"
+"AVO_MOD_MP141","'{1}' türündeki {0} hareketli araç kaldırılsın mı?
+
+İçlerindeki yolcular ve yük kaybolur.
+Bu işlem geri alınamaz."
+"AVO_MOD_MP142","'{1}' türündeki {0} park halindeki araç kaldırılsın mı?
+
+Bu işlem geri alınamaz."
+"AVO_MOD_MP143","Şehirdeki TÜM {0} hareketli araç kaldırılsın mı (tüm türler)?
+
+İçlerindeki yolcular ve yük kaybolur.
+Bu işlem geri alınamaz."
+"AVO_MOD_MP144","Şehirdeki TÜM {0} park halindeki araç kaldırılsın mı (tüm türler)?
+
+Bu işlem geri alınamaz."
+"AVO_MOD_MP145","Kaldırılacak hareketli araç yok."
+"AVO_MOD_MP146","Kaldırılacak park halinde araç yok."
+"AVO_MOD_MP147","'{0}' için oyunun değerleri geri yüklensin mi?
+
+Değiştirilen: {1}.
+
+Otomatik kayıt açıksa 1. yuvanın (Standart) da üzerine yazılır."
+"AVO_OPT_GEN_GROUPTRAILERS","Römorkları çekici aracın altında göster (girintili)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Römorklar, bağlantı çizgisiyle çekici aracın hemen altında listelenir. Kapalı: eskisi gibi tek bir alfabetik liste."
+"AVO_OPT_GEN_ASKREMOVE","Araçları kaldırmadan önce sor"
+"AVO_OPT_GEN_ASKREMOVE_TT","Hareketli ve park halindeki araçları kaldırmadan önce sorar ve kaç aracın etkilendiğini gösterir."

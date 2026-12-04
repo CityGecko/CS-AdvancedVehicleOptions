@@ -379,3 +379,29 @@ Rezultatul este scris în slotul 1 (Standard).
 "AVO_OPT_GEN_CATORDER_TT","Ordinea categoriilor în fereastra AVO: ordinea proprie AVO sau alfabetic după numele din limba ta („Toate vehiculele” rămâne primul)."
 "AVO_MOD_MP138","Diferă de vehiculul tractor: {0}"
 "AVO_MOD_MP139","Pe vehiculul tractor, „Sincronizează locomotiva cu remorcile” aliniază valorile."
+"AVO_MOD_MP140","Resetează …"
+"AVO_MOD_MP141","Elimini {0} vehicul(e) în mers de tipul '{1}'?
+
+Pasagerii și marfa din ele se pierd.
+Acțiunea nu poate fi anulată."
+"AVO_MOD_MP142","Elimini {0} vehicul(e) parcat(e) de tipul '{1}'?
+
+Acțiunea nu poate fi anulată."
+"AVO_MOD_MP143","Elimini TOATE cele {0} vehicule în mers din oraș (toate tipurile)?
+
+Pasagerii și marfa din ele se pierd.
+Acțiunea nu poate fi anulată."
+"AVO_MOD_MP144","Elimini TOATE cele {0} vehicule parcate din oraș (toate tipurile)?
+
+Acțiunea nu poate fi anulată."
+"AVO_MOD_MP145","Nu există vehicule în mers de eliminat."
+"AVO_MOD_MP146","Nu există vehicule parcate de eliminat."
+"AVO_MOD_MP147","Restabilești valorile jocului pentru '{0}'?
+
+Modificat: {1}.
+
+Cu salvarea automată activă, este suprascris și slotul 1 (Standard)."
+"AVO_OPT_GEN_GROUPTRAILERS","Arată remorcile sub vehiculul tractor (indentate)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Remorcile apar imediat sub vehiculul lor tractor, cu o linie de legătură. Oprit: o singură listă alfabetică, ca înainte."
+"AVO_OPT_GEN_ASKREMOVE","Întreabă înainte de a elimina vehicule"
+"AVO_OPT_GEN_ASKREMOVE_TT","Întreabă înainte de eliminarea vehiculelor în mers sau parcate și arată câte vehicule sunt afectate."

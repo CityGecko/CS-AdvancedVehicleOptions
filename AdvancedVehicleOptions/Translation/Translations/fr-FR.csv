@@ -379,3 +379,29 @@ Chargez-les dans AVO via Import / Export."
 "AVO_OPT_GEN_CATORDER_TT","Ordre des catégories dans la fenêtre AVO : l'ordre propre à AVO, ou alphabétique selon le nom dans votre langue (« Tous les véhicules » reste en tête)."
 "AVO_MOD_MP138","Diffère de sa motrice : {0}"
 "AVO_MOD_MP139","Sur la motrice, « Synchroniser la motrice avec la remorque » aligne les valeurs."
+"AVO_MOD_MP140","Réinitialiser …"
+"AVO_MOD_MP141","Supprimer {0} véhicule(s) en circulation du type '{1}' ?
+
+Les passagers et la cargaison à bord sont perdus.
+Cette action est irréversible."
+"AVO_MOD_MP142","Supprimer {0} véhicule(s) stationné(s) du type '{1}' ?
+
+Cette action est irréversible."
+"AVO_MOD_MP143","Supprimer TOUS les {0} véhicules en circulation de la ville (tous types) ?
+
+Les passagers et la cargaison à bord sont perdus.
+Cette action est irréversible."
+"AVO_MOD_MP144","Supprimer TOUS les {0} véhicules stationnés de la ville (tous types) ?
+
+Cette action est irréversible."
+"AVO_MOD_MP145","Il n'y a aucun véhicule en circulation à supprimer."
+"AVO_MOD_MP146","Il n'y a aucun véhicule stationné à supprimer."
+"AVO_MOD_MP147","Rétablir les valeurs du jeu pour '{0}' ?
+
+Modifié : {1}.
+
+Avec la sauvegarde automatique activée, l'emplacement 1 (Standard) est aussi écrasé."
+"AVO_OPT_GEN_GROUPTRAILERS","Afficher les remorques sous leur motrice (en retrait)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Les remorques sont listées juste sous leur motrice avec une ligne de liaison. Désactivé : une liste alphabétique comme avant."
+"AVO_OPT_GEN_ASKREMOVE","Demander avant de supprimer des véhicules"
+"AVO_OPT_GEN_ASKREMOVE_TT","Demande avant de supprimer les véhicules en circulation ou stationnés et indique combien sont concernés."

@@ -21,7 +21,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float NameX = 55f;
         private const float SteamIconSize = 25f;
         private const float ScrollbarSpace = 20f;
-        private const float TrailerIndent = 22f;       // 1.10.0: trailers indented under their engine
+        private const float TrailerIndent = 26f;       // 1.10.0: trailers indented under their engine
         private const float TrailerIconSize = 26f;
         private const float WarningSize = 20f;          // 1.10.0: trailer differs from its engine
         private static readonly Color32 ConnectorColor = new Color32(140, 140, 140, 255);
@@ -36,6 +36,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UISprite m_trailerWarning;
         private UISprite m_connectorDown;   // "└" in front of a trailer
         private UISprite m_connectorRight;
+        private UISprite m_connectorArrow;  // small white arrow at the end of the line
 
         private VehicleOptions m_options;
 
@@ -49,7 +50,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (m_icon == null) SetupControls();
 
             // Trailers: indented, smaller icon, a "└" line from the engine above
-            bool trailer = m_options.isTrailer;
+            bool trailer = m_options.isTrailer && AdvancedVehicleOptions.GroupTrailers;
             float indent = trailer ? TrailerIndent : 0f;
             float iconSize = trailer ? TrailerIconSize : IconSize;
 
@@ -61,14 +62,24 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_connectorDown.isVisible = trailer;
             m_connectorRight.isVisible = trailer;
+            m_connectorArrow.isVisible = trailer;
             if (trailer)
             {
-                float lineX = IconX + 6f;
-                m_connectorDown.size = new Vector2(2f, Mathf.Floor(height / 2) + 1f);
+                // thin "└" (1 px wide lines from the borderless EmptySprite) ending in a small white arrow
+                float lineX = IconX + 4f;
+                float middle = Mathf.Floor(height / 2);
+                m_connectorDown.size = new Vector2(1f, middle + 1f);
                 m_connectorDown.relativePosition = new Vector3(lineX, 0f);
-                m_connectorRight.size = new Vector2(TrailerIndent - 4f, 2f);
-                m_connectorRight.relativePosition = new Vector3(lineX, Mathf.Floor(height / 2));
+                m_connectorRight.size = new Vector2(8f, 1f);
+                m_connectorRight.relativePosition = new Vector3(lineX, middle);
+                m_connectorArrow.size = new Vector2(12f, 12f);
+                m_connectorArrow.relativePosition = new Vector3(lineX + 7f, middle - 6f);
             }
+            else
+            {
+                indent = 0f;
+            }
+            // (icon and name were placed with the indent above; for a non-grouped trailer it stays 0)
 
             // Trailer whose driving values differ from its engine's: warning sign left of the Workshop icon
             System.Collections.Generic.List<string> differences = trailer ? TrailerCheck.Differences(m_options) : null;
@@ -160,13 +171,16 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_name.isInteractive = false;
 
             m_connectorDown = AddUIComponent<UISprite>();
-            m_connectorDown.spriteName = "GenericPanelWhite";
+            m_connectorDown.spriteName = "EmptySprite";   // borderless: can be 1 px thin
             m_connectorDown.color = ConnectorColor;
             m_connectorDown.isInteractive = false;
             m_connectorRight = AddUIComponent<UISprite>();
-            m_connectorRight.spriteName = "GenericPanelWhite";
+            m_connectorRight.spriteName = "EmptySprite";
             m_connectorRight.color = ConnectorColor;
             m_connectorRight.isInteractive = false;
+            m_connectorArrow = AddUIComponent<UISprite>();
+            m_connectorArrow.spriteName = "RightResourceArrow";
+            m_connectorArrow.isInteractive = false;
 
             m_trailerWarning = AddUIComponent<UISprite>();
             m_trailerWarning.spriteName = "IconWarning";

@@ -379,3 +379,29 @@ Indlæs dem i AVO under Import / Eksport."
 "AVO_OPT_GEN_CATORDER_TT","Rækkefølgen af kategorierne i AVO-vinduet: AVO's egen rækkefølge eller alfabetisk efter navnet på dit sprog (""Alle køretøjer"" forbliver øverst)."
 "AVO_MOD_MP138","Afviger fra trækkøretøjet: {0}"
 "AVO_MOD_MP139","På trækkøretøjet udligner ""Synkronisér lokomotiv med anhænger"" værdierne."
+"AVO_MOD_MP140","Nulstil …"
+"AVO_MOD_MP141","Fjern {0} kørende køretøj(er) af typen '{1}'?
+
+Passagerer og last i dem går tabt.
+Det kan ikke fortrydes."
+"AVO_MOD_MP142","Fjern {0} parkerede køretøj(er) af typen '{1}'?
+
+Det kan ikke fortrydes."
+"AVO_MOD_MP143","Fjern ALLE {0} kørende køretøjer i byen (alle typer)?
+
+Passagerer og last i dem går tabt.
+Det kan ikke fortrydes."
+"AVO_MOD_MP144","Fjern ALLE {0} parkerede køretøjer i byen (alle typer)?
+
+Det kan ikke fortrydes."
+"AVO_MOD_MP145","Der er ingen kørende køretøjer at fjerne."
+"AVO_MOD_MP146","Der er ingen parkerede køretøjer at fjerne."
+"AVO_MOD_MP147","Gendan spillets værdier for '{0}'?
+
+Ændret: {1}.
+
+Når autogem er slået til, overskrives plads 1 (Standard) også."
+"AVO_OPT_GEN_GROUPTRAILERS","Vis anhængere under deres trækkøretøj (indrykket)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Anhængere står lige under deres trækkøretøj med en forbindelseslinje. Fra: én alfabetisk liste som før."
+"AVO_OPT_GEN_ASKREMOVE","Spørg før køretøjer fjernes"
+"AVO_OPT_GEN_ASKREMOVE_TT","Spørger før fjernelse af kørende og parkerede køretøjer og viser, hvor mange køretøjer det gælder."

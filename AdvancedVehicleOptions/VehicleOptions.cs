@@ -1508,6 +1508,30 @@ namespace AdvancedVehicleOptionsUID
             return new[] { p.m_maxSpeed, p.m_acceleration, p.m_braking, p.m_turning, p.m_springs, p.m_dampers, p.m_leanMultiplier, p.m_nodMultiplier };
         }
 
+        /// <summary>
+        /// 1.10.0: option groups (keys AVO_MOD_GRP01-04) in which a vehicle differs from the game's values; empty list if
+        /// none; null if the game's values are not known.
+        /// </summary>
+        internal static List<string> ChangedGroups(VehicleOptions options)
+        {
+            VehicleInfo prefab = options?.prefab;
+            if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions s)) return null;
+            var groups = new List<string>();
+
+            float[] now = CurrentDriving(prefab);
+            float[] def = DefaultDriving(prefab);
+            for (int i = 0; i < now.Length; i++)
+            {
+                if (Math.Abs(now[i] - def[i]) > 0.001f) { groups.Add("AVO_MOD_GRP01"); break; }
+            }
+            if ((options.hasCapacity && options.capacity != s.m_capacity) || (options.hasSpecialCapacity && options.specialcapacity != s.m_specialcapacity))
+                groups.Add("AVO_MOD_GRP02");
+            if (HasCustomColors(prefab)) groups.Add("AVO_MOD_GRP03");
+            if (options.enabled != s.m_enabled || options.addBackEngine != s.m_addBackEngine || options.isLargeVehicle != s.m_isLargeVehicle)
+                groups.Add("AVO_MOD_GRP04");
+            return groups;
+        }
+
         internal static bool HasCustomColors(VehicleInfo prefab)
         {
             if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions stored)) return false;

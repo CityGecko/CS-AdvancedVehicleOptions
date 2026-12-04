@@ -379,3 +379,29 @@ Laad ze in AVO via Import / Export."
 "AVO_OPT_GEN_CATORDER_TT","Volgorde van de categorieën in het AVO-venster: de eigen volgorde van AVO of alfabetisch op naam in jouw taal (""Alle voertuigen"" blijft bovenaan)."
 "AVO_MOD_MP138","Wijkt af van het trekkende voertuig: {0}"
 "AVO_MOD_MP139","Op het trekkende voertuig maakt ""Synchronisatie Trekker/aanhangwagen"" de waarden gelijk."
+"AVO_MOD_MP140","Resetten …"
+"AVO_MOD_MP141","{0} rijdend(e) voertuig(en) van type '{1}' verwijderen?
+
+Passagiers en vracht erin gaan verloren.
+Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP142","{0} geparkeerd(e) voertuig(en) van type '{1}' verwijderen?
+
+Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP143","ALLE {0} rijdende voertuigen in de stad verwijderen (alle types)?
+
+Passagiers en vracht erin gaan verloren.
+Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP144","ALLE {0} geparkeerde voertuigen in de stad verwijderen (alle types)?
+
+Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP145","Er zijn geen rijdende voertuigen om te verwijderen."
+"AVO_MOD_MP146","Er zijn geen geparkeerde voertuigen om te verwijderen."
+"AVO_MOD_MP147","De waarden van het spel herstellen voor '{0}'?
+
+Gewijzigd: {1}.
+
+Met automatisch opslaan aan wordt plaats 1 (Standaard) ook overschreven."
+"AVO_OPT_GEN_GROUPTRAILERS","Aanhangers onder hun trekkende voertuig tonen (ingesprongen)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Aanhangers staan direct onder hun trekkende voertuig met een verbindingslijn. Uit: één alfabetische lijst zoals voorheen."
+"AVO_OPT_GEN_ASKREMOVE","Vragen voor het verwijderen van voertuigen"
+"AVO_OPT_GEN_ASKREMOVE_TT","Vraagt eerst bij het verwijderen van rijdende en geparkeerde voertuigen en toont hoeveel voertuigen het betreft."

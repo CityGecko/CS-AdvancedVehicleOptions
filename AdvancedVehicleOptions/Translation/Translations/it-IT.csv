@@ -379,3 +379,29 @@ Caricali in AVO da Importa / Esporta."
 "AVO_OPT_GEN_CATORDER_TT","Ordine delle categorie nella finestra di AVO: l'ordine proprio di AVO, oppure alfabetico secondo il nome nella tua lingua (""Tutti i veicoli"" resta in cima)."
 "AVO_MOD_MP138","Diverso dalla sua motrice: {0}"
 "AVO_MOD_MP139","Sulla motrice, ""Sincronizza la motrice con il rimorchio"" allinea i valori."
+"AVO_MOD_MP140","Resetta …"
+"AVO_MOD_MP141","Rimuovere {0} veicolo/i in circolazione del tipo '{1}'?
+
+Passeggeri e merci a bordo vanno persi.
+L'operazione non può essere annullata."
+"AVO_MOD_MP142","Rimuovere {0} veicolo/i parcheggiato/i del tipo '{1}'?
+
+L'operazione non può essere annullata."
+"AVO_MOD_MP143","Rimuovere TUTTI i {0} veicoli in circolazione della città (tutti i tipi)?
+
+Passeggeri e merci a bordo vanno persi.
+L'operazione non può essere annullata."
+"AVO_MOD_MP144","Rimuovere TUTTI i {0} veicoli parcheggiati della città (tutti i tipi)?
+
+L'operazione non può essere annullata."
+"AVO_MOD_MP145","Non ci sono veicoli in circolazione da rimuovere."
+"AVO_MOD_MP146","Non ci sono veicoli parcheggiati da rimuovere."
+"AVO_MOD_MP147","Ripristinare i valori del gioco per '{0}'?
+
+Modificato: {1}.
+
+Con il salvataggio automatico attivo viene sovrascritto anche lo slot 1 (Standard)."
+"AVO_OPT_GEN_GROUPTRAILERS","Mostra i rimorchi sotto la loro motrice (rientrati)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","I rimorchi sono elencati subito sotto la loro motrice con una linea di collegamento. Disattivato: un unico elenco alfabetico come prima."
+"AVO_OPT_GEN_ASKREMOVE","Chiedi prima di rimuovere i veicoli"
+"AVO_OPT_GEN_ASKREMOVE_TT","Chiede conferma prima di rimuovere veicoli in circolazione o parcheggiati e mostra quanti ne sono coinvolti."

@@ -379,3 +379,29 @@ Tải chúng trong AVO tại Nhập / Xuất."
 "AVO_OPT_GEN_CATORDER_TT","Thứ tự danh mục trong cửa sổ AVO: thứ tự riêng của AVO hoặc theo bảng chữ cái của tên trong ngôn ngữ của bạn (""Tất cả phương tiện"" luôn ở đầu)."
 "AVO_MOD_MP138","Khác với đầu kéo: {0}"
 "AVO_MOD_MP139","Trên đầu kéo, ""Đồng bộ đầu máy với rơ-moóc"" sẽ đồng bộ các giá trị."
+"AVO_MOD_MP140","Đặt lại …"
+"AVO_MOD_MP141","Xóa {0} xe đang chạy thuộc loại '{1}'?
+
+Hành khách và hàng hóa trên xe sẽ mất.
+Không thể hoàn tác."
+"AVO_MOD_MP142","Xóa {0} xe đang đỗ thuộc loại '{1}'?
+
+Không thể hoàn tác."
+"AVO_MOD_MP143","Xóa TẤT CẢ {0} xe đang chạy trong thành phố (mọi loại)?
+
+Hành khách và hàng hóa trên xe sẽ mất.
+Không thể hoàn tác."
+"AVO_MOD_MP144","Xóa TẤT CẢ {0} xe đang đỗ trong thành phố (mọi loại)?
+
+Không thể hoàn tác."
+"AVO_MOD_MP145","Không có xe đang chạy nào để xóa."
+"AVO_MOD_MP146","Không có xe đang đỗ nào để xóa."
+"AVO_MOD_MP147","Khôi phục giá trị của trò chơi cho '{0}'?
+
+Đã thay đổi: {1}.
+
+Khi bật lưu tự động, ô 1 (Chuẩn) cũng bị ghi đè."
+"AVO_OPT_GEN_GROUPTRAILERS","Hiện rơ-moóc bên dưới đầu kéo (thụt lề)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Rơ-moóc được liệt kê ngay dưới đầu kéo của nó kèm đường nối. Tắt: một danh sách theo bảng chữ cái như trước."
+"AVO_OPT_GEN_ASKREMOVE","Hỏi trước khi xóa xe"
+"AVO_OPT_GEN_ASKREMOVE_TT","Hỏi trước khi xóa xe đang chạy hoặc đang đỗ và cho biết số xe bị ảnh hưởng."

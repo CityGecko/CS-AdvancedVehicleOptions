@@ -379,3 +379,29 @@ Muat di AVO melalui Impor / Ekspor."
 "AVO_OPT_GEN_CATORDER_TT","Urutan kategori di jendela AVO: urutan bawaan AVO, atau alfabetis menurut nama dalam bahasa Anda (""Semua Kendaraan"" tetap di atas)."
 "AVO_MOD_MP138","Berbeda dari kendaraan penariknya: {0}"
 "AVO_MOD_MP139","Pada kendaraan penarik, ""Sinkronkan lokomotif dengan trailer"" menyamakan nilainya."
+"AVO_MOD_MP140","Atur Ulang …"
+"AVO_MOD_MP141","Hapus {0} kendaraan yang sedang melaju dengan jenis '{1}'?
+
+Penumpang dan muatan di dalamnya hilang.
+Tindakan ini tidak dapat dibatalkan."
+"AVO_MOD_MP142","Hapus {0} kendaraan yang diparkir dengan jenis '{1}'?
+
+Tindakan ini tidak dapat dibatalkan."
+"AVO_MOD_MP143","Hapus SEMUA {0} kendaraan yang sedang melaju di kota (semua jenis)?
+
+Penumpang dan muatan di dalamnya hilang.
+Tindakan ini tidak dapat dibatalkan."
+"AVO_MOD_MP144","Hapus SEMUA {0} kendaraan yang diparkir di kota (semua jenis)?
+
+Tindakan ini tidak dapat dibatalkan."
+"AVO_MOD_MP145","Tidak ada kendaraan melaju yang bisa dihapus."
+"AVO_MOD_MP146","Tidak ada kendaraan terparkir yang bisa dihapus."
+"AVO_MOD_MP147","Kembalikan nilai game untuk '{0}'?
+
+Diubah: {1}.
+
+Jika simpan otomatis aktif, slot 1 (Standar) juga ditimpa."
+"AVO_OPT_GEN_GROUPTRAILERS","Tampilkan gandengan di bawah kendaraan penariknya (menjorok)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Gandengan tampil tepat di bawah kendaraan penariknya dengan garis penghubung. Mati: satu daftar alfabetis seperti sebelumnya."
+"AVO_OPT_GEN_ASKREMOVE","Tanya sebelum menghapus kendaraan"
+"AVO_OPT_GEN_ASKREMOVE_TT","Bertanya sebelum menghapus kendaraan yang melaju atau diparkir dan menunjukkan berapa banyak yang terdampak."

@@ -379,3 +379,29 @@ Load them in AVO under Import / Export."
 "AVO_OPT_GEN_CATORDER_TT","Order of the categories in the AVO window: AVO's own order, or alphabetical by name in your language ('All Vehicles' stays first)."
 "AVO_MOD_MP138","Differs from its engine: {0}"
 "AVO_MOD_MP139","On the engine, 'Synchronise Engine with Trailer' aligns the values."
+"AVO_MOD_MP140","Reset …"
+"AVO_MOD_MP141","Remove {0} driving vehicle(s) of type '{1}'?
+
+Passengers and cargo in them are lost.
+This cannot be undone."
+"AVO_MOD_MP142","Remove {0} parked vehicle(s) of type '{1}'?
+
+This cannot be undone."
+"AVO_MOD_MP143","Remove ALL {0} driving vehicles in the city (all types)?
+
+Passengers and cargo in them are lost.
+This cannot be undone."
+"AVO_MOD_MP144","Remove ALL {0} parked vehicles in the city (all types)?
+
+This cannot be undone."
+"AVO_MOD_MP145","There are no driving vehicles to remove."
+"AVO_MOD_MP146","There are no parked vehicles to remove."
+"AVO_MOD_MP147","Restore the game's values for '{0}'?
+
+Changed: {1}.
+
+With autosave on, slot 1 (Standard) is overwritten too."
+"AVO_OPT_GEN_GROUPTRAILERS","Show trailers below their engine (indented)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Trailers are listed right below their engine with a connecting line. Off: one alphabetical list as before."
+"AVO_OPT_GEN_ASKREMOVE","Ask before removing vehicles"
+"AVO_OPT_GEN_ASKREMOVE_TT","Asks before 'Remove Driving' and 'Remove Parked' and shows how many vehicles are affected."

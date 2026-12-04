@@ -188,6 +188,22 @@ namespace AdvancedVehicleOptionsUID
             set => AdvancedVehicleOptions.CategoryOrderAlphabetical = value;
         }
 
+        [XmlElement("GroupTrailers")]
+        public bool GroupTrailers
+        {
+            get => AdvancedVehicleOptions.GroupTrailers;
+
+            set => AdvancedVehicleOptions.GroupTrailers = value;
+        }
+
+        [XmlElement("AskBeforeRemoving")]
+        public bool AskBeforeRemoving
+        {
+            get => AdvancedVehicleOptions.AskBeforeRemoving;
+
+            set => AdvancedVehicleOptions.AskBeforeRemoving = value;
+        }
+
         // General: Validate Services
         [XmlElement("ValidateServices")]
         public bool ValidateServices

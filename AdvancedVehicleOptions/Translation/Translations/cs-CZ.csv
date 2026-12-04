@@ -379,3 +379,29 @@ Načtěte je v AVO přes Import / Export."
 "AVO_OPT_GEN_CATORDER_TT","Pořadí kategorií v okně AVO: vlastní pořadí AVO, nebo abecedně podle názvu ve vašem jazyce („Všechna vozidla“ zůstává nahoře)."
 "AVO_MOD_MP138","Liší se od tažného vozidla: {0}"
 "AVO_MOD_MP139","Na tažném vozidle sjednotí hodnoty volba „Synchronizovat motor s přívěsem“."
+"AVO_MOD_MP140","Resetovat …"
+"AVO_MOD_MP141","Odstranit {0} jedoucích vozidel typu '{1}'?
+
+Cestující a náklad v nich budou ztraceny.
+Tuto akci nelze vrátit."
+"AVO_MOD_MP142","Odstranit {0} zaparkovaných vozidel typu '{1}'?
+
+Tuto akci nelze vrátit."
+"AVO_MOD_MP143","Odstranit VŠECH {0} jedoucích vozidel ve městě (všech typů)?
+
+Cestující a náklad v nich budou ztraceny.
+Tuto akci nelze vrátit."
+"AVO_MOD_MP144","Odstranit VŠECH {0} zaparkovaných vozidel ve městě (všech typů)?
+
+Tuto akci nelze vrátit."
+"AVO_MOD_MP145","Nejsou žádná jedoucí vozidla k odstranění."
+"AVO_MOD_MP146","Nejsou žádná zaparkovaná vozidla k odstranění."
+"AVO_MOD_MP147","Obnovit hodnoty hry pro '{0}'?
+
+Změněno: {1}.
+
+Při zapnutém automatickém ukládání se přepíše také slot 1 (Standard)."
+"AVO_OPT_GEN_GROUPTRAILERS","Zobrazit přívěsy pod tažným vozidlem (odsazené)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Přívěsy jsou uvedeny přímo pod tažným vozidlem se spojovací čarou. Vypnuto: jeden abecední seznam jako dříve."
+"AVO_OPT_GEN_ASKREMOVE","Ptát se před odstraněním vozidel"
+"AVO_OPT_GEN_ASKREMOVE_TT","Zeptá se před odstraněním jedoucích a zaparkovaných vozidel a ukáže, kolika vozidel se to týká."

@@ -24,7 +24,7 @@ namespace AdvancedVehicleOptionsUID
         // Game version this build is made and tested for (shown in the title and in "What's New")
         public const string GameVersion = "1.21.2-f5";
 
-        public static string Version => "1.10.0 RC1 Patch " + GameVersion;   // release candidate for testers; final: "1.10.0 Patch "
+        public static string Version => "1.10.0 RC2 Patch " + GameVersion;   // release candidate for testers; final: "1.10.0 Patch "
 
         /// <summary>Build time of this DLL (from AssemblyInformationalVersion "1.10.0+yyyy-MM-dd HH:mm"), or empty.</summary>
         public static string BuildTime
@@ -345,6 +345,23 @@ namespace AdvancedVehicleOptionsUID
                 CategoryOrder_DropDown.autoSize = false;
                 CategoryOrder_DropDown.width = 350f;
 
+                // 1.10.0: trailers below their engine (indented) - off: plain alphabetical list as before
+                UICheckBox GroupTrailers_Box = (UICheckBox)Group_General.AddCheckbox(Translations.Translate("AVO_OPT_GEN_GROUPTRAILERS"), AdvancedVehicleOptions.GroupTrailers, (b) =>
+                {
+                    AdvancedVehicleOptions.GroupTrailers = b;
+                    ModSettings.Save();
+                    AdvancedVehicleOptions.RebuildGUI();
+                });
+                GroupTrailers_Box.tooltip = Translations.Translate("AVO_OPT_GEN_GROUPTRAILERS_TT");
+
+                // 1.10.0: question before removing driving / parked vehicles
+                UICheckBox AskRemove_Box = (UICheckBox)Group_General.AddCheckbox(Translations.Translate("AVO_OPT_GEN_ASKREMOVE"), AdvancedVehicleOptions.AskBeforeRemoving, (b) =>
+                {
+                    AdvancedVehicleOptions.AskBeforeRemoving = b;
+                    ModSettings.Save();
+                });
+                AskRemove_Box.tooltip = Translations.Translate("AVO_OPT_GEN_ASKREMOVE_TT");
+
                 // Section for Game Balancing
 
                 UIHelperBase Group_Balance = tabGeneral.AddGroup(Translations.Translate("AVO_OPT_BAL"));
@@ -643,7 +660,9 @@ namespace AdvancedVehicleOptionsUID
         internal static bool OnLoadValidateServices;
         internal static bool SpeedUnitOption;
         internal static bool ShowMoreVehicleOptions;
-        internal static bool CategoryOrderAlphabetical;   // 1.10.0: category list alphabetical instead of AVO's order
+        internal static bool CategoryOrderAlphabetical;
+        internal static bool GroupTrailers = true;          // 1.10.0: trailers below their engine, indented
+        internal static bool AskBeforeRemoving = true;      // 1.10.0: question before "Remove Driving / Parked"   // 1.10.0: category list alphabetical instead of AVO's order
         internal static bool OverrideVCX ;
         internal static bool OverrideCompatibilityWarnings;
         internal static bool ControlTruckDelivery;
@@ -1043,6 +1062,31 @@ public static void InitVehicleDataConfig()
             }
 
             return count == 0;
+        }
+
+        /// <summary>1.10.0: number of driving or parked vehicles of a prefab (null: all), for the question before removing.</summary>
+        internal static int CountVehicles(VehicleInfo prefab, bool parked)
+        {
+            int count = 0;
+            if (parked)
+            {
+                VehicleParked[] buffer = VehicleManager.instance.m_parkedVehicles.m_buffer;
+                for (int i = 1; i < buffer.Length; i++)
+                {
+                    if ((buffer[i].m_flags & (ushort)VehicleParked.Flags.Created) == 0 || buffer[i].Info == null) continue;
+                    if (prefab == null || buffer[i].Info == prefab) count++;
+                }
+            }
+            else
+            {
+                Vehicle[] buffer = VehicleManager.instance.m_vehicles.m_buffer;
+                for (int i = 1; i < buffer.Length; i++)
+                {
+                    if ((buffer[i].m_flags & Vehicle.Flags.Created) == 0 || buffer[i].Info == null) continue;
+                    if (prefab == null || buffer[i].Info == prefab) count++;
+                }
+            }
+            return count;
         }
 
         public static void ClearVehicles(VehicleOptions options, bool parked)

@@ -126,7 +126,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_optionsList = value;
                 Array.Sort(m_optionsList);
                 // 1.10.0: trailers right after their engine (indented in the list)
-                m_optionsList = TrailerCheck.GroupTrailers(m_optionsList);
+                if (AdvancedVehicleOptions.GroupTrailers) m_optionsList = TrailerCheck.GroupTrailers(m_optionsList);
 
                 PopulateList();
                 RefreshCategoryWarnings();   // start, import, reset
@@ -1101,7 +1101,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_import.relativePosition = new Vector3(10, height - 45);
 
             m_resetall = UIUtils.CreateButton(this);
-            m_resetall.text = Translations.Translate("AVO_MOD_MP51");
+            m_resetall.text = Translations.Translate("AVO_MOD_MP140");   // "Reset ..." - asks All or Category
             m_resetall.width = 80;
             m_resetall.tooltip = Translations.Translate("AVO_MOD_MP52");
             m_resetall.relativePosition = new Vector3(180, height - 45);

@@ -379,3 +379,29 @@ Lataa ne AVO:ssa kohdassa Tuonti / Vienti."
 "AVO_OPT_GEN_CATORDER_TT","Luokkien järjestys AVO-ikkunassa: AVO:n oma järjestys tai aakkosjärjestys kielesi nimien mukaan (""Kaikki ajoneuvot"" pysyy ylimpänä)."
 "AVO_MOD_MP138","Poikkeaa vetoajoneuvosta: {0}"
 "AVO_MOD_MP139","Vetoajoneuvon asetus ""Synkronoi veturi perävaunujen kanssa"" yhtenäistää arvot."
+"AVO_MOD_MP140","Palauta …"
+"AVO_MOD_MP141","Poistetaanko {0} liikkuvaa ajoneuvoa tyyppiä '{1}'?
+
+Niissä olevat matkustajat ja rahti menetetään.
+Toimintoa ei voi kumota."
+"AVO_MOD_MP142","Poistetaanko {0} pysäköityä ajoneuvoa tyyppiä '{1}'?
+
+Toimintoa ei voi kumota."
+"AVO_MOD_MP143","Poistetaanko KAIKKI {0} liikkuvaa ajoneuvoa kaupungista (kaikki tyypit)?
+
+Niissä olevat matkustajat ja rahti menetetään.
+Toimintoa ei voi kumota."
+"AVO_MOD_MP144","Poistetaanko KAIKKI {0} pysäköityä ajoneuvoa kaupungista (kaikki tyypit)?
+
+Toimintoa ei voi kumota."
+"AVO_MOD_MP145","Poistettavia liikkuvia ajoneuvoja ei ole."
+"AVO_MOD_MP146","Poistettavia pysäköityjä ajoneuvoja ei ole."
+"AVO_MOD_MP147","Palautetaanko pelin arvot kohteelle '{0}'?
+
+Muutettu: {1}.
+
+Kun automaattinen tallennus on päällä, myös paikka 1 (Vakio) korvataan."
+"AVO_OPT_GEN_GROUPTRAILERS","Näytä perävaunut vetoajoneuvonsa alla (sisennettynä)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Perävaunut näkyvät suoraan vetoajoneuvonsa alla yhdysviivan kanssa. Pois: yksi aakkosellinen lista kuten ennen."
+"AVO_OPT_GEN_ASKREMOVE","Kysy ennen ajoneuvojen poistamista"
+"AVO_OPT_GEN_ASKREMOVE_TT","Kysyy ennen liikkuvien ja pysäköityjen ajoneuvojen poistamista ja näyttää, montako ajoneuvoa asia koskee."

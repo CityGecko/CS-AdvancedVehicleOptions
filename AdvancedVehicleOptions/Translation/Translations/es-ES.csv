@@ -378,3 +378,29 @@ Cárgalos en AVO en Importar / Exportar."
 "AVO_OPT_GEN_CATORDER_TT","Orden de las categorías en la ventana de AVO: el orden propio de AVO o alfabético por el nombre en tu idioma (""Todos los vehículos"" sigue arriba)."
 "AVO_MOD_MP138","Difiere de su vehículo tractor: {0}"
 "AVO_MOD_MP139","En el vehículo tractor, ""Sincronizar motor con trailer"" iguala los valores."
+"AVO_MOD_MP140","Restablecer …"
+"AVO_MOD_MP141","¿Eliminar {0} vehículo(s) en circulación del tipo '{1}'?
+
+Se pierden los pasajeros y la carga que llevan.
+No se puede deshacer."
+"AVO_MOD_MP142","¿Eliminar {0} vehículo(s) estacionado(s) del tipo '{1}'?
+
+No se puede deshacer."
+"AVO_MOD_MP143","¿Eliminar TODOS los {0} vehículos en circulación de la ciudad (todos los tipos)?
+
+Se pierden los pasajeros y la carga que llevan.
+No se puede deshacer."
+"AVO_MOD_MP144","¿Eliminar TODOS los {0} vehículos estacionados de la ciudad (todos los tipos)?
+
+No se puede deshacer."
+"AVO_MOD_MP145","No hay vehículos en circulación que eliminar."
+"AVO_MOD_MP146","No hay vehículos estacionados que eliminar."
+"AVO_MOD_MP147","¿Restaurar los valores del juego para '{0}'?
+
+Cambiado: {1}.
+
+Con el autoguardado activado, también se sobrescribe la ranura 1 (Estándar)."
+"AVO_OPT_GEN_GROUPTRAILERS","Mostrar los remolques bajo su vehículo tractor (con sangría)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Los remolques aparecen justo debajo de su vehículo tractor con una línea de unión. Desactivado: una lista alfabética como antes."
+"AVO_OPT_GEN_ASKREMOVE","Preguntar antes de eliminar vehículos"
+"AVO_OPT_GEN_ASKREMOVE_TT","Pregunta antes de eliminar vehículos en circulación o estacionados y muestra cuántos se verían afectados."

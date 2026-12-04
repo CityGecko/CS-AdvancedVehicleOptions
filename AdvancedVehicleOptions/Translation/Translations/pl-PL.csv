@@ -376,3 +376,29 @@ Wczytaj je w AVO w Import / Eksport."
 "AVO_OPT_GEN_CATORDER_TT","Kolejność kategorii w oknie AVO: własna kolejność AVO lub alfabetycznie według nazwy w twoim języku („Wszystkie pojazdy” zostaje na górze)."
 "AVO_MOD_MP138","Różni się od pojazdu ciągnącego: {0}"
 "AVO_MOD_MP139","Na pojeździe ciągnącym „Synchronizuj silnik z przyczepą” wyrównuje wartości."
+"AVO_MOD_MP140","Resetuj …"
+"AVO_MOD_MP141","Usunąć {0} jadący(ch) pojazd(ów) typu '{1}'?
+
+Pasażerowie i ładunek w nich przepadną.
+Tego nie można cofnąć."
+"AVO_MOD_MP142","Usunąć {0} zaparkowany(ch) pojazd(ów) typu '{1}'?
+
+Tego nie można cofnąć."
+"AVO_MOD_MP143","Usunąć WSZYSTKIE {0} jadące pojazdy w mieście (wszystkie typy)?
+
+Pasażerowie i ładunek w nich przepadną.
+Tego nie można cofnąć."
+"AVO_MOD_MP144","Usunąć WSZYSTKIE {0} zaparkowane pojazdy w mieście (wszystkie typy)?
+
+Tego nie można cofnąć."
+"AVO_MOD_MP145","Nie ma jadących pojazdów do usunięcia."
+"AVO_MOD_MP146","Nie ma zaparkowanych pojazdów do usunięcia."
+"AVO_MOD_MP147","Przywrócić wartości gry dla '{0}'?
+
+Zmieniono: {1}.
+
+Przy włączonym autozapisie nadpisane zostanie też miejsce 1 (Standard)."
+"AVO_OPT_GEN_GROUPTRAILERS","Pokazuj przyczepy pod pojazdem ciągnącym (z wcięciem)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Przyczepy są wymienione tuż pod pojazdem ciągnącym z linią łączącą. Wyłączone: jedna lista alfabetyczna jak dotąd."
+"AVO_OPT_GEN_ASKREMOVE","Pytaj przed usunięciem pojazdów"
+"AVO_OPT_GEN_ASKREMOVE_TT","Pyta przed usunięciem jadących i zaparkowanych pojazdów i pokazuje, ilu pojazdów to dotyczy."
