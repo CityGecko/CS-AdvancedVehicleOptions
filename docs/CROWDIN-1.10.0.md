@@ -144,6 +144,8 @@ Vollständige Notiz: `avo-crowdin-stand.md` im gemeinsamen Notizordner.
 - **Vor dem Push nach master:** In Crowdin die Quelldatei `en.csv` in `en-EN.csv` umbenennen (Files → Rename),
   sonst legt Crowdin eine neue Datei an und die Übersetzungen der alten gehen verloren. In Crowdin sind die Keys
   `NAME`/`TRN_SYS` dann neu (`LANGUAGE`/`LANGUAGE_GAME`) – die Sprachnamen kommen aus dem Repo mit.
+- **Stand 4.12.2026:** Quelldatei in Crowdin ist bereits in `en-EN.csv` umbenannt, der GitHub-Sync ist deaktiviert.
+  Nach dem Push nach master: Sync wieder einschalten, dann Import-Ablauf für die Übersetzungen (s. o.).
 
 ## Übersetzungen 1.10 (3.12.2026)
 
