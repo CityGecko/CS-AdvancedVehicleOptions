@@ -30,6 +30,9 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 * Three tabs: General, Mod Compatibility and Utilities. The Mod Compatibility tab shows which supported mods are active (Improved Public Transport, Transport Lines Manager, Vehicle/Asset Color Expander, No Big Truck, Realistic Vehicle Motion); options for inactive mods are hidden without leaving a gap.
 * Window "What's new" once after an update, with the game version and the build date.
 
+**Fixes**
+* The info button next to the capacity field opens the user guide (it did nothing before).
+
 **No Big Truck**
 * "Large Vehicle" is available for all delivery vehicles (Industry - Generic), not only for those with a trailer.
 * Notice in the main menu when the original No Big Truck is used instead of No Big Truck Revisited, with a button to its Workshop page and "Don't show again".
