@@ -132,9 +132,11 @@ gemmes straks i den eksterne konfigurationsfil."
 Hold Shift-tasten nede for at zoome direkte til køretøjet."
 "AVO_MOD_MP56","Klik her for at fjerne det valgte køretøj."
 "AVO_MOD_MP57","Bekræft nulstilling af konfigurationen"
-"AVO_MOD_MP58","Nulstil alle køretøjer til spillets værdier?
+"AVO_MOD_MP58","Nulstil køretøjer til spillets værdier?
 
-Alle dine ændringer af køretøjerne fjernes.
+""Nulstil alt"": alle køretøjer.
+""Nulstil kategori"": kun køretøjerne i den aktuelle kategori.
+Dine ændringer af disse køretøjer fjernes.
 
 Når autogem er slået til, overskrives plads 1 (Standard) også."
 "AVO_MOD_MP59","Al køretøjskonfiguration og alle tilpassede indstillinger er nulstillet til spillets standardværdier."
@@ -366,3 +368,8 @@ Indlæs dem i AVO under Import / Eksport."
 - Mod-indstillinger i tre faner med status for de understøttede mods.
 - ""Markér som stort køretøj"" (No Big Truck) for alle leveringskøretøjer; besked, når den oprindelige No Big Truck bruges.
 - Sprogskift virker med det samme; alle nye tekster på 23 sprog."
+"AVO_MOD_MP133","Nulstil kategori"
+"AVO_MOD_MP134","Annuller"
+"AVO_MOD_MP135","Aktuel kategori: {0}"
+"AVO_MOD_MP136","Køretøjerne i kategorien {0} blev nulstillet til spillets værdier."
+"AVO_MOD_MP137","Vælg først en kategori – under ""Alle køretøjer"" er kun ""Nulstil alt"" muligt."

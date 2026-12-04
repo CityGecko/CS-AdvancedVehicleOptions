@@ -132,9 +132,11 @@ sẽ được lưu ngay vào tệp cấu hình bên ngoài."
 Giữ phím Shift để phóng to thẳng đến phương tiện."
 "AVO_MOD_MP56","Nhấn vào đây để xóa phương tiện đã chọn."
 "AVO_MOD_MP57","Xác nhận đặt lại cấu hình"
-"AVO_MOD_MP58","Đặt lại tất cả xe về giá trị của trò chơi?
+"AVO_MOD_MP58","Đặt lại xe về giá trị của trò chơi?
 
-Mọi thay đổi của bạn đối với xe sẽ bị xóa.
+""Đặt lại tất cả"": tất cả xe.
+""Đặt lại danh mục"": chỉ các xe thuộc danh mục hiện tại.
+Các thay đổi của bạn đối với những xe này sẽ bị xóa.
 
 Khi bật lưu tự động, ô 1 (Chuẩn) cũng bị ghi đè."
 "AVO_MOD_MP59","Toàn bộ cấu hình phương tiện và cài đặt tùy chỉnh đã được đặt lại về mặc định của game."
@@ -366,3 +368,8 @@ Tải chúng trong AVO tại Nhập / Xuất."
 - Tùy chọn mod trong ba thẻ, kèm trạng thái của các mod được hỗ trợ.
 - ""Đánh dấu là phương tiện lớn"" (No Big Truck) cho mọi xe giao hàng; thông báo khi dùng No Big Truck bản gốc.
 - Đổi ngôn ngữ có hiệu lực ngay; mọi văn bản mới có ở 23 ngôn ngữ."
+"AVO_MOD_MP133","Đặt lại danh mục"
+"AVO_MOD_MP134","Hủy"
+"AVO_MOD_MP135","Danh mục hiện tại: {0}"
+"AVO_MOD_MP136","Các xe thuộc danh mục {0} đã được đặt lại về giá trị của trò chơi."
+"AVO_MOD_MP137","Hãy chọn danh mục trước – ở ""Tất cả phương tiện"" chỉ có thể ""Đặt lại tất cả""."

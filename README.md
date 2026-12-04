@@ -21,7 +21,7 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 * Realistic values: built-in AVO presets with two difficulties. Moderate gives road vehicles a realistic maximum speed only; high also changes acceleration, braking and turning, which lowers the traffic flow. Rail, ships and planes get realistic values in both. Workshop assets are only slowed down, never sped up. Can be limited to the current category.
 * Presets provided by other mods: a mod can ship an "AVO_Presets.xml" next to its dll (first: Realistic Vehicle Motion). It appears as its own entry with version, date and author, and is only loaded on your click. A newer revision is pointed out.
 * Mod API for other mods: they can open the save slot window with their own entry highlighted (AdvancedVehicleOptionsUID.ExternalApi).
-* "Reset All" now also overwrites slot 1 when autosave is on, like every other change - the old values no longer come back with the next start.
+* "Reset All" asks whether to reset all vehicles or only the current category ("Reset Category", greyed out under "All Vehicles"), and with autosave on it now also overwrites slot 1, like every other change - the old values no longer come back with the next start.
 
 **Mod options**
 * Three tabs: General, Mod Compatibility and Utilities. The Mod Compatibility tab shows which supported mods are active (Improved Public Transport, Transport Lines Manager, Vehicle/Asset Color Expander, No Big Truck, Realistic Vehicle Motion); options for inactive mods are hidden without leaving a gap.

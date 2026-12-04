@@ -137,9 +137,11 @@ befinden, die dem Spieler gehören. Shift Key gedrückt halten,
 um direkt zu jedem Fahrzeug zu zoomen."
 "AVO_MOD_MP56","Hier klicken, um das ausgewählte Fahrzeug aus der Spielwelt zu entfernen."
 "AVO_MOD_MP57","Bestätigung erforderlich"
-"AVO_MOD_MP58","Alle Fahrzeuge auf die Werte des Spiels zurücksetzen?
+"AVO_MOD_MP58","Fahrzeuge auf die Werte des Spiels zurücksetzen?
 
-Alle deine Änderungen an den Fahrzeugen werden entfernt.
+„Reset“: alle Fahrzeuge.
+„Kategorie zurücksetzen“: nur die Fahrzeuge der aktuellen Kategorie.
+Deine Änderungen an diesen Fahrzeugen werden entfernt.
 
 Bei aktivem Autosave wird auch Speicherplatz 1 (Standard) überschrieben."
 "AVO_MOD_MP59","Die Fahrzeugkonfiguration und alle geänderten Werte wurden auf die Standardeinstellungen der Fahrzeugeinheiten zurückgesetzt."
@@ -381,3 +383,8 @@ Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben.
 "AVO_OPT_COMP_INACTIVE","nicht aktiv"
 "AVO_OPT_COMP_RVM_TT","Stellt Fahrzeug-Presets für AVO bereit (AVO_Presets.xml).
 Laden in AVO unter Import / Export."
+"AVO_MOD_MP133","Kategorie zurücksetzen"
+"AVO_MOD_MP134","Abbrechen"
+"AVO_MOD_MP135","Aktuelle Kategorie: {0}"
+"AVO_MOD_MP136","Die Fahrzeuge der Kategorie {0} wurden auf die Werte des Spiels zurückgesetzt."
+"AVO_MOD_MP137","Wähle zuerst eine Kategorie – unter „Alle Fahrzeuge“ ist nur „Reset“ möglich."

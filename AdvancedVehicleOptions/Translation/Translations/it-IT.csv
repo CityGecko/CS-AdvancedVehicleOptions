@@ -132,9 +132,11 @@ verranno salvate immediatamente nel file di configurazione esterno."
 Tieni premuto il tasto Maiusc per ingrandire direttamente il veicolo."
 "AVO_MOD_MP56","Clicca qui per rimuovere il veicolo selezionato."
 "AVO_MOD_MP57","Conferma Ripristina Configurazione"
-"AVO_MOD_MP58","Ripristinare tutti i veicoli ai valori del gioco?
+"AVO_MOD_MP58","Riportare i veicoli ai valori del gioco?
 
-Tutte le tue modifiche ai veicoli vengono rimosse.
+""Resetta Tutto"": tutti i veicoli.
+""Resetta categoria"": solo i veicoli della categoria attuale.
+Le tue modifiche a questi veicoli vengono rimosse.
 
 Con il salvataggio automatico attivo viene sovrascritto anche lo slot 1 (Standard)."
 "AVO_MOD_MP59","Tutte le configurazioni del veicolo e le impostazioni personalizzate sono state reimpostate ai valori predefiniti del gioco."
@@ -366,3 +368,8 @@ Caricali in AVO da Importa / Esporta."
 - Opzioni della mod in tre schede, con lo stato delle mod supportate.
 - ""Contrassegna come veicolo di grandi dimensioni"" (No Big Truck) per tutti i veicoli di consegna; avviso quando si usa il No Big Truck originale.
 - Il cambio di lingua ha effetto subito; tutti i nuovi testi in 23 lingue."
+"AVO_MOD_MP133","Resetta categoria"
+"AVO_MOD_MP134","Annulla"
+"AVO_MOD_MP135","Categoria attuale: {0}"
+"AVO_MOD_MP136","I veicoli della categoria {0} sono stati riportati ai valori del gioco."
+"AVO_MOD_MP137","Scegli prima una categoria – in ""Tutti i veicoli"" è possibile solo ""Resetta Tutto""."

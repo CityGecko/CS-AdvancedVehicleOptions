@@ -132,9 +132,11 @@ will be saved immediately to the external configuration file."
 Hold down the Shift key to zoom directly to the vehicle."
 "AVO_MOD_MP56","Click here to remove the selected vehicle."
 "AVO_MOD_MP57","Confirm Reset Configuration"
-"AVO_MOD_MP58","Reset all vehicles to the game's values?
+"AVO_MOD_MP58","Reset vehicles to the game's values?
 
-All your changes to the vehicles are removed.
+'Reset All': all vehicles.
+'Reset Category': only the vehicles of the current category.
+Your changes to these vehicles are removed.
 
 With autosave on, slot 1 (Standard) is overwritten too."
 "AVO_MOD_MP59","All vehicle configuration and customised settings have been reset to the game defaults."
@@ -366,3 +368,8 @@ Load them in AVO under Import / Export."
 - Mod options in three tabs, with the status of the supported mods.
 - 'Large Vehicle' (No Big Truck) for all delivery vehicles; notice when the original No Big Truck is used.
 - A change of language takes effect immediately; all new texts in 23 languages."
+"AVO_MOD_MP133","Reset Category"
+"AVO_MOD_MP134","Cancel"
+"AVO_MOD_MP135","Current category: {0}"
+"AVO_MOD_MP136","The vehicles of category {0} were reset to the game's values."
+"AVO_MOD_MP137","Choose a category first - under 'All Vehicles' only 'Reset All' is possible."

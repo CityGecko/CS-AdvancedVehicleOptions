@@ -132,9 +132,11 @@ langsung disimpan ke berkas konfigurasi eksternal."
 Tahan tombol Shift untuk langsung memperbesar ke kendaraan."
 "AVO_MOD_MP56","Klik di sini untuk menghapus kendaraan yang dipilih."
 "AVO_MOD_MP57","Konfirmasi Atur Ulang Konfigurasi"
-"AVO_MOD_MP58","Kembalikan semua kendaraan ke nilai game?
+"AVO_MOD_MP58","Kembalikan kendaraan ke nilai game?
 
-Semua perubahan Anda pada kendaraan dihapus.
+""Atur Ulang Semua"": semua kendaraan.
+""Atur Ulang Kategori"": hanya kendaraan di kategori saat ini.
+Perubahan Anda pada kendaraan ini dihapus.
 
 Jika simpan otomatis aktif, slot 1 (Standar) juga ditimpa."
 "AVO_MOD_MP59","Semua konfigurasi kendaraan dan pengaturan khusus telah dikembalikan ke default game."
@@ -366,3 +368,8 @@ Muat di AVO melalui Impor / Ekspor."
 - Opsi mod dalam tiga tab, dengan status mod yang didukung.
 - ""Tandai sebagai kendaraan besar"" (No Big Truck) untuk semua kendaraan pengiriman; pemberitahuan saat No Big Truck asli dipakai.
 - Pergantian bahasa langsung berlaku; semua teks baru dalam 23 bahasa."
+"AVO_MOD_MP133","Atur Ulang Kategori"
+"AVO_MOD_MP134","Batal"
+"AVO_MOD_MP135","Kategori saat ini: {0}"
+"AVO_MOD_MP136","Kendaraan di kategori {0} telah dikembalikan ke nilai game."
+"AVO_MOD_MP137","Pilih kategori dulu – di ""Semua Kendaraan"" hanya ""Atur Ulang Semua"" yang bisa."

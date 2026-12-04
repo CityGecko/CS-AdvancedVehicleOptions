@@ -121,9 +121,11 @@ Tüm değişiklikler hemen harici konfigürasyon dosyasına kaydedilecektir."
 Doğrudan araca yakınlaştırmak için Shift tuşunu basılı tutun."
 "AVO_MOD_MP56","Seçilen aracı kaldırmak için buraya tıklayın."
 "AVO_MOD_MP57","Konfigürasyonu Sıfırlama İşlemini Onaylayın"
-"AVO_MOD_MP58","Tüm araçlar oyunun değerlerine sıfırlansın mı?
+"AVO_MOD_MP58","Araçlar oyunun değerlerine sıfırlansın mı?
 
-Araçlarda yaptığınız tüm değişiklikler kaldırılır.
+""Hepsini Sıfırla"": tüm araçlar.
+""Kategoriyi Sıfırla"": yalnızca mevcut kategorideki araçlar.
+Bu araçlarda yaptığınız değişiklikler kaldırılır.
 
 Otomatik kayıt açıksa 1. yuvanın (Standart) da üzerine yazılır."
 "AVO_MOD_MP59","Tüm araç konfigürasyonları ve özelleştirilmiş ayarlar oyun varsayılanlarına sıfırlandı."
@@ -347,3 +349,8 @@ Bunları AVO'da İçe / Dışa Aktar bölümünden yükleyin."
 - Mod seçenekleri üç sekmede, desteklenen modların durumuyla.
 - ""Büyük Araç olarak işaretle"" (No Big Truck) tüm teslimat araçları için; orijinal No Big Truck kullanılırken bildirim.
 - Dil değişikliği hemen geçerli olur; tüm yeni metinler 23 dilde."
+"AVO_MOD_MP133","Kategoriyi Sıfırla"
+"AVO_MOD_MP134","İptal"
+"AVO_MOD_MP135","Mevcut kategori: {0}"
+"AVO_MOD_MP136","{0} kategorisindeki araçlar oyunun değerlerine sıfırlandı."
+"AVO_MOD_MP137","Önce bir kategori seçin – ""Tüm Araçlar"" altında yalnızca ""Hepsini Sıfırla"" mümkündür."

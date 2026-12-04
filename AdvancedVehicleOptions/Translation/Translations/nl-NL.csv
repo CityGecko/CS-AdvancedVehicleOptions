@@ -130,9 +130,11 @@ Alle wijzigingen worden onmiddellijk in het configuratiebestand opgeslagen."
 Houd de Shift-toets ingedrukt, om direct op het voertuig in te zoomen."
 "AVO_MOD_MP56","Klik hier om het geselecteerde voertuig te verwijderen."
 "AVO_MOD_MP57","Bevestiging vereist"
-"AVO_MOD_MP58","Alle voertuigen terugzetten naar de waarden van het spel?
+"AVO_MOD_MP58","Voertuigen terugzetten naar de waarden van het spel?
 
-Al je wijzigingen aan de voertuigen worden verwijderd.
+""Reset Alles"": alle voertuigen.
+""Categorie resetten"": alleen de voertuigen van de huidige categorie.
+Je wijzigingen aan deze voertuigen worden verwijderd.
 
 Met automatisch opslaan aan wordt plaats 1 (Standaard) ook overschreven."
 "AVO_MOD_MP59","De voertuigconfiguratie en alle gewijzigde waarden werden teruggezet op de standaardinstellingen van het spel."
@@ -366,3 +368,8 @@ Laad ze in AVO via Import / Export."
 - Mod-opties in drie tabbladen, met de status van de ondersteunde mods.
 - ""Markeer as groot voertuig"" (No Big Truck) voor alle bezorgvoertuigen; melding als de originele No Big Truck wordt gebruikt.
 - Een taalwissel werkt meteen; alle nieuwe teksten in 23 talen."
+"AVO_MOD_MP133","Categorie resetten"
+"AVO_MOD_MP134","Annuleren"
+"AVO_MOD_MP135","Huidige categorie: {0}"
+"AVO_MOD_MP136","De voertuigen van categorie {0} zijn teruggezet naar de waarden van het spel."
+"AVO_MOD_MP137","Kies eerst een categorie – bij ""Alle voertuigen"" is alleen ""Reset Alles"" mogelijk."

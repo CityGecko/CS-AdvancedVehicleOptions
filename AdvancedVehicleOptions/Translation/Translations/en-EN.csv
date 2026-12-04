@@ -132,9 +132,11 @@ AVO_MOD_MP55,"Click here to cycle through the existing vehicles of that type.
 Hold down Shift Key for zooming directly to vehicle."
 AVO_MOD_MP56,Click here to remove the selected vehicle.
 AVO_MOD_MP57,Confirm Reset Configuration
-AVO_MOD_MP58,"Reset all vehicles to the game's values?
+AVO_MOD_MP58,"Reset vehicles to the game's values?
 
-All your changes to the vehicles are removed.
+'Reset All': all vehicles.
+'Reset Category': only the vehicles of the current category.
+Your changes to these vehicles are removed.
 
 With autosave on, slot 1 (Standard) is overwritten too."
 AVO_MOD_MP59,All vehicle configuration and customized settings have been reset to the Game Defaults.
@@ -367,3 +369,8 @@ AVO_OPT_COMP_ACTIVE,active
 AVO_OPT_COMP_INACTIVE,not active
 AVO_OPT_COMP_RVM_TT,"Provides vehicle presets for AVO (AVO_Presets.xml).
 Load them in AVO under Import / Export."
+AVO_MOD_MP133,"Reset Category"
+AVO_MOD_MP134,"Cancel"
+AVO_MOD_MP135,"Current category: {0}"
+AVO_MOD_MP136,"The vehicles of category {0} were reset to the game's values."
+AVO_MOD_MP137,"Choose a category first - under 'All Vehicles' only 'Reset All' is possible."

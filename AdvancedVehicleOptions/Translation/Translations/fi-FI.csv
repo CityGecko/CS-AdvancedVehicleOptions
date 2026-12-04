@@ -132,9 +132,11 @@ tallennetaan heti ulkoiseen asetustiedostoon."
 Pidä Shift-näppäintä pohjassa zoomataksesi suoraan ajoneuvoon."
 "AVO_MOD_MP56","Napsauta tästä poistaaksesi valitun ajoneuvon."
 "AVO_MOD_MP57","Vahvista asetusten palautus"
-"AVO_MOD_MP58","Palautetaanko kaikki ajoneuvot pelin arvoihin?
+"AVO_MOD_MP58","Palautetaanko ajoneuvot pelin arvoihin?
 
-Kaikki ajoneuvoihin tekemäsi muutokset poistetaan.
+""Palauta kaikki"": kaikki ajoneuvot.
+""Palauta luokka"": vain nykyisen luokan ajoneuvot.
+Näihin ajoneuvoihin tekemäsi muutokset poistetaan.
 
 Kun automaattinen tallennus on päällä, myös paikka 1 (Vakio) korvataan."
 "AVO_MOD_MP59","Kaikki ajoneuvoasetukset ja mukautetut asetukset on palautettu pelin oletuksiin."
@@ -366,3 +368,8 @@ Lataa ne AVO:ssa kohdassa Tuonti / Vienti."
 - Modin asetukset kolmella välilehdellä, tuettujen modien tila näkyvissä.
 - ""Merkitse suureksi ajoneuvoksi"" (No Big Truck) kaikille jakeluajoneuvoille; ilmoitus, kun alkuperäistä No Big Truckia käytetään.
 - Kielen vaihto toimii heti; kaikki uudet tekstit 23 kielellä."
+"AVO_MOD_MP133","Palauta luokka"
+"AVO_MOD_MP134","Peruuta"
+"AVO_MOD_MP135","Nykyinen luokka: {0}"
+"AVO_MOD_MP136","Luokan {0} ajoneuvot palautettiin pelin arvoihin."
+"AVO_MOD_MP137","Valitse ensin luokka – kohdassa ""Kaikki ajoneuvot"" vain ""Palauta kaikki"" on mahdollinen."

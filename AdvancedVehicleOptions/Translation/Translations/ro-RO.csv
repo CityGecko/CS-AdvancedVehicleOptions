@@ -132,9 +132,11 @@ sunt salvate imediat în fișierul de configurare extern."
 Ține apăsată tasta Shift pentru a face zoom direct pe vehicul."
 "AVO_MOD_MP56","Fă clic aici pentru a elimina vehiculul selectat."
 "AVO_MOD_MP57","Confirmă resetarea configurației"
-"AVO_MOD_MP58","Readuci toate vehiculele la valorile jocului?
+"AVO_MOD_MP58","Readuci vehiculele la valorile jocului?
 
-Toate modificările tale ale vehiculelor sunt eliminate.
+„Resetează tot”: toate vehiculele.
+„Resetează categoria”: doar vehiculele din categoria curentă.
+Modificările tale ale acestor vehicule sunt eliminate.
 
 Cu salvarea automată activă, este suprascris și slotul 1 (Standard)."
 "AVO_MOD_MP59","Toate configurațiile vehiculelor și setările personalizate au fost readuse la valorile implicite ale jocului."
@@ -366,3 +368,8 @@ Rezultatul este scris în slotul 1 (Standard).
 - Opțiunile modului în trei file, cu starea modurilor suportate.
 - „Marchează ca vehicul mare” (No Big Truck) pentru toate vehiculele de livrare; notificare când se folosește No Big Truck original.
 - Schimbarea limbii are efect imediat; toate textele noi în 23 de limbi."
+"AVO_MOD_MP133","Resetează categoria"
+"AVO_MOD_MP134","Anulează"
+"AVO_MOD_MP135","Categoria curentă: {0}"
+"AVO_MOD_MP136","Vehiculele din categoria {0} au fost readuse la valorile jocului."
+"AVO_MOD_MP137","Alege mai întâi o categorie – la „Toate vehiculele” este posibil doar „Resetează tot”."

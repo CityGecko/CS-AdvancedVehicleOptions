@@ -137,9 +137,11 @@ no ficheiro de configuração externo."
 Mantenha premida a tecla Shift para aproximar diretamente o veículo."
 "AVO_MOD_MP56","Clique aqui para remover o veículo selecionado."
 "AVO_MOD_MP57","Confirmar Configuração de Redefinição"
-"AVO_MOD_MP58","Repor todos os veículos para os valores do jogo?
+"AVO_MOD_MP58","Repor os veículos para os valores do jogo?
 
-Todas as suas alterações aos veículos são removidas.
+""Redefinir Tudo"": todos os veículos.
+""Redefinir categoria"": apenas os veículos da categoria atual.
+As suas alterações a estes veículos são removidas.
 
 Com a gravação automática ativa, o espaço 1 (Padrão) também é substituído."
 "AVO_MOD_MP59","Todas as configurações do veículo e configurações personalizadas foram redefinidas para os Padrões do Jogo."
@@ -372,3 +374,8 @@ Carregue-as no AVO em Importar / Exportar."
 - Opções do mod em três separadores, com o estado dos mods suportados.
 - ""Marcar como Veículo Grande"" (No Big Truck) para todos os veículos de entrega; aviso quando se usa o No Big Truck original.
 - A mudança de idioma tem efeito imediato; todos os textos novos em 23 idiomas."
+"AVO_MOD_MP133","Redefinir categoria"
+"AVO_MOD_MP134","Cancelar"
+"AVO_MOD_MP135","Categoria atual: {0}"
+"AVO_MOD_MP136","Os veículos da categoria {0} foram repostos para os valores do jogo."
+"AVO_MOD_MP137","Escolha primeiro uma categoria – em ""Todos os veículos"" só é possível ""Redefinir Tudo""."

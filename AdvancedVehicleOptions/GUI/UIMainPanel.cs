@@ -1184,14 +1184,36 @@ namespace AdvancedVehicleOptionsUID.GUI
             // 1.10.0: Import and Export open the save slots (slot 1 "Standard" = the file used so far)
             m_import.eventClick += (c, t) => UISlotWindow.Open();
 
+            // 1.10.0: "Reset All" or only the current category; the category choice is greyed out under "All Vehicles"
             m_resetall.eventClick += (c, t) =>
             {
-                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_MP57"), Translations.Translate("AVO_MOD_MP58"), yes =>
-                {
-                    if (!yes)
-                        return;
+                VehicleOptions.Category? category = SelectedCategory;
+                string categoryName = SelectedCategoryName;
+                string message = Translations.Translate("AVO_MOD_MP58");
+                if (category.HasValue) message += "\n\n" + string.Format(Translations.Translate("AVO_MOD_MP135"), categoryName);
 
-                    DefaultOptions.RestoreAll();
+                UIConfirmModal.ShowChoice(Translations.Translate("AVO_MOD_MP57"), message,
+                    Translations.Translate("AVO_MOD_MP51"), Translations.Translate("AVO_MOD_MP133"), category.HasValue,
+                    Translations.Translate("AVO_MOD_MP137"), choice =>
+                {
+                    if (choice == 0) return;
+
+                    if (choice == 2 && category.HasValue)
+                    {
+                        int count = 0;
+                        foreach (VehicleOptions options in AdvancedVehicleOptions.config.options)
+                        {
+                            if (options?.prefab == null || options.category != category.Value) continue;
+                            DefaultOptions.Restore(options.prefab);
+                            count++;
+                        }
+                        VehicleOptions.UpdateTransfertVehicles();
+                        Logging.Message("category ", category.Value.ToString(), " reset to the game's values (", count.ToString(), " vehicles)");
+                    }
+                    else
+                    {
+                        DefaultOptions.RestoreAll();
+                    }
                     AdvancedVehicleOptions.ResetVehicleDataConfig();
                     optionList = AdvancedVehicleOptions.config.options;
 
@@ -1199,9 +1221,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                     // back with the next start
                     AdvancedVehicleOptions.ExportVehicleDataConfig(false);
 
-                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", Translations.Translate("AVO_MOD_MP59"), showCopy: false);
-                }, showCopy: false);
-
+                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", choice == 2
+                        ? string.Format(Translations.Translate("AVO_MOD_MP136"), categoryName)
+                        : Translations.Translate("AVO_MOD_MP59"), showCopy: false);
+                });
             };
 
             panel.eventMouseDown += (c, p) =>

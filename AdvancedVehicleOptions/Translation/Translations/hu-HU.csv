@@ -132,9 +132,11 @@ azonnal a külső konfigurációs fájlba kerül."
 Tartsd lenyomva a Shift billentyűt, hogy közvetlenül a járműre közelíts."
 "AVO_MOD_MP56","Kattints ide a kijelölt jármű eltávolításához."
 "AVO_MOD_MP57","Konfiguráció visszaállításának megerősítése"
-"AVO_MOD_MP58","Visszaállítod az összes járművet a játék értékeire?
+"AVO_MOD_MP58","Visszaállítod a járműveket a játék értékeire?
 
-A járműveken végzett összes módosításod törlődik.
+„Minden visszaállítása”: minden jármű.
+„Kategória visszaállítása”: csak az aktuális kategória járművei.
+Az ezeken a járműveken végzett módosításaid törlődnek.
 
 Bekapcsolt automatikus mentésnél az 1. hely (Alapértelmezett) is felülíródik."
 "AVO_MOD_MP59","Minden járműkonfiguráció és egyéni beállítás visszaállt a játék alapértékeire."
@@ -366,3 +368,8 @@ Az AVO-ban az Import / Export alatt töltheted be őket."
 - Mod-beállítások három fülön, a támogatott modok állapotával.
 - „Megjelölés nagy járműként” (No Big Truck) minden szállítójárműhöz; értesítés, ha az eredeti No Big Truck van használatban.
 - A nyelvváltás azonnal érvényes; minden új szöveg 23 nyelven."
+"AVO_MOD_MP133","Kategória visszaállítása"
+"AVO_MOD_MP134","Mégse"
+"AVO_MOD_MP135","Aktuális kategória: {0}"
+"AVO_MOD_MP136","A(z) {0} kategória járművei visszaálltak a játék értékeire."
+"AVO_MOD_MP137","Előbb válassz kategóriát – a „Minden jármű” alatt csak a „Minden visszaállítása” lehetséges."

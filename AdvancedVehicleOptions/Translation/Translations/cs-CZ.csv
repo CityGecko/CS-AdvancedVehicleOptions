@@ -133,9 +133,11 @@ změny se okamžitě uloží do externího konfiguračního souboru."
 Podržte klávesu Shift pro přiblížení přímo na vozidlo."
 "AVO_MOD_MP56","Klikněte sem pro odstranění vybraného vozidla."
 "AVO_MOD_MP57","Potvrdit obnovení konfigurace"
-"AVO_MOD_MP58","Obnovit u všech vozidel hodnoty hry?
+"AVO_MOD_MP58","Obnovit vozidla na hodnoty hry?
 
-Všechny vaše změny vozidel budou odstraněny.
+„Resetovat vše“: všechna vozidla.
+„Resetovat kategorii“: jen vozidla aktuální kategorie.
+Vaše změny těchto vozidel budou odstraněny.
 
 Při zapnutém automatickém ukládání se přepíše také slot 1 (Standard)."
 "AVO_MOD_MP59","Veškerá konfigurace vozidel a vlastní nastavení byla obnovena na výchozí hodnoty hry."
@@ -366,3 +368,8 @@ Načtěte je v AVO přes Import / Export."
 - Nastavení modu ve třech záložkách se stavem podporovaných modů.
 - „Označit jako velké vozidlo“ (No Big Truck) pro všechna dodávková vozidla; upozornění při použití původního No Big Truck.
 - Změna jazyka platí okamžitě; všechny nové texty ve 23 jazycích."
+"AVO_MOD_MP133","Resetovat kategorii"
+"AVO_MOD_MP134","Zrušit"
+"AVO_MOD_MP135","Aktuální kategorie: {0}"
+"AVO_MOD_MP136","Vozidla kategorie {0} byla obnovena na hodnoty hry."
+"AVO_MOD_MP137","Nejprve zvolte kategorii – u „Všechna vozidla“ je možné jen „Resetovat vše“."

@@ -132,9 +132,11 @@ seront enregistrées immédiatement dans le fichier de configuration externe."
 Maintenez la touche Maj enfoncée pour zoomer directement sur le véhicule."
 "AVO_MOD_MP56","Cliquez ici pour supprimer le véhicule sélectionné."
 "AVO_MOD_MP57","Confirmer la réinitialisation de la configuration"
-"AVO_MOD_MP58","Remettre tous les véhicules aux valeurs du jeu ?
+"AVO_MOD_MP58","Remettre les véhicules aux valeurs du jeu ?
 
-Toutes vos modifications des véhicules sont supprimées.
+« Remettre tout à zéro » : tous les véhicules.
+« Réinitialiser la catégorie » : seulement les véhicules de la catégorie actuelle.
+Vos modifications de ces véhicules sont supprimées.
 
 Avec la sauvegarde automatique activée, l'emplacement 1 (Standard) est aussi écrasé."
 "AVO_MOD_MP59","Toutes les configurations du véhicule et les paramètres personnalisés ont été réinitialisés aux valeurs par défaut du jeu."
@@ -366,3 +368,8 @@ Chargez-les dans AVO via Import / Export."
 - Options du mod en trois onglets, avec l'état des mods pris en charge.
 - « Marquez comme grand véhicule » (No Big Truck) pour tous les véhicules de livraison ; avertissement quand le No Big Truck original est utilisé.
 - Un changement de langue s'applique immédiatement ; tous les nouveaux textes en 23 langues."
+"AVO_MOD_MP133","Réinitialiser la catégorie"
+"AVO_MOD_MP134","Annuler"
+"AVO_MOD_MP135","Catégorie actuelle : {0}"
+"AVO_MOD_MP136","Les véhicules de la catégorie {0} ont été remis aux valeurs du jeu."
+"AVO_MOD_MP137","Choisissez d'abord une catégorie – sous « Tous les véhicules », seul « Remettre tout à zéro » est possible."
