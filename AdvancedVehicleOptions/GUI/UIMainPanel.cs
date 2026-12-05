@@ -697,6 +697,21 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_vehicleList.SelectedIndex = index;   // -> OnSelectedItemChanged shows the vehicle
         }
 
+        /// <summary>
+        /// 1.11.0: a truck was assigned to another industry - the list switches to its new category (the search text
+        /// stays) and keeps it selected; the category warnings are checked again (the old category may be empty now).
+        /// </summary>
+        internal void VehicleClassChanged(VehicleOptions options)
+        {
+            if (options?.prefab == null) return;
+
+            int category = m_categoryOfItem.IndexOf(options.category);
+            if (category < 0) category = 0;
+            SelectVehicle(category, m_search.text, options.prefab);
+            RefreshTrailerMarkers();
+            RefreshCategoryWarnings();
+        }
+
         // Search text was set by the AVO button in a vehicle info panel (first Escape clears it)
         private bool m_searchFromInfoPanel;
 

@@ -413,3 +413,15 @@ Los trenes interurbanos de las conexiones exteriores usan ""Permitir que este ve
 "AVO_MOD_MP150","Resumen de líneas"
 "AVO_MOD_MP151","Las caravanas no pertenecen a ningún vehículo tractor: el juego las engancha al azar a los coches de los turistas que llegan.
 Sin caravanas, los turistas usan autocaravanas o coches normales."
+"AVO_OPT_GEN_TRUCKCLASS","Permitir asignar camiones a otra industria"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Muestra un símbolo en las opciones de los camiones industriales: asigna el camión a otra industria.
+Útil para assets creados con la plantilla equivocada, p. ej. un camión de mercancías en agricultura.
+Las asignaciones siguen activas al desactivar esta opción.
+(Por defecto: desactivado)"
+"AVO_MOD_TC01","Entrega para: "
+"AVO_MOD_TC02","Clic: asignar este camión a otra industria.
+Sus remolques lo siguen.
+'Valores por defecto' restablece su propia industria."
+"AVO_MOD_TC03","Industria - Productos animales"
+"AVO_MOD_TC04","Industria - Productos de lujo"
+"AVO_MOD_TC05","(original)"

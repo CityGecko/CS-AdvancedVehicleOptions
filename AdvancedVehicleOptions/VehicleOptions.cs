@@ -298,8 +298,11 @@ namespace AdvancedVehicleOptionsUID
             get { return m_prefab.m_class.name; }
             set
             {
-                if (m_prefab == null) return;
-                m_prefab.m_class.name = value;
+                // 1.11.0: replaces the class - never renames it (the class object is shared by every vehicle and
+                // building of that class)
+                if (m_prefab == null || string.IsNullOrEmpty(value)) return;
+                ItemClass itemClass = ItemClassCollection.FindClass(value);
+                if (itemClass != null) m_prefab.m_class = itemClass;
             }
         }
 
@@ -1463,6 +1466,8 @@ namespace AdvancedVehicleOptionsUID
 
         public static void StoreAll()
         {
+            // 1.11.0: class changes of the last city undone first - the prefabs keep them within a game session
+            VehicleClassChange.PrepareForNewCity();
             DefaultOptions.Clear();
             for (uint i = 0; i < PrefabCollection<VehicleInfo>.PrefabCount(); i++)
                 DefaultOptions.Store(PrefabCollection<VehicleInfo>.GetPrefab(i));
@@ -1527,7 +1532,13 @@ namespace AdvancedVehicleOptionsUID
             if ((options.hasCapacity && options.capacity != s.m_capacity) || (options.hasSpecialCapacity && options.specialcapacity != s.m_specialcapacity))
                 groups.Add("AVO_MOD_GRP02");
             if (HasCustomColors(prefab)) groups.Add("AVO_MOD_GRP03");
-            if (options.enabled != s.m_enabled || options.addBackEngine != s.m_addBackEngine || options.isLargeVehicle != s.m_isLargeVehicle)
+            // 1.11.0: class changed (stand size of planes is in the capacity group, truck class in spawning)
+            bool classChanged = !options.isTrailer && prefab.m_class != s.m_class;
+            bool planeClass = classChanged && prefab.m_vehicleType == VehicleInfo.VehicleType.Plane;
+            if (planeClass && !groups.Contains("AVO_MOD_GRP02"))
+                groups.Add("AVO_MOD_GRP02");
+            if (options.enabled != s.m_enabled || options.addBackEngine != s.m_addBackEngine || options.isLargeVehicle != s.m_isLargeVehicle
+                || (classChanged && !planeClass))
                 groups.Add("AVO_MOD_GRP04");
             return groups;
         }
@@ -1656,10 +1667,11 @@ namespace AdvancedVehicleOptionsUID
                     details.Append("isLargeVehicle, ");
                 }
 
-                if (modded.m_classname != stored.m_classname && options.classname == stored.m_classname)
+                // 1.11.0: compares and sets the class itself (before: renamed the shared class object)
+                if (modded.m_class != stored.m_class && options.prefab.m_class == stored.m_class && modded.m_class != null)
                 {
-                    options.classname = modded.m_classname;
-                    details.Append("ItemClass Name, ");
+                    options.prefab.m_class = modded.m_class;
+                    details.Append("ItemClass, ");
                 }
 
                 if (details.Length > 0)
@@ -1705,7 +1717,9 @@ namespace AdvancedVehicleOptionsUID
             options.specialcapacity = stored.m_specialcapacity;
             options.isLargeVehicle = stored.m_isLargeVehicle;
             prefab.m_placementStyle = stored.m_placementStyle;
-            prefab.m_class.name = stored.m_classname;
+            // 1.11.0: back to the original class (truck class, stand size), trailers with it. Before, this renamed the
+            // shared class object instead - e.g. all large planes got the name of the medium stand size.
+            VehicleClassChange.RestoreOriginal(prefab);
 
 
             // Raceday DLC has some default values that differ from the base game, so we need to store them as well to avoid conflicts with mods changing those values
@@ -1780,6 +1794,7 @@ namespace AdvancedVehicleOptionsUID
             m_placementStyle = options.placementStyle;
             m_isLargeVehicle = options.isLargeVehicle;
             m_classname = prefab.m_class.name;
+            m_class = prefab.m_class;
 
             if (prefab.m_trailers != null && prefab.m_trailers.Length > 0)
             {
@@ -1843,5 +1858,6 @@ namespace AdvancedVehicleOptionsUID
         private int m_probability;
         private bool m_isLargeVehicle;
         private string m_classname;
+        private ItemClass m_class;
     }
 }

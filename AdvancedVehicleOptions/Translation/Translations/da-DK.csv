@@ -414,3 +414,15 @@ Intercitytog fra eksterne forbindelser bruger ""Tillad, at dette køretøj dukke
 "AVO_MOD_MP150","Linjeoversigt"
 "AVO_MOD_MP151","Campingvogne hører ikke til et trækkøretøj: spillet kobler dem tilfældigt på bilerne hos ankommende turister.
 Uden campingvogne bruger turister autocampere eller almindelige biler."
+"AVO_OPT_GEN_TRUCKCLASS","Tillad at tildele lastbiler til en anden industri"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Viser et symbol i indstillingerne for industrilastbiler: det tildeler lastbilen til en anden industri.
+Nyttigt for assets lavet ud fra den forkerte skabelon, f.eks. en varelastbil i landbrug.
+Tildelinger forbliver aktive, når denne indstilling slås fra.
+(Standard: deaktiveret)"
+"AVO_MOD_TC01","Leverer til: "
+"AVO_MOD_TC02","Klik: tildel denne lastbil til en anden industri.
+Dens anhængere følger med.
+'Standardværdier' gendanner dens egen industri."
+"AVO_MOD_TC03","Industri - Animalske produkter"
+"AVO_MOD_TC04","Industri - Luksusvarer"
+"AVO_MOD_TC05","(Original)"

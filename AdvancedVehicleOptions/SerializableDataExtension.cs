@@ -8,7 +8,7 @@ namespace AdvancedVehicleOptionsUID
     public class SerializableDataExtension : SerializableDataExtensionBase
     {
         private const string ID = "AVO";
-        private const int VERSION = 4;
+        private const int VERSION = 5;   // 1.11.0: original class of trucks assigned to another industry (after the vehicles)
 
         public override void OnLoadData()
         {

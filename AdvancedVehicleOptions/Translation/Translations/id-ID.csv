@@ -414,3 +414,15 @@ Kereta antarkota dari koneksi luar memakai ""Izinkan kendaraan ini muncul""."
 "AVO_MOD_MP150","Ikhtisar jalur"
 "AVO_MOD_MP151","Karavan tidak terikat pada kendaraan penarik mana pun: game memasangnya secara acak ke mobil turis yang datang.
 Tanpa karavan, turis memakai mobil kemah atau mobil biasa."
+"AVO_OPT_GEN_TRUCKCLASS","Izinkan menetapkan truk ke industri lain"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Menampilkan simbol di opsi truk industri: simbol ini menetapkan truk ke industri lain.
+Berguna untuk aset yang dibuat dari templat yang salah, mis. truk barang di pertanian.
+Penetapan tetap aktif saat opsi ini dimatikan.
+(Default: nonaktif)"
+"AVO_MOD_TC01","Mengirim untuk: "
+"AVO_MOD_TC02","Klik: tetapkan truk ini ke industri lain.
+Trailernya ikut.
+'Nilai Default' memulihkan industrinya sendiri."
+"AVO_MOD_TC03","Industri - Produk Hewani"
+"AVO_MOD_TC04","Industri - Produk Mewah"
+"AVO_MOD_TC05","(asli)"

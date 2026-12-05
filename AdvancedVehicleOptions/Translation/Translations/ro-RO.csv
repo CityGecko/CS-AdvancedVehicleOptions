@@ -414,3 +414,15 @@ Trenurile interurbane ale conexiunilor externe folosesc „Permite apariția ace
 "AVO_MOD_MP150","Prezentare linii"
 "AVO_MOD_MP151","Rulotele nu aparțin niciunui vehicul tractor: jocul le atașează aleatoriu la mașinile turiștilor care sosesc.
 Fără rulote, turiștii folosesc autorulote sau mașini obișnuite."
+"AVO_OPT_GEN_TRUCKCLASS","Permite atribuirea camioanelor altei industrii"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Afișează un simbol în opțiunile camioanelor industriale: atribuie camionul altei industrii.
+Util pentru asset-urile create din șablonul greșit, de ex. un camion de mărfuri în agricultură.
+Atribuirile rămân active când această opțiune este dezactivată.
+(Implicit: dezactivat)"
+"AVO_MOD_TC01","Livrează pentru: "
+"AVO_MOD_TC02","Clic: atribuie acest camion altei industrii.
+Remorcile lui îl urmează.
+'Valori implicite' restabilește industria lui proprie."
+"AVO_MOD_TC03","Industrie - Produse animale"
+"AVO_MOD_TC04","Industrie - Produse de lux"
+"AVO_MOD_TC05","(original)"

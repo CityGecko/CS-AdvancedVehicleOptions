@@ -414,3 +414,15 @@ Ulkoyhteyksien kaukojunat käyttävät asetusta ""Salli tämän ajoneuvon ilmest
 "AVO_MOD_MP150","Linjakatsaus"
 "AVO_MOD_MP151","Asuntovaunut eivät kuulu mihinkään vetoajoneuvoon: peli kytkee ne satunnaisesti saapuvien turistien autoihin.
 Ilman asuntovaunuja turistit käyttävät matkailuautoja tai tavallisia autoja."
+"AVO_OPT_GEN_TRUCKCLASS","Salli kuorma-autojen siirtäminen toiselle teollisuudelle"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Näyttää symbolin teollisuuden kuorma-autojen asetuksissa: se siirtää kuorma-auton toiselle teollisuudelle.
+Hyödyllinen väärästä pohjasta tehdyille asseteille, esim. tavararekka maataloudessa.
+Siirrot pysyvät voimassa, kun tämä asetus kytketään pois.
+(Oletus: pois päältä)"
+"AVO_MOD_TC01","Toimittaa: "
+"AVO_MOD_TC02","Napsautus: siirrä tämä kuorma-auto toiselle teollisuudelle.
+Sen perävaunut seuraavat sitä.
+'Oletusarvot' palauttaa sen oman teollisuuden."
+"AVO_MOD_TC03","Teollisuus - Eläintuotteet"
+"AVO_MOD_TC04","Teollisuus - Luksustuotteet"
+"AVO_MOD_TC05","(alkuperäinen)"

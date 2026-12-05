@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
@@ -339,7 +340,7 @@ namespace AdvancedVehicleOptionsUID
                 if (index >= 0 && index < StandSizeClasses.Length)
                 {
                     string className = StandSizeClasses[index];
-                    options.prefab.m_class = ItemClassCollection.FindClass(className);
+                    VehicleClassChange.SetClass(options.prefab, ItemClassCollection.FindClass(className));   // 1.11.0: remembered, undone for the next city
                     Logging.Message("Found the required template ItemClass: " + ItemClassCollection.FindClass(className));
                     VehicleOptions.UpdateTransfertVehicles();
                     changed = true;
@@ -350,6 +351,92 @@ namespace AdvancedVehicleOptionsUID
 
             Save();
             return changed;
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Truck class (1.11.0)
+        // ---------------------------------------------------------------------------------------
+
+        /// <summary>Whether the truck class symbol is shown for this vehicle (option switched on, an industry truck).</summary>
+        internal static bool HasTruckClass(VehicleOptions options)
+        {
+            return AdvancedVehicleOptions.AllowTruckClassChange && VehicleClassChange.IsTruck(options);
+        }
+
+        /// <summary>
+        /// Entries of the truck class list: the class names (the truck's own class first if it is no target) and
+        /// their shown names; the own class is marked "(Original)".
+        /// </summary>
+        internal static void GetTruckClassItems(VehicleOptions options, List<string> classNames, List<string> labels)
+        {
+            classNames.Clear();
+            labels.Clear();
+
+            string original = VehicleClassChange.GetOriginalName(options.prefab);
+            string originalMark = " " + Translations.Translate("AVO_MOD_TC05");
+            List<VehicleClassChange.Target> targets = VehicleClassChange.AvailableTargets();
+
+            bool originalIsTarget = false;
+            foreach (VehicleClassChange.Target target in targets)
+                if (target.ClassName == original) originalIsTarget = true;
+
+            if (!originalIsTarget)
+            {
+                classNames.Add(original);
+                labels.Add(OriginalCategoryName(options) + originalMark);
+            }
+
+            foreach (VehicleClassChange.Target target in targets)
+            {
+                classNames.Add(target.ClassName);
+                labels.Add(Translations.Translate(target.LabelKey) + (target.ClassName == original ? originalMark : string.Empty));
+            }
+        }
+
+        /// <summary>Shown name of the truck's current class.</summary>
+        internal static string TruckClassName(VehicleOptions options)
+        {
+            string current = options.prefab.m_class?.name;
+            foreach (VehicleClassChange.Target target in VehicleClassChange.AvailableTargets())
+                if (target.ClassName == current) return Translations.Translate(target.LabelKey);
+            return CategoryName(options.category);
+        }
+
+        // Category of the truck's own class (its current category if it still has that class)
+        private static string OriginalCategoryName(VehicleOptions options)
+        {
+            if (!VehicleClassChange.IsReassigned(options)) return CategoryName(options.category);
+
+            // Same mapping as VehicleOptions.category for the industry classes (that getter must not be used with a
+            // swapped class: it re-syncs the trailers' class)
+            ItemClass original = VehicleClassChange.GetOriginal(options.prefab);
+            if (original == null) return CategoryName(options.category);
+            if (original.m_service == ItemClass.Service.PlayerIndustry) return CategoryName(VehicleOptions.Category.IndustryPlayer);
+            switch (original.m_subService)
+            {
+                case ItemClass.SubService.IndustrialFarming: return CategoryName(VehicleOptions.Category.Farming);
+                case ItemClass.SubService.IndustrialForestry: return CategoryName(VehicleOptions.Category.Forestry);
+                case ItemClass.SubService.IndustrialOre: return CategoryName(VehicleOptions.Category.Ore);
+                case ItemClass.SubService.IndustrialOil: return CategoryName(VehicleOptions.Category.Oil);
+                default: return CategoryName(VehicleOptions.Category.IndustryGeneric);
+            }
+        }
+
+        private static string CategoryName(VehicleOptions.Category category)
+        {
+            int i = (int)category + 1;
+            return Translations.Translate("AVO_MOD_CAT" + (i < 10 ? "0" : string.Empty) + i);
+        }
+
+        /// <summary>Assigns the truck (and its trailers) to the class. Returns false if nothing changed.</summary>
+        internal static bool SetTruckClass(VehicleOptions options, string className)
+        {
+            if (options?.prefab == null || options.prefab.m_class?.name == className) return false;
+            if (!VehicleClassChange.SetTruckClass(options, className)) return false;
+
+            VehicleOptions.UpdateTransfertVehicles();
+            Save();
+            return true;
         }
 
         // ---------------------------------------------------------------------------------------

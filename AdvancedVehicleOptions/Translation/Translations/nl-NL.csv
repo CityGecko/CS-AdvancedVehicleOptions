@@ -414,3 +414,15 @@ Intercitytreinen van externe verbindingen gebruiken ""Voertuig verschijnt in het
 "AVO_MOD_MP150","Lijnenoverzicht"
 "AVO_MOD_MP151","Caravans horen bij geen enkel trekkend voertuig: het spel koppelt ze willekeurig aan de auto's van aankomende toeristen.
 Zonder caravans gebruiken toeristen campers of gewone auto's."
+"AVO_OPT_GEN_TRUCKCLASS","Vrachtwagens aan een andere industrie toewijzen toestaan"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Toont een symbool in de opties van industrievrachtwagens: het wijst de vrachtwagen toe aan een andere industrie.
+Handig voor assets die met het verkeerde sjabloon zijn gemaakt, bijv. een goederenwagen in de landbouw.
+Toewijzingen blijven actief als deze optie wordt uitgeschakeld.
+(Standaard: uitgeschakeld)"
+"AVO_MOD_TC01","Levert voor: "
+"AVO_MOD_TC02","Klik: deze vrachtwagen aan een andere industrie toewijzen.
+Zijn aanhangers volgen hem.
+'Standaardwaarden' herstelt zijn eigen industrie."
+"AVO_MOD_TC03","Industrie - Dierlijke producten"
+"AVO_MOD_TC04","Industrie - Luxeproducten"
+"AVO_MOD_TC05","(origineel)"

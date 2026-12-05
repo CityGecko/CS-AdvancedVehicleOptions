@@ -414,3 +414,15 @@ Intercity trains of outside connections use 'Allow this vehicle to spawn'."
 "AVO_MOD_MP150","Line Overview"
 "AVO_MOD_MP151","Camper trailers belong to no engine: the game hitches them at random to the cars of arriving tourists.
 Without camper trailers, tourists use camper vans or ordinary cars."
+"AVO_OPT_GEN_TRUCKCLASS","Allow assigning trucks to another industry"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Shows a symbol in the options of industry trucks: it assigns the truck to another industry.
+Useful for assets made from the wrong template, e.g. a goods truck in farming.
+Assignments stay active when this option is switched off.
+(Default: disabled)"
+"AVO_MOD_TC01","Delivers for: "
+"AVO_MOD_TC02","Click: assign this truck to another industry.
+Its trailers follow it.
+'Default Values' restores its own industry."
+"AVO_MOD_TC03","Industry - Animal Products"
+"AVO_MOD_TC04","Industry - Luxury Products"
+"AVO_MOD_TC05","(Original)"

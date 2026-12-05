@@ -24,7 +24,7 @@ namespace AdvancedVehicleOptionsUID
         // Game version this build is made and tested for (shown in the title and in "What's New")
         public const string GameVersion = "1.21.2-f5";
 
-        public static string Version => "1.10.0 RC3 Patch " + GameVersion;   // release candidate for testers; final: "1.10.0 Patch "
+        public static string Version => "1.11.0 Beta 1 Patch " + GameVersion;   // beta for testers; final: "1.11.0 Patch "
 
         /// <summary>Build time of this DLL (from AssemblyInformationalVersion "1.10.0+yyyy-MM-dd HH:mm"), or empty.</summary>
         public static string BuildTime
@@ -377,6 +377,15 @@ namespace AdvancedVehicleOptionsUID
                 });
                 AskRemove_Box.tooltip = Translations.Translate("AVO_OPT_GEN_ASKREMOVE_TT");
 
+                // 1.11.0: assign trucks to another industry (symbol in the vehicle options; assignments stay when off)
+                UICheckBox TruckClass_Box = (UICheckBox)Group_Behaviour.AddCheckbox(Translations.Translate("AVO_OPT_GEN_TRUCKCLASS"), AdvancedVehicleOptions.AllowTruckClassChange, (b) =>
+                {
+                    AdvancedVehicleOptions.AllowTruckClassChange = b;
+                    ModSettings.Save();
+                    AdvancedVehicleOptions.RefreshShownVehicle();
+                });
+                TruckClass_Box.tooltip = Translations.Translate("AVO_OPT_GEN_TRUCKCLASS_TT");
+
                 // Checkbox for Trailer Sync setting
 
                 UICheckBox TrailerSync_Box = (UICheckBox)Group_Behaviour.AddCheckbox(Translations.Translate("AVO_OPT_SYNC"), AdvancedVehicleOptions.RememberSyncTrailerSetting, (b) =>
@@ -693,6 +702,7 @@ namespace AdvancedVehicleOptionsUID
         internal static bool CategoryOrderAlphabetical;
         internal static bool GroupTrailers = true;          // 1.10.0: trailers below their engine, indented
         internal static bool AskBeforeRemoving = true;      // 1.10.0: question before "Remove Driving / Parked"   // 1.10.0: category list alphabetical instead of AVO's order
+        internal static bool AllowTruckClassChange;         // 1.11.0: truck class symbol in the vehicle options (default off)
         internal static bool OverrideVCX ;
         internal static bool OverrideCompatibilityWarnings;
         internal static bool ControlTruckDelivery;
@@ -878,6 +888,14 @@ namespace AdvancedVehicleOptionsUID
                 m_mainPanel = UIView.GetAView().AddUIComponent(typeof(GUI.UIMainPanel)) as GUI.UIMainPanel;
             }
 
+        }
+
+        /// <summary>1.11.0: shows the selected vehicle again (an option changed what its panel contains).</summary>
+        internal static void RefreshShownVehicle()
+        {
+            GUI.UIOptionPanel panel = m_mainPanel?.m_optionPanel;
+            if (panel == null || panel.m_options?.prefab == null) return;
+            panel.Show(panel.m_options);
         }
 
         public static void UpdateOptionPanelInfo()

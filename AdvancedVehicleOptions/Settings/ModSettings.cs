@@ -196,6 +196,15 @@ namespace AdvancedVehicleOptionsUID
             set => AdvancedVehicleOptions.GroupTrailers = value;
         }
 
+        // 1.11.0: symbol to assign trucks to another industry (off by default; assignments stay active when off)
+        [XmlElement("AllowTruckClassChange")]
+        public bool AllowTruckClassChange
+        {
+            get => AdvancedVehicleOptions.AllowTruckClassChange;
+
+            set => AdvancedVehicleOptions.AllowTruckClassChange = value;
+        }
+
         [XmlElement("AskBeforeRemoving")]
         public bool AskBeforeRemoving
         {

@@ -45,6 +45,9 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float SPEED_FIELD = 75f;
         private const float CAPACITY_FIELD = 100f;
         private const float STAND_DROPDOWN = 140f;
+        private const float TRUCK_CLASS_ICON = 22f;          // 1.11.0: symbol that opens the truck class list
+        private const float TRUCK_CLASS_ROW_HEIGHT = 26f;
+        private const int TRUCK_CLASS_LIST_WIDTH = 280;
         private const float HEX_FIELD = 80f;
         private const float GUIDE_SIZE = 16f;            // "?" user guide buttons
         private const float BUILDING_GUIDE_SIZE = 22f;
@@ -128,6 +131,14 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIPanel m_rowSpawn;
         private UIPanel m_rowBackEngine;
         private UIPanel m_rowLargeVehicle;
+        private UIPanel m_rowTruckClass;      // 1.11.0: truck assigned to another industry
+
+        // 1.11.0: truck class - current class as text, a symbol opens the list (the dropdown itself stays invisible)
+        private UILabel m_truckClassLabel;
+        private UIButton m_truckClassButton;
+        private UIDropDown m_truckClass;
+        private readonly List<string> m_truckClassNames = new List<string>();
+        private readonly List<string> m_truckClassLabels = new List<string>();
 
         public VehicleOptions m_options = null;
 
@@ -329,6 +340,9 @@ namespace AdvancedVehicleOptionsUID.GUI
                 : CHECKBOX_HEIGHT;
 
             m_rowBackEngine.isVisible = options.isTrain;
+
+            // 1.11.0: truck class (option "assign trucks to another industry" switched on)
+            UpdateTruckClass();
 
             // Large Vehicle flag for No Big Truck: every generic industry delivery vehicle except trailers
             // (1.10.0 - before only vehicles with a trailer, and the base game has none in this category).
@@ -579,6 +593,85 @@ namespace AdvancedVehicleOptionsUID.GUI
             hexField.relativePosition = new Vector3(x + colorField.width + FIELD_GAP, Mathf.Floor((COLOR_ROW_HEIGHT - FIELD_HEIGHT) / 2));
         }
 
+        // ---------------------------------------------------------------------------------------
+        // Truck class (1.11.0)
+        // ---------------------------------------------------------------------------------------
+
+        private void SetupTruckClass()
+        {
+            m_truckClassLabel = m_rowTruckClass.AddUIComponent<UILabel>();
+            m_truckClassLabel.textScale = LABEL_SCALE;
+            m_truckClassLabel.tooltip = Translations.Translate("AVO_MOD_TC02");
+
+            // The list: a dropdown without background and text, exactly behind the symbol - the game opens its list
+            // below (or above, if there is no room) and returns the choice as usual.
+            m_truckClass = UIUtils.CreateDropDown(m_rowTruckClass);
+            m_truckClass.size = new Vector2(TRUCK_CLASS_ICON, TRUCK_CLASS_ICON);
+            m_truckClass.normalBgSprite = string.Empty;
+            m_truckClass.hoveredBgSprite = string.Empty;
+            m_truckClass.focusedBgSprite = string.Empty;
+            m_truckClass.disabledBgSprite = string.Empty;
+            m_truckClass.textColor = new Color32(0, 0, 0, 0);
+            m_truckClass.listWidth = TRUCK_CLASS_LIST_WIDTH;
+            m_truckClass.listPosition = UIDropDown.PopupListPosition.Automatic;
+
+            // The dropdown's own arrow button is replaced by the symbol
+            if (m_truckClass.triggerButton != null)
+            {
+                m_truckClass.triggerButton.Hide();
+                m_truckClass.triggerButton.isEnabled = false;
+            }
+
+            m_truckClassButton = UIUtils.CreateButton(m_rowTruckClass);
+            m_truckClassButton.size = new Vector2(TRUCK_CLASS_ICON, TRUCK_CLASS_ICON);
+            m_truckClassButton.normalBgSprite = string.Empty;
+            m_truckClassButton.hoveredBgSprite = "ButtonMenuHovered";
+            m_truckClassButton.pressedBgSprite = "ButtonMenuPressed";
+            m_truckClassButton.foregroundSpriteMode = UIForegroundSpriteMode.Scale;
+            m_truckClassButton.tooltip = Translations.Translate("AVO_MOD_TC02");
+            m_truckClass.triggerButton = m_truckClassButton;
+
+            m_truckClass.eventSelectedIndexChanged += (c, index) =>
+            {
+                if (!m_initialized || m_options == null) return;
+                if (index < 0 || index >= m_truckClassNames.Count) return;
+
+                VehicleOptions options = m_options;
+                m_initialized = false;
+                bool changed = VehicleOptionsEditor.SetTruckClass(options, m_truckClassNames[index]);
+
+                // The vehicle moves to the category of its new industry: the list follows it.
+                if (changed) (parent as UIMainPanel)?.VehicleClassChanged(options);
+                Show(options);
+            };
+        }
+
+        private void UpdateTruckClass()
+        {
+            bool visible = VehicleOptionsEditor.HasTruckClass(m_options);
+            m_rowTruckClass.isVisible = visible;
+            if (!visible) return;
+
+            VehicleOptionsEditor.GetTruckClassItems(m_options, m_truckClassNames, m_truckClassLabels);
+            m_truckClass.items = m_truckClassLabels.ToArray();
+            m_truckClass.listHeight = m_truckClassLabels.Count * m_truckClass.itemHeight + 10;
+            m_truckClass.selectedIndex = m_truckClassNames.IndexOf(m_options.prefab.m_class?.name);
+
+            m_truckClassButton.normalFgSprite = UIMainPanel.vehicleIconList[(int)m_options.category];
+            m_truckClassButton.hoveredFgSprite = m_truckClassButton.normalFgSprite;
+            m_truckClassButton.pressedFgSprite = m_truckClassButton.normalFgSprite;
+
+            m_truckClassLabel.text = Translations.Translate("AVO_MOD_TC01") + VehicleOptionsEditor.TruckClassName(m_options);
+            FitLabel(m_truckClassLabel, CONTENT_WIDTH - TRUCK_CLASS_ICON - FIELD_GAP);
+            m_truckClassLabel.relativePosition = new Vector3(0f, Mathf.Round((TRUCK_CLASS_ROW_HEIGHT - m_truckClassLabel.height) / 2f));
+
+            float iconX = m_truckClassLabel.width + FIELD_GAP;
+            float iconY = Mathf.Round((TRUCK_CLASS_ROW_HEIGHT - TRUCK_CLASS_ICON) / 2f);
+            m_truckClass.relativePosition = new Vector3(iconX, iconY);
+            m_truckClassButton.relativePosition = new Vector3(iconX, iconY);
+            m_truckClassButton.BringToFront();
+        }
+
         private void SetupControls()
         {
             m_background = AddUIComponent<UIPanel>();
@@ -755,6 +848,11 @@ namespace AdvancedVehicleOptionsUID.GUI
             // Sync Trailer setting (1.10.0: here instead of the capacity group - it is about the train's cars)
             m_rowSyncTrailers = AddRow(spawning, CHECKBOX_HEIGHT);
             m_syncTrailers = AddCheckBox(m_rowSyncTrailers, "AVO_MOD_OP48", "AVO_MOD_OP49", CONTENT_WIDTH);
+
+            // 1.11.0: truck class - text with the current industry, the symbol after it opens the list of industries
+            m_rowTruckClass = AddRow(spawning, TRUCK_CLASS_ROW_HEIGHT);
+            m_rowTruckClass.isVisible = false;
+            SetupTruckClass();
 
             // LargeVehicle Setting for No Big Truck
             m_rowLargeVehicle = AddRow(spawning, CHECKBOX_HEIGHT);

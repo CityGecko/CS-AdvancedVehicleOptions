@@ -414,3 +414,15 @@ A külső kapcsolatok távolsági vonatai a(z) „A jármű megjelenhet” beál
 "AVO_MOD_MP150","Vonaláttekintés"
 "AVO_MOD_MP151","A lakókocsik egyik vontatójárműhöz sem tartoznak: a játék véletlenszerűen az érkező turisták autóihoz kapcsolja őket.
 Lakókocsik nélkül a turisták lakóautót vagy hagyományos autót használnak."
+"AVO_OPT_GEN_TRUCKCLASS","Teherautók másik iparághoz rendelésének engedélyezése"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Szimbólumot jelenít meg az ipari teherautók beállításaiban: a teherautót egy másik iparághoz rendeli.
+Hasznos rossz sablonból készült asseteknél, pl. egy árufuvarozó teherautó a mezőgazdaságban.
+A hozzárendelések aktívak maradnak, ha ezt a beállítást kikapcsolod.
+(Alapértelmezett: kikapcsolva)"
+"AVO_MOD_TC01","Szállít: "
+"AVO_MOD_TC02","Kattintás: a teherautó másik iparághoz rendelése.
+A pótkocsijai követik.
+Az 'Alapértékek' visszaállítja a saját iparágát."
+"AVO_MOD_TC03","Ipar - Állati termékek"
+"AVO_MOD_TC04","Ipar - Luxustermékek"
+"AVO_MOD_TC05","(eredeti)"

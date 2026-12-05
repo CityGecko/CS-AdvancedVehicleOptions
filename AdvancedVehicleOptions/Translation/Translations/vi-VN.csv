@@ -414,3 +414,15 @@ Tàu liên tỉnh từ kết nối bên ngoài dùng ""Cho phép phương tiện
 "AVO_MOD_MP150","Tổng quan tuyến"
 "AVO_MOD_MP151","Rơ-moóc cắm trại không thuộc đầu kéo nào: trò chơi gắn ngẫu nhiên vào xe của khách du lịch đến thành phố.
 Không có rơ-moóc cắm trại, khách du lịch dùng xe nhà di động hoặc xe hơi thường."
+"AVO_OPT_GEN_TRUCKCLASS","Cho phép gán xe tải cho ngành công nghiệp khác"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Hiển thị một biểu tượng trong tùy chọn của xe tải công nghiệp: biểu tượng này gán xe tải cho ngành khác.
+Hữu ích cho tài sản được tạo từ mẫu sai, ví dụ xe tải chở hàng trong nông nghiệp.
+Các lần gán vẫn có hiệu lực khi tắt tùy chọn này.
+(Mặc định: tắt)"
+"AVO_MOD_TC01","Giao hàng cho: "
+"AVO_MOD_TC02","Nhấp: gán xe tải này cho ngành công nghiệp khác.
+Rơ-moóc của nó đi theo.
+'Giá trị mặc định' khôi phục ngành ban đầu của nó."
+"AVO_MOD_TC03","Công nghiệp - Sản phẩm động vật"
+"AVO_MOD_TC04","Công nghiệp - Hàng xa xỉ"
+"AVO_MOD_TC05","(gốc)"

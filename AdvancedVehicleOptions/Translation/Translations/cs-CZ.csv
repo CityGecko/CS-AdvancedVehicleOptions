@@ -414,3 +414,15 @@ Meziměstské vlaky z vnějších spojení používají „Povolit tomuto vozidl
 "AVO_MOD_MP150","Přehled linek"
 "AVO_MOD_MP151","Obytné přívěsy nepatří k žádnému tažnému vozidlu: hra je náhodně připojuje k autům přijíždějících turistů.
 Bez obytných přívěsů turisté používají obytné vozy nebo běžná auta."
+"AVO_OPT_GEN_TRUCKCLASS","Povolit přiřazení nákladních vozů k jinému průmyslu"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Zobrazí symbol v možnostech průmyslových nákladních vozů: přiřadí vůz k jinému průmyslu.
+Užitečné u assetů vytvořených ze špatné šablony, např. nákladní vůz se zbožím v zemědělství.
+Přiřazení zůstanou aktivní i po vypnutí této možnosti.
+(Výchozí: vypnuto)"
+"AVO_MOD_TC01","Dodává pro: "
+"AVO_MOD_TC02","Kliknutí: přiřadit tento nákladní vůz k jinému průmyslu.
+Jeho přívěsy ho následují.
+'Výchozí hodnoty' obnoví jeho vlastní průmysl."
+"AVO_MOD_TC03","Průmysl - Živočišné produkty"
+"AVO_MOD_TC04","Průmysl - Luxusní zboží"
+"AVO_MOD_TC05","(původní)"

@@ -44,6 +44,11 @@ namespace AdvancedVehicleOptionsUID
             [DefaultValue(false)]
             public bool isLargeVehicle = false;
             public string classname;
+            // 1.11.0: truck assigned to another industry - its own class, so the assignment is dropped if the asset
+            // creator changes the class later (classname holds the assigned class). Only written for such trucks;
+            // older AVO versions ignore the element.
+            [DefaultValue(null)]
+            public string originalClassname;
             [DefaultValue(true)]
             #endregion
 
@@ -106,6 +111,21 @@ namespace AdvancedVehicleOptionsUID
                     s.WriteBool(options[i].isLargeVehicle);
                     s.WriteUniqueString(options[i].classname);
                 }
+
+                // 1.11.0 (save version 5): trucks assigned to another industry - name and original class. Written
+                // after all vehicles, so older AVO versions (which stop reading after the vehicles) are not affected.
+                var reassigned = new List<KeyValuePair<string, string>>();
+                for (int i = 0; i < count; i++)
+                {
+                    string from = VehicleClassChange.ReassignedFrom(options[i]);
+                    if (from != null) reassigned.Add(new KeyValuePair<string, string>(options[i].name, from));
+                }
+                s.WriteInt32(reassigned.Count);
+                foreach (KeyValuePair<string, string> entry in reassigned)
+                {
+                    s.WriteUniqueString(entry.Key);
+                    s.WriteUniqueString(entry.Value);
+                }
             }
             catch (Exception e)
             {
@@ -160,6 +180,23 @@ namespace AdvancedVehicleOptionsUID
                     if (s.version >= 4)                                         // Skip loading Special Capacity for all versions below 1.9.8
                     {
                         data[i].classname = s.ReadUniqueString();
+                    }
+                }
+
+                if (s.version >= 5)                                             // 1.11.0: original class of reassigned trucks
+                {
+                    var byName = new Dictionary<string, VehicleData>();
+                    for (int i = 0; i < count; i++)
+                    {
+                        if (data[i].name != null) byName[data[i].name] = data[i];
+                    }
+
+                    int reassigned = s.ReadInt32();
+                    for (int i = 0; i < reassigned; i++)
+                    {
+                        string name = s.ReadUniqueString();
+                        string from = s.ReadUniqueString();
+                        if (name != null && byName.TryGetValue(name, out VehicleData entry)) entry.originalClassname = from;
                     }
                 }
             }
@@ -298,6 +335,7 @@ namespace AdvancedVehicleOptionsUID
                 data[i].specialcapacity = options[i].specialcapacity;
                 data[i].isLargeVehicle = options[i].isLargeVehicle;
                 data[i].classname = options[i].classname;
+                data[i].originalClassname = VehicleClassChange.ReassignedFrom(options[i]);
             }
         }
 
@@ -341,11 +379,14 @@ namespace AdvancedVehicleOptionsUID
                             if (options[i].prefab.m_class != ItemClassCollection.FindClass(data[i].classname))
                                 { 
                                  ItemClass oldClass = options[i].prefab.m_class;
-                                 options[i].prefab.m_class = ItemClassCollection.FindClass(data[i].classname);
+                                 VehicleClassChange.SetClass(options[i].prefab, ItemClassCollection.FindClass(data[i].classname));   // 1.11.0: remembered, undone for the next city
                                  Logging.Message("Itemclass Change successful: " + options[i].prefab.name + " / " + oldClass + " -> " + options[i].prefab.m_class.name);
                                 }
                         }
                     }
+
+                    // 1.11.0: truck assigned to another industry (guarded by its original class)
+                    VehicleClassChange.ApplyStored(options[i], data[i].classname, data[i].originalClassname);
                 }
             }
                 

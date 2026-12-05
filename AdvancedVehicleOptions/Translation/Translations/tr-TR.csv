@@ -395,3 +395,15 @@ Dış bağlantıların şehirlerarası trenleri ""Bu aracın ortaya çıkmasına
 "AVO_MOD_MP150","Hat genel bakışı"
 "AVO_MOD_MP151","Karavanlar hiçbir çekici araca ait değildir: oyun onları rastgele gelen turistlerin arabalarına bağlar.
 Karavan olmadan turistler motokaravan veya normal araba kullanır."
+"AVO_OPT_GEN_TRUCKCLASS","Kamyonları başka bir sanayiye atamaya izin ver"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Sanayi kamyonlarının seçeneklerinde bir simge gösterir: simge kamyonu başka bir sanayiye atar.
+Yanlış şablondan yapılmış varlıklar için kullanışlıdır, ör. tarımdaki bir mal kamyonu.
+Bu seçenek kapatıldığında atamalar etkin kalır.
+(Varsayılan: kapalı)"
+"AVO_MOD_TC01","Teslim ettiği: "
+"AVO_MOD_TC02","Tıkla: bu kamyonu başka bir sanayiye ata.
+Römorkları onu izler.
+'Varsayılan Değerler' kendi sanayisini geri yükler."
+"AVO_MOD_TC03","Sanayi - Hayvansal Ürünler"
+"AVO_MOD_TC04","Sanayi - Lüks Ürünler"
+"AVO_MOD_TC05","(orijinal)"

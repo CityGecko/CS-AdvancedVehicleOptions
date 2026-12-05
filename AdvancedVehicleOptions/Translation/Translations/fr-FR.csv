@@ -414,3 +414,15 @@ Les trains interurbains des connexions extérieures utilisent « Permettre à ce
 "AVO_MOD_MP150","Aperçu des lignes"
 "AVO_MOD_MP151","Les caravanes n'appartiennent à aucune motrice : le jeu les attache au hasard aux voitures des touristes qui arrivent.
 Sans caravanes, les touristes utilisent des camping-cars ou des voitures ordinaires."
+"AVO_OPT_GEN_TRUCKCLASS","Autoriser l'affectation des camions à une autre industrie"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Affiche un symbole dans les options des camions industriels : il affecte le camion à une autre industrie.
+Utile pour les assets créés à partir du mauvais modèle, p. ex. un camion de marchandises dans l'agriculture.
+Les affectations restent actives si cette option est désactivée.
+(Par défaut : désactivé)"
+"AVO_MOD_TC01","Livre pour : "
+"AVO_MOD_TC02","Clic : affecter ce camion à une autre industrie.
+Ses remorques le suivent.
+'Valeurs par défaut' rétablit sa propre industrie."
+"AVO_MOD_TC03","Industrie - Produits animaux"
+"AVO_MOD_TC04","Industrie - Produits de luxe"
+"AVO_MOD_TC05","(d'origine)"

@@ -429,3 +429,15 @@ Intercity-Züge der Außenverbindungen nutzen „Fahrzeug erscheint im Spiel“.
 "AVO_MOD_MP150","Linienübersicht"
 "AVO_MOD_MP151","Wohnwagen gehören zu keiner Zugmaschine: Das Spiel hängt sie zufällig an die Autos ankommender Touristen.
 Ohne Wohnwagen nutzen Touristen Wohnmobile oder normale Autos."
+"AVO_OPT_GEN_TRUCKCLASS","Lkw einer anderen Industrie zuordnen erlauben"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Zeigt in den Optionen von Industrie-Lkw ein Symbol: Es ordnet den Lkw einer anderen Industrie zu.
+Hilfreich bei Assets mit falscher Vorlage, z. B. einem Waren-Lkw in der Landwirtschaft.
+Zuordnungen bleiben aktiv, wenn diese Option ausgeschaltet wird.
+(Standard: deaktiviert)"
+"AVO_MOD_TC01","Liefert für: "
+"AVO_MOD_TC02","Klick: diesen Lkw einer anderen Industrie zuordnen.
+Seine Anhänger folgen ihm.
+„Standardwerte“ stellt seine eigene Industrie wieder her."
+"AVO_MOD_TC03","Industrie - Tierprodukte"
+"AVO_MOD_TC04","Industrie - Luxusgüter"
+"AVO_MOD_TC05","(Original)"

@@ -420,3 +420,15 @@ Os comboios intercidades das ligações exteriores usam ""Permitir que este veí
 "AVO_MOD_MP150","Vista de linhas"
 "AVO_MOD_MP151","As caravanas não pertencem a nenhum veículo trator: o jogo atrela-as ao acaso aos carros dos turistas que chegam.
 Sem caravanas, os turistas usam autocaravanas ou carros normais."
+"AVO_OPT_GEN_TRUCKCLASS","Permitir atribuir camiões a outra indústria"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Mostra um símbolo nas opções dos camiões industriais: atribui o camião a outra indústria.
+Útil para assets criados com o modelo errado, p. ex. um camião de mercadorias na agricultura.
+As atribuições continuam ativas quando esta opção é desligada.
+(Predefinição: desativado)"
+"AVO_MOD_TC01","Entrega para: "
+"AVO_MOD_TC02","Clique: atribuir este camião a outra indústria.
+Os seus reboques acompanham-no.
+'Valores Default' repõe a sua própria indústria."
+"AVO_MOD_TC03","Indústria - Produtos animais"
+"AVO_MOD_TC04","Indústria - Produtos de luxo"
+"AVO_MOD_TC05","(original)"

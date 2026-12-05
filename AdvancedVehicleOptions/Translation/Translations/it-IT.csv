@@ -414,3 +414,15 @@ I treni intercity delle connessioni esterne usano ""Permetti a questo veicolo di
 "AVO_MOD_MP150","Panoramica linee"
 "AVO_MOD_MP151","Le roulotte non appartengono a nessuna motrice: il gioco le aggancia a caso alle auto dei turisti in arrivo.
 Senza roulotte, i turisti usano camper o auto normali."
+"AVO_OPT_GEN_TRUCKCLASS","Consenti di assegnare i camion a un'altra industria"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Mostra un simbolo nelle opzioni dei camion industriali: assegna il camion a un'altra industria.
+Utile per gli asset creati con il modello sbagliato, ad es. un camion merci nell'agricoltura.
+Le assegnazioni restano attive quando questa opzione viene disattivata.
+(Predefinito: disattivato)"
+"AVO_MOD_TC01","Consegna per: "
+"AVO_MOD_TC02","Clic: assegna questo camion a un'altra industria.
+I suoi rimorchi lo seguono.
+'Valori predefiniti' ripristina la sua industria."
+"AVO_MOD_TC03","Industria - Prodotti animali"
+"AVO_MOD_TC04","Industria - Prodotti di lusso"
+"AVO_MOD_TC05","(originale)"

@@ -1,0 +1,18 @@
+# Crowdin – Änderungen für 1.11.0
+
+Stand: `dev/1.11.0` gegenüber `dev/1.10.0` (`8184c14`).
+Alle 24 Sprachdateien enthalten die neuen Keys (maschinell durch Claude übersetzt, in Crowdin als „unapproved“ importieren).
+
+## Neue Keys (Lkw einer anderen Industrie zuordnen)
+
+| Key | Englisch (Quelle) | Deutsch | Wo |
+|---|---|---|---|
+| `AVO_OPT_GEN_TRUCKCLASS` | Allow assigning trucks to another industry | Lkw einer anderen Industrie zuordnen erlauben | Mod-Optionen, Allgemein → Verhalten |
+| `AVO_OPT_GEN_TRUCKCLASS_TT` | Shows a symbol in the options of industry trucks: … | Zeigt in den Optionen von Industrie-Lkw ein Symbol: … | Tooltip dazu (4 Zeilen) |
+| `AVO_MOD_TC01` | Delivers for:␣ | Liefert für:␣ | Text vor der Industrie im Options-Feld (Leerzeichen am Ende bleibt!) |
+| `AVO_MOD_TC02` | Click: assign this truck to another industry. … | Klick: diesen Lkw einer anderen Industrie zuordnen. … | Tooltip des Symbols (3 Zeilen) |
+| `AVO_MOD_TC03` | Industry - Animal Products | Industrie - Tierprodukte | Eintrag in der Liste (Industries-DLC) |
+| `AVO_MOD_TC04` | Industry - Luxury Products | Industrie - Luxusgüter | Eintrag in der Liste (Industries-DLC) |
+| `AVO_MOD_TC05` | (Original) | (Original) | Zusatz an der eigenen Industrie in der Liste |
+
+Begriffe „Standardwerte“ und die Kategorienamen aus den vorhandenen Texten der jeweiligen Sprache übernommen.
