@@ -933,8 +933,11 @@ namespace AdvancedVehicleOptionsUID.GUI
                 {
                     if (m_options != options) return;   // another vehicle chosen meanwhile
                     m_initialized = false;
+                    VehicleOptions.Category categoryBefore = m_options.category;
                     bool enabledChanged = VehicleOptionsEditor.RestoreDefaults(m_options);
 
+                    // 1.11.0: a reassigned truck is back in its own industry - the list follows it there
+                    if (m_options.category != categoryBefore) (parent as UIMainPanel)?.VehicleClassChanged(m_options);
                     Show(m_options);
 
                     if (enabledChanged)

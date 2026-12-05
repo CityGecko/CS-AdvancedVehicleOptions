@@ -454,6 +454,10 @@ namespace AdvancedVehicleOptionsUID
             SimulationManager.instance.AddAction(() => VehicleOptions.UpdateBackEngines(restoredPrefab));
             SimulationManager.instance.AddAction(() => VehicleOptions.UpdateCapacityUnits(restoredPrefab));
 
+            // 1.11.0: autosave (if on) like every other change - otherwise the vehicle file kept e.g. the truck's
+            // other industry and it came back with the next start
+            Save();
+
             return options.enabled != isEnabled;
         }
 
