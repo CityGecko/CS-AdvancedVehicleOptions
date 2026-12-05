@@ -1210,27 +1210,37 @@ namespace AdvancedVehicleOptionsUID.GUI
                 string message = Translations.Translate("AVO_MOD_MP58");
                 if (category.HasValue) message += "\n\n" + string.Format(Translations.Translate("AVO_MOD_MP135"), categoryName);
 
-                UIConfirmModal.ShowChoice(Translations.Translate("AVO_MOD_MP57"), message,
-                    Translations.Translate("AVO_MOD_MP51"), Translations.Translate("AVO_MOD_MP133"), category.HasValue,
-                    Translations.Translate("AVO_MOD_MP137"), choice =>
+                // 1.11.0: trucks assigned to another industry keep it - they go back only with the check box (off),
+                // which is shown if there are such trucks
+                Action<int, bool> reset = (choice, trucksBack) =>
                 {
                     if (choice == 0) return;
 
                     if (choice == 2 && category.HasValue)
                     {
-                        int count = 0;
+                        // 1.11.0: trucks assigned to another industry keep it (only the other values are reset)
+                        var inCategory = new List<VehicleOptions>();
                         foreach (VehicleOptions options in AdvancedVehicleOptions.config.options)
                         {
-                            if (options?.prefab == null || options.category != category.Value) continue;
+                            if (options?.prefab != null && options.category == category.Value) inCategory.Add(options);
+                        }
+                        var reassigned = trucksBack
+                            ? new List<KeyValuePair<VehicleOptions, string>>()
+                            : VehicleClassChange.CaptureReassigned(inCategory);
+
+                        int count = 0;
+                        foreach (VehicleOptions options in inCategory)
+                        {
                             DefaultOptions.Restore(options.prefab);
                             count++;
                         }
+                        VehicleClassChange.Reapply(reassigned);
                         VehicleOptions.UpdateTransfertVehicles();
                         Logging.Message("category ", category.Value.ToString(), " reset to the game's values (", count.ToString(), " vehicles)");
                     }
                     else
                     {
-                        DefaultOptions.RestoreAll();
+                        DefaultOptions.RestoreAll(keepTruckClasses: !trucksBack);
                     }
                     AdvancedVehicleOptions.ResetVehicleDataConfig();
                     optionList = AdvancedVehicleOptions.config.options;
@@ -1242,7 +1252,18 @@ namespace AdvancedVehicleOptionsUID.GUI
                     UIConfirmModal.ShowMessage("Advanced Vehicle Options", choice == 2
                         ? string.Format(Translations.Translate("AVO_MOD_MP136"), categoryName)
                         : Translations.Translate("AVO_MOD_MP59"), showCopy: false);
-                });
+                };
+
+                string title = Translations.Translate("AVO_MOD_MP57");
+                string choice1 = Translations.Translate("AVO_MOD_MP51");
+                string choice2 = Translations.Translate("AVO_MOD_MP133");
+                string disabledTooltip = Translations.Translate("AVO_MOD_MP137");
+                if (VehicleClassChange.CaptureReassigned(AdvancedVehicleOptions.config.options).Count > 0)
+                    UIConfirmModal.ShowChoiceWithCheckBox(title, message, choice1, choice2, category.HasValue, disabledTooltip,
+                        Translations.Translate("AVO_MOD_TC07"), reset);
+                else
+                    UIConfirmModal.ShowChoice(title, message, choice1, choice2, category.HasValue, disabledTooltip,
+                        choice => reset(choice, false));
             };
 
             panel.eventMouseDown += (c, p) =>

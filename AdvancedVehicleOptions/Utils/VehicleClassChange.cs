@@ -241,6 +241,28 @@ namespace AdvancedVehicleOptionsUID
         }
 
         /// <summary>
+        /// "Reset" of a category or of all vehicles keeps the trucks' industries (they usually correct assets made from
+        /// the wrong template): remembers them before the reset ...
+        /// </summary>
+        internal static List<KeyValuePair<VehicleOptions, string>> CaptureReassigned(IEnumerable<VehicleOptions> list)
+        {
+            var result = new List<KeyValuePair<VehicleOptions, string>>();
+            if (list == null) return result;
+            foreach (VehicleOptions options in list)
+            {
+                if (IsReassigned(options)) result.Add(new KeyValuePair<VehicleOptions, string>(options, options.prefab.m_class.name));
+            }
+            return result;
+        }
+
+        /// <summary>... and assigns them again afterwards (trailers with them).</summary>
+        internal static void Reapply(List<KeyValuePair<VehicleOptions, string>> reassigned)
+        {
+            foreach (KeyValuePair<VehicleOptions, string> entry in reassigned)
+                SetTruckClass(entry.Key, entry.Value);
+        }
+
+        /// <summary>
         /// Loading a save or a vehicle file: the class stored for a truck, guarded by the original class stored with it.
         /// If the truck's own class no longer matches (the asset creator changed it in an update), the assignment is
         /// dropped - AVO must not turn the creator's fix back. Without a stored original the truck runs with its own

@@ -15,5 +15,6 @@ Alle 24 Sprachdateien enthalten die neuen Keys (maschinell durch Claude überset
 | `AVO_MOD_TC04` | Industry - Luxury Products | Industrie - Luxusgüter | Eintrag in der Liste (Industries-DLC) |
 | `AVO_MOD_TC05` | (Original) | (Original) | Zusatz an der eigenen Industrie in der Liste |
 | `AVO_MOD_TC06` | Truck returns to: {0} | Lkw kehrt zurück zu: {0} | Checkbox in der Rückfrage zu „Standardwerte“, `{0}` = Industrie (bleibt stehen!) |
+| `AVO_MOD_TC07` | Reassigned trucks return to their own industry | Umgestellte Lkw kehren in ihre eigene Industrie zurück | Checkbox in der Rückfrage zu „Zurücksetzen“ (Kategorie / alle) |
 
 Begriffe „Standardwerte“ und die Kategorienamen aus den vorhandenen Texten der jeweiligen Sprache übernommen.

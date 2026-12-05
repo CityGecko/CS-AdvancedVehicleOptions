@@ -55,6 +55,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private string m_choice2DisabledTooltip;
         private int m_choice;
         private Action<int> m_choiceCallback;
+        private Action<int, bool> m_choiceWithCheck;   // 1.11.0: choice and the state of the check box
 
         /// <summary>
         /// Modal question with two actions and Cancel. <paramref name="choice2Enabled"/> false greys out the second one
@@ -69,6 +70,21 @@ namespace AdvancedVehicleOptionsUID.GUI
             window.m_choice2Enabled = choice2Enabled;
             window.m_choice2DisabledTooltip = choice2DisabledTooltip;
             window.m_choiceCallback = callback;
+        }
+
+        /// <summary>
+        /// 1.11.0: <see cref="ShowChoice"/> with a check box (unchecked); the callback gets 1, 2 or 0 and its state.
+        /// </summary>
+        public static void ShowChoiceWithCheckBox(string title, string message, string choice1, string choice2, bool choice2Enabled,
+            string choice2DisabledTooltip, string checkText, Action<int, bool> callback, bool warning = false)
+        {
+            UIConfirmModal window = Create(title, message, false, false, true, null, warning);
+            window.m_choice1Text = choice1;
+            window.m_choice2Text = choice2;
+            window.m_choice2Enabled = choice2Enabled;
+            window.m_choice2DisabledTooltip = choice2DisabledTooltip;
+            window.m_dontShowText = checkText;
+            window.m_choiceWithCheck = callback;
         }
 
         /// <summary>
@@ -383,6 +399,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_dontShowCallback?.Invoke(m_dontShow != null && m_dontShow.isChecked);
                 m_answerWithCheck?.Invoke(result, m_dontShow != null && m_dontShow.isChecked);
                 m_choiceCallback?.Invoke(m_choice);   // 0 unless one of the two actions was clicked
+                m_choiceWithCheck?.Invoke(m_choice, m_dontShow != null && m_dontShow.isChecked);
             }
             catch (Exception e)
             {

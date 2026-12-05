@@ -1754,12 +1754,18 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
-        public static void RestoreAll()
+        /// <param name="keepTruckClasses">1.11.0: "Reset All" keeps trucks assigned to another industry (unloading a
+        /// city and loading a slot restore everything).</param>
+        public static void RestoreAll(bool keepTruckClasses = false)
         {
+            var reassigned = keepTruckClasses
+                ? VehicleClassChange.CaptureReassigned(AdvancedVehicleOptions.config?.options)
+                : new List<KeyValuePair<VehicleOptions, string>>();
             foreach (string name in m_default.Keys)
             {
                 Restore(m_prefabs[name]);
             }
+            VehicleClassChange.Reapply(reassigned);
             VehicleOptions.UpdateTransfertVehicles();
         }
 
