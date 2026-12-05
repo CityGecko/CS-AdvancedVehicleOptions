@@ -219,7 +219,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 buttonsY += m_dontShow.height + MARGIN;
             }
 
-            if (m_choiceCallback != null)
+            if (m_choiceCallback != null || m_choiceWithCheck != null)   // 1.11.0: also with check box
             {
                 UIButton first = UIUtils.CreateButton(this);
                 first.text = m_choice1Text;
