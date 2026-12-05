@@ -136,6 +136,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         // 1.11.0: truck class - current class as text, a symbol opens the list (the dropdown itself stays invisible)
         private UILabel m_truckClassLabel;
         private UIButton m_truckClassButton;
+        private UISprite m_truckClassIcon;    // category icon, fitted and centred like in the vehicle list
         private UIDropDown m_truckClass;
         private readonly List<string> m_truckClassNames = new List<string>();
         private readonly List<string> m_truckClassLabels = new List<string>();
@@ -627,8 +628,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_truckClassButton.normalBgSprite = string.Empty;
             m_truckClassButton.hoveredBgSprite = "ButtonMenuHovered";
             m_truckClassButton.pressedBgSprite = "ButtonMenuPressed";
-            m_truckClassButton.foregroundSpriteMode = UIForegroundSpriteMode.Scale;
             m_truckClassButton.tooltip = Translations.Translate("AVO_MOD_TC02");
+
+            // The game's category icons have different sizes and proportions: as an own sprite, fitted into the
+            // symbol and centred (the same way as in the vehicle list), they all sit at the same place.
+            m_truckClassIcon = m_truckClassButton.AddUIComponent<UISprite>();
+            m_truckClassIcon.isInteractive = false;
             m_truckClass.triggerButton = m_truckClassButton;
 
             m_truckClass.eventSelectedIndexChanged += (c, index) =>
@@ -657,9 +662,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_truckClass.listHeight = m_truckClassLabels.Count * m_truckClass.itemHeight + 10;
             m_truckClass.selectedIndex = m_truckClassNames.IndexOf(m_options.prefab.m_class?.name);
 
-            m_truckClassButton.normalFgSprite = UIMainPanel.vehicleIconList[(int)m_options.category];
-            m_truckClassButton.hoveredFgSprite = m_truckClassButton.normalFgSprite;
-            m_truckClassButton.pressedFgSprite = m_truckClassButton.normalFgSprite;
+            m_truckClassIcon.spriteName = UIMainPanel.vehicleIconList[(int)m_options.category];
+            if (m_truckClassIcon.spriteInfo != null) UIUtils.ResizeIcon(m_truckClassIcon, new Vector2(TRUCK_CLASS_ICON - 2f, TRUCK_CLASS_ICON - 2f));
+            m_truckClassIcon.relativePosition = new Vector3(Mathf.Floor((TRUCK_CLASS_ICON - m_truckClassIcon.width) / 2f),
+                Mathf.Floor((TRUCK_CLASS_ICON - m_truckClassIcon.height) / 2f));
 
             m_truckClassLabel.text = Translations.Translate("AVO_MOD_TC01") + VehicleOptionsEditor.TruckClassName(m_options);
             FitLabel(m_truckClassLabel, CONTENT_WIDTH - TRUCK_CLASS_ICON - FIELD_GAP);
