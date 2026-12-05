@@ -447,6 +447,36 @@ namespace AdvancedVehicleOptionsUID
             return Translations.Translate("AVO_MOD_CAT" + (i < 10 ? "0" : string.Empty) + i);
         }
 
+        /// <summary>
+        /// After a truck moved to another industry: text if it was the last vehicle of its old AVO category and/or
+        /// the game's vehicle class that can spawn (as when the last vehicle is disabled), otherwise null. A truck that
+        /// may not spawn changes nothing.
+        /// </summary>
+        internal static string BuildClassEmptiedMessage(VehicleOptions options, ItemClass oldClass, VehicleOptions.Category oldCategory)
+        {
+            if (options?.prefab == null || !options.enabled) return null;
+
+            string message = null;
+
+            // Unlike CheckServiceValidity, a category that is empty now counts as well (it had this truck)
+            bool categoryHasVehicle = false;
+            foreach (VehicleOptions o in AdvancedVehicleOptions.config.options)
+            {
+                if (o?.prefab != null && o.enabled && o.category == oldCategory) { categoryHasVehicle = true; break; }
+            }
+            if (!categoryHasVehicle) message = CategoryName(oldCategory) + Translations.Translate("AVO_MOD_OP42");
+
+            if (oldClass != null && !VehicleClassCheck.HasUsableVehicle(oldClass, options.prefab.m_vehicleType))
+            {
+                VehicleClassKey key = new VehicleClassKey(oldClass, options.prefab.m_vehicleType);
+                Logging.KeyMessage("vehicle class ", VehicleClassCheck.GetClassLabel(oldClass), " / ", key.vehicleType.ToString(), " has no enabled vehicle anymore (truck moved)");
+                string classMessage = VehicleClassCheck.GetEmptyClassMessage(key);
+                message = message == null ? classMessage : message + "\n\n" + classMessage;
+            }
+
+            return message;
+        }
+
         /// <summary>Assigns the truck (and its trailers) to the class. Returns false if nothing changed.</summary>
         internal static bool SetTruckClass(VehicleOptions options, string className)
         {
