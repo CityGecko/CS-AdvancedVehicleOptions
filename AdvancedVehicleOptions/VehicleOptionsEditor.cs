@@ -393,6 +393,12 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
+        /// <summary>Shown name of a reassigned truck's own industry, otherwise null.</summary>
+        internal static string OwnIndustryName(VehicleOptions options)
+        {
+            return VehicleClassChange.IsReassigned(options) ? OriginalCategoryName(options) : null;
+        }
+
         /// <summary>Shown name of the truck's current class.</summary>
         internal static string TruckClassName(VehicleOptions options)
         {
@@ -443,11 +449,16 @@ namespace AdvancedVehicleOptionsUID
         // Restore / remove
         // ---------------------------------------------------------------------------------------
 
-        /// <summary>Restores the vehicle's default values. Returns true if its spawn state changed.</summary>
-        internal static bool RestoreDefaults(VehicleOptions options)
+        /// <summary>
+        /// Restores the vehicle's default values. A truck assigned to another industry keeps it unless
+        /// <paramref name="restoreTruckClass"/> (1.11.0). Returns true if its spawn state changed.
+        /// </summary>
+        internal static bool RestoreDefaults(VehicleOptions options, bool restoreTruckClass)
         {
             bool isEnabled = options.enabled;
+            string truckClass = !restoreTruckClass && VehicleClassChange.IsReassigned(options) ? options.prefab.m_class.name : null;
             DefaultOptions.Restore(options.prefab);
+            if (truckClass != null) VehicleClassChange.SetTruckClass(options, truckClass);
             VehicleOptions.UpdateTransfertVehicles();
 
             VehicleInfo restoredPrefab = options.prefab;

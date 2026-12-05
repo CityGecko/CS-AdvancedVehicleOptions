@@ -929,12 +929,13 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 if (m_options == null) return;
                 VehicleOptions options = m_options;
-                Action restore = () =>
+                // restoreClass: a truck assigned to another industry goes back to its own (else it keeps the other)
+                Action<bool> restore = restoreClass =>
                 {
                     if (m_options != options) return;   // another vehicle chosen meanwhile
                     m_initialized = false;
                     VehicleOptions.Category categoryBefore = m_options.category;
-                    bool enabledChanged = VehicleOptionsEditor.RestoreDefaults(m_options);
+                    bool enabledChanged = VehicleOptionsEditor.RestoreDefaults(m_options, restoreClass);
 
                     // 1.11.0: a reassigned truck is back in its own industry - the list follows it there
                     if (m_options.category != categoryBefore) (parent as UIMainPanel)?.VehicleClassChanged(m_options);
@@ -948,14 +949,26 @@ namespace AdvancedVehicleOptionsUID.GUI
                 List<string> changed = DefaultOptions.ChangedGroups(options);
                 if (changed != null && changed.Count == 0)
                 {
-                    restore();
+                    restore(false);
                     return;
                 }
                 var names = new List<string>();
                 if (changed != null) foreach (string key in changed) names.Add(Translations.Translate(key));
-                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_OP35"),
-                    string.Format(Translations.Translate("AVO_MOD_MP147"), options.localizedName, string.Join(", ", names.ToArray())),
-                    yes => { if (yes) restore(); }, showCopy: false);
+                string question = string.Format(Translations.Translate("AVO_MOD_MP147"), options.localizedName, string.Join(", ", names.ToArray()));
+
+                // 1.11.0: truck assigned to another industry - going back is a choice (check box, off): the assignment
+                // usually corrects an asset made from the wrong template and would otherwise have to be redone
+                string ownIndustry = VehicleOptionsEditor.OwnIndustryName(options);
+                if (ownIndustry != null)
+                {
+                    UIConfirmModal.ShowQuestionWithCheckBox(Translations.Translate("AVO_MOD_OP35"), question,
+                        string.Format(Translations.Translate("AVO_MOD_TC06"), ownIndustry),
+                        (yes, backToOwn) => { if (yes) restore(backToOwn); });
+                    return;
+                }
+
+                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_OP35"), question,
+                    yes => { if (yes) restore(false); }, showCopy: false);
             };
 
             m_parkposition_size.eventSelectedIndexChanged += (c, t) =>
