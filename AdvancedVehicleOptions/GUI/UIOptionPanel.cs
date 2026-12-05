@@ -642,26 +642,30 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (index < 0 || index >= m_truckClassNames.Count) return;
 
                 VehicleOptions options = m_options;
-                ItemClass oldClass = options.prefab.m_class;
-                VehicleOptions.Category oldCategory = options.category;
-                m_initialized = false;
-                bool changed = VehicleOptionsEditor.SetTruckClass(options, m_truckClassNames[index]);
+                string className = m_truckClassNames[index];
 
-                // The vehicle moves to the category of its new industry: the list follows it.
-                if (changed) (parent as UIMainPanel)?.VehicleClassChanged(options);
-                Show(options);
-                if (!changed) return;
+                Action move = () =>
+                {
+                    m_initialized = false;
+                    bool changed = VehicleOptionsEditor.SetTruckClass(options, className);
 
-                // Last vehicle of its old category / vehicle class: ask as when the last vehicle is disabled; "No" takes
-                // the change back
-                string problem = VehicleOptionsEditor.BuildClassEmptiedMessage(options, oldClass, oldCategory);
-                if (problem == null) return;
+                    // The vehicle moves to the category of its new industry: the list follows it.
+                    if (changed) (parent as UIMainPanel)?.VehicleClassChanged(options);
+                    if (m_options != null) Show(m_options);
+                };
+
+                // Last vehicle of its category / vehicle class: ask first, as when the last vehicle is disabled ("No":
+                // nothing changes, the list shows the industry again)
+                string problem = VehicleOptionsEditor.BuildLastVehicleMoveMessage(options);
+                if (problem == null)
+                {
+                    move();
+                    return;
+                }
                 UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_OP55"), problem + "\n\n" + Translations.Translate("AVO_MOD_TC11"), yes =>
                 {
-                    if (yes) return;
-                    if (!VehicleOptionsEditor.SetTruckClass(options, oldClass.name)) return;
-                    (parent as UIMainPanel)?.VehicleClassChanged(options);
-                    if (m_options != null) Show(m_options);
+                    if (yes) move();
+                    else if (m_options == options) Show(options);
                 }, warning: true);
             };
         }

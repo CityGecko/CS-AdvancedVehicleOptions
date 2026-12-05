@@ -448,28 +448,34 @@ namespace AdvancedVehicleOptionsUID
         }
 
         /// <summary>
-        /// After a truck moved to another industry: text if it was the last vehicle of its old AVO category and/or
-        /// the game's vehicle class that can spawn (as when the last vehicle is disabled), otherwise null. A truck that
-        /// may not spawn changes nothing.
+        /// Before a truck moves to another industry: text if it is the last vehicle of its AVO category and/or of the
+        /// game's vehicle class that can spawn (as when the last vehicle is disabled), otherwise null. A truck that may
+        /// not spawn changes nothing.
         /// </summary>
-        internal static string BuildClassEmptiedMessage(VehicleOptions options, ItemClass oldClass, VehicleOptions.Category oldCategory)
+        internal static string BuildLastVehicleMoveMessage(VehicleOptions options)
         {
-            if (options?.prefab == null || !options.enabled) return null;
+            VehicleInfo prefab = options?.prefab;
+            if (prefab == null || !options.enabled) return null;
 
             string message = null;
 
-            // Unlike CheckServiceValidity, a category that is empty now counts as well (it had this truck)
+            // Another vehicle of the category that may spawn (this truck and its trailers left out)
+            VehicleOptions.Category category = options.category;
             bool categoryHasVehicle = false;
             foreach (VehicleOptions o in AdvancedVehicleOptions.config.options)
             {
-                if (o?.prefab != null && o.enabled && o.category == oldCategory) { categoryHasVehicle = true; break; }
+                if (o?.prefab == null || !o.enabled || o.category != category) continue;
+                if (VehicleClassCheck.IsSameVehicle(o.prefab, prefab)) continue;
+                categoryHasVehicle = true;
+                break;
             }
-            if (!categoryHasVehicle) message = CategoryName(oldCategory) + Translations.Translate("AVO_MOD_OP42");
+            if (!categoryHasVehicle) message = CategoryName(category) + Translations.Translate("AVO_MOD_OP42");
 
-            if (oldClass != null && !VehicleClassCheck.HasUsableVehicle(oldClass, options.prefab.m_vehicleType))
+            ItemClass itemClass = prefab.m_class;
+            if (itemClass != null && !VehicleClassCheck.HasUsableVehicle(itemClass, prefab.m_vehicleType, prefab))
             {
-                VehicleClassKey key = new VehicleClassKey(oldClass, options.prefab.m_vehicleType);
-                Logging.KeyMessage("vehicle class ", VehicleClassCheck.GetClassLabel(oldClass), " / ", key.vehicleType.ToString(), " has no enabled vehicle anymore (truck moved)");
+                VehicleClassKey key = new VehicleClassKey(itemClass, prefab.m_vehicleType);
+                Logging.KeyMessage("vehicle class ", VehicleClassCheck.GetClassLabel(itemClass), " / ", key.vehicleType.ToString(), " would have no enabled vehicle (truck moving)");
                 string classMessage = VehicleClassCheck.GetEmptyClassMessage(key);
                 message = message == null ? classMessage : message + "\n\n" + classMessage;
             }

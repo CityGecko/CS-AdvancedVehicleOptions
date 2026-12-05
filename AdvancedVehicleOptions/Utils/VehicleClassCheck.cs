@@ -35,7 +35,9 @@ namespace AdvancedVehicleOptionsUID
     /// </summary>
     internal static class VehicleClassCheck
     {
-        internal static bool HasUsableVehicle(ItemClass itemClass, VehicleInfo.VehicleType vehicleType)
+        /// <param name="exclude">1.11.0: a vehicle (with its trailers) left out - "would the class still have a
+        /// vehicle without it?", asked before a truck moves to another industry.</param>
+        internal static bool HasUsableVehicle(ItemClass itemClass, VehicleInfo.VehicleType vehicleType, VehicleInfo exclude = null)
         {
             if (itemClass == null || itemClass.m_service == ItemClass.Service.None) return true;
 
@@ -45,6 +47,7 @@ namespace AdvancedVehicleOptionsUID
             {
                 VehicleInfo prefab = PrefabCollection<VehicleInfo>.GetPrefab((uint)i);
                 if (prefab == null || prefab.m_class == null) continue;
+                if (exclude != null && IsSameVehicle(prefab, exclude)) continue;
                 if (prefab.m_placementStyle != ItemClass.Placement.Automatic) continue;
                 if (prefab.m_class.m_service != itemClass.m_service || prefab.m_class.m_subService != itemClass.m_subService) continue;
                 usable.Add(prefab);
@@ -179,6 +182,16 @@ namespace AdvancedVehicleOptionsUID
         internal static bool IsCitizenClass(ItemClass itemClass)
         {
             return itemClass != null && itemClass.m_service == ItemClass.Service.Residential;
+        }
+
+        /// <summary>1.11.0: the prefab is the vehicle or one of its trailers.</summary>
+        internal static bool IsSameVehicle(VehicleInfo prefab, VehicleInfo vehicle)
+        {
+            if (prefab == vehicle) return true;
+            if (vehicle?.m_trailers == null) return false;
+            foreach (VehicleInfo.VehicleTrailer trailer in vehicle.m_trailers)
+                if (trailer.m_info == prefab) return true;
+            return false;
         }
 
         internal static bool SameClass(ItemClass a, ItemClass b)
