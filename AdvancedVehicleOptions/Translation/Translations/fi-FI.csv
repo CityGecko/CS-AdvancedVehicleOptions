@@ -428,3 +428,6 @@ Sen perävaunut seuraavat sitä.
 "AVO_MOD_TC05","(alkuperäinen)"
 "AVO_MOD_TC06","Kuorma-auto palaa: {0}"
 "AVO_MOD_TC07","Siirretyt kuorma-autot palaavat omaan teollisuuteensa"
+"AVO_MOD_TC08","Seisontapaikan koko palaa: {0}"
+"AVO_MOD_TC09","Lentokoneet palaavat omaan seisontapaikan kokoonsa"
+"AVO_MOD_TC10","Siirretyt kuorma-autot ja lentokoneet palaavat omaan luokkaansa"

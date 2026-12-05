@@ -427,3 +427,6 @@ Sus remolques lo siguen.
 "AVO_MOD_TC05","(original)"
 "AVO_MOD_TC06","El camión vuelve a: {0}"
 "AVO_MOD_TC07","Los camiones reasignados vuelven a su propia industria"
+"AVO_MOD_TC08","El tamaño del soporte vuelve a: {0}"
+"AVO_MOD_TC09","Los aviones vuelven a su propio tamaño de soporte"
+"AVO_MOD_TC10","Los camiones y aviones reasignados vuelven a su propia clase"

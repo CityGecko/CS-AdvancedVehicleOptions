@@ -428,3 +428,6 @@ Ses remorques le suivent.
 "AVO_MOD_TC05","(d'origine)"
 "AVO_MOD_TC06","Le camion retourne à : {0}"
 "AVO_MOD_TC07","Les camions réaffectés retournent à leur propre industrie"
+"AVO_MOD_TC08","La taille standard revient à : {0}"
+"AVO_MOD_TC09","Les avions reviennent à leur propre taille standard"
+"AVO_MOD_TC10","Les camions et avions réaffectés reviennent à leur propre classe"

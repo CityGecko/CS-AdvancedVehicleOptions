@@ -240,26 +240,62 @@ namespace AdvancedVehicleOptionsUID
             return true;
         }
 
+        // ---------------------------------------------------------------------------------------
+        // Planes: stand size (Airports DLC)
+        // ---------------------------------------------------------------------------------------
+
+        private static bool IsStandSizeClass(string className)
+        {
+            return className == "Airplane Vehicle Small" || className == "Airplane Vehicle" || className == "Airplane Vehicle Large";
+        }
+
+        /// <summary>Whether the plane stands at another stand size than its own.</summary>
+        internal static bool IsStandSizeChanged(VehicleOptions options)
+        {
+            VehicleInfo prefab = options?.prefab;
+            return prefab != null
+                && !options.isTrailer
+                && AdvancedVehicleOptions.hasAirportDLC
+                && prefab.m_vehicleType == VehicleInfo.VehicleType.Plane
+                && prefab.m_class != null
+                && IsStandSizeClass(GetOriginalName(prefab))
+                && prefab.m_class.name != GetOriginalName(prefab);
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Keeping class changes when values are reset
+        // ---------------------------------------------------------------------------------------
+
+        /// <summary>Truck in another industry or plane at another stand size.</summary>
+        internal static bool IsClassChanged(VehicleOptions options)
+        {
+            return IsReassigned(options) || IsStandSizeChanged(options);
+        }
+
         /// <summary>
-        /// "Reset" of a category or of all vehicles keeps the trucks' industries (they usually correct assets made from
-        /// the wrong template): remembers them before the reset ...
+        /// "Default Values" and "Reset" keep a truck's industry and a plane's stand size unless the check box says
+        /// otherwise (a truck's industry usually corrects an asset made from the wrong template): remembers them
+        /// before the reset ...
         /// </summary>
-        internal static List<KeyValuePair<VehicleOptions, string>> CaptureReassigned(IEnumerable<VehicleOptions> list)
+        internal static List<KeyValuePair<VehicleOptions, string>> CaptureClassChanges(IEnumerable<VehicleOptions> list)
         {
             var result = new List<KeyValuePair<VehicleOptions, string>>();
             if (list == null) return result;
             foreach (VehicleOptions options in list)
             {
-                if (IsReassigned(options)) result.Add(new KeyValuePair<VehicleOptions, string>(options, options.prefab.m_class.name));
+                if (IsClassChanged(options)) result.Add(new KeyValuePair<VehicleOptions, string>(options, options.prefab.m_class.name));
             }
             return result;
         }
 
-        /// <summary>... and assigns them again afterwards (trailers with them).</summary>
-        internal static void Reapply(List<KeyValuePair<VehicleOptions, string>> reassigned)
+        /// <summary>... and gives them the class again afterwards (trailers with them).</summary>
+        internal static void Reapply(List<KeyValuePair<VehicleOptions, string>> changes)
         {
-            foreach (KeyValuePair<VehicleOptions, string> entry in reassigned)
-                SetTruckClass(entry.Key, entry.Value);
+            foreach (KeyValuePair<VehicleOptions, string> entry in changes)
+            {
+                if (IsTruck(entry.Key)) SetTruckClass(entry.Key, entry.Value);
+                else SetClass(entry.Key.prefab, ItemClassCollection.FindClass(entry.Value));
+            }
         }
 
         /// <summary>

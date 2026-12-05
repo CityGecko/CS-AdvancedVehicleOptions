@@ -1210,8 +1210,8 @@ namespace AdvancedVehicleOptionsUID.GUI
                 string message = Translations.Translate("AVO_MOD_MP58");
                 if (category.HasValue) message += "\n\n" + string.Format(Translations.Translate("AVO_MOD_MP135"), categoryName);
 
-                // 1.11.0: trucks assigned to another industry keep it - they go back only with the check box (off),
-                // which is shown if there are such trucks
+                // 1.11.0: trucks in another industry and planes at another stand size keep it - they go back only with
+                // the check box (off), which is shown if there are such vehicles
                 Action<int, bool> reset = (choice, trucksBack) =>
                 {
                     if (choice == 0) return;
@@ -1226,7 +1226,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                         }
                         var reassigned = trucksBack
                             ? new List<KeyValuePair<VehicleOptions, string>>()
-                            : VehicleClassChange.CaptureReassigned(inCategory);
+                            : VehicleClassChange.CaptureClassChanges(inCategory);
 
                         int count = 0;
                         foreach (VehicleOptions options in inCategory)
@@ -1240,7 +1240,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                     }
                     else
                     {
-                        DefaultOptions.RestoreAll(keepTruckClasses: !trucksBack);
+                        DefaultOptions.RestoreAll(keepClassChanges: !trucksBack);
                     }
                     AdvancedVehicleOptions.ResetVehicleDataConfig();
                     optionList = AdvancedVehicleOptions.config.options;
@@ -1258,9 +1258,15 @@ namespace AdvancedVehicleOptionsUID.GUI
                 string choice1 = Translations.Translate("AVO_MOD_MP51");
                 string choice2 = Translations.Translate("AVO_MOD_MP133");
                 string disabledTooltip = Translations.Translate("AVO_MOD_MP137");
-                if (VehicleClassChange.CaptureReassigned(AdvancedVehicleOptions.config.options).Count > 0)
+                bool trucks = false, planes = false;
+                foreach (VehicleOptions options in AdvancedVehicleOptions.config.options)
+                {
+                    if (VehicleClassChange.IsReassigned(options)) trucks = true;
+                    else if (VehicleClassChange.IsStandSizeChanged(options)) planes = true;
+                }
+                if (trucks || planes)
                     UIConfirmModal.ShowChoiceWithCheckBox(title, message, choice1, choice2, category.HasValue, disabledTooltip,
-                        Translations.Translate("AVO_MOD_TC07"), reset);
+                        Translations.Translate(trucks && planes ? "AVO_MOD_TC10" : trucks ? "AVO_MOD_TC07" : "AVO_MOD_TC09"), reset);
                 else
                     UIConfirmModal.ShowChoice(title, message, choice1, choice2, category.HasValue, disabledTooltip,
                         choice => reset(choice, false));

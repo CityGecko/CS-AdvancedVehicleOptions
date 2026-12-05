@@ -428,3 +428,6 @@ Zijn aanhangers volgen hem.
 "AVO_MOD_TC05","(origineel)"
 "AVO_MOD_TC06","Vrachtwagen keert terug naar: {0}"
 "AVO_MOD_TC07","Toegewezen vrachtwagens keren terug naar hun eigen industrie"
+"AVO_MOD_TC08","Standgrootte keert terug naar: {0}"
+"AVO_MOD_TC09","Vliegtuigen keren terug naar hun eigen standgrootte"
+"AVO_MOD_TC10","Toegewezen vrachtwagens en vliegtuigen keren terug naar hun eigen klasse"

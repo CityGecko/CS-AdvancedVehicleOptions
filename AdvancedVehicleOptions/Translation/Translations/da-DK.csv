@@ -428,3 +428,6 @@ Dens anhængere følger med.
 "AVO_MOD_TC05","(Original)"
 "AVO_MOD_TC06","Lastbilen vender tilbage til: {0}"
 "AVO_MOD_TC07","Omfordelte lastbiler vender tilbage til deres egen industri"
+"AVO_MOD_TC08","Standpladsstørrelse vender tilbage til: {0}"
+"AVO_MOD_TC09","Fly vender tilbage til deres egen standpladsstørrelse"
+"AVO_MOD_TC10","Omfordelte lastbiler og fly vender tilbage til deres egen klasse"

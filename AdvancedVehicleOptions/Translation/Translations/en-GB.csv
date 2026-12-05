@@ -428,3 +428,6 @@ Its trailers follow it.
 "AVO_MOD_TC05","(Original)"
 "AVO_MOD_TC06","Truck returns to: {0}"
 "AVO_MOD_TC07","Reassigned trucks return to their own industry"
+"AVO_MOD_TC08","Stand size returns to: {0}"
+"AVO_MOD_TC09","Planes return to their own stand size"
+"AVO_MOD_TC10","Reassigned trucks and planes return to their own class"

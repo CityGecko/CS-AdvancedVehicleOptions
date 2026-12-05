@@ -428,3 +428,6 @@ Jeho přívěsy ho následují.
 "AVO_MOD_TC05","(původní)"
 "AVO_MOD_TC06","Nákladní vůz se vrátí do: {0}"
 "AVO_MOD_TC07","Přeřazené nákladní vozy se vrátí do svého průmyslu"
+"AVO_MOD_TC08","Velikost stání se vrátí na: {0}"
+"AVO_MOD_TC09","Letadla se vrátí na svou velikost stání"
+"AVO_MOD_TC10","Přeřazené nákladní vozy a letadla se vrátí do své třídy"

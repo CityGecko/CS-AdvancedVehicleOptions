@@ -956,13 +956,12 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (changed != null) foreach (string key in changed) names.Add(Translations.Translate(key));
                 string question = string.Format(Translations.Translate("AVO_MOD_MP147"), options.localizedName, string.Join(", ", names.ToArray()));
 
-                // 1.11.0: truck assigned to another industry - going back is a choice (check box, off): the assignment
-                // usually corrects an asset made from the wrong template and would otherwise have to be redone
-                string ownIndustry = VehicleOptionsEditor.OwnIndustryName(options);
-                if (ownIndustry != null)
+                // 1.11.0: truck in another industry / plane at another stand size - going back is a choice (check box,
+                // off): a truck's industry usually corrects an asset made from the wrong template
+                string checkText = VehicleOptionsEditor.OwnClassCheckText(options);
+                if (checkText != null)
                 {
-                    UIConfirmModal.ShowQuestionWithCheckBox(Translations.Translate("AVO_MOD_OP35"), question,
-                        string.Format(Translations.Translate("AVO_MOD_TC06"), ownIndustry),
+                    UIConfirmModal.ShowQuestionWithCheckBox(Translations.Translate("AVO_MOD_OP35"), question, checkText,
                         (yes, backToOwn) => { if (yes) restore(backToOwn); });
                     return;
                 }

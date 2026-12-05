@@ -393,10 +393,23 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
-        /// <summary>Shown name of a reassigned truck's own industry, otherwise null.</summary>
-        internal static string OwnIndustryName(VehicleOptions options)
+        /// <summary>
+        /// Text of the check box in the "Default Values" question: truck back to its own industry, plane back to its
+        /// own stand size; null if the vehicle has its own class.
+        /// </summary>
+        internal static string OwnClassCheckText(VehicleOptions options)
         {
-            return VehicleClassChange.IsReassigned(options) ? OriginalCategoryName(options) : null;
+            if (VehicleClassChange.IsReassigned(options))
+                return string.Format(Translations.Translate("AVO_MOD_TC06"), OriginalCategoryName(options));
+
+            if (VehicleClassChange.IsStandSizeChanged(options))
+            {
+                int index = Array.IndexOf(StandSizeClasses, VehicleClassChange.GetOriginalName(options.prefab));
+                string size = index >= 0 ? Translations.Translate(StandSizeKeys[index]) : VehicleClassChange.GetOriginalName(options.prefab);
+                return string.Format(Translations.Translate("AVO_MOD_TC08"), size);
+            }
+
+            return null;
         }
 
         /// <summary>Shown name of the truck's current class.</summary>
@@ -450,15 +463,17 @@ namespace AdvancedVehicleOptionsUID
         // ---------------------------------------------------------------------------------------
 
         /// <summary>
-        /// Restores the vehicle's default values. A truck assigned to another industry keeps it unless
-        /// <paramref name="restoreTruckClass"/> (1.11.0). Returns true if its spawn state changed.
+        /// Restores the vehicle's default values. A truck in another industry / a plane at another stand size keeps it
+        /// unless <paramref name="restoreClass"/> (1.11.0). Returns true if its spawn state changed.
         /// </summary>
-        internal static bool RestoreDefaults(VehicleOptions options, bool restoreTruckClass)
+        internal static bool RestoreDefaults(VehicleOptions options, bool restoreClass)
         {
             bool isEnabled = options.enabled;
-            string truckClass = !restoreTruckClass && VehicleClassChange.IsReassigned(options) ? options.prefab.m_class.name : null;
+            var keep = restoreClass
+                ? new List<KeyValuePair<VehicleOptions, string>>()
+                : VehicleClassChange.CaptureClassChanges(new[] { options });
             DefaultOptions.Restore(options.prefab);
-            if (truckClass != null) VehicleClassChange.SetTruckClass(options, truckClass);
+            VehicleClassChange.Reapply(keep);
             VehicleOptions.UpdateTransfertVehicles();
 
             VehicleInfo restoredPrefab = options.prefab;

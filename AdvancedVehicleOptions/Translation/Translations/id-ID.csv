@@ -428,3 +428,6 @@ Trailernya ikut.
 "AVO_MOD_TC05","(asli)"
 "AVO_MOD_TC06","Truk kembali ke: {0}"
 "AVO_MOD_TC07","Truk yang dipindahkan kembali ke industrinya sendiri"
+"AVO_MOD_TC08","Ukuran tempat parkir pesawat kembali ke: {0}"
+"AVO_MOD_TC09","Pesawat kembali ke ukuran tempat parkirnya sendiri"
+"AVO_MOD_TC10","Truk dan pesawat yang dipindahkan kembali ke kelasnya sendiri"

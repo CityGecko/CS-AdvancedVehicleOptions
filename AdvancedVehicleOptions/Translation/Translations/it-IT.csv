@@ -428,3 +428,6 @@ I suoi rimorchi lo seguono.
 "AVO_MOD_TC05","(originale)"
 "AVO_MOD_TC06","Il camion torna a: {0}"
 "AVO_MOD_TC07","I camion riassegnati tornano alla propria industria"
+"AVO_MOD_TC08","Le dimensioni supporto tornano a: {0}"
+"AVO_MOD_TC09","Gli aerei tornano alle proprie dimensioni supporto"
+"AVO_MOD_TC10","I camion e gli aerei riassegnati tornano alla propria classe"

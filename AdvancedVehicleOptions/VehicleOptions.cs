@@ -1754,12 +1754,12 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
-        /// <param name="keepTruckClasses">1.11.0: "Reset All" keeps trucks assigned to another industry (unloading a
-        /// city and loading a slot restore everything).</param>
-        public static void RestoreAll(bool keepTruckClasses = false)
+        /// <param name="keepClassChanges">1.11.0: "Reset All" keeps trucks in another industry and planes at another
+        /// stand size (unloading a city and loading a slot restore everything).</param>
+        public static void RestoreAll(bool keepClassChanges = false)
         {
-            var reassigned = keepTruckClasses
-                ? VehicleClassChange.CaptureReassigned(AdvancedVehicleOptions.config?.options)
+            var reassigned = keepClassChanges
+                ? VehicleClassChange.CaptureClassChanges(AdvancedVehicleOptions.config?.options)
                 : new List<KeyValuePair<VehicleOptions, string>>();
             foreach (string name in m_default.Keys)
             {

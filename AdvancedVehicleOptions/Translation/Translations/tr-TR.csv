@@ -409,3 +409,6 @@ Römorkları onu izler.
 "AVO_MOD_TC05","(orijinal)"
 "AVO_MOD_TC06","Kamyon şuraya döner: {0}"
 "AVO_MOD_TC07","Yeniden atanan kamyonlar kendi sanayilerine döner"
+"AVO_MOD_TC08","Stand boyutu şuna döner: {0}"
+"AVO_MOD_TC09","Uçaklar kendi stand boyutlarına döner"
+"AVO_MOD_TC10","Yeniden atanan kamyonlar ve uçaklar kendi sınıflarına döner"

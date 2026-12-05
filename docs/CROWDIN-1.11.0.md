@@ -16,5 +16,8 @@ Alle 24 Sprachdateien enthalten die neuen Keys (maschinell durch Claude überset
 | `AVO_MOD_TC05` | (Original) | (Original) | Zusatz an der eigenen Industrie in der Liste |
 | `AVO_MOD_TC06` | Truck returns to: {0} | Lkw kehrt zurück zu: {0} | Checkbox in der Rückfrage zu „Standardwerte“, `{0}` = Industrie (bleibt stehen!) |
 | `AVO_MOD_TC07` | Reassigned trucks return to their own industry | Umgestellte Lkw kehren in ihre eigene Industrie zurück | Checkbox in der Rückfrage zu „Zurücksetzen“ (Kategorie / alle) |
+| `AVO_MOD_TC08` | Stand size returns to: {0} | Parkposition kehrt zurück zu: {0} | Checkbox in der Rückfrage zu „Standardwerte“ bei Flugzeugen, `{0}` = Standgröße (bleibt stehen!) |
+| `AVO_MOD_TC09` | Planes return to their own stand size | Flugzeuge kehren zu ihrer eigenen Parkposition zurück | Checkbox in der Rückfrage zu „Zurücksetzen“, nur Flugzeuge geändert |
+| `AVO_MOD_TC10` | Reassigned trucks and planes return to their own class | Umgestellte Lkw und Flugzeuge kehren in ihre eigene Klasse zurück | Checkbox in der Rückfrage zu „Zurücksetzen“, Lkw und Flugzeuge geändert |
 
 Begriffe „Standardwerte“ und die Kategorienamen aus den vorhandenen Texten der jeweiligen Sprache übernommen.
