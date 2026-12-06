@@ -22,3 +22,11 @@ Alle 24 Sprachdateien enthalten die neuen Keys (maschinell durch Claude überset
 | `AVO_MOD_TC11` | Assign this truck to the other industry anyway? | Diesen Lkw trotzdem der anderen Industrie zuordnen? | Frage, wenn der Lkw das letzte Fahrzeug seiner Kategorie / Fahrzeugklasse war |
 
 Begriffe „Standardwerte“ und die Kategorienamen aus den vorhandenen Texten der jeweiligen Sprache übernommen.
+
+## Geänderte Keys
+
+| Key | Änderung | Wo |
+|---|---|---|
+| `AVO_MOD_OP26` | Neue zweite Zeile: EN „With No Big Truck Revisited 2.1 they also do not deliver raw materials or intermediate products to zoned industry.“ / DE „Mit No Big Truck Revisited 2.1 liefern sie auch keine Rohstoffe oder Zwischenprodukte an Zonen-Industrie.“ | Tooltip des Häkchens „Large Vehicle“, das jetzt bei allen Industrie-Lkw erscheint (nicht nur Generic) |
+
+Nur Englisch (Quelle) und Deutsch angepasst. Die übrigen Sprachen zeigt Crowdin nach dem Upload der Quelle als veraltet; dort neu übersetzen.

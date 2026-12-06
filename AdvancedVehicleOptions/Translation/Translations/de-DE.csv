@@ -194,6 +194,7 @@ in jeder Kategorie im Spiel erscheinen kann."
 "AVO_MOD_OP24","Der letzte Waggon des Zuges wird mit einer Lokomotive ersetzt."
 "AVO_MOD_OP25","Als großes Fahrzeug markieren"
 "AVO_MOD_OP26","Große Fahrzeuge liefern keine Waren an kleine Geschäfte.
+Mit No Big Truck Revisited 2.1 liefern sie auch keine Rohstoffe oder Zwischenprodukte an Zonen-Industrie.
 Fahrzeuge mit mehr Ladung als ein normaler Lieferwagen (6000) sind meist Kandidaten.
 Dieses Verhalten wird durch No Big Trucks kontrolliert."
 "AVO_MOD_OP27","Kapazität des Fahrzeugs ändern."

@@ -345,9 +345,13 @@ namespace AdvancedVehicleOptionsUID.GUI
             // 1.11.0: truck class (option "assign trucks to another industry" switched on)
             UpdateTruckClass();
 
-            // Large Vehicle flag for No Big Truck: every generic industry delivery vehicle except trailers
-            // (1.10.0 - before only vehicles with a trailer, and the base game has none in this category).
-            bool largeVehicle = NoBigTruckCompatibilityPatch.IsNBTActive() == true && AdvancedVehicleOptions.ControlTruckDelivery == true && options.isDelivery == true && !options.isTrailer;
+            // Large Vehicle flag for No Big Truck: every industry truck except trailers - generic, ore, oil,
+            // forestry, farming and Industries (DLC), judged by its current class (after a 1.11.0 reassignment).
+            // 1.11.0: before only generic industry; No Big Truck Revisited 2.1 also limits raw materials and
+            // intermediate products to zoned industry. Fishing trucks stay without the flag.
+            bool largeVehicle = NoBigTruckCompatibilityPatch.IsNBTActive() == true && AdvancedVehicleOptions.ControlTruckDelivery == true
+                && !options.isTrailer && options.prefab != null && options.prefab.m_vehicleAI is CargoTruckAI
+                && VehicleClassChange.IsIndustryClass(options.prefab.m_class);
             m_rowLargeVehicle.isVisible = largeVehicle;
             if (largeVehicle)
             {

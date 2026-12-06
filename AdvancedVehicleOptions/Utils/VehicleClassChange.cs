@@ -151,7 +151,7 @@ namespace AdvancedVehicleOptionsUID
         // ---------------------------------------------------------------------------------------
 
         /// <summary>Whether a class belongs to the industries whose trucks can be reassigned.</summary>
-        private static bool IsIndustryClass(ItemClass itemClass)
+        internal static bool IsIndustryClass(ItemClass itemClass)
         {
             if (itemClass == null) return false;
             if (itemClass.m_service == ItemClass.Service.PlayerIndustry) return true;
