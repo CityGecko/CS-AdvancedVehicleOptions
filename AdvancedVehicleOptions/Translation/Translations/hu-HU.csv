@@ -182,7 +182,9 @@ megjelenhet ebben a kategóriában."
 "AVO_MOD_OP23","Utolsó kocsi cseréje mozdonyra"
 "AVO_MOD_OP24","A vonat utolsó kocsija legyen mozdony."
 "AVO_MOD_OP25","Megjelölés nagy járműként"
-"AVO_MOD_OP26","Megakadályozza, hogy a pótkocsis járművek kis épületekbe szállítsanak.
+"AVO_MOD_OP26","A nagy járművek nem szállítanak árut kis üzletekbe.
+A No Big Truck Revisited 2.1 moddal nyersanyagot és köztes terméket sem szállítanak az övezeti iparnak.
+Általában azok a járművek jöhetnek szóba, amelyek rakománya nagyobb egy átlagos furgonénál (6000).
 Ezt a funkciót a No Big Trucks mod vezérli."
 "AVO_MOD_OP27","A jármű kapacitásának módosítása."
 "AVO_MOD_OP28","Speciális kapacitás: "

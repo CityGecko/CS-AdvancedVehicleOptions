@@ -182,7 +182,9 @@ permitido para esa categoría."
 "AVO_MOD_OP23","Reemplazar el último vagón por un motor"
 "AVO_MOD_OP24","Haz que el último vagón de este tren sea un motor."
 "AVO_MOD_OP25","Marcar como vehículo grande"
-"AVO_MOD_OP26","Evita que los vehículos con trailer se envíen a edificios pequeños.
+"AVO_MOD_OP26","Los vehículos grandes no entregan mercancías a tiendas pequeñas.
+Con No Big Truck Revisited 2.1 tampoco entregan materias primas ni productos intermedios a la industria de zona.
+Los vehículos con más carga que una furgoneta normal (6000) suelen ser candidatos.
 Esta función está controlada por el mod No Big Trucks."
 "AVO_MOD_OP27","Modificar la capacidad del vehículo."
 "AVO_MOD_OP28","Capacidad especial: "

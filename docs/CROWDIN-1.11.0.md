@@ -29,7 +29,7 @@ Begriffe „Standardwerte“ und die Kategorienamen aus den vorhandenen Texten d
 |---|---|---|
 | `AVO_MOD_OP26` | Neue zweite Zeile: EN „With No Big Truck Revisited 2.1 they also do not deliver raw materials or intermediate products to zoned industry.“ / DE „Mit No Big Truck Revisited 2.1 liefern sie auch keine Rohstoffe oder Zwischenprodukte an Zonen-Industrie.“ | Tooltip des Häkchens „Large Vehicle“, das jetzt bei allen Industrie-Lkw erscheint (nicht nur Generic) |
 
-Nur Englisch (Quelle) und Deutsch angepasst. Die übrigen Sprachen zeigt Crowdin nach dem Upload der Quelle als veraltet; dort neu übersetzen.
+In allen 24 Sprachen angepasst (maschinell durch Claude). Crowdin zeigt sie nach dem Upload der Quelle als veraltet, bis die Übersetzungen importiert sind.
 
 ## zh-CN (Pull Request 52 von wkmyeve)
 

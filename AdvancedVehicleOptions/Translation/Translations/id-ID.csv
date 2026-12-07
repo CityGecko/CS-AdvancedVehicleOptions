@@ -182,7 +182,9 @@ yang diizinkan muncul untuk kategori ini."
 "AVO_MOD_OP23","Ganti gerbong terakhir dengan lokomotif"
 "AVO_MOD_OP24","Jadikan gerbong terakhir kereta ini sebagai lokomotif."
 "AVO_MOD_OP25","Tandai sebagai kendaraan besar"
-"AVO_MOD_OP26","Mencegah kendaraan dengan trailer mengantar ke bangunan kecil.
+"AVO_MOD_OP26","Kendaraan besar tidak mengantar barang ke toko kecil.
+Dengan No Big Truck Revisited 2.1, kendaraan itu juga tidak mengantar bahan mentah atau produk setengah jadi ke industri zona.
+Kendaraan dengan muatan lebih besar dari van biasa (6000) umumnya cocok ditandai.
 Fitur ini dikendalikan oleh mod No Big Trucks."
 "AVO_MOD_OP27","Ubah kapasitas kendaraan."
 "AVO_MOD_OP28","Kapasitas khusus: "

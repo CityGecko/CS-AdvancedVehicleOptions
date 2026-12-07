@@ -179,7 +179,9 @@ może się pojawić dla tej kategorii."
 "AVO_MOD_OP23","Zastąp ostatni wagon lokomotywą"
 "AVO_MOD_OP24","Spraw, by ostatni wagon tego pociągu był lokomotywą."
 "AVO_MOD_OP25","Oznacz jako duży pojazd"
-"AVO_MOD_OP26","Zapobiegaj dostawom do małych budynków przez pojazdy z przyczepą.
+"AVO_MOD_OP26","Duże pojazdy nie dostarczają towarów do małych sklepów.
+Z modem No Big Truck Revisited 2.1 nie dostarczają też surowców ani półproduktów do przemysłu strefowego.
+Zwykle nadają się pojazdy o ładunku większym niż zwykły furgon (6000).
 Ta funkcja jest kontrolowana przez moda No Big Trucks."
 "AVO_MOD_OP27","Zmień pojemność pojazdu."
 "AVO_MOD_OP28","Specjalna pojemność: "

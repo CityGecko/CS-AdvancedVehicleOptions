@@ -182,7 +182,9 @@ autorizzato a essere generato per questa categoria."
 "AVO_MOD_OP23","Sostituisci l'ultima carrozza con una motrice"
 "AVO_MOD_OP24","Rendi l'ultima carrozza di questo treno in una motrice."
 "AVO_MOD_OP25","Contrassegna come veicolo di grandi dimensioni"
-"AVO_MOD_OP26","Impedisci ai veicoli con rimorchio di consegnare ai piccoli edifici.
+"AVO_MOD_OP26","I veicoli grandi non consegnano merci ai piccoli negozi.
+Con No Big Truck Revisited 2.1 non consegnano nemmeno materie prime o prodotti intermedi all'industria di zona.
+Di solito sono adatti i veicoli con un carico maggiore di un normale furgone (6000).
 Questa funzione è controllata dalla mod No Big Trucks."
 "AVO_MOD_OP27","Modificare la capacità del veicolo."
 "AVO_MOD_OP28","Capacità Speciale: "

@@ -182,7 +182,9 @@ kategori må dukke op."
 "AVO_MOD_OP23","Erstat sidste vogn med lokomotiv"
 "AVO_MOD_OP24","Gør den sidste vogn i dette tog til et lokomotiv."
 "AVO_MOD_OP25","Markér som stort køretøj"
-"AVO_MOD_OP26","Forhindrer køretøjer med anhænger i at levere til små bygninger.
+"AVO_MOD_OP26","Store køretøjer leverer ikke varer til små butikker.
+Med No Big Truck Revisited 2.1 leverer de heller ikke råvarer eller mellemprodukter til zoneindustri.
+Køretøjer med mere last end en almindelig varevogn (6000) er normalt kandidater.
 Denne funktion styres af modet No Big Trucks."
 "AVO_MOD_OP27","Ændr køretøjets kapacitet."
 "AVO_MOD_OP28","Særlig kapacitet: "

@@ -180,7 +180,9 @@ Een willekeurige kleur wordt gekozen uit de volgende vier kleuren."
 "AVO_MOD_OP23","Vervang de laatste wagon met een locomotief"
 "AVO_MOD_OP24","De laatste wagon van de trein wordt vervangen door een locomotief."
 "AVO_MOD_OP25","Markeer as groot voertuig"
-"AVO_MOD_OP26","Voorkom dat voertuigen met aanhanger aan kleine gebouwen kunnen leveren.
+"AVO_MOD_OP26","Grote voertuigen leveren geen goederen aan kleine winkels.
+Met No Big Truck Revisited 2.1 leveren ze ook geen grondstoffen of tussenproducten aan zone-industrie.
+Voertuigen met meer lading dan een normale bestelwagen (6000) zijn meestal kandidaten.
 Dit gedrag wordt gecontroleerd door de No Big Trucks mod."
 "AVO_MOD_OP27","Verander de capaciteit van het voertuig."
 "AVO_MOD_OP28","Speciale capaciteit: "

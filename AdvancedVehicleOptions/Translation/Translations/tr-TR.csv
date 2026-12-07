@@ -166,7 +166,9 @@ Aşağıdaki dört renk arasından rastgele bir renk seçilir."
 "AVO_MOD_OP23","Son vagonu lokomotifle değiştir"
 "AVO_MOD_OP24","Bu trenin son vagonunu lokomotif olarak ayarlayın."
 "AVO_MOD_OP25","Büyük Araç olarak işaretle"
-"AVO_MOD_OP26","Römorklu araçların küçük binalara teslimat yapmasını engelleyin.
+"AVO_MOD_OP26","Büyük araçlar küçük dükkânlara mal teslim etmez.
+No Big Truck Revisited 2.1 ile bölgelenmiş sanayiye ham madde veya ara ürün de teslim etmezler.
+Normal bir kamyonetten (6000) fazla yük taşıyan araçlar genellikle uygundur.
 Bu özellik No Big Trucks modu tarafından kontrol edilir."
 "AVO_MOD_OP27","Aracın kapasitesini değiştirin."
 "AVO_MOD_OP28","Özel Kapasite: "

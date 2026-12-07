@@ -182,7 +182,9 @@ autorisé à apparaître pour cette catégorie."
 "AVO_MOD_OP23","Remplacer la dernière voiture par une motrice"
 "AVO_MOD_OP24","Faites de la dernière voiture de ce train une motrice."
 "AVO_MOD_OP25","Marquez comme grand véhicule"
-"AVO_MOD_OP26","Empêcher les véhicules avec une remorque de livrer aux petits bâtiments.
+"AVO_MOD_OP26","Les grands véhicules ne livrent pas de marchandises aux petits commerces.
+Avec No Big Truck Revisited 2.1, ils ne livrent pas non plus de matières premières ni de produits intermédiaires à l'industrie de zone.
+Les véhicules transportant plus qu'une camionnette normale (6000) sont généralement concernés.
 Cette fonctionnalité est contrôlée par le mod No Big Trucks."
 "AVO_MOD_OP27","Changez la capacité du véhicule."
 "AVO_MOD_OP28","Capacité spéciale : "

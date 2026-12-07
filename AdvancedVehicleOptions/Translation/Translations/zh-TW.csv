@@ -181,7 +181,9 @@ Vehicle/Asset Color Expander 中設定。（預設：永久啟用）"
 "AVO_MOD_OP23","將最後一節車廂換成車頭"
 "AVO_MOD_OP24","讓此列車的最後一節車廂成為車頭。"
 "AVO_MOD_OP25","標記為大型車輛"
-"AVO_MOD_OP26","禁止帶拖車的車輛送貨到小型建築。
+"AVO_MOD_OP26","大型車輛不會送貨到小型商店。
+使用 No Big Truck Revisited 2.1 時，也不會將原料或中間產品運送到分區工業。
+載貨量超過一般廂型車（6000）的車輛通常適合標記。
 此功能由 No Big Trucks 模組控制。"
 "AVO_MOD_OP27","變更車輛的容量。"
 "AVO_MOD_OP28","特殊容量： "

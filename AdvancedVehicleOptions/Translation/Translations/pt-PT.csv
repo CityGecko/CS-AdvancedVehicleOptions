@@ -187,7 +187,9 @@ veículo permitido a ser gerado nessa categoria."
 "AVO_MOD_OP23","Substituir último carro por motor"
 "AVO_MOD_OP24","Fazer o último carro desse trem ser um motor."
 "AVO_MOD_OP25","Marcar como Veículo Grande"
-"AVO_MOD_OP26","Impedir que veículos com reboque façam entregas a edifícios pequenos.
+"AVO_MOD_OP26","Os veículos grandes não entregam mercadorias a lojas pequenas.
+Com o No Big Truck Revisited 2.1, também não entregam matérias-primas nem produtos intermédios à indústria de zona.
+Os veículos com mais carga do que uma carrinha normal (6000) são geralmente candidatos.
 Esta funcionalidade é controlada pelo mod No Big Trucks."
 "AVO_MOD_OP27","Altere a capacidade do veículo."
 "AVO_MOD_OP28","Capacidade Especial: "

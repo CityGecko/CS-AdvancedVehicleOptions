@@ -183,7 +183,9 @@ povolené k vytvoření v této kategorii."
 "AVO_MOD_OP23","Nahradit poslední vůz lokomotivou"
 "AVO_MOD_OP24","Nastavte, aby poslední vůz tohoto vlaku byl lokomotiva."
 "AVO_MOD_OP25","Označit jako velké vozidlo"
-"AVO_MOD_OP26","Zabránit vozidlům s přívěsem doručovat do malých budov.
+"AVO_MOD_OP26","Velká vozidla nedoručují zboží do malých obchodů.
+S modem No Big Truck Revisited 2.1 nedoručují ani suroviny a meziprodukty do zónovaného průmyslu.
+Vhodná jsou obvykle vozidla s větším nákladem než běžná dodávka (6000).
 Tato funkce je řízena modem No Big Trucks."
 "AVO_MOD_OP27","Změnit kapacitu vozidla."
 "AVO_MOD_OP28","Speciální kapacity: "

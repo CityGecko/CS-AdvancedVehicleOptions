@@ -182,7 +182,9 @@ saa ilmestyä tässä luokassa."
 "AVO_MOD_OP23","Korvaa viimeinen vaunu veturilla"
 "AVO_MOD_OP24","Tee tämän junan viimeisestä vaunusta veturi."
 "AVO_MOD_OP25","Merkitse suureksi ajoneuvoksi"
-"AVO_MOD_OP26","Estää perävaunulliset ajoneuvot toimittamasta pieniin rakennuksiin.
+"AVO_MOD_OP26","Suuret ajoneuvot eivät toimita tavaroita pieniin kauppoihin.
+No Big Truck Revisited 2.1 -modin kanssa ne eivät myöskään toimita raaka-aineita tai välituotteita kaavoitetulle teollisuudelle.
+Sopivia ovat yleensä ajoneuvot, joiden kuorma on suurempi kuin tavallisen pakettiauton (6000).
 Tätä toimintoa ohjaa No Big Trucks -modi."
 "AVO_MOD_OP27","Muuta ajoneuvon kapasiteettia."
 "AVO_MOD_OP28","Erityiskapasiteetti: "
