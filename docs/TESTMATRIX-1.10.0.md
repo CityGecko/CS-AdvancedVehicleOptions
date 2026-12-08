@@ -47,7 +47,7 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 ## E. Speicherplätze und Presets
 
 - [x] E1 Slots 1–5: Speichern, Laden, Umbenennen, Löschen; Meldungen liegen vorn (8.12.2026, RC4, Slots 2 und 3)
-- [ ] E2 Realistic values mittel/hoch, mit und ohne „nur aktuelle Kategorie“
+- [x] E2 Realistic values mittel/hoch, mit und ohne „nur aktuelle Kategorie“ (8.12.2026, RC4: Werte in der XML stimmen mit der Tabelle)
 - [ ] E3 Mod-Presets (RVM) laden, Revision-Hinweis, Aufruf über AVO RVM Probe mit Rückkehr
 
 ## F. Mod-Kompatibilität
@@ -69,7 +69,7 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 
 ## H. Log
 
-- [ ] H1 Nach einer normalen Spielrunde: keine Exceptions von AVO im `output_log.txt`
+- [x] H1 Nach einer normalen Spielrunde: keine Exceptions von AVO im `output_log.txt` (8.12.2026, RC4; nur die abgefangene Meldung `CSharpCodeCompiler` von Monos XmlSerializer nach vielen Speicherungen, harmlos)
 - [-] H2 entfällt (Textbreiten-Messung am 4.12. entfernt)
 
 ## Gefunden beim Test am 8.12.2026, behoben in RC4
