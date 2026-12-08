@@ -33,10 +33,6 @@
 "AVO_OPT_COMP_MODS_TT","若啟用，可在 Improved Public Transport（BloodyPenguin 製作）
 和 Transport Lines Manager（Klyte 製作）中修改的設定會以紅色警告顯示。這些數值
 應只在上述模組中修改。若停用，則不顯示顏色標示。（預設：啟用）"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander：優先於 AVO 的車輛顏色"
-"AVO_OPT_COMP_VCX_TT","若 Vehicle Color Expander（Klyte 製作）啟用，此設定為永久。
-顏色由 Vehicle Color Expander 管理，數值請在
-Vehicle/Asset Color Expander 中設定。（預設：永久啟用）"
 "AVO_OPT_COMP_NBT","No Big Trucks：將一般工業車輛歸類為大型車輛"
 "AVO_OPT_COMP_NBT_TT","若啟用，可將送貨卡車標記為大型車輛，
 其派遣會由 No Big Trucks（MacSergey 製作）阻擋。（預設：啟用）"
@@ -174,7 +170,6 @@ Vehicle/Asset Color Expander 中設定。（預設：永久啟用）"
 "AVO_MOD_OP18","啟用顏色變化："
 "AVO_MOD_OP19","啟用車輛顏色變化。
 會從下列四種顏色中隨機選擇一種。"
-"AVO_MOD_OP20","顏色由 Vehicle/Asset Color Expander 管理"
 "AVO_MOD_OP21","允許此車輛出現"
 "AVO_MOD_OP22","請確保此類別中至少有一輛車
 被允許出現。"
@@ -433,3 +428,20 @@ AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
 "AVO_MOD_TC09","飛機恢復為原本的機位大小"
 "AVO_MOD_TC10","已重新指派的卡車和飛機恢復為原本的類別"
 "AVO_MOD_TC11","仍要將這輛卡車指派到其他產業嗎？"
+"AVO_MOD_FI01","全部"
+"AVO_MOD_FI02","原版"
+"AVO_MOD_FI03","工作坊"
+"AVO_MOD_FI04","工作坊：啟用"
+"AVO_MOD_FI05","工作坊：停用"
+"AVO_MOD_FI06","篩選車輛清單。
+「工作坊」也包含本機資產。
+點擊：下一個篩選
+右鍵點擊：上一個篩選"
+"AVO_MOD_FI07","篩選「{0}」已啟用。"
+"AVO_MOD_FI08","此處忽略篩選：隱藏的車輛也會被重設。"
+"AVO_MOD_FI09","行駛數值跟隨車頭：同步已啟用。"
+"AVO_MOD_FI10","目前城市中：{0}"
+"AVO_OPT_COMP_AFT_TT","新增貨運渡輪與貨運直升機。
+AVO 會在獨立的類別中顯示它們。
+貨運渡輪需要 Mass Transit。
+貨運直升機需要 Sunset Harbor。"

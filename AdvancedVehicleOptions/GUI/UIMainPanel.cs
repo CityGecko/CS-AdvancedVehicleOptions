@@ -684,17 +684,21 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (prefab == null) return;
 
             int index = IndexOfPrefab(prefab);
+            if (index < 0 && VehicleFilter.IsActive)
+            {
+                // 1.11.0: hidden by the filter - show all vehicles again
+                VehicleFilter.Current = VehicleFilter.Mode.All;
+                UpdateFilterButton();
+                PopulateList();
+                index = IndexOfPrefab(prefab);
+            }
             if (index < 0 && (m_category.selectedIndex != 0 || m_search.text != string.Empty))
             {
                 m_search.text = string.Empty;
                 m_category.selectedIndex = 0;
                 index = IndexOfPrefab(prefab);
             }
-            if (index < 0) return;
-
-            int visibleRows = Mathf.Max(1, m_vehicleList.RowCount);
-            m_vehicleList.CurrentPosition = Mathf.Max(0, index - visibleRows / 2);
-            m_vehicleList.SelectedIndex = index;   // -> OnSelectedItemChanged shows the vehicle
+            if (index >= 0) SelectInList(prefab);
         }
 
         /// <summary>
@@ -917,6 +921,112 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
         }
 
+        private const float LIST_SCROLLBAR_WIDTH = 14f;
+
+        /// <summary>1.11.0: scrollbar for the open category list, if it does not fit. Destroyed with the list.</summary>
+        private static void AddListScrollbar(UIListBox list)
+        {
+            try
+            {
+                float content = list.items.Length * list.itemHeight;
+                float visible = list.height - list.listPadding.vertical;
+                if (content <= visible) return;
+
+                list.width -= LIST_SCROLLBAR_WIDTH;
+
+                UIScrollbar scrollbar = list.AddUIComponent<UIScrollbar>();
+                scrollbar.orientation = UIOrientation.Vertical;
+                scrollbar.size = new Vector2(LIST_SCROLLBAR_WIDTH, list.height);
+                scrollbar.relativePosition = new Vector3(list.width, 0f);
+                scrollbar.incrementAmount = list.itemHeight;
+
+                UISlicedSprite track = scrollbar.AddUIComponent<UISlicedSprite>();
+                track.relativePosition = Vector2.zero;
+                track.size = scrollbar.size;
+                track.fillDirection = UIFillDirection.Vertical;
+                track.spriteName = "ScrollbarTrack";
+                scrollbar.trackObject = track;
+
+                UISlicedSprite thumb = track.AddUIComponent<UISlicedSprite>();
+                thumb.relativePosition = Vector2.zero;
+                thumb.width = LIST_SCROLLBAR_WIDTH - 4f;
+                thumb.minimumSize = new Vector2(LIST_SCROLLBAR_WIDTH - 4f, 30f);
+                thumb.fillDirection = UIFillDirection.Vertical;
+                thumb.spriteName = "ScrollbarThumb";
+                scrollbar.thumbObject = thumb;
+
+                scrollbar.minValue = 0f;
+                scrollbar.maxValue = content;
+                scrollbar.scrollSize = visible;
+
+                list.scrollbar = scrollbar;   // scrolls the list to its top
+                list.EnsureVisible(Mathf.Max(0, list.selectedIndex));
+                scrollbar.value = list.scrollPosition;
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception adding the scrollbar of the category list");
+            }
+        }
+
+        // ----- Filter next to the search (1.11.0) -----
+        private UIButton m_filter;
+
+        private const float FILTER_MIN_WIDTH = 90f;
+        private const float FILTER_MAX_WIDTH = 170f;
+        private static readonly Color32 FilterActiveColor = new Color32(255, 205, 40, 255);
+
+        /// <summary>Creates the filter button, as wide as its longest text (smaller text if that is too much).</summary>
+        private void SetupFilter()
+        {
+            m_filter = UIUtils.CreateButton(this);
+            m_filter.height = 30f;
+            m_filter.tooltip = Translations.Translate("AVO_MOD_FI06");
+            m_filter.buttonsMask = UIMouseButton.Left | UIMouseButton.Right;
+
+            float textWidth = 0f;
+            foreach (string key in VehicleFilter.LabelKeys)
+                textWidth = Mathf.Max(textWidth, MeasureText(Translations.Translate(key), m_filter.textScale));
+            float room = FILTER_MAX_WIDTH - 16f;
+            if (textWidth > room)
+            {
+                m_filter.textScale *= room / textWidth;
+                textWidth = room;
+            }
+            m_filter.width = Mathf.Ceil(Mathf.Max(FILTER_MIN_WIDTH, textWidth + 16f));
+
+            m_filter.eventClick += (c, p) =>
+            {
+                VehicleInfo selected = (m_vehicleList.SelectedItem as VehicleOptions)?.prefab;
+                VehicleFilter.Switch((p.buttons & UIMouseButton.Right) != 0 ? -1 : 1);
+                UpdateFilterButton();
+                PopulateList();
+                SelectInList(selected);   // stays selected if the new list has it
+                m_keyCatcher?.Focus();
+            };
+            UpdateFilterButton();
+        }
+
+        private void UpdateFilterButton()
+        {
+            if (m_filter == null) return;
+            m_filter.text = VehicleFilter.CurrentLabel;
+            Color32 color = VehicleFilter.IsActive ? FilterActiveColor : new Color32(255, 255, 255, 255);
+            m_filter.textColor = color;
+            m_filter.hoveredTextColor = color;
+            m_filter.pressedTextColor = color;
+            m_filter.focusedTextColor = color;
+        }
+
+        private bool SelectInList(VehicleInfo prefab)
+        {
+            int index = prefab != null ? IndexOfPrefab(prefab) : -1;
+            if (index < 0) return false;
+            m_vehicleList.CurrentPosition = Mathf.Max(0, index - Mathf.Max(1, m_vehicleList.RowCount) / 2);
+            m_vehicleList.SelectedIndex = index;   // -> OnSelectedItemChanged shows the vehicle
+            return true;
+        }
+
         private static string CategoryKey(int i) => "AVO_MOD_CAT" + (i < 10 ? "0" : string.Empty) + i;
 
         internal void SetupControls()
@@ -969,7 +1079,9 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_category.processMarkup = true;
             m_category.eventDropdownOpen += (UIDropDown dropdown, UIListBox popup, ref bool overridden) =>
             {
-                if (popup != null) popup.processMarkup = true;
+                if (popup == null) return;
+                popup.processMarkup = true;
+                AddListScrollbar(popup);
             };
 
             m_category.eventSelectedIndexChanged += (c, t) =>
@@ -1038,7 +1150,7 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             // Grid of two rows above the list:  label | icon column | field up to the list's right edge
             //   "Category" | warning marker | dropdown
-            //   "Search"   | (X)            | search field
+            //   "Search"   | (X)            | search field | filter (1.11.0)
             // The dropdown gets the whole width - the longest category name (Ukrainian, ~290 px, measured 3.12.2026)
             // fits without shrinking; dropdown, search field and list end at the same right edge.
             float searchY = offset + TOOLBAR_HEIGHT;
@@ -1053,7 +1165,9 @@ namespace AdvancedVehicleOptionsUID.GUI
                 offset + Mathf.Floor((m_category.height - CATEGORY_WARNING_SIZE) / 2));
 
             searchLabel.relativePosition = new Vector3(2 * MARGIN, searchY);
-            m_search.width = m_category.width;
+            SetupFilter();
+            m_filter.relativePosition = new Vector3(rightEdge - m_filter.width, searchY);
+            m_search.width = m_category.width - m_filter.width - MARGIN;
             m_search.horizontalAlignment = UIHorizontalAlignment.Left;
             m_search.relativePosition = new Vector3(fieldX, searchY);
             m_clearSearch.relativePosition = new Vector3(iconX + Mathf.Floor((iconColumn - CLEAR_SEARCH_SIZE) / 2),
@@ -1209,6 +1323,8 @@ namespace AdvancedVehicleOptionsUID.GUI
                 string categoryName = SelectedCategoryName;
                 string message = Translations.Translate("AVO_MOD_MP58");
                 if (category.HasValue) message += "\n\n" + string.Format(Translations.Translate("AVO_MOD_MP135"), categoryName);
+                // 1.11.0: the filter only changes what the list shows
+                if (VehicleFilter.IsActive) message += "\n\n" + Translations.Translate("AVO_MOD_FI08");
 
                 // 1.11.0: trucks in another industry and planes at another stand size keep it - they go back only with
                 // the check box (off), which is shown if there are such vehicles
@@ -1317,6 +1433,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             for (int i = 0; i < m_optionsList.Length; i++)
             {
                 if (m_optionsList[i] != null &&
+                    VehicleFilter.Matches(m_optionsList[i]) &&
                     (m_category.selectedIndex == 0 || m_optionsList[i].category.ToString() == englishCategory[m_category.selectedIndex]) &&
                     (String.IsNullOrEmpty(m_search.text.Trim()) || m_optionsList[i].localizedName.ToLower().Contains(m_search.text.Trim().ToLower())))
                 {
@@ -1425,6 +1542,8 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_emptyTitle.text = Translations.Translate("AVO_MOD_MP75");
                 m_emptyHint.text = string.Empty;
             }
+            if (VehicleFilter.IsActive)
+                m_emptyHint.text = (m_emptyHint.text + "\n" + string.Format(Translations.Translate("AVO_MOD_FI07"), VehicleFilter.CurrentLabel)).Trim();
 
             int otherMatches = searching && m_category.selectedIndex != 0 ? CountMatchesInAllCategories(search) : 0;
             m_emptyClearSearch.isVisible = searching;
@@ -1455,7 +1574,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             int count = 0;
             for (int i = 0; i < m_optionsList.Length; i++)
             {
-                if (m_optionsList[i] != null && m_optionsList[i].localizedName.ToLower().Contains(lower)) count++;
+                if (m_optionsList[i] != null && VehicleFilter.Matches(m_optionsList[i]) && m_optionsList[i].localizedName.ToLower().Contains(lower)) count++;
             }
             return count;
         }

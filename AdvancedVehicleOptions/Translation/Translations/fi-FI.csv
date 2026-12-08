@@ -34,10 +34,6 @@ Voi rikkoa pelin tarkoitetun tasapainon. Arvoja ei ole dokumentoitu."
 "AVO_OPT_COMP_MODS_TT","Kun käytössä, asetukset, joita voi muuttaa Improved Public Transport (tekijä BloodyPenguin)-
 ja Transport Lines Manager (tekijä Klyte) -modeissa, näytetään punaisella varoitusvärillä. Arvoja tulisi
 muokata vain näissä modeissa. Kun pois käytöstä, värimerkintää ei näytetä. (oletus: käytössä)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Etusija AVO:n ajoneuvovärien sijaan"
-"AVO_OPT_COMP_VCX_TT","Pysyvä asetus, jos Vehicle Color Expander (tekijä Klyte) on käytössä.
-Värejä hallitsee Vehicle Color Expander. Arvot määritetään
-Vehicle/Asset Color Expanderissa. (oletus: pysyvästi käytössä)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Luokittele yleisen teollisuuden ajoneuvot suuriksi ajoneuvoiksi"
 "AVO_OPT_COMP_NBT_TT","Kun käytössä, jakeluautot voi merkitä suuriksi ajoneuvoiksi. Lähettämisen
 estää silloin No Big Trucks (tekijä MacSergey). (oletus: käytössä)"
@@ -175,7 +171,6 @@ Määrittää, kuinka paljon ajoneuvo nyökkää eteen/taakse jarrutettaessa tai
 "AVO_MOD_OP18","Ota värivaihtelut käyttöön:"
 "AVO_MOD_OP19","Ota ajoneuvon värivaihtelut käyttöön.
 Väri valitaan satunnaisesti seuraavista neljästä väristä."
-"AVO_MOD_OP20","Värejä hallitsee Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Salli tämän ajoneuvon ilmestyä"
 "AVO_MOD_OP22","Varmista, että vähintään yksi ajoneuvo
 saa ilmestyä tässä luokassa."
@@ -434,3 +429,20 @@ Sen perävaunut seuraavat sitä.
 "AVO_MOD_TC09","Lentokoneet palaavat omaan seisontapaikan kokoonsa"
 "AVO_MOD_TC10","Siirretyt kuorma-autot ja lentokoneet palaavat omaan luokkaansa"
 "AVO_MOD_TC11","Siirretäänkö tämä kuorma-auto silti toiselle teollisuudelle?"
+"AVO_MOD_FI01","Kaikki"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: päällä"
+"AVO_MOD_FI05","Workshop: pois"
+"AVO_MOD_FI06","Suodattaa ajoneuvoluettelon.
+'Workshop' sisältää myös paikalliset assetit.
+Napsautus: seuraava suodatin
+Oikea painike: edellinen suodatin"
+"AVO_MOD_FI07","Suodatin '{0}' on käytössä."
+"AVO_MOD_FI08","Suodatinta ei huomioida: myös piilotetut ajoneuvot palautetaan."
+"AVO_MOD_FI09","Ajoarvot seuraavat veturia: synkronointi on päällä."
+"AVO_MOD_FI10","Nyt kaupungissa: {0}"
+"AVO_OPT_COMP_AFT_TT","Lisää rahtilautat ja rahtihelikopterit.
+AVO näyttää ne omissa luokissaan.
+Rahtilautat vaativat Mass Transitin.
+Rahtihelikopterit vaativat Sunset Harborin."

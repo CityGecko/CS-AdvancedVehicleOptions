@@ -36,11 +36,6 @@ Pode desequilibrar a jogabilidade pretendida. Os valores não estão documentado
 e no Transport Lines Manager (Klyte) serão apresentadas com uma cor de aviso vermelha. Os valores
 devem ser editados apenas nesses mods. Se desativado, a coloração não será exibida. 
 (predefinição: ativado)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: prioridade sobre a coloração de veículos do AVO"
-"AVO_OPT_COMP_VCX_TT","Definição permanente, se o Vehicle Color Expander (Klyte) estiver ativo. 
-A gestão de cores é controlada pelo Vehicle Color Expander. Os valores
-serão configurados no Vehicle/Asset Color Expander. 
-(predefinição: permanentemente ativado)"
 "AVO_OPT_COMP_NBT","Sem caminhões grandes: classifique os veículos de indústria genérica como veículo grande"
 "AVO_OPT_COMP_NBT_TT","Se ativado, os camiões de entrega podem ser classificados como veículos
 grandes. O envio será bloqueado pelo No Big Trucks (MacSergey). 
@@ -180,7 +175,6 @@ Define o quanto o veículo se inclina para a frente/trás ao travar ou acelerar.
 "AVO_MOD_OP18","Ativar variações de cor:"
 "AVO_MOD_OP19","Ativar variações de cor dos veículos.
 Uma cor aleatória é escolhida entre as quatro cores seguintes."
-"AVO_MOD_OP20","As cores são geridas pelo Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Permitir que este veículo seja gerado"
 "AVO_MOD_OP22","Certifique-se de que tem pelo menos um
 veículo permitido a ser gerado nessa categoria."
@@ -440,3 +434,20 @@ Os seus reboques acompanham-no.
 "AVO_MOD_TC09","Os aviões regressam ao seu próprio tamanho de paragem"
 "AVO_MOD_TC10","Os camiões e aviões reatribuídos regressam à sua própria classe"
 "AVO_MOD_TC11","Atribuir mesmo assim este camião à outra indústria?"
+"AVO_MOD_FI01","Todos"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: ativos"
+"AVO_MOD_FI05","Workshop: inativos"
+"AVO_MOD_FI06","Filtra a lista de veículos.
+'Workshop' inclui os assets locais.
+Clique: filtro seguinte
+Clique direito: filtro anterior"
+"AVO_MOD_FI07","O filtro '{0}' está ativo."
+"AVO_MOD_FI08","O filtro é ignorado: os veículos ocultos também são repostos."
+"AVO_MOD_FI09","Os valores de condução seguem a locomotiva: a sincronização está ativa."
+"AVO_MOD_FI10","Atualmente na cidade: {0}"
+"AVO_OPT_COMP_AFT_TT","Adiciona ferries de carga e helicópteros de carga.
+O AVO mostra-os em categorias próprias.
+Os ferries de carga requerem Mass Transit.
+Os helicópteros de carga requerem Sunset Harbor."

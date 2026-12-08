@@ -34,10 +34,6 @@ AVO_OPT_COMP_MODS,Display Compatibility Warnings for Mods
 AVO_OPT_COMP_MODS_TT,"If enabled, settings which can be modified in Improved Public Transport (by BloodyPenguin)
 and Transport Lines Manager (by Klyte) will be shown with red warning color. Values should
 be edited in these mods only. If disabled, the coloring will not shown. (default: enabled)"
-AVO_OPT_COMP_VCX,Vehicle/Asset Color Expander: Priority over AVO vehicle coloring
-AVO_OPT_COMP_VCX_TT,"Permanent setting, if Vehicle Color Expander (by Klyte) is active. 
-The color management is controlled by Vehicle Color Expander. Values will 
-be configured in Vehicle/Asset Color Expander. (default: permanent enabled)"
 AVO_OPT_COMP_NBT,No Big Trucks: Classify Generic Industry vehicles as Large Vehicle
 AVO_OPT_COMP_NBT_TT,"If enabled, Delivery Trucks can be tagged as Large Vehicles. Dispatch 
 will be blocked by No Big Trucks (by MacSergey). (default: enabled)"
@@ -175,7 +171,6 @@ Defines how much the vehicle nods forward/backward when braking or accelerating.
 AVO_MOD_OP18,Enable Color variations:
 AVO_MOD_OP19,"Enable vehicle Color variations.
 A random color is chosen between the four following colors."
-AVO_MOD_OP20,Colors are managed by Vehicle/Asset Color Expander
 AVO_MOD_OP21,Allow this vehicle to spawn
 AVO_MOD_OP22,"Make sure you have at least one vehicle
 allowed to spawn for that category."
@@ -434,3 +429,20 @@ Its trailers follow it.
 "AVO_MOD_TC09","Planes return to their own stand size"
 "AVO_MOD_TC10","Reassigned trucks and planes return to their own class"
 "AVO_MOD_TC11","Assign this truck to the other industry anyway?"
+"AVO_MOD_FI01","All"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: on"
+"AVO_MOD_FI05","Workshop: off"
+"AVO_MOD_FI06","Filters the vehicle list.
+'Workshop' includes local assets.
+Click: next filter
+Right click: previous filter"
+"AVO_MOD_FI07","The filter '{0}' is active."
+"AVO_MOD_FI08","The filter is ignored: hidden vehicles are reset too."
+"AVO_MOD_FI09","Driving values follow the engine: synchronization is on."
+"AVO_MOD_FI10","Currently in the city: {0}"
+"AVO_OPT_COMP_AFT_TT","Adds cargo ferries and cargo helicopters.
+AVO lists them in their own categories.
+Cargo ferries need Mass Transit.
+Cargo helicopters need Sunset Harbor."

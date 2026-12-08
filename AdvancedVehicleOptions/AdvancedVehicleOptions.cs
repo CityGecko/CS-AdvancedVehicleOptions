@@ -240,16 +240,30 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
-        /// <summary>One line in the compatibility tab: a mod AVO works with and whether it is active.</summary>
-        private static void AddModStatus(UIHelperBase group, string modName, bool active, string tooltip)
+        private static readonly Color32 ModActiveColor = new Color32(120, 205, 120, 255);
+        private static readonly Color32 ModInactiveColor = new Color32(150, 150, 150, 255);
+        private static readonly Color32 ModHoverColor = new Color32(180, 230, 255, 255);
+
+        /// <summary>
+        /// One line in the compatibility tab: a mod AVO works with and whether it is active. A click opens its Workshop
+        /// page (1.11.0): the version that is active, otherwise the first of <paramref name="workshopIDs"/>.
+        /// </summary>
+        private static void AddModStatus(UIHelperBase group, string modName, bool active, string tooltip, params ulong[] workshopIDs)
         {
             UIComponent panel = ((UIHelper)group).self as UIComponent;
             if (panel == null) return;
             UILabel label = panel.AddUIComponent<UILabel>();
             label.text = modName + ": " + Translations.Translate(active ? "AVO_OPT_COMP_ACTIVE" : "AVO_OPT_COMP_INACTIVE");
-            label.textColor = active ? new Color32(120, 205, 120, 255) : new Color32(150, 150, 150, 255);
-            label.tooltip = tooltip;
+            Color32 color = active ? ModActiveColor : ModInactiveColor;
+            label.textColor = color;
             label.padding = new RectOffset(4, 0, 2, 2);
+
+            string open = Translations.Translate("AVO_MOD_MP81");
+            label.tooltip = string.IsNullOrEmpty(tooltip) ? open : tooltip + "\n\n" + open;
+            label.isInteractive = true;
+            label.eventMouseEnter += (c, p) => label.textColor = ModHoverColor;
+            label.eventMouseLeave += (c, p) => label.textColor = color;
+            label.eventClick += (c, p) => WorkshopLink.Open(WorkshopLink.ActiveOrFirst(workshopIDs));
         }
 
         /// <summary>Is a mod with this name active (Realistic Vehicle Motion has no other check in AVO)?</summary>
@@ -433,11 +447,12 @@ namespace AdvancedVehicleOptionsUID
                 // 1.10.0: the mods AVO works with and whether they are active; the setting for a mod follows below
                 // only while it is active
                 Group_Compatibility.AddSpace(6);
-                AddModStatus(Group_Compatibility, "Improved Public Transport", IPTCompatibilityPatch.IsIPTActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"));
-                AddModStatus(Group_Compatibility, "Improved Public Transport Essentials", IPTCompatibilityPatch.IsIPTEssentialsActive(), string.Empty);
-                AddModStatus(Group_Compatibility, "Transport Lines Manager", TLMCompatibilityPatch.IsTLMActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"));
-                AddModStatus(Group_Compatibility, "No Big Truck", NoBigTruckCompatibilityPatch.IsNBTActive() || NoBigTruckCompatibilityPatch.IsNBTBetaActive(), Translations.Translate("AVO_OPT_COMP_NBT_TT"));
-                AddModStatus(Group_Compatibility, "Realistic Vehicle Motion", IsModActive("Realistic Vehicle Motion"), Translations.Translate("AVO_OPT_COMP_RVM_TT"));
+                AddModStatus(Group_Compatibility, "Improved Public Transport", IPTCompatibilityPatch.IsIPTActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"), 3773802930UL, 3690061052UL, 928128676UL, 2802148604UL);
+                AddModStatus(Group_Compatibility, "Improved Public Transport Essentials", IPTCompatibilityPatch.IsIPTEssentialsActive(), string.Empty, 3714961481UL);
+                AddModStatus(Group_Compatibility, "Transport Lines Manager", TLMCompatibilityPatch.IsTLMActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"), 3007903394UL, 1312767991UL);
+                AddModStatus(Group_Compatibility, "No Big Truck", NoBigTruckCompatibilityPatch.IsNBTActive() || NoBigTruckCompatibilityPatch.IsNBTBetaActive(), Translations.Translate("AVO_OPT_COMP_NBT_TT"), NoBigTruckRevisitedHint.RevisitedWorkshopID, 2069057130UL);
+                AddModStatus(Group_Compatibility, "Realistic Vehicle Motion", IsModActive("Realistic Vehicle Motion"), Translations.Translate("AVO_OPT_COMP_RVM_TT"), 3847339014UL);
+                AddModStatus(Group_Compatibility, "Additional Freight Transporters", ModUtils.GetEnabledAssembly("AdditionalFreightTransporters") != null, Translations.Translate("AVO_OPT_COMP_AFT_TT"), 3124442037UL);
                 Group_Compatibility.AddSpace(6);
 
                 // Default = True, as AVO shall color shared mod setting values in red.

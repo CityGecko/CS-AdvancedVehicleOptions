@@ -186,14 +186,7 @@ namespace AdvancedVehicleOptionsUID.Compatibility
 
         private static void OpenWorkshopPage()
         {
-            if (PlatformService.IsOverlayEnabled())
-            {
-                PlatformService.ActivateGameOverlayToWorkshopItem(new PublishedFileId(RevisitedWorkshopID));
-            }
-            else
-            {
-                Application.OpenURL("https://steamcommunity.com/sharedfiles/filedetails/?id=" + RevisitedWorkshopID);
-            }
+            WorkshopLink.Open(RevisitedWorkshopID);
         }
     }
 }

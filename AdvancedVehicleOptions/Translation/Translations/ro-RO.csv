@@ -34,10 +34,6 @@ Poate dezechilibra jocul așa cum a fost gândit. Valorile nu sunt documentate."
 "AVO_OPT_COMP_MODS_TT","Dacă este activat, setările care pot fi modificate în Improved Public Transport (de BloodyPenguin)
 și Transport Lines Manager (de Klyte) sunt afișate cu culoarea roșie de avertizare. Aceste valori ar trebui
 editate doar în modurile respective. Dacă este dezactivat, colorarea nu este afișată. (implicit: activat)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Prioritate față de culorile vehiculelor din AVO"
-"AVO_OPT_COMP_VCX_TT","Setare permanentă dacă Vehicle Color Expander (de Klyte) este activ.
-Culorile sunt gestionate de Vehicle Color Expander. Valorile se configurează
-în Vehicle/Asset Color Expander. (implicit: activat permanent)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Clasifică vehiculele industriei generale ca vehicule mari"
 "AVO_OPT_COMP_NBT_TT","Dacă este activat, camioanele de livrare pot fi marcate ca vehicule mari. Trimiterea lor
 este apoi blocată de No Big Trucks (de MacSergey). (implicit: activat)"
@@ -175,7 +171,6 @@ Stabilește cât de mult se apleacă vehiculul înainte/înapoi la frânare sau 
 "AVO_MOD_OP18","Activează variațiile de culoare:"
 "AVO_MOD_OP19","Activează variațiile de culoare ale vehiculului.
 Se alege aleatoriu o culoare dintre următoarele patru."
-"AVO_MOD_OP20","Culorile sunt gestionate de Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Permite apariția acestui vehicul"
 "AVO_MOD_OP22","Asigură-te că cel puțin un vehicul
 are voie să apară în această categorie."
@@ -434,3 +429,20 @@ Remorcile lui îl urmează.
 "AVO_MOD_TC09","Avioanele revin la propria mărime a standului"
 "AVO_MOD_TC10","Camioanele și avioanele reatribuite revin la propria clasă"
 "AVO_MOD_TC11","Atribui totuși acest camion celeilalte industrii?"
+"AVO_MOD_FI01","Toate"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: active"
+"AVO_MOD_FI05","Workshop: inactive"
+"AVO_MOD_FI06","Filtrează lista de vehicule.
+'Workshop' include și asset-urile locale.
+Clic: filtrul următor
+Clic dreapta: filtrul anterior"
+"AVO_MOD_FI07","Filtrul '{0}' este activ."
+"AVO_MOD_FI08","Filtrul este ignorat: și vehiculele ascunse sunt resetate."
+"AVO_MOD_FI09","Valorile de rulare urmează locomotiva: sincronizarea este activă."
+"AVO_MOD_FI10","În prezent în oraș: {0}"
+"AVO_OPT_COMP_AFT_TT","Adaugă feriboturi de marfă și elicoptere de marfă.
+AVO le afișează în categorii proprii.
+Feriboturile de marfă necesită Mass Transit.
+Elicopterele de marfă necesită Sunset Harbor."

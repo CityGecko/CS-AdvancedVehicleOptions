@@ -476,10 +476,24 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
         /// <summary>Hint row "differs from its engine" for the shown vehicle (hidden for engines and matching trailers).</summary>
+        private static readonly Color32 FollowsEngineColor = new Color32(185, 185, 185, 255);
+
         private void UpdateTrailerHint()
         {
             System.Collections.Generic.List<string> keys = m_options != null && m_options.isTrailer ? TrailerCheck.Differences(m_options) : null;
-            m_rowTrailerHint.isVisible = keys != null;
+
+            // 1.11.0: wagon that follows its engine - driving values locked, the hint says why
+            bool followsEngine = keys == null && VehicleOptionsEditor.FollowsEngine(m_options);
+            foreach (UITextField field in new[] { m_maxSpeed, m_acceleration, m_braking, m_turning, m_springs, m_dampers, m_leanMultiplier, m_nodMultiplier })
+                field.isEnabled = !followsEngine;
+
+            m_rowTrailerHint.isVisible = keys != null || followsEngine;
+            m_trailerHint.textColor = followsEngine ? FollowsEngineColor : WarningTextColor;
+            if (followsEngine)
+            {
+                m_trailerHint.text = Translations.Translate("AVO_MOD_FI09");
+                m_rowTrailerHint.height = m_trailerHint.height + 4f;
+            }
             if (keys == null) return;
 
             string text = TrailerCheck.Describe(keys);
@@ -995,6 +1009,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_initialized = true;
             };
 
+            // 1.11.0: current number of vehicles already in the tooltip (counted when the mouse gets there)
+            m_clearVehicles.eventMouseEnter += (c, p) => ShowCountInTooltip(m_clearVehicles, "AVO_MOD_OP39", false);
+            m_clearParked.eventMouseEnter += (c, p) => ShowCountInTooltip(m_clearParked, "AVO_MOD_OP41", true);
+
             m_clearVehicles.eventClick += OnClearVehicleClicked;
             m_clearParked.eventClick += OnClearVehicleClicked;
             m_lineoverview.eventClick += OnlineoverviewClicked;
@@ -1170,6 +1188,13 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_color1_hex.text = m_options.color1.ToString();
             m_color2_hex.text = m_options.color2.ToString();
             m_color3_hex.text = m_options.color3.ToString();
+        }
+
+        private void ShowCountInTooltip(UIButton button, string tooltipKey, bool parked)
+        {
+            if (m_options?.prefab == null) return;
+            button.tooltip = Translations.Translate(tooltipKey) + "\n\n" +
+                string.Format(Translations.Translate("AVO_MOD_FI10"), AdvancedVehicleOptions.CountVehicles(m_options.prefab, parked));
         }
 
         protected void OnClearVehicleClicked(UIComponent component, UIMouseEventParameter p)

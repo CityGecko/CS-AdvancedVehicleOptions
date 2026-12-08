@@ -25,8 +25,6 @@
 "AVO_OPT_COMP","兼容性"
 "AVO_OPT_COMP_MODS","显示模组兼容性警告"
 "AVO_OPT_COMP_MODS_TT","若启用，可由 Improved Public Transport 和 Transport Lines Manager 修改的设置将以红色警告颜色显示。这些数值应仅在这些模组中编辑。若禁用，则不会显示该颜色标记。（默认：启用）"
-"AVO_OPT_COMP_VCX","Asset Color Expander：优先于 AVO 载具着色"
-"AVO_OPT_COMP_VCX_TT","当 Asset Color Expander 处于启用状态时，此为永久设置。颜色管理由 Asset Color Expander 控制。相关数值需在 Asset Color Expander 中配置。（默认：永久启用）"
 "AVO_OPT_COMP_NBT","No Big Trucks：将通用工业载具归类为大型载具"
 "AVO_OPT_COMP_NBT_TT","启用后，货运卡车可被标记为大型载具。No Big Trucks 将阻止其调度。（默认：启用）"
 "AVO_OPT_SUP","帮助"
@@ -158,7 +156,6 @@
 "AVO_MOD_OP18","启用颜色变化："
 "AVO_MOD_OP19","启用载具颜色变化。
 将从以下四种颜色中随机选择一种。"
-"AVO_MOD_OP20","颜色由 Asset Color Expander 管理"
 "AVO_MOD_OP21","允许生成此载具"
 "AVO_MOD_OP22","请确保该类别中至少有一种载具被允许生成。"
 "AVO_MOD_OP23","将末节车厢替换为牵引机车"
@@ -410,3 +407,20 @@ AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
 "AVO_MOD_TC09","飞机恢复为原本的停机位大小"
 "AVO_MOD_TC10","已重新分配的卡车和飞机恢复为原本的类别"
 "AVO_MOD_TC11","仍要将这辆卡车分配到其他产业吗？"
+"AVO_MOD_FI01","全部"
+"AVO_MOD_FI02","原版"
+"AVO_MOD_FI03","创意工坊"
+"AVO_MOD_FI04","创意工坊：启用"
+"AVO_MOD_FI05","创意工坊：禁用"
+"AVO_MOD_FI06","筛选载具列表。
+“创意工坊”也包括本地资产。
+单击：下一个筛选
+右键单击：上一个筛选"
+"AVO_MOD_FI07","筛选“{0}”已启用。"
+"AVO_MOD_FI08","此处忽略筛选：隐藏的载具也会被重置。"
+"AVO_MOD_FI09","行驶数值跟随牵引机车：同步已启用。"
+"AVO_MOD_FI10","当前城市中：{0}"
+"AVO_OPT_COMP_AFT_TT","添加货运渡轮和货运直升机。
+AVO 在单独的类别中显示它们。
+货运渡轮需要 Mass Transit。
+货运直升机需要 Sunset Harbor。"

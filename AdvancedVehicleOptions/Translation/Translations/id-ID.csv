@@ -34,10 +34,6 @@ Dapat mengganggu keseimbangan gameplay. Nilainya tidak didokumentasikan."
 "AVO_OPT_COMP_MODS_TT","Jika aktif, pengaturan yang dapat diubah di Improved Public Transport (oleh BloodyPenguin)
 dan Transport Lines Manager (oleh Klyte) ditampilkan dengan warna peringatan merah. Nilai tersebut sebaiknya
 hanya diubah di mod tersebut. Jika nonaktif, pewarnaan tidak ditampilkan. (default: aktif)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Prioritas di atas warna kendaraan AVO"
-"AVO_OPT_COMP_VCX_TT","Pengaturan permanen jika Vehicle Color Expander (oleh Klyte) aktif.
-Warna dikelola oleh Vehicle Color Expander. Nilainya diatur
-di Vehicle/Asset Color Expander. (default: selalu aktif)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Golongkan kendaraan industri umum sebagai kendaraan besar"
 "AVO_OPT_COMP_NBT_TT","Jika aktif, truk pengiriman dapat ditandai sebagai kendaraan besar. Pengirimannya
 lalu diblokir oleh No Big Trucks (oleh MacSergey). (default: aktif)"
@@ -175,7 +171,6 @@ Menentukan seberapa besar kendaraan mengangguk maju/mundur saat mengerem atau be
 "AVO_MOD_OP18","Aktifkan variasi warna:"
 "AVO_MOD_OP19","Aktifkan variasi warna kendaraan.
 Warna dipilih secara acak dari empat warna berikut."
-"AVO_MOD_OP20","Warna dikelola oleh Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Izinkan kendaraan ini muncul"
 "AVO_MOD_OP22","Pastikan setidaknya ada satu kendaraan
 yang diizinkan muncul untuk kategori ini."
@@ -434,3 +429,20 @@ Trailernya ikut.
 "AVO_MOD_TC09","Pesawat kembali ke ukuran tempat parkirnya sendiri"
 "AVO_MOD_TC10","Truk dan pesawat yang dipindahkan kembali ke kelasnya sendiri"
 "AVO_MOD_TC11","Tetap tetapkan truk ini ke industri lain?"
+"AVO_MOD_FI01","Semua"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: aktif"
+"AVO_MOD_FI05","Workshop: nonaktif"
+"AVO_MOD_FI06","Memfilter daftar kendaraan.
+'Workshop' mencakup aset lokal.
+Klik: filter berikutnya
+Klik kanan: filter sebelumnya"
+"AVO_MOD_FI07","Filter '{0}' aktif."
+"AVO_MOD_FI08","Filter diabaikan: kendaraan tersembunyi juga direset."
+"AVO_MOD_FI09","Nilai berkendara mengikuti lokomotif: sinkronisasi aktif."
+"AVO_MOD_FI10","Saat ini di kota: {0}"
+"AVO_OPT_COMP_AFT_TT","Menambahkan feri kargo dan helikopter kargo.
+AVO menampilkannya dalam kategori tersendiri.
+Feri kargo memerlukan Mass Transit.
+Helikopter kargo memerlukan Sunset Harbor."

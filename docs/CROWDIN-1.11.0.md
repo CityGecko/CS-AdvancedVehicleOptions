@@ -35,3 +35,19 @@ In allen 24 Sprachen angepasst (maschinell durch Claude). Crowdin zeigt sie nach
 
 131 Texte aus dem Pull Request übernommen, OP26 neu übersetzt, OP31/OP34 korrigiert (Linienübersicht des Spiels, nicht TLM), 58 neuere Texte an die Begriffe angeglichen (载具, 拖车, 默认值, 全部重置).
 Nach dem Push in Crowdin importieren („Always import new translations“ an, Sync Now, wieder aus), sonst kann der nächste Abgleich sie überschreiben.
+
+## Beta 2 (8.12.2026)
+
+Neue Keys, in allen 24 Sprachen maschinell durch Claude übersetzt:
+
+| Key | Deutsch | Wo |
+|---|---|---|
+| `AVO_MOD_FI01`–`FI05` | Alle, Vanilla, Workshop, Workshop aktiv, Workshop inaktiv | Filter-Knopf neben der Suche (kurz halten!) |
+| `AVO_MOD_FI06` | Filtert die Fahrzeugliste. … | Tooltip des Filter-Knopfs |
+| `AVO_MOD_FI07` | Der Filter „{0}“ ist aktiv. | Hinweis bei leerer Liste, `{0}` = Filter (bleibt stehen!) |
+| `AVO_MOD_FI08` | Der Filter zählt hier nicht: … | Rückfrage zu „Zurücksetzen“ |
+| `AVO_MOD_FI09` | Die Fahrwerte folgen der Zugmaschine: … | Hinweis über gesperrten Fahrwerten eines Waggons |
+| `AVO_MOD_FI10` | Derzeit in der Stadt: {0} | Tooltip von „Fahrende/Parkende entfernen“, `{0}` = Anzahl (bleibt stehen!) |
+| `AVO_OPT_COMP_AFT_TT` | Fügt Frachtfähren und Frachthubschrauber hinzu. … | Reiter „Mod-Kompatibilität“, Additional Freight Transporters |
+
+Entfernt (seit 1.10.0 RC5 ungenutzt): `AVO_OPT_COMP_VCX`, `AVO_OPT_COMP_VCX_TT`, `AVO_MOD_OP20`.

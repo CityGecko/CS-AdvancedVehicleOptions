@@ -34,10 +34,6 @@ Có thể làm mất cân bằng lối chơi được thiết kế. Các giá tr
 "AVO_OPT_COMP_MODS_TT","Nếu bật, các cài đặt có thể chỉnh trong Improved Public Transport (của BloodyPenguin)
 và Transport Lines Manager (của Klyte) sẽ được tô màu đỏ cảnh báo. Chỉ nên chỉnh các giá trị này
 trong các mod đó. Nếu tắt, màu cảnh báo sẽ không hiển thị. (mặc định: bật)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Ưu tiên hơn màu phương tiện của AVO"
-"AVO_OPT_COMP_VCX_TT","Cài đặt cố định nếu Vehicle Color Expander (của Klyte) đang hoạt động.
-Màu sắc do Vehicle Color Expander quản lý. Các giá trị được cấu hình
-trong Vehicle/Asset Color Expander. (mặc định: luôn bật)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Xếp phương tiện công nghiệp chung vào loại phương tiện lớn"
 "AVO_OPT_COMP_NBT_TT","Nếu bật, xe tải giao hàng có thể được đánh dấu là phương tiện lớn. Việc điều xe
 khi đó sẽ bị No Big Trucks (của MacSergey) chặn. (mặc định: bật)"
@@ -175,7 +171,6 @@ Quyết định phương tiện chúi về trước/sau bao nhiêu khi phanh ho�
 "AVO_MOD_OP18","Bật biến thể màu:"
 "AVO_MOD_OP19","Bật biến thể màu cho phương tiện.
 Một màu ngẫu nhiên được chọn trong bốn màu sau."
-"AVO_MOD_OP20","Màu sắc do Vehicle/Asset Color Expander quản lý"
 "AVO_MOD_OP21","Cho phép phương tiện này xuất hiện"
 "AVO_MOD_OP22","Hãy đảm bảo có ít nhất một phương tiện
 được phép xuất hiện trong danh mục này."
@@ -434,3 +429,20 @@ Rơ-moóc của nó đi theo.
 "AVO_MOD_TC09","Máy bay trở về kích thước bãi đỗ của chính nó"
 "AVO_MOD_TC10","Xe tải và máy bay đã gán lại trở về lớp của chính nó"
 "AVO_MOD_TC11","Vẫn gán xe tải này cho ngành công nghiệp khác?"
+"AVO_MOD_FI01","Tất cả"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: bật"
+"AVO_MOD_FI05","Workshop: tắt"
+"AVO_MOD_FI06","Lọc danh sách phương tiện.
+'Workshop' gồm cả tài sản cục bộ.
+Nhấp: bộ lọc tiếp theo
+Nhấp phải: bộ lọc trước"
+"AVO_MOD_FI07","Bộ lọc '{0}' đang bật."
+"AVO_MOD_FI08","Bộ lọc không được áp dụng: phương tiện bị ẩn cũng được đặt lại."
+"AVO_MOD_FI09","Giá trị vận hành theo đầu máy: đồng bộ đang bật."
+"AVO_MOD_FI10","Hiện có trong thành phố: {0}"
+"AVO_OPT_COMP_AFT_TT","Thêm phà hàng hóa và trực thăng hàng hóa.
+AVO hiển thị chúng trong các danh mục riêng.
+Phà hàng hóa cần Mass Transit.
+Trực thăng hàng hóa cần Sunset Harbor."

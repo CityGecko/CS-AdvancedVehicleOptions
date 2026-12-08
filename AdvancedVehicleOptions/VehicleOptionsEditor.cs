@@ -139,6 +139,29 @@ namespace AdvancedVehicleOptionsUID
             Save();
         }
 
+        /// <summary>
+        /// 1.11.0: wagon whose driving values follow its engine - the synchronization is remembered as on, and the wagon
+        /// already has the engine's values. A change here would be overwritten with the next change of the engine.
+        /// </summary>
+        internal static bool FollowsEngine(VehicleOptions options)
+        {
+            if (!AdvancedVehicleOptions.RememberSyncTrailerSetting || !AdvancedVehicleOptions.LastSyncTrailerSetting) return false;
+
+            VehicleInfo wagon = options?.prefab;
+            VehicleInfo engine = options?.engineInfo;
+            if (wagon == null || engine == null || engine == wagon) return false;
+            // the same condition as SyncTrailersToEngine
+            if (engine.m_vehicleType != VehicleInfo.VehicleType.Train || !IsTrailerSyncLevel(engine.m_class.m_level)) return false;
+
+            float[] wagonValues = DefaultOptions.CurrentDriving(wagon);
+            float[] engineValues = DefaultOptions.CurrentDriving(engine);
+            for (int i = 0; i < wagonValues.Length; i++)
+            {
+                if (Mathf.Abs(wagonValues[i] - engineValues[i]) > 0.001f) return false;
+            }
+            return true;
+        }
+
         /// <summary>State the "sync trailers" checkbox starts with when a vehicle is shown.</summary>
         internal static bool InitialSyncTrailersSetting()
         {

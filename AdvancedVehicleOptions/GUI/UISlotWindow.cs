@@ -174,6 +174,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                 row.Rename = CreateButton(Translations.Translate("AVO_MOD_MP92"), BUTTON_WIDTH);
                 row.Rename.relativePosition = new Vector3(x + 2 * (BUTTON_WIDTH + BUTTON_GAP), y);
                 row.Rename.eventClick += (c, p) => OnRename(row);
+                // 1.11.0: only for a changed name (Escape restores the text without eventTextChanged)
+                row.Name.eventTextChanged += (c, t) => UpdateRename(row);
+                row.Name.eventTextCancelled += (c, t) => UpdateRename(row);
+                row.Name.eventLostFocus += (c, p) => UpdateRename(row);
 
                 row.Delete = CreateButton(Translations.Translate("AVO_MOD_MP93"), BUTTON_WIDTH);
                 row.Delete.relativePosition = new Vector3(x + 3 * (BUTTON_WIDTH + BUTTON_GAP), y);
@@ -496,9 +500,16 @@ namespace AdvancedVehicleOptionsUID.GUI
                     : Translations.Translate("AVO_MOD_MP88");
 
                 row.Load.isEnabled = exists;
-                if (row.Rename != null) row.Rename.isEnabled = exists;
+                UpdateRename(row);
                 if (row.Delete != null) row.Delete.isEnabled = exists;
             }
+        }
+
+        /// <summary>1.11.0: "Rename" only if the name in the field differs from the stored one.</summary>
+        private void UpdateRename(Row row)
+        {
+            if (row.Rename == null) return;
+            row.Rename.isEnabled = row.State != null && row.State.Exists && DisplayName(row) != StoredName(row);
         }
 
         private string DisplayName(Row row)

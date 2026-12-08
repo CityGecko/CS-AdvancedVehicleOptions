@@ -33,10 +33,6 @@ AVOのUIはホットキーから起動できます (デフォルト: 無効 - UI
 "AVO_OPT_COMP_MODS_TT","有効時は、Improved Public Transport (by BloodyPenguin) と、
 Transport Lines Manager (by Klyte) で変更可能な設定を赤色で警告表示します
 数値は各MODで変更して、無効の場合は色付けをしません (デフォルト: 有効)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: AVOの車両カラーリングより優先"
-"AVO_OPT_COMP_VCX_TT","Vehicle Color Expander (by Klyte) が有効の場合は、恒久的に設定されます
-カラーリングの管理は、Vehicle Color Expanderによって制御されます
-数値は、Vehicle/Asset Color Expanderで設定します (デフォルト: 恒久的に有効)"
 "AVO_OPT_COMP_NBT","No Big Trucks: 一般産業用のトラックを大型トラックに分類"
 "AVO_OPT_COMP_NBT_TT","有効時は、配送トラックの一部を大型トラックとして指定できます
 配送時に、No Big Trucks (by MacSergey) でブロックされます (デフォルト: 有効)"
@@ -174,7 +170,6 @@ Tips: マウスホイールを使うと、より速くカテゴリーを移動�
 "AVO_MOD_OP18","カラーバリエーションを有効化:"
 "AVO_MOD_OP19","車両のカラーバリエーションを有効化します
 以下の4色の間でランダムなカラーが選択されます"
-"AVO_MOD_OP20","Vehicle/Asset Color Expanderによって、カラーを管理中です"
 "AVO_MOD_OP21","車両のスポーンを許可"
 "AVO_MOD_OP22","選択中のカテゴリ内でスポーンできる車両が、
 最低でも1種類あることを確認してください"
@@ -433,3 +428,20 @@ AVO の「インポート / エクスポート」から読み込めます。"
 "AVO_MOD_TC09","航空機を元の駐機場のサイズに戻す"
 "AVO_MOD_TC10","割り当てを変更したトラックと航空機を元のクラスに戻す"
 "AVO_MOD_TC11","それでもこのトラックを別の産業に割り当てますか？"
+"AVO_MOD_FI01","すべて"
+"AVO_MOD_FI02","バニラ"
+"AVO_MOD_FI03","ワークショップ"
+"AVO_MOD_FI04","ワークショップ: 有効"
+"AVO_MOD_FI05","ワークショップ: 無効"
+"AVO_MOD_FI06","車両リストを絞り込みます。
+「ワークショップ」にはローカルアセットも含まれます。
+クリック: 次のフィルター
+右クリック: 前のフィルター"
+"AVO_MOD_FI07","フィルター「{0}」が有効です。"
+"AVO_MOD_FI08","フィルターは無視され、非表示の車両もリセットされます。"
+"AVO_MOD_FI09","走行値は先頭車両に従います（同期が有効です）。"
+"AVO_MOD_FI10","現在の市内の台数: {0}"
+"AVO_OPT_COMP_AFT_TT","貨物フェリーと貨物ヘリコプターを追加します。
+AVO では専用のカテゴリーに表示されます。
+貨物フェリーには Mass Transit が必要です。
+貨物ヘリコプターには Sunset Harbor が必要です。"
