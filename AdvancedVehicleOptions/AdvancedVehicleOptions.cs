@@ -24,7 +24,7 @@ namespace AdvancedVehicleOptionsUID
         // Game version this build is made and tested for (shown in the title and in "What's New")
         public const string GameVersion = "1.21.2-f5";
 
-        public static string Version => "1.11.0 Beta 1 Patch " + GameVersion;   // beta for testers; final: "1.11.0 Patch "
+        public static string Version => "1.11.0 Beta 2 Patch " + GameVersion;   // beta for testers; final: "1.11.0 Patch "
 
         /// <summary>Build time of this DLL (from AssemblyInformationalVersion "1.10.0+yyyy-MM-dd HH:mm"), or empty.</summary>
         public static string BuildTime
@@ -434,33 +434,13 @@ namespace AdvancedVehicleOptionsUID
                 // only while it is active
                 Group_Compatibility.AddSpace(6);
                 AddModStatus(Group_Compatibility, "Improved Public Transport", IPTCompatibilityPatch.IsIPTActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"));
+                AddModStatus(Group_Compatibility, "Improved Public Transport Essentials", IPTCompatibilityPatch.IsIPTEssentialsActive(), string.Empty);
                 AddModStatus(Group_Compatibility, "Transport Lines Manager", TLMCompatibilityPatch.IsTLMActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"));
-                AddModStatus(Group_Compatibility, "Vehicle / Asset Color Expander", VCXCompatibilityPatch.IsVCXActive() && VCXCompatibilityPatch.IsACXActive(), Translations.Translate("AVO_OPT_COMP_VCX_TT"));
                 AddModStatus(Group_Compatibility, "No Big Truck", NoBigTruckCompatibilityPatch.IsNBTActive() || NoBigTruckCompatibilityPatch.IsNBTBetaActive(), Translations.Translate("AVO_OPT_COMP_NBT_TT"));
                 AddModStatus(Group_Compatibility, "Realistic Vehicle Motion", IsModActive("Realistic Vehicle Motion"), Translations.Translate("AVO_OPT_COMP_RVM_TT"));
                 Group_Compatibility.AddSpace(6);
 
                 // Default = True, as AVO shall color shared mod setting values in red.
-
-                // Checkbox for Vehicle Color Expander
-
-                UICheckBox OverrideVCX_Box = (UICheckBox)Group_Compatibility.AddCheckbox(Translations.Translate("AVO_OPT_COMP_VCX"), AdvancedVehicleOptions.OverrideVCX, (b) =>
-                {
-                    AdvancedVehicleOptions.OverrideVCX = b;
-                    ModSettings.Save();
-                });
-
-                OverrideVCX_Box.tooltip = Translations.Translate("AVO_OPT_COMP_VCX_TT");
-
-                //Always True, if AVO shall not override Vehicle Color Expander / Asset Color Expander settings. As there is no Settings for Vehicle Color Expander / Asset Color Expander. AVO will show the option, but user cannot change anything as long readOnly is True.
-
-                OverrideVCX_Box.readOnly = true;
-                OverrideVCX_Box.label.textColor = Color.gray;
-
-                if (!VCXCompatibilityPatch.IsVCXActive() | !VCXCompatibilityPatch.IsACXActive())
-                {
-                    RemoveOption(OverrideVCX_Box);   // mod not active: no check box and no gap (disabled ones kept their space)
-                }
 
                 // Checkbox for No Big Trucks
 
@@ -703,7 +683,6 @@ namespace AdvancedVehicleOptionsUID
         internal static bool GroupTrailers = true;          // 1.10.0: trailers below their engine, indented
         internal static bool AskBeforeRemoving = true;      // 1.10.0: question before "Remove Driving / Parked"   // 1.10.0: category list alphabetical instead of AVO's order
         internal static bool AllowTruckClassChange;         // 1.11.0: truck class symbol in the vehicle options (default off)
-        internal static bool OverrideVCX ;
         internal static bool OverrideCompatibilityWarnings;
         internal static bool ControlTruckDelivery;
 
