@@ -85,3 +85,6 @@ Geprüft am 8.12.2026 in einem Durchgang mit allen neun DLCs aus (auch Airports)
 - Waggon: Fahrwerte sperren, wenn der Anhänger-Sync aktiv ist. Der Haken gilt für alle Züge und wird nur mit „Remember Engine/Trailer Synchronisation setting“ gemerkt; nur Waggons sperren, die schon zur Lok passen. Hinweistext am Feld.
 - „Fahrende/Parkende entfernen“: aktuelle Anzahl schon im Tooltip zeigen (steht bisher in der Rückfrage).
 - Slot-Fenster: „Umbenennen“ nur aktiv, wenn der Name im Feld vom gespeicherten abweicht; nach dem Umbenennen wieder inaktiv (`UISlotWindow.RefreshRows`).
+- Kategorienliste: Scrollbalken in der aufgeklappten Liste (bisher nur Mausrad, `UIUtils.CreateDropDown`).
+- Fahrzeugliste: Filter-Schalter neben der Suche (alle, nur Vanilla, nur Workshop alle/aktiv/inaktiv).
+- Reiter „Kompatibilität“: Additional Freight Transporters anzeigen.
