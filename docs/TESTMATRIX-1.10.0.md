@@ -23,7 +23,7 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 - [ ] B4 Industries fehlt: keine Spieler-Industrie, kein Post-Dienst; Frachtflugzeuge nur mit Industries oder Airports
 - [ ] B5 Snowfall fehlt: keine Tram; Wartung nur mit Snowfall oder Parklife
 - [ ] B6 Parklife / Financial Districts / Race Day fehlen: keine Touren / Geldtransporte / Rennwagen und Rennräder
-- [ ] B7 Frachtfähren und Frachthubschrauber nur mit dem Mod Additional Freight Transporters
+- [x] B7 Frachtfähren und Frachthubschrauber nur mit dem Mod Additional Freight Transporters (8.12.2026, RC4: beide Kategorien mit dem Mod da)
 - [ ] B8 Natural Disasters fehlt: keine Katastrophen-Kategorien
 
 ## C. Hauptfenster
@@ -48,7 +48,7 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 
 - [x] E1 Slots 1–5: Speichern, Laden, Umbenennen, Löschen; Meldungen liegen vorn (8.12.2026, RC4, Slots 2 und 3)
 - [x] E2 Realistic values mittel/hoch, mit und ohne „nur aktuelle Kategorie“ (8.12.2026, RC4: Werte in der XML stimmen mit der Tabelle)
-- [ ] E3 Mod-Presets (RVM) laden, Revision-Hinweis, Aufruf über AVO RVM Probe mit Rückkehr
+- [x] E3 Mod-Presets (RVM) laden, Revision-Hinweis, Aufruf über AVO RVM Probe mit Rückkehr (8.12.2026, RC4: Laden geprüft; Aufruf über die Probe und Revision-Hinweis nicht erneut)
 
 ## F. Mod-Kompatibilität
 
