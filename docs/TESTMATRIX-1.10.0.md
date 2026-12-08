@@ -7,10 +7,10 @@ nur, wenn es mit anderen Einstellungen (DLC, Mods, Auflösung) noch nicht geprü
 ## A. Spielumgebung
 
 - [ ] A1 Frisches Spiel ohne Settings-Datei: AVO startet mit Standardwerten, What's New erscheint einmal
-- [ ] A2 Upgrade von 1.9.16: vorhandene `AdvancedVehicleOptions_Settings.xml` und `_VehicleData.xml` werden gelesen, nichts geht verloren
-- [ ] A3 Spielstand mit AVO-Daten aus 1.9.16 laden: Werte stimmen
+- [x] A2 Upgrade von 1.9.16: vorhandene `AdvancedVehicleOptions_Settings.xml` und `_VehicleData.xml` werden gelesen, nichts geht verloren (8.12.2026, RC3: 277/277 Fahrzeuge, alle Einstellungen)
+- [x] A3 Spielstand mit AVO-Daten aus 1.9.16 laden: Werte stimmen (8.12.2026, Spielstand vom 21.11.)
 - [ ] A4 Ohne Workshop-Mods (`--noWorkshop`) und mit Workshop-Mods je einmal starten
-- [ ] A5 Hauptmenü → Spielstand → Hauptmenü → anderer Spielstand: kein Fehler im Log, Fenster funktioniert
+- [x] A5 Hauptmenü → Spielstand → Hauptmenü → anderer Spielstand: kein Fehler im Log, Fenster funktioniert (8.12.2026)
 
 ## B. DLC-Kombinationen (Kategorien und Felder)
 
@@ -70,4 +70,9 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 ## H. Log
 
 - [ ] H1 Nach einer normalen Spielrunde: keine Exceptions von AVO im `output_log.txt`
-- [ ] H2 Mit detailliertem Logging: Textbreiten-Messung erscheint, keine Fehler
+- [-] H2 entfällt (Textbreiten-Messung am 4.12. entfernt)
+
+## Gefunden beim Test am 8.12.2026 (geplant für 1.11.0, harmlos)
+
+- Tempo-Feld anklicken und verlassen schreibt den gerundeten Anzeigewert zurück (20 -> 20,08 bei mph; wie in 1.9.16). Lösung: unveränderte Zahl nicht speichern (`OnMaxSpeedSubmitted`).
+- Log bei jedem Start: `duplicate translation key LANGUAGE_GAME` für 18 Dateien in `Translations/Core` (AlgernonCommons). Anzeige richtig.
