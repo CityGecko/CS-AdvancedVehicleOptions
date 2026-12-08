@@ -132,9 +132,11 @@ AVO_MOD_MP55,"Click here to cycle through the existing vehicles of that type.
 Hold down Shift Key for zooming directly to vehicle."
 AVO_MOD_MP56,Click here to remove the selected vehicle.
 AVO_MOD_MP57,Confirm Reset Configuration
-AVO_MOD_MP58,"Reset all vehicles to the game's values?
+AVO_MOD_MP58,"Reset vehicles to the game's values?
 
-All your changes to the vehicles are removed.
+'Reset All': all vehicles.
+'Reset Category': only the vehicles of the current category.
+Your changes to these vehicles are removed.
 
 With autosave on, slot 1 (Standard) is overwritten too."
 AVO_MOD_MP59,All vehicle configuration and customized settings have been reset to the Game Defaults.
@@ -192,7 +194,7 @@ AVO_MOD_OP31,Manage Spawning in Transport Line Overview
 AVO_MOD_OP32,"Open the Transport Line Overview 
 and manage the vehicle spawning."
 AVO_MOD_OP33,Click for User Guide: Spawn Control
-AVO_MOD_OP34,"Trailers spawning is controlled 
+AVO_MOD_OP34,"Trailer spawning is controlled 
 by the main vehicle. Settings must be configured 
 from the Transport Line Overview panel."
 AVO_MOD_OP35,Default Values
@@ -367,3 +369,49 @@ AVO_OPT_COMP_ACTIVE,active
 AVO_OPT_COMP_INACTIVE,not active
 AVO_OPT_COMP_RVM_TT,"Provides vehicle presets for AVO (AVO_Presets.xml).
 Load them in AVO under Import / Export."
+AVO_MOD_MP133,"Reset Category"
+AVO_MOD_MP134,"Cancel"
+AVO_MOD_MP135,"Current category: {0}"
+AVO_MOD_MP136,"The vehicles of category {0} were reset to the game's values."
+AVO_MOD_MP137,"Choose a category first - under 'All Vehicles' only 'Reset All' is possible."
+AVO_OPT_GEN_CATORDER,"Order of categories"
+AVO_OPT_GEN_CATORDER_STD,"AVO standard"
+AVO_OPT_GEN_CATORDER_ABC,"Alphabetical"
+AVO_OPT_GEN_CATORDER_TT,"Order of the categories in the AVO window: AVO's own order, or alphabetical by name in your language ('All Vehicles' stays first)."
+AVO_MOD_MP138,"Differs from its engine: {0}"
+AVO_MOD_MP139,"On the engine, 'Synchronize Engine with Trailer' aligns the values."
+AVO_MOD_MP140,"Reset …"
+AVO_MOD_MP141,"Remove {0} driving vehicle(s) of type '{1}'?
+
+Passengers and cargo in them are lost.
+This cannot be undone."
+AVO_MOD_MP142,"Remove {0} parked vehicle(s) of type '{1}'?
+
+This cannot be undone."
+AVO_MOD_MP143,"Remove ALL {0} driving vehicles in the city (all types)?
+
+Passengers and cargo in them are lost.
+This cannot be undone."
+AVO_MOD_MP144,"Remove ALL {0} parked vehicles in the city (all types)?
+
+This cannot be undone."
+AVO_MOD_MP145,"There are no driving vehicles to remove."
+AVO_MOD_MP146,"There are no parked vehicles to remove."
+AVO_MOD_MP147,"Restore the game's values for '{0}'?
+
+Changed: {1}.
+
+With autosave on, slot 1 (Standard) is overwritten too."
+AVO_OPT_GEN_GROUPTRAILERS,"Show trailers below their engine (indented)"
+AVO_OPT_GEN_GROUPTRAILERS_TT,"Trailers are listed right below their engine with a connecting line. Off: one alphabetical list as before."
+AVO_OPT_GEN_ASKREMOVE,"Ask before removing vehicles"
+AVO_OPT_GEN_ASKREMOVE_TT,"Asks before 'Remove Driving' and 'Remove Parked' and shows how many vehicles are affected."
+AVO_OPT_GRP_DISPLAY,Display
+AVO_OPT_GRP_BEHAVIOUR,Behavior
+AVO_MOD_MP148,"Trailers spawn together with their engine.
+Allow or forbid spawning on the engine."
+AVO_MOD_MP149,"Local passenger trains run on your own lines: choose their vehicles in the Transport Line Overview (click here).
+Intercity trains of outside connections use 'Allow this vehicle to spawn'."
+AVO_MOD_MP150,Line Overview
+AVO_MOD_MP151,"Camper trailers belong to no engine: the game hitches them at random to the cars of arriving tourists.
+Without camper trailers, tourists use camper vans or ordinary cars."

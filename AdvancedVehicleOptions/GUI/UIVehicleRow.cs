@@ -21,6 +21,10 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float NameX = 55f;
         private const float SteamIconSize = 25f;
         private const float ScrollbarSpace = 20f;
+        private const float TrailerIndent = 29f;       // 1.10.0: trailers indented under their engine (icon right after the arrow)
+        private const float TrailerIconSize = 26f;
+        private const float WarningSize = 20f;          // 1.10.0: trailer differs from its engine
+        private static readonly Color32 ConnectorColor = new Color32(140, 140, 140, 255);
 
         private static readonly Color32 EnabledTextColor = new Color32(255, 255, 255, 255);
         private static readonly Color32 DisabledTextColor = new Color32(128, 128, 128, 255);
@@ -29,6 +33,32 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UISprite m_disabled;
         private UILabel m_name;
         private UISprite m_steamIcon;
+        private UISprite m_trailerWarning;
+        private UISprite m_connectorDown;   // "└" in front of a trailer
+        private UISprite m_connectorRight;
+        private UITextureSprite m_connectorArrow;  // small white triangle at the end of the line (drawn here)
+
+        private static Texture2D s_triangle;
+
+        /// <summary>A small triangle pointing right (5 x 9 px: columns 9, 7, 5, 3, 1 px high - even steps), drawn once - the game's arrow sprites have empty
+        /// borders and did not sit on the line.</summary>
+        private static Texture2D Triangle
+        {
+            get
+            {
+                if (s_triangle != null) return s_triangle;
+                const int w = 5, h = 9;
+                s_triangle = new Texture2D(w, h, TextureFormat.ARGB32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+                for (int x = 0; x < w; x++)
+                {
+                    int half = 4 - x;   // full height on the left, one pixel on the right
+                    for (int y = 0; y < h; y++)
+                        s_triangle.SetPixel(x, y, Mathf.Abs(y - 4) <= half ? Color.white : Color.clear);
+                }
+                s_triangle.Apply();
+                return s_triangle;
+            }
+        }
 
         private VehicleOptions m_options;
 
@@ -41,13 +71,48 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             if (m_icon == null) SetupControls();
 
+            // Trailers: indented, smaller icon, a "└" line from the engine above
+            bool trailer = m_options.isTrailer && AdvancedVehicleOptions.GroupTrailers;
+            float indent = trailer ? TrailerIndent : 0f;
+            float iconSize = trailer ? TrailerIconSize : IconSize;
+
             m_icon.spriteName = UIMainPanel.vehicleIconList[(int)m_options.category];
             m_icon.size = m_icon.spriteInfo.pixelSize;
-            UIUtils.ResizeIcon(m_icon, new Vector2(IconSize, IconSize));
-            m_icon.relativePosition = new Vector3(IconX, Mathf.Floor((height - m_icon.height) / 2));
+            UIUtils.ResizeIcon(m_icon, new Vector2(iconSize, iconSize));
+            m_icon.relativePosition = new Vector3(IconX + indent + Mathf.Floor((IconSize - m_icon.width) / 2), Mathf.Floor((height - m_icon.height) / 2));
+            m_disabled.relativePosition = new Vector3(IconX + indent, Mathf.Floor((height - m_disabled.height) / 2));
+
+            m_connectorDown.isVisible = trailer;
+            m_connectorRight.isVisible = trailer;
+            m_connectorArrow.isVisible = trailer;
+            if (trailer)
+            {
+                // thin "└" (1 px wide lines from the borderless EmptySprite) ending in a small white arrow
+                // vertical line centred under the engine's icon (the icon is centred in its IconSize box)
+                float lineX = IconX + Mathf.Floor(IconSize / 2);
+                float middle = Mathf.Floor(height / 2);
+                m_connectorDown.size = new Vector2(1f, middle + 1f);
+                m_connectorDown.relativePosition = new Vector3(lineX, 0f);
+                m_connectorRight.size = new Vector2(6f, 1f);
+                m_connectorRight.relativePosition = new Vector3(lineX, middle);
+                m_connectorArrow.size = new Vector2(5f, 9f);
+                m_connectorArrow.relativePosition = new Vector3(lineX + 6f, middle - 4f);   // centred on the 1 px line, 5 px before the icon
+            }
+            else
+            {
+                indent = 0f;
+            }
+            // (icon and name were placed with the indent above; for a non-grouped trailer it stays 0)
+
+            // Trailer whose driving values differ from its engine's: warning sign left of the Workshop icon
+            System.Collections.Generic.List<string> differences = trailer ? TrailerCheck.Differences(m_options) : null;
+            m_trailerWarning.isVisible = differences != null;
+            if (differences != null) m_trailerWarning.tooltip = TrailerCheck.Describe(differences);
+            m_trailerWarning.relativePosition = new Vector3(width - SteamIconSize - ScrollbarSpace - WarningSize - 4f, Mathf.Floor((height - WarningSize) / 2));
 
             m_name.text = m_options.localizedName;
-            m_name.width = width - NameX - SteamIconSize - ScrollbarSpace - 10f;
+            m_name.relativePosition = new Vector3(NameX + indent, 0f);
+            m_name.width = width - NameX - indent - SteamIconSize - WarningSize - ScrollbarSpace - 14f;
 
             // Public transport vehicles whose spawning is controlled by the game are always allowed
             if (m_options.isPublicTransportGame && !m_options.enabled)
@@ -127,6 +192,26 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_name.clipChildren = true;
             m_name.relativePosition = new Vector3(NameX, 0f);
             m_name.isInteractive = false;
+
+            m_connectorDown = AddUIComponent<UISprite>();
+            m_connectorDown.spriteName = "EmptySprite";   // borderless: can be 1 px thin
+            m_connectorDown.color = ConnectorColor;
+            m_connectorDown.isInteractive = false;
+            m_connectorRight = AddUIComponent<UISprite>();
+            m_connectorRight.spriteName = "EmptySprite";
+            m_connectorRight.color = ConnectorColor;
+            m_connectorRight.isInteractive = false;
+            m_connectorArrow = AddUIComponent<UITextureSprite>();
+            m_connectorArrow.texture = Triangle;
+            m_connectorArrow.color = ConnectorColor;   // grey like the line
+            m_connectorArrow.isInteractive = false;
+
+            m_trailerWarning = AddUIComponent<UISprite>();
+            m_trailerWarning.spriteName = "IconWarning";
+            if (m_trailerWarning.spriteInfo == null) m_trailerWarning.spriteName = "NotificationIconNotHappy";
+            m_trailerWarning.size = new Vector2(WarningSize, WarningSize);
+            m_trailerWarning.isVisible = false;
+            TooltipPlacement.AttachOne(m_trailerWarning);
 
             m_steamIcon = AddUIComponent<UISprite>();
             m_steamIcon.spriteName = "SteamWorkshop";

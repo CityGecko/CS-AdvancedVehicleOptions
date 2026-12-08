@@ -137,9 +137,11 @@ no ficheiro de configuração externo."
 Mantenha premida a tecla Shift para aproximar diretamente o veículo."
 "AVO_MOD_MP56","Clique aqui para remover o veículo selecionado."
 "AVO_MOD_MP57","Confirmar Configuração de Redefinição"
-"AVO_MOD_MP58","Repor todos os veículos para os valores do jogo?
+"AVO_MOD_MP58","Repor os veículos para os valores do jogo?
 
-Todas as suas alterações aos veículos são removidas.
+""Redefinir Tudo"": todos os veículos.
+""Redefinir categoria"": apenas os veículos da categoria atual.
+As suas alterações a estes veículos são removidas.
 
 Com a gravação automática ativa, o espaço 1 (Padrão) também é substituído."
 "AVO_MOD_MP59","Todas as configurações do veículo e configurações personalizadas foram redefinidas para os Padrões do Jogo."
@@ -372,3 +374,49 @@ Carregue-as no AVO em Importar / Exportar."
 - Opções do mod em três separadores, com o estado dos mods suportados.
 - ""Marcar como Veículo Grande"" (No Big Truck) para todos os veículos de entrega; aviso quando se usa o No Big Truck original.
 - A mudança de idioma tem efeito imediato; todos os textos novos em 23 idiomas."
+"AVO_MOD_MP133","Redefinir categoria"
+"AVO_MOD_MP134","Cancelar"
+"AVO_MOD_MP135","Categoria atual: {0}"
+"AVO_MOD_MP136","Os veículos da categoria {0} foram repostos para os valores do jogo."
+"AVO_MOD_MP137","Escolha primeiro uma categoria – em ""Todos os veículos"" só é possível ""Redefinir Tudo""."
+"AVO_OPT_GEN_CATORDER","Ordem das categorias"
+"AVO_OPT_GEN_CATORDER_STD","Padrão do AVO"
+"AVO_OPT_GEN_CATORDER_ABC","Alfabética"
+"AVO_OPT_GEN_CATORDER_TT","Ordem das categorias na janela do AVO: a ordem própria do AVO ou alfabética pelo nome no seu idioma (""Todos os veículos"" fica no topo)."
+"AVO_MOD_MP138","Difere do seu veículo trator: {0}"
+"AVO_MOD_MP139","No veículo trator, ""Sincronizar Motor com Trailer"" iguala os valores."
+"AVO_MOD_MP140","Redefinir …"
+"AVO_MOD_MP141","Remover {0} veículo(s) em circulação do tipo '{1}'?
+
+Os passageiros e a carga a bordo perdem-se.
+Não é possível anular."
+"AVO_MOD_MP142","Remover {0} veículo(s) estacionado(s) do tipo '{1}'?
+
+Não é possível anular."
+"AVO_MOD_MP143","Remover TODOS os {0} veículos em circulação da cidade (todos os tipos)?
+
+Os passageiros e a carga a bordo perdem-se.
+Não é possível anular."
+"AVO_MOD_MP144","Remover TODOS os {0} veículos estacionados da cidade (todos os tipos)?
+
+Não é possível anular."
+"AVO_MOD_MP145","Não há veículos em circulação para remover."
+"AVO_MOD_MP146","Não há veículos estacionados para remover."
+"AVO_MOD_MP147","Repor os valores do jogo para '{0}'?
+
+Alterado: {1}.
+
+Com a gravação automática ativa, o espaço 1 (Padrão) também é substituído."
+"AVO_OPT_GEN_GROUPTRAILERS","Mostrar reboques sob o seu veículo trator (recuados)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Os reboques aparecem logo abaixo do seu veículo trator com uma linha de ligação. Desligado: uma lista alfabética como antes."
+"AVO_OPT_GEN_ASKREMOVE","Perguntar antes de remover veículos"
+"AVO_OPT_GEN_ASKREMOVE_TT","Pergunta antes de remover veículos em circulação ou estacionados e mostra quantos são afetados."
+"AVO_OPT_GRP_DISPLAY","Apresentação"
+"AVO_OPT_GRP_BEHAVIOUR","Comportamento"
+"AVO_MOD_MP148","Os reboques aparecem juntamente com o seu veículo trator.
+Permita ou proíba o aparecimento no veículo trator."
+"AVO_MOD_MP149","Os comboios de passageiros locais circulam nas suas próprias linhas: escolha os veículos na vista geral das linhas (clique aqui).
+Os comboios intercidades das ligações exteriores usam ""Permitir que este veículo seja gerado""."
+"AVO_MOD_MP150","Vista de linhas"
+"AVO_MOD_MP151","As caravanas não pertencem a nenhum veículo trator: o jogo atrela-as ao acaso aos carros dos turistas que chegam.
+Sem caravanas, os turistas usam autocaravanas ou carros normais."

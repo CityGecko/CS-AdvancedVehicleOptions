@@ -184,25 +184,59 @@ namespace AdvancedVehicleOptionsUID
         private static void FitOptionTabs(UITabContainer container)
         {
             if (container == null) return;
-            float tallest = 0f;
-            foreach (UIComponent page in container.components)
-            {
-                float height = 0f;
-                UIPanel panel = page as UIPanel;
-                foreach (UIComponent child in page.components)
-                {
-                    height += child.height + (panel != null ? panel.autoLayoutPadding.vertical : 0);
-                }
-                tallest = Mathf.Max(tallest, height + 10f);
-            }
-            container.height = tallest;
+            SizeOptionTabs(container);
             for (int i = 0; i < container.components.Count; i++)
             {
-                UIComponent page = container.components[i];
-                page.height = tallest;
                 // The tabstrip hides the other pages only on the first click - at the start all three were shown on top
                 // of each other
-                page.isVisible = i == 0;
+                container.components[i].isVisible = i == 0;
+            }
+
+            // The groups get their final size only later (in a loaded city e.g. after the layout of the options
+            // panel), so the pages were too short and the last group was cut off: size again on every change and
+            // whenever the options are shown.
+            foreach (UIComponent page in container.components)
+            {
+                foreach (UIComponent group in page.components)
+                {
+                    group.eventSizeChanged += (c, size) => SizeOptionTabs(container);
+                }
+            }
+            if (container.parent != null) container.parent.eventVisibilityChanged += (c, visible) => { if (visible) SizeOptionTabs(container); };
+        }
+
+        private static bool s_sizingTabs;
+
+        /// <summary>Container and pages as high as the tallest page (largest of: sum of the groups, lowest group edge).</summary>
+        private static void SizeOptionTabs(UITabContainer container)
+        {
+            if (s_sizingTabs || container == null) return;
+            s_sizingTabs = true;
+            try
+            {
+                float tallest = 0f;
+                foreach (UIComponent page in container.components)
+                {
+                    float sum = 0f, bottom = 0f;
+                    UIPanel panel = page as UIPanel;
+                    foreach (UIComponent child in page.components)
+                    {
+                        sum += child.height + (panel != null ? panel.autoLayoutPadding.vertical : 0);
+                        bottom = Mathf.Max(bottom, child.relativePosition.y + child.height);
+                    }
+                    tallest = Mathf.Max(tallest, Mathf.Max(sum, bottom) + 10f);
+                }
+                if (Mathf.Abs(container.height - tallest) < 0.5f) return;
+                container.height = tallest;
+                foreach (UIComponent page in container.components) page.height = tallest;
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception sizing the option tabs");
+            }
+            finally
+            {
+                s_sizingTabs = false;
             }
         }
 
@@ -238,72 +272,14 @@ namespace AdvancedVehicleOptionsUID
             {
                 AddOptionTabs(helper, out UIHelperBase tabGeneral, out UIHelperBase tabCompatibility, out UIHelperBase tabUtilities, out UITabContainer tabContainer);
 
-                // Section for General Settings
-
+                // 1.10.0: two groups by purpose - Display (what the window shows) and Behaviour (what AVO does);
+                // debug logging is in the Support group of the Utilities tab.
                 // Short title: the long version (beta, date, game patch) is shown in the mod list on the left
-                UIHelperBase Group_General = tabGeneral.AddGroup(Translations.Translate("AVO_OPT_GEN") + " - " + ModName + " " + GUI.WhatsNew.CurrentVersion);
-
-                // Checkbox for Autosave Config
-
-                UICheckBox AutoSaveVehicleConfig_Box = (UICheckBox)Group_General.AddCheckbox(Translations.Translate("AVO_OPT_GEN_ASAVE"), AdvancedVehicleOptions.AutoSaveVehicleConfig, (b) =>
-                {
-                    AdvancedVehicleOptions.AutoSaveVehicleConfig = b;
-                    ModSettings.Save();
-                    AdvancedVehicleOptions.UpdateOptionPanelInfo();
-                });
-
-                AutoSaveVehicleConfig_Box.tooltip = Translations.Translate("AVO_OPT_GEN_ASAVE_TT");
-
-                // Checkbox for validating services
-
-                UICheckBox ValidateMissingServices_Box = (UICheckBox)Group_General.AddCheckbox(Translations.Translate("AVO_OPT_GEN_SERVICE"), AdvancedVehicleOptions.OnLoadValidateServices, (b) =>
-                {
-                    AdvancedVehicleOptions.OnLoadValidateServices = b;
-                    ModSettings.Save();
-                });
-
-                ValidateMissingServices_Box.tooltip = Translations.Translate("AVO_OPT_GEN_SERVICE_TT");
-
-                // Checkbox for Trailer Sync setting
-
-                UICheckBox TrailerSync_Box = (UICheckBox)Group_General.AddCheckbox(Translations.Translate("AVO_OPT_SYNC"), AdvancedVehicleOptions.RememberSyncTrailerSetting, (b) =>
-                {
-                    AdvancedVehicleOptions.RememberSyncTrailerSetting = b;
-                    ModSettings.Save();
-                });
-
-                TrailerSync_Box.tooltip = Translations.Translate("AVO_OPT_SYNC_TT");
-
-                // Checkbox for Debug Setting
-
-                UICheckBox DebugMsg_Box = (UICheckBox)Group_General.AddCheckbox(Translations.Translate("AVO_OPT_GEN_DEBUG"), Logging.detailLogging, (b) =>
-                {
-                    Logging.detailLogging = b;
-                    ModSettings.Save();
-                });
-
-                DebugMsg_Box.tooltip = Translations.Translate("AVO_OPT_GEN_DEBUG_TT");
-
-                Group_General.AddSpace(1);
-
-                // Checkbox for GUI Button
-
-                UICheckBox HideButton_Box = (UICheckBox)Group_General.AddCheckbox(Translations.Translate("AVO_OPT_GEN_GUI"), AdvancedVehicleOptions.HideGUIbutton, (b) =>
-                {
-                    AdvancedVehicleOptions.HideGUIbutton = b;
-                    AdvancedVehicleOptions.UpdateGUI();
-                    ModSettings.Save();
-                });
-
-                HideButton_Box.tooltip = Translations.Translate("AVO_OPT_GEN_GUI_TT");
-
-                // Datafield for Hot Key
-
-                HideButton_Box.parent.gameObject.AddComponent<OptionsKeymapping>();
+                UIHelperBase Group_Display = tabGeneral.AddGroup(Translations.Translate("AVO_OPT_GRP_DISPLAY") + " - " + ModName + " " + GUI.WhatsNew.CurrentVersion);
 
                 // Checkbox for Language Option
 
-                UIDropDown Language_DropDown = (UIDropDown)Group_General.AddDropdown(Translations.Translate("TRN_CHOICE"), Translations.LanguageList, Translations.Index, (value) =>
+                UIDropDown Language_DropDown = (UIDropDown)Group_Display.AddDropdown(Translations.Translate("TRN_CHOICE"), Translations.LanguageList, Translations.Index, (value) =>
                 {
                     Translations.Index = value;
                     ModSettings.Save();
@@ -332,13 +308,31 @@ namespace AdvancedVehicleOptionsUID
                 Language_DropDown.autoSize = false;
                 Language_DropDown.width = 350f;
 
-                // Section for Game Balancing
+                // 1.10.0: order of the categories in the AVO window
+                UIDropDown CategoryOrder_DropDown = (UIDropDown)Group_Display.AddDropdown(Translations.Translate("AVO_OPT_GEN_CATORDER"),
+                    new[] { Translations.Translate("AVO_OPT_GEN_CATORDER_STD"), Translations.Translate("AVO_OPT_GEN_CATORDER_ABC") },
+                    AdvancedVehicleOptions.CategoryOrderAlphabetical ? 1 : 0, (value) =>
+                {
+                    AdvancedVehicleOptions.CategoryOrderAlphabetical = value == 1;
+                    ModSettings.Save();
+                    AdvancedVehicleOptions.RebuildGUI();   // the window keeps the chosen category and vehicle
+                });
+                CategoryOrder_DropDown.tooltip = Translations.Translate("AVO_OPT_GEN_CATORDER_TT");
+                CategoryOrder_DropDown.autoSize = false;
+                CategoryOrder_DropDown.width = 350f;
 
-                UIHelperBase Group_Balance = tabGeneral.AddGroup(Translations.Translate("AVO_OPT_BAL"));
+                // 1.10.0: trailers below their engine (indented) - off: plain alphabetical list as before
+                UICheckBox GroupTrailers_Box = (UICheckBox)Group_Display.AddCheckbox(Translations.Translate("AVO_OPT_GEN_GROUPTRAILERS"), AdvancedVehicleOptions.GroupTrailers, (b) =>
+                {
+                    AdvancedVehicleOptions.GroupTrailers = b;
+                    ModSettings.Save();
+                    AdvancedVehicleOptions.RebuildGUI();
+                });
+                GroupTrailers_Box.tooltip = Translations.Translate("AVO_OPT_GEN_GROUPTRAILERS_TT");
 
                 // Checkbox for SpeedUnitOption kmh vs mph	
 
-                UICheckBox SpeedUnitOptions_Box = (UICheckBox)Group_Balance.AddCheckbox(Translations.Translate("AVO_OPT_BAL_UNITS"), AdvancedVehicleOptions.SpeedUnitOption, (b) =>
+                UICheckBox SpeedUnitOptions_Box = (UICheckBox)Group_Display.AddCheckbox(Translations.Translate("AVO_OPT_BAL_UNITS"), AdvancedVehicleOptions.SpeedUnitOption, (b) =>
                 {
                     AdvancedVehicleOptions.SpeedUnitOption = b;
                     ModSettings.Save();
@@ -347,9 +341,65 @@ namespace AdvancedVehicleOptionsUID
 
                 SpeedUnitOptions_Box.tooltip = Translations.Translate("AVO_OPT_BAL_UNITS_TT");
 
+                // Checkbox for GUI Button
+
+                UICheckBox HideButton_Box = (UICheckBox)Group_Display.AddCheckbox(Translations.Translate("AVO_OPT_GEN_GUI"), AdvancedVehicleOptions.HideGUIbutton, (b) =>
+                {
+                    AdvancedVehicleOptions.HideGUIbutton = b;
+                    AdvancedVehicleOptions.UpdateGUI();
+                    ModSettings.Save();
+                });
+
+                HideButton_Box.tooltip = Translations.Translate("AVO_OPT_GEN_GUI_TT");
+
+                // Datafield for Hot Key
+
+                HideButton_Box.parent.gameObject.AddComponent<OptionsKeymapping>();
+
+                UIHelperBase Group_Behaviour = tabGeneral.AddGroup(Translations.Translate("AVO_OPT_GRP_BEHAVIOUR"));
+
+                // Checkbox for Autosave Config
+
+                UICheckBox AutoSaveVehicleConfig_Box = (UICheckBox)Group_Behaviour.AddCheckbox(Translations.Translate("AVO_OPT_GEN_ASAVE"), AdvancedVehicleOptions.AutoSaveVehicleConfig, (b) =>
+                {
+                    AdvancedVehicleOptions.AutoSaveVehicleConfig = b;
+                    ModSettings.Save();
+                    AdvancedVehicleOptions.UpdateOptionPanelInfo();
+                });
+
+                AutoSaveVehicleConfig_Box.tooltip = Translations.Translate("AVO_OPT_GEN_ASAVE_TT");
+
+                // 1.10.0: question before removing driving / parked vehicles
+                UICheckBox AskRemove_Box = (UICheckBox)Group_Behaviour.AddCheckbox(Translations.Translate("AVO_OPT_GEN_ASKREMOVE"), AdvancedVehicleOptions.AskBeforeRemoving, (b) =>
+                {
+                    AdvancedVehicleOptions.AskBeforeRemoving = b;
+                    ModSettings.Save();
+                });
+                AskRemove_Box.tooltip = Translations.Translate("AVO_OPT_GEN_ASKREMOVE_TT");
+
+                // Checkbox for Trailer Sync setting
+
+                UICheckBox TrailerSync_Box = (UICheckBox)Group_Behaviour.AddCheckbox(Translations.Translate("AVO_OPT_SYNC"), AdvancedVehicleOptions.RememberSyncTrailerSetting, (b) =>
+                {
+                    AdvancedVehicleOptions.RememberSyncTrailerSetting = b;
+                    ModSettings.Save();
+                });
+
+                TrailerSync_Box.tooltip = Translations.Translate("AVO_OPT_SYNC_TT");
+
+                // Checkbox for validating services
+
+                UICheckBox ValidateMissingServices_Box = (UICheckBox)Group_Behaviour.AddCheckbox(Translations.Translate("AVO_OPT_GEN_SERVICE"), AdvancedVehicleOptions.OnLoadValidateServices, (b) =>
+                {
+                    AdvancedVehicleOptions.OnLoadValidateServices = b;
+                    ModSettings.Save();
+                });
+
+                ValidateMissingServices_Box.tooltip = Translations.Translate("AVO_OPT_GEN_SERVICE_TT");
+
                 // Checkbox for Game Balancing	
 
-                UICheckBox ExtendedValues_Box = (UICheckBox)Group_Balance.AddCheckbox(Translations.Translate("AVO_OPT_BAL_EXT"), AdvancedVehicleOptions.ShowMoreVehicleOptions, (b) =>
+                UICheckBox ExtendedValues_Box = (UICheckBox)Group_Behaviour.AddCheckbox(Translations.Translate("AVO_OPT_BAL_EXT"), AdvancedVehicleOptions.ShowMoreVehicleOptions, (b) =>
                 {
                     AdvancedVehicleOptions.ShowMoreVehicleOptions = b;
                     ModSettings.Save();
@@ -375,33 +425,13 @@ namespace AdvancedVehicleOptionsUID
                 // only while it is active
                 Group_Compatibility.AddSpace(6);
                 AddModStatus(Group_Compatibility, "Improved Public Transport", IPTCompatibilityPatch.IsIPTActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"));
+                AddModStatus(Group_Compatibility, "Improved Public Transport Essentials", IPTCompatibilityPatch.IsIPTEssentialsActive(), string.Empty);
                 AddModStatus(Group_Compatibility, "Transport Lines Manager", TLMCompatibilityPatch.IsTLMActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"));
-                AddModStatus(Group_Compatibility, "Vehicle / Asset Color Expander", VCXCompatibilityPatch.IsVCXActive() && VCXCompatibilityPatch.IsACXActive(), Translations.Translate("AVO_OPT_COMP_VCX_TT"));
                 AddModStatus(Group_Compatibility, "No Big Truck", NoBigTruckCompatibilityPatch.IsNBTActive() || NoBigTruckCompatibilityPatch.IsNBTBetaActive(), Translations.Translate("AVO_OPT_COMP_NBT_TT"));
                 AddModStatus(Group_Compatibility, "Realistic Vehicle Motion", IsModActive("Realistic Vehicle Motion"), Translations.Translate("AVO_OPT_COMP_RVM_TT"));
                 Group_Compatibility.AddSpace(6);
 
                 // Default = True, as AVO shall color shared mod setting values in red.
-
-                // Checkbox for Vehicle Color Expander
-
-                UICheckBox OverrideVCX_Box = (UICheckBox)Group_Compatibility.AddCheckbox(Translations.Translate("AVO_OPT_COMP_VCX"), AdvancedVehicleOptions.OverrideVCX, (b) =>
-                {
-                    AdvancedVehicleOptions.OverrideVCX = b;
-                    ModSettings.Save();
-                });
-
-                OverrideVCX_Box.tooltip = Translations.Translate("AVO_OPT_COMP_VCX_TT");
-
-                //Always True, if AVO shall not override Vehicle Color Expander / Asset Color Expander settings. As there is no Settings for Vehicle Color Expander / Asset Color Expander. AVO will show the option, but user cannot change anything as long readOnly is True.
-
-                OverrideVCX_Box.readOnly = true;
-                OverrideVCX_Box.label.textColor = Color.gray;
-
-                if (!VCXCompatibilityPatch.IsVCXActive() | !VCXCompatibilityPatch.IsACXActive())
-                {
-                    RemoveOption(OverrideVCX_Box);   // mod not active: no check box and no gap (disabled ones kept their space)
-                }
 
                 // Checkbox for No Big Trucks
 
@@ -442,6 +472,16 @@ namespace AdvancedVehicleOptionsUID
                 // Support Section with Wiki and Output-Log	
 
                 UIHelperBase Group_Support = tabUtilities.AddGroup(Translations.Translate("AVO_OPT_SUP"));
+
+                // Checkbox for Debug Setting
+
+                UICheckBox DebugMsg_Box = (UICheckBox)Group_Support.AddCheckbox(Translations.Translate("AVO_OPT_GEN_DEBUG"), Logging.detailLogging, (b) =>
+                {
+                    Logging.detailLogging = b;
+                    ModSettings.Save();
+                });
+
+                DebugMsg_Box.tooltip = Translations.Translate("AVO_OPT_GEN_DEBUG_TT");
 
                 UIButton Wikipedia_Button = (UIButton)Group_Support.AddButton(Translations.Translate("AVO_OPT_SUP_WIKI"), () =>
                 {
@@ -630,7 +670,9 @@ namespace AdvancedVehicleOptionsUID
         internal static bool OnLoadValidateServices;
         internal static bool SpeedUnitOption;
         internal static bool ShowMoreVehicleOptions;
-        internal static bool OverrideVCX ;
+        internal static bool CategoryOrderAlphabetical;
+        internal static bool GroupTrailers = true;          // 1.10.0: trailers below their engine, indented
+        internal static bool AskBeforeRemoving = true;      // 1.10.0: question before "Remove Driving / Parked"   // 1.10.0: category list alphabetical instead of AVO's order
         internal static bool OverrideCompatibilityWarnings;
         internal static bool ControlTruckDelivery;
 
@@ -1029,6 +1071,31 @@ public static void InitVehicleDataConfig()
             }
 
             return count == 0;
+        }
+
+        /// <summary>1.10.0: number of driving or parked vehicles of a prefab (null: all), for the question before removing.</summary>
+        internal static int CountVehicles(VehicleInfo prefab, bool parked)
+        {
+            int count = 0;
+            if (parked)
+            {
+                VehicleParked[] buffer = VehicleManager.instance.m_parkedVehicles.m_buffer;
+                for (int i = 1; i < buffer.Length; i++)
+                {
+                    if ((buffer[i].m_flags & (ushort)VehicleParked.Flags.Created) == 0 || buffer[i].Info == null) continue;
+                    if (prefab == null || buffer[i].Info == prefab) count++;
+                }
+            }
+            else
+            {
+                Vehicle[] buffer = VehicleManager.instance.m_vehicles.m_buffer;
+                for (int i = 1; i < buffer.Length; i++)
+                {
+                    if ((buffer[i].m_flags & Vehicle.Flags.Created) == 0 || buffer[i].Info == null) continue;
+                    if (prefab == null || buffer[i].Info == prefab) count++;
+                }
+            }
+            return count;
         }
 
         public static void ClearVehicles(VehicleOptions options, bool parked)

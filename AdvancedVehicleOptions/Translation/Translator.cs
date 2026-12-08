@@ -119,16 +119,6 @@ namespace AdvancedVehicleOptionsUID
         /// </summary>
         /// <param name="key">Translation key to transate.</param>
         /// <returns>Translation, fallback translation, (or key if no translation was available).</returns>
-        /// <summary>The text of a key in every loaded language (code, text) - for the text width check.</summary>
-        internal System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string, string>> AllLanguages(string key)
-        {
-            foreach (Language language in _languages.Values)
-            {
-                if (language.TranslationDictionary.TryGetValue(key, out string text))
-                    yield return new System.Collections.Generic.KeyValuePair<string, string>(language.Code, text);
-            }
-        }
-
         public string Translate(string key)
         {
             // Check that a valid current language is set.
@@ -523,8 +513,9 @@ namespace AdvancedVehicleOptionsUID
                                 }
                                 else
                                 {
-                                    // Ignore duplicates for language name key.
-                                    if (key != Language.NameKey)
+                                    // AVO's own texts take precedence over the AlgernonCommons ones (lower directories):
+                                    // only duplicates in AVO's files are errors.
+                                    if (createNew)
                                     {
                                         Logging.Error("duplicate translation key ", key, " in file ", translationFile);
                                     }

@@ -79,8 +79,9 @@ namespace AdvancedVehicleOptionsUID
         internal static void SetDrivingValue(VehicleOptions options, Action<VehicleOptions> setter, bool syncTrailers)
         {
             setter(options);
-            Save();
+            // Trailers first: Save() writes the file and refreshes the "differs from its engine" markers
             if (syncTrailers) SyncTrailersToEngine(options);
+            Save();
         }
 
         /// <summary>
@@ -382,6 +383,7 @@ namespace AdvancedVehicleOptionsUID
         private static void Save()
         {
             AdvancedVehicleOptions.ExportVehicleDataConfig(false);
+            AdvancedVehicleOptions.m_mainPanel?.RefreshTrailerMarkers();   // 1.10.0: trailer differs from its engine?
         }
     }
 }

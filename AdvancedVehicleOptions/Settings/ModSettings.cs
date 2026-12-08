@@ -179,6 +179,31 @@ namespace AdvancedVehicleOptionsUID
             }
         }
 
+        // 1.10.0: category list alphabetical (by the translated names) instead of AVO's order
+        [XmlElement("CategoryOrderAlphabetical")]
+        public bool CategoryOrderAlphabetical
+        {
+            get => AdvancedVehicleOptions.CategoryOrderAlphabetical;
+
+            set => AdvancedVehicleOptions.CategoryOrderAlphabetical = value;
+        }
+
+        [XmlElement("GroupTrailers")]
+        public bool GroupTrailers
+        {
+            get => AdvancedVehicleOptions.GroupTrailers;
+
+            set => AdvancedVehicleOptions.GroupTrailers = value;
+        }
+
+        [XmlElement("AskBeforeRemoving")]
+        public bool AskBeforeRemoving
+        {
+            get => AdvancedVehicleOptions.AskBeforeRemoving;
+
+            set => AdvancedVehicleOptions.AskBeforeRemoving = value;
+        }
+
         // General: Validate Services
         [XmlElement("ValidateServices")]
         public bool ValidateServices
@@ -249,7 +274,6 @@ namespace AdvancedVehicleOptionsUID
                         AdvancedVehicleOptions.OnLoadValidateServices = true;
                         AdvancedVehicleOptions.SpeedUnitOption = false;
                         AdvancedVehicleOptions.ShowMoreVehicleOptions = false;
-                        AdvancedVehicleOptions.OverrideVCX = false;
                         AdvancedVehicleOptions.OverrideCompatibilityWarnings = true;
                         AdvancedVehicleOptions.ControlTruckDelivery = true;
 

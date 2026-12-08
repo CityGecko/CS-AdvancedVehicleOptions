@@ -629,6 +629,9 @@ namespace AdvancedVehicleOptionsUID
             get { return m_prefab; }
         }
 
+        /// <summary>Engine prefab of this trailer, or null (1.10.0: grouping and trailer check).</summary>
+        internal VehicleInfo engineInfo => m_engine;
+
         public VehicleOptions engine
         {
             get { return new VehicleOptions(m_engine); }
@@ -1492,6 +1495,43 @@ namespace AdvancedVehicleOptionsUID
         /// Whether the colours of a prefab (color0..3, colour variations) differ from the game defaults stored on load -
         /// i.e. were changed in AVO. Compared as hex values (the precision AVO stores colours with).
         /// </summary>
+        /// <summary>Driving values of the game (speed, acceleration, braking, turning, springs, dampers, lean, nod), or null.</summary>
+        internal static float[] DefaultDriving(VehicleInfo prefab)
+        {
+            if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions s)) return null;
+            return new[] { s.m_maxSpeed, s.m_acceleration, s.m_braking, s.m_turning, s.m_springs, s.m_dampers, s.m_leanMultiplier, s.m_nodMultiplier };
+        }
+
+        /// <summary>Current driving values of a prefab, in the order of <see cref="DefaultDriving"/>.</summary>
+        internal static float[] CurrentDriving(VehicleInfo p)
+        {
+            return new[] { p.m_maxSpeed, p.m_acceleration, p.m_braking, p.m_turning, p.m_springs, p.m_dampers, p.m_leanMultiplier, p.m_nodMultiplier };
+        }
+
+        /// <summary>
+        /// 1.10.0: option groups (keys AVO_MOD_GRP01-04) in which a vehicle differs from the game's values; empty list if
+        /// none; null if the game's values are not known.
+        /// </summary>
+        internal static List<string> ChangedGroups(VehicleOptions options)
+        {
+            VehicleInfo prefab = options?.prefab;
+            if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions s)) return null;
+            var groups = new List<string>();
+
+            float[] now = CurrentDriving(prefab);
+            float[] def = DefaultDriving(prefab);
+            for (int i = 0; i < now.Length; i++)
+            {
+                if (Math.Abs(now[i] - def[i]) > 0.001f) { groups.Add("AVO_MOD_GRP01"); break; }
+            }
+            if ((options.hasCapacity && options.capacity != s.m_capacity) || (options.hasSpecialCapacity && options.specialcapacity != s.m_specialcapacity))
+                groups.Add("AVO_MOD_GRP02");
+            if (HasCustomColors(prefab)) groups.Add("AVO_MOD_GRP03");
+            if (options.enabled != s.m_enabled || options.addBackEngine != s.m_addBackEngine || options.isLargeVehicle != s.m_isLargeVehicle)
+                groups.Add("AVO_MOD_GRP04");
+            return groups;
+        }
+
         internal static bool HasCustomColors(VehicleInfo prefab)
         {
             if (prefab == null || !m_default.TryGetValue(prefab.name, out DefaultOptions stored)) return false;

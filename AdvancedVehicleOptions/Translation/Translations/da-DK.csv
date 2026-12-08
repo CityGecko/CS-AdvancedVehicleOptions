@@ -132,9 +132,11 @@ gemmes straks i den eksterne konfigurationsfil."
 Hold Shift-tasten nede for at zoome direkte til køretøjet."
 "AVO_MOD_MP56","Klik her for at fjerne det valgte køretøj."
 "AVO_MOD_MP57","Bekræft nulstilling af konfigurationen"
-"AVO_MOD_MP58","Nulstil alle køretøjer til spillets værdier?
+"AVO_MOD_MP58","Nulstil køretøjer til spillets værdier?
 
-Alle dine ændringer af køretøjerne fjernes.
+""Nulstil alt"": alle køretøjer.
+""Nulstil kategori"": kun køretøjerne i den aktuelle kategori.
+Dine ændringer af disse køretøjer fjernes.
 
 Når autogem er slået til, overskrives plads 1 (Standard) også."
 "AVO_MOD_MP59","Al køretøjskonfiguration og alle tilpassede indstillinger er nulstillet til spillets standardværdier."
@@ -366,3 +368,49 @@ Indlæs dem i AVO under Import / Eksport."
 - Mod-indstillinger i tre faner med status for de understøttede mods.
 - ""Markér som stort køretøj"" (No Big Truck) for alle leveringskøretøjer; besked, når den oprindelige No Big Truck bruges.
 - Sprogskift virker med det samme; alle nye tekster på 23 sprog."
+"AVO_MOD_MP133","Nulstil kategori"
+"AVO_MOD_MP134","Annuller"
+"AVO_MOD_MP135","Aktuel kategori: {0}"
+"AVO_MOD_MP136","Køretøjerne i kategorien {0} blev nulstillet til spillets værdier."
+"AVO_MOD_MP137","Vælg først en kategori – under ""Alle køretøjer"" er kun ""Nulstil alt"" muligt."
+"AVO_OPT_GEN_CATORDER","Rækkefølge af kategorier"
+"AVO_OPT_GEN_CATORDER_STD","AVO-standard"
+"AVO_OPT_GEN_CATORDER_ABC","Alfabetisk"
+"AVO_OPT_GEN_CATORDER_TT","Rækkefølgen af kategorierne i AVO-vinduet: AVO's egen rækkefølge eller alfabetisk efter navnet på dit sprog (""Alle køretøjer"" forbliver øverst)."
+"AVO_MOD_MP138","Afviger fra trækkøretøjet: {0}"
+"AVO_MOD_MP139","På trækkøretøjet udligner ""Synkronisér lokomotiv med anhænger"" værdierne."
+"AVO_MOD_MP140","Nulstil …"
+"AVO_MOD_MP141","Fjern {0} kørende køretøj(er) af typen '{1}'?
+
+Passagerer og last i dem går tabt.
+Det kan ikke fortrydes."
+"AVO_MOD_MP142","Fjern {0} parkerede køretøj(er) af typen '{1}'?
+
+Det kan ikke fortrydes."
+"AVO_MOD_MP143","Fjern ALLE {0} kørende køretøjer i byen (alle typer)?
+
+Passagerer og last i dem går tabt.
+Det kan ikke fortrydes."
+"AVO_MOD_MP144","Fjern ALLE {0} parkerede køretøjer i byen (alle typer)?
+
+Det kan ikke fortrydes."
+"AVO_MOD_MP145","Der er ingen kørende køretøjer at fjerne."
+"AVO_MOD_MP146","Der er ingen parkerede køretøjer at fjerne."
+"AVO_MOD_MP147","Gendan spillets værdier for '{0}'?
+
+Ændret: {1}.
+
+Når autogem er slået til, overskrives plads 1 (Standard) også."
+"AVO_OPT_GEN_GROUPTRAILERS","Vis anhængere under deres trækkøretøj (indrykket)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Anhængere står lige under deres trækkøretøj med en forbindelseslinje. Fra: én alfabetisk liste som før."
+"AVO_OPT_GEN_ASKREMOVE","Spørg før køretøjer fjernes"
+"AVO_OPT_GEN_ASKREMOVE_TT","Spørger før fjernelse af kørende og parkerede køretøjer og viser, hvor mange køretøjer det gælder."
+"AVO_OPT_GRP_DISPLAY","Visning"
+"AVO_OPT_GRP_BEHAVIOUR","Adfærd"
+"AVO_MOD_MP148","Anhængere dukker op sammen med deres trækkøretøj.
+Tillad eller forbyd fremkomst på trækkøretøjet."
+"AVO_MOD_MP149","Lokale passagertog kører på dine egne linjer: vælg deres køretøjer i linjeoversigten (klik her).
+Intercitytog fra eksterne forbindelser bruger ""Tillad, at dette køretøj dukker op""."
+"AVO_MOD_MP150","Linjeoversigt"
+"AVO_MOD_MP151","Campingvogne hører ikke til et trækkøretøj: spillet kobler dem tilfældigt på bilerne hos ankommende turister.
+Uden campingvogne bruger turister autocampere eller almindelige biler."

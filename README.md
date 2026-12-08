@@ -10,6 +10,8 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 * Category and search have their own rows, so long category names fit in every language. The window remembers its position and is placed correctly on wide screens (21:9).
 * Keyboard: arrow keys select a vehicle, Space switches spawning on or off, Escape closes the window. In the search: Escape clears it, Enter moves to the list, (X) clears it.
 * Hint when the vehicle list is empty, with "Clear search" and the number of matches in other categories.
+* Trailers are listed right below their engine, indented with a connecting line (can be switched off in the mod options). A warning sign marks a trailer whose driving values differ from its engine after a change (tooltip and options area name the differing values).
+* Option "Order of categories": AVO standard or alphabetical in your language.
 * Warning sign at the category for categories without an enabled vehicle and for emptied vehicle classes.
 * Status line in the preview: vehicle found with its speed and the speed limit (doubled on an emergency run), stopped or parked; vehicles outside the city area are mentioned.
 * AVO button in the game's vehicle info panels: opens AVO with exactly this vehicle.
@@ -21,11 +23,20 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 * Realistic values: built-in AVO presets with two difficulties. Moderate gives road vehicles a realistic maximum speed only; high also changes acceleration, braking and turning, which lowers the traffic flow. Rail, ships and planes get realistic values in both. Workshop assets are only slowed down, never sped up. Can be limited to the current category.
 * Presets provided by other mods: a mod can ship an "AVO_Presets.xml" next to its dll (first: Realistic Vehicle Motion). It appears as its own entry with version, date and author, and is only loaded on your click. A newer revision is pointed out.
 * Mod API for other mods: they can open the save slot window with their own entry highlighted (AdvancedVehicleOptionsUID.ExternalApi).
-* "Reset All" now also overwrites slot 1 when autosave is on, like every other change - the old values no longer come back with the next start.
+* "Remove Driving" and "Remove Parked" ask first and show how many vehicles are affected (can be switched off in the mod options); "Default Values" asks if the vehicle has changed values.
+* The button "Reset ..." asks whether to reset all vehicles or only the current category ("Reset Category", greyed out under "All Vehicles"), and with autosave on it now also overwrites slot 1, like every other change - the old values no longer come back with the next start.
 
 **Mod options**
-* Three tabs: General, Mod Compatibility and Utilities. The Mod Compatibility tab shows which supported mods are active (Improved Public Transport, Transport Lines Manager, Vehicle/Asset Color Expander, No Big Truck, Realistic Vehicle Motion); options for inactive mods are hidden without leaving a gap.
+* Three tabs: General, Mod Compatibility and Utilities. The Mod Compatibility tab shows which supported mods are active (Improved Public Transport, Transport Lines Manager, No Big Truck, Realistic Vehicle Motion); options for inactive mods are hidden without leaving a gap.
 * Window "What's new" once after an update, with the game version and the build date.
+
+**Fixes**
+* The info button next to the capacity field opens the user guide (it did nothing before).
+* Synchronized trailers: the last change of the engine is now also saved for its trailers in the vehicle configuration file.
+* Clicking into the maximum speed field without changing the number no longer alters the exact speed by rounding.
+* Improved Public Transport 3 and 4 are recognized like Improved Public Transport 2 (warning colours). Improved Public Transport Essentials is shown as active; it does not change vehicle values, so there are no warnings.
+* Removed: support for Vehicle Color Expander (no longer in the Workshop) and Asset Color Expander (last updated in 2021). AVO always shows its colour fields now.
+* Trailers of trucks, trains and other vehicles no longer show their own "Allow this vehicle to spawn" - they spawn with their engine, as noted now. Passenger trains get an info button: local trains are chosen per line (opens the Transport Line Overview), intercity trains use the spawn setting.
 
 **No Big Truck**
 * "Large Vehicle" is available for all delivery vehicles (Industry - Generic), not only for those with a trailer.

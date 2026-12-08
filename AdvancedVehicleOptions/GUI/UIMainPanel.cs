@@ -125,6 +125,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 m_optionsList = value;
                 Array.Sort(m_optionsList);
+                // 1.10.0: trailers right after their engine (indented in the list)
+                if (AdvancedVehicleOptions.GroupTrailers) m_optionsList = TrailerCheck.GroupTrailers(m_optionsList);
 
                 PopulateList();
                 RefreshCategoryWarnings();   // start, import, reset
@@ -153,9 +155,6 @@ namespace AdvancedVehicleOptionsUID.GUI
                     relativePosition = new Vector3(Mathf.Floor((screen.x - width) / 2), Mathf.Floor((screen.y - height) / 2));
                 KeepOnScreen();
                 m_positionReady = true;
-                Logging.Message("window placed at ", relativePosition.x.ToString(), "/", relativePosition.y.ToString(),
-                    " (stored ", SavedPositionX.ToString(), "/", SavedPositionY.ToString(), ", UI area ", screen.x.ToString(), "x", screen.y.ToString(),
-                    ", fixed ", view.fixedWidth.ToString(), "x", view.fixedHeight.ToString(), ")");
 
                 // Get camera controller
                 GameObject go = GameObject.FindGameObjectWithTag("MainCamera");
@@ -456,13 +455,6 @@ namespace AdvancedVehicleOptionsUID.GUI
         /// </summary>
         public override void Update()
         {
-            // Detailed logging: once, when the window is shown, measure the text widths (1.10.0 layout check)
-            if (!s_textWidthsLogged && isVisible && Logging.detailLogging)
-            {
-                s_textWidthsLogged = true;
-                LogTextWidths();
-            }
-
             base.Update();
 
             if (m_restoreState != null)
@@ -471,7 +463,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_restoreState = null;
                 try
                 {
-                    SelectVehicle(state.category, state.search, state.prefab);
+                    SelectVehicle(Math.Max(0, m_categoryOfItem.IndexOf(state.categoryValue)), state.search, state.prefab);
                     m_reopenAfterOptions = state.visible;
                 }
                 catch (Exception e)
@@ -559,6 +551,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal sealed class PanelState
         {
             internal int category;
+            internal VehicleOptions.Category? categoryValue;   // the category itself - its index changes with the order option
             internal string search;
             internal VehicleInfo prefab;
             internal bool visible;
@@ -670,6 +663,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             return new PanelState
             {
                 category = m_category != null ? m_category.selectedIndex : 0,
+                categoryValue = SelectedCategory,
                 search = m_search != null ? m_search.text : string.Empty,
                 prefab = (m_vehicleList?.SelectedItem as VehicleOptions)?.prefab,
                 visible = isVisible,
@@ -804,12 +798,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             if (!m_positionReady) return;   // not placed yet (Start() hides the window before placing it)
 
-            float beforeX = relativePosition.x, beforeY = relativePosition.y;
             if (clamp) KeepOnScreen();
             float x = relativePosition.x, y = relativePosition.y;
-            Logging.Message("window closed at ", beforeX.ToString(), "/", beforeY.ToString(),
-                clamp ? " -> kept on screen " + x + "/" + y : " (no check, teardown)",
-                x == SavedPositionX && y == SavedPositionY ? ", unchanged" : ", stored");
             if (x == SavedPositionX && y == SavedPositionY) return;
 
             SavedPositionX = x;
@@ -898,6 +888,22 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
 
+        /// <summary>After a value change: trailer markers in the list and the hint in the options area.</summary>
+        internal void RefreshTrailerMarkers()
+        {
+            try
+            {
+                m_vehicleList?.Refresh();
+                m_optionPanel?.RefreshTrailerHint();
+            }
+            catch (Exception e)
+            {
+                Logging.LogException(e, "exception refreshing the trailer markers");
+            }
+        }
+
+        private static string CategoryKey(int i) => "AVO_MOD_CAT" + (i < 10 ? "0" : string.Empty) + i;
+
         internal void SetupControls()
         {
             float offset = TITLE_HEIGHT;
@@ -916,29 +922,25 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_category = UIUtils.CreateDropDown(this);
 
+            // Available categories in AVO's order; 1.10.0: optionally alphabetical by the translated name ("All Vehicles"
+            // stays first)
+            var available = new List<int>();
             for (int i = 0; i < categoryList.Length; i++)
             {
-                if (!CategoryAvailability(categoryList[i]))
-                {
-                    continue;
-                }
-                string name = "";
-                if (i < 10)
-                {
-                    name = "AVO_MOD_CAT0" + i;
-                }
-                else
-                {
-                    name = "AVO_MOD_CAT" + i;
-                }
-                if(i == 0)
-                {
-                    englishCategory.Add("All");
-                }
-                else
-                {
-                    englishCategory.Add(categoryList[i]);
-                }
+                if (CategoryAvailability(categoryList[i])) available.Add(i);
+            }
+            if (AdvancedVehicleOptions.CategoryOrderAlphabetical && available.Count > 2)
+            {
+                List<int> rest = available.GetRange(1, available.Count - 1);
+                rest.Sort((a, b) => string.Compare(Translations.Translate(CategoryKey(a)), Translations.Translate(CategoryKey(b)), StringComparison.CurrentCultureIgnoreCase));
+                available = new List<int> { available[0] };
+                available.AddRange(rest);
+            }
+
+            foreach (int i in available)
+            {
+                string name = CategoryKey(i);
+                englishCategory.Add(i == 0 ? "All" : categoryList[i]);
                 m_category.AddItem(Translations.Translate(name));
                 m_categoryNames.Add(Translations.Translate(name));
                 m_categoryOfItem.Add(i == 0 ? (VehicleOptions.Category?)null : (VehicleOptions.Category)(i - 1));
@@ -1071,29 +1073,30 @@ namespace AdvancedVehicleOptionsUID.GUI
                 if (!m_keyCatcher.hasFocus) m_keyCatcher.Focus();
             };
 
-            // Configuration file buttons
+            // Configuration file buttons - on the same line as the vehicle actions of the option panel (bottom right)
+            float actionsY = HEIGHT - UIOptionPanel.PanelHeight + UIOptionPanel.ActionButtonsY;
             UILabel configLabel = this.AddUIComponent<UILabel>();
             configLabel.text = Translations.Translate("AVO_MOD_MP46");
             configLabel.textScale = 0.8f;
-            configLabel.relativePosition = new Vector3(16, height - 65);
+            configLabel.relativePosition = new Vector3(16, actionsY - UIOptionPanel.ActionLabelAbove);
 
             // 1.10.0: one button for the save slots (Import and Export opened the same window)
             m_import = UIUtils.CreateButton(this);
             m_import.text = Translations.Translate("AVO_MOD_MP109");
             m_import.width = 130;   // minimum - grows for longer texts, see ButtonRow below
             m_import.tooltip = Translations.Translate("AVO_MOD_MP110");
-            m_import.relativePosition = new Vector3(10, height - 45);
+            m_import.relativePosition = new Vector3(10, actionsY);
 
             m_resetall = UIUtils.CreateButton(this);
-            m_resetall.text = Translations.Translate("AVO_MOD_MP51");
+            m_resetall.text = Translations.Translate("AVO_MOD_MP140");   // "Reset ..." - asks All or Category
             m_resetall.width = 80;
             m_resetall.tooltip = Translations.Translate("AVO_MOD_MP52");
-            m_resetall.relativePosition = new Vector3(180, height - 45);
+            m_resetall.relativePosition = new Vector3(180, actionsY);
 
             m_autosave = AddUIComponent<UILabel>();
             m_autosave.textScale = 0.6f;
             m_autosave.text = Translations.Translate("AVO_MOD_MP53");
-            m_autosave.relativePosition = new Vector3(275, height - 40);
+            m_autosave.relativePosition = new Vector3(275, actionsY);
             m_autosave.autoSize = true;
             m_autosave.textAlignment = UIHorizontalAlignment.Center;
             m_autosave.textColor = Color.green;
@@ -1108,7 +1111,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             {
                 m_autosave.textScale = Mathf.Max(0.45f, m_autosave.textScale * (WIDTHLEFT - noteX) / m_autosave.width);
             }
-            m_autosave.relativePosition = new Vector3(noteX, height - 40 + Mathf.Floor((30f - m_autosave.height) / 2) - 5f);
+            m_autosave.relativePosition = new Vector3(noteX, actionsY + Mathf.Floor((m_import.height - m_autosave.height) / 2));
 
             // Option panel (bottom right)
             float optionPanelY = HEIGHT - UIOptionPanel.PanelHeight;
@@ -1184,14 +1187,36 @@ namespace AdvancedVehicleOptionsUID.GUI
             // 1.10.0: Import and Export open the save slots (slot 1 "Standard" = the file used so far)
             m_import.eventClick += (c, t) => UISlotWindow.Open();
 
+            // 1.10.0: "Reset All" or only the current category; the category choice is greyed out under "All Vehicles"
             m_resetall.eventClick += (c, t) =>
             {
-                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_MP57"), Translations.Translate("AVO_MOD_MP58"), yes =>
-                {
-                    if (!yes)
-                        return;
+                VehicleOptions.Category? category = SelectedCategory;
+                string categoryName = SelectedCategoryName;
+                string message = Translations.Translate("AVO_MOD_MP58");
+                if (category.HasValue) message += "\n\n" + string.Format(Translations.Translate("AVO_MOD_MP135"), categoryName);
 
-                    DefaultOptions.RestoreAll();
+                UIConfirmModal.ShowChoice(Translations.Translate("AVO_MOD_MP57"), message,
+                    Translations.Translate("AVO_MOD_MP51"), Translations.Translate("AVO_MOD_MP133"), category.HasValue,
+                    Translations.Translate("AVO_MOD_MP137"), choice =>
+                {
+                    if (choice == 0) return;
+
+                    if (choice == 2 && category.HasValue)
+                    {
+                        int count = 0;
+                        foreach (VehicleOptions options in AdvancedVehicleOptions.config.options)
+                        {
+                            if (options?.prefab == null || options.category != category.Value) continue;
+                            DefaultOptions.Restore(options.prefab);
+                            count++;
+                        }
+                        VehicleOptions.UpdateTransfertVehicles();
+                        Logging.Message("category ", category.Value.ToString(), " reset to the game's values (", count.ToString(), " vehicles)");
+                    }
+                    else
+                    {
+                        DefaultOptions.RestoreAll();
+                    }
                     AdvancedVehicleOptions.ResetVehicleDataConfig();
                     optionList = AdvancedVehicleOptions.config.options;
 
@@ -1199,9 +1224,10 @@ namespace AdvancedVehicleOptionsUID.GUI
                     // back with the next start
                     AdvancedVehicleOptions.ExportVehicleDataConfig(false);
 
-                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", Translations.Translate("AVO_MOD_MP59"), showCopy: false);
-                }, showCopy: false);
-
+                    UIConfirmModal.ShowMessage("Advanced Vehicle Options", choice == 2
+                        ? string.Format(Translations.Translate("AVO_MOD_MP136"), categoryName)
+                        : Translations.Translate("AVO_MOD_MP59"), showCopy: false);
+                });
             };
 
             panel.eventMouseDown += (c, p) =>
@@ -1680,87 +1706,6 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             VehicleOptions.Category? category = itemIndex < m_categoryOfItem.Count ? m_categoryOfItem[itemIndex] : null;
             return category.HasValue ? CategoryWarnings.HasProblem(category.Value) : CategoryWarnings.HasAnyProblem;
-        }
-
-        private static bool s_textWidthsLogged;
-
-        /// <summary>
-        /// Layout check (detailed logging only): pixel widths of the category names in all languages and of the
-        /// vehicle names in the current language, compared with the room the dropdown and the list give them.
-        /// </summary>
-        private void LogTextWidths()
-        {
-            UILabel probe = null;
-            try
-            {
-                probe = AddUIComponent<UILabel>();
-                probe.isVisible = false;
-                probe.autoSize = true;
-                probe.processMarkup = false;
-
-                // Category names, dropdown font and scale
-                probe.font = m_category.font;
-                probe.textScale = m_category.textScale;
-                var categories = new List<KeyValuePair<float, string>>();
-                for (int i = 0; i < 60; i++)
-                {
-                    string key = "AVO_MOD_CAT" + (i < 10 ? "0" : string.Empty) + i;
-                    foreach (KeyValuePair<string, string> text in Translations.AllLanguages(key))
-                    {
-                        probe.text = text.Value;
-                        categories.Add(new KeyValuePair<float, string>(probe.width, text.Key + " " + key + " '" + text.Value + "'"));
-                    }
-                }
-                categories.Sort((a, b) => b.Key.CompareTo(a.Key));
-                float dropdownRoom = m_category.width - m_category.textFieldPadding.horizontal - 30f;   // 30 = arrow
-                var sb = new System.Text.StringBuilder();
-                sb.Append("text widths: dropdown width ").Append(m_category.width).Append(", room for the text about ").Append(dropdownRoom)
-                  .Append(", category names measured ").Append(categories.Count).Append(", widest:");
-                for (int i = 0; i < Math.Min(8, categories.Count); i++) sb.Append("\n  ").Append(Mathf.Ceil(categories[i].Key)).Append(" px  ").Append(categories[i].Value);
-                Logging.Message(sb.ToString());
-
-                // Vehicle names, list font and scale (UIVehicleRow: 0.8)
-                probe.font = null;
-                probe.font = GetUIView().defaultFont;
-                probe.textScale = 0.8f;
-                var names = new List<KeyValuePair<float, string>>();
-                if (AdvancedVehicleOptions.config?.options != null)
-                {
-                    foreach (VehicleOptions options in AdvancedVehicleOptions.config.options)
-                    {
-                        if (options?.prefab == null) continue;
-                        probe.text = options.localizedName;
-                        names.Add(new KeyValuePair<float, string>(probe.width, "'" + options.localizedName + "'" + (options.prefab.name.Contains(".") ? " (asset)" : string.Empty)));
-                    }
-                }
-                names.Sort((a, b) => b.Key.CompareTo(a.Key));
-                float listRoom = m_vehicleList.width - 55f - 25f - 20f - 10f;   // UIVehicleRow: NameX, Steam icon, scrollbar, gap
-                sb = new System.Text.StringBuilder();
-                sb.Append("text widths: vehicle list width ").Append(m_vehicleList.width).Append(", room for the name about ").Append(listRoom)
-                  .Append(", names measured ").Append(names.Count).Append(" (language ").Append(Translations.CurrentLanguage).Append(")");
-                if (names.Count > 0)
-                {
-                    sb.Append(", 50% / 90% / 99% / max: ")
-                      .Append(Mathf.Ceil(names[names.Count / 2].Key)).Append(" / ")
-                      .Append(Mathf.Ceil(names[names.Count / 10].Key)).Append(" / ")
-                      .Append(Mathf.Ceil(names[names.Count / 100].Key)).Append(" / ")
-                      .Append(Mathf.Ceil(names[0].Key)).Append(" px, widest:");
-                    for (int i = 0; i < Math.Min(12, names.Count); i++) sb.Append("\n  ").Append(Mathf.Ceil(names[i].Key)).Append(" px  ").Append(names[i].Value);
-                }
-                Logging.Message(sb.ToString());
-            }
-            catch (Exception e)
-            {
-                Logging.LogException(e, "exception measuring text widths");
-            }
-            finally
-            {
-                if (probe != null)
-                {
-                    RemoveUIComponent(probe);   // a destroyed child left in the list breaks the UI (render/raycast errors)
-                    Destroy(probe.gameObject);
-                }
-            }
         }
 
         private void UpdateCategoryWarningIcon()

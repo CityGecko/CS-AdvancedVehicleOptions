@@ -93,7 +93,7 @@ namespace AdvancedVehicleOptionsUID.Patches
             if (s_colorModActive == -1)
             {
                 bool active = false;
-                try { active = VCXCompatibilityPatch.IsVCXActive() || VCXCompatibilityPatch.IsACXActive(); }
+                try { active = VCXCompatibilityPatch.IsAnyActive(); }
                 catch { }
                 s_colorModActive = active ? 1 : 0;
                 if (active) Logging.KeyMessage("Vehicle/Asset Color Expander active - AVO train colours for trains without a line are left to that mod");

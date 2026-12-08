@@ -130,9 +130,11 @@ Alle wijzigingen worden onmiddellijk in het configuratiebestand opgeslagen."
 Houd de Shift-toets ingedrukt, om direct op het voertuig in te zoomen."
 "AVO_MOD_MP56","Klik hier om het geselecteerde voertuig te verwijderen."
 "AVO_MOD_MP57","Bevestiging vereist"
-"AVO_MOD_MP58","Alle voertuigen terugzetten naar de waarden van het spel?
+"AVO_MOD_MP58","Voertuigen terugzetten naar de waarden van het spel?
 
-Al je wijzigingen aan de voertuigen worden verwijderd.
+""Reset Alles"": alle voertuigen.
+""Categorie resetten"": alleen de voertuigen van de huidige categorie.
+Je wijzigingen aan deze voertuigen worden verwijderd.
 
 Met automatisch opslaan aan wordt plaats 1 (Standaard) ook overschreven."
 "AVO_MOD_MP59","De voertuigconfiguratie en alle gewijzigde waarden werden teruggezet op de standaardinstellingen van het spel."
@@ -366,3 +368,49 @@ Laad ze in AVO via Import / Export."
 - Mod-opties in drie tabbladen, met de status van de ondersteunde mods.
 - ""Markeer as groot voertuig"" (No Big Truck) voor alle bezorgvoertuigen; melding als de originele No Big Truck wordt gebruikt.
 - Een taalwissel werkt meteen; alle nieuwe teksten in 23 talen."
+"AVO_MOD_MP133","Categorie resetten"
+"AVO_MOD_MP134","Annuleren"
+"AVO_MOD_MP135","Huidige categorie: {0}"
+"AVO_MOD_MP136","De voertuigen van categorie {0} zijn teruggezet naar de waarden van het spel."
+"AVO_MOD_MP137","Kies eerst een categorie – bij ""Alle voertuigen"" is alleen ""Reset Alles"" mogelijk."
+"AVO_OPT_GEN_CATORDER","Volgorde van categorieën"
+"AVO_OPT_GEN_CATORDER_STD","AVO-standaard"
+"AVO_OPT_GEN_CATORDER_ABC","Alfabetisch"
+"AVO_OPT_GEN_CATORDER_TT","Volgorde van de categorieën in het AVO-venster: de eigen volgorde van AVO of alfabetisch op naam in jouw taal (""Alle voertuigen"" blijft bovenaan)."
+"AVO_MOD_MP138","Wijkt af van het trekkende voertuig: {0}"
+"AVO_MOD_MP139","Op het trekkende voertuig maakt ""Synchronisatie Trekker/aanhangwagen"" de waarden gelijk."
+"AVO_MOD_MP140","Resetten …"
+"AVO_MOD_MP141","{0} rijdend(e) voertuig(en) van type '{1}' verwijderen?
+
+Passagiers en vracht erin gaan verloren.
+Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP142","{0} geparkeerd(e) voertuig(en) van type '{1}' verwijderen?
+
+Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP143","ALLE {0} rijdende voertuigen in de stad verwijderen (alle types)?
+
+Passagiers en vracht erin gaan verloren.
+Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP144","ALLE {0} geparkeerde voertuigen in de stad verwijderen (alle types)?
+
+Dit kan niet ongedaan worden gemaakt."
+"AVO_MOD_MP145","Er zijn geen rijdende voertuigen om te verwijderen."
+"AVO_MOD_MP146","Er zijn geen geparkeerde voertuigen om te verwijderen."
+"AVO_MOD_MP147","De waarden van het spel herstellen voor '{0}'?
+
+Gewijzigd: {1}.
+
+Met automatisch opslaan aan wordt plaats 1 (Standaard) ook overschreven."
+"AVO_OPT_GEN_GROUPTRAILERS","Aanhangers onder hun trekkende voertuig tonen (ingesprongen)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Aanhangers staan direct onder hun trekkende voertuig met een verbindingslijn. Uit: één alfabetische lijst zoals voorheen."
+"AVO_OPT_GEN_ASKREMOVE","Vragen voor het verwijderen van voertuigen"
+"AVO_OPT_GEN_ASKREMOVE_TT","Vraagt eerst bij het verwijderen van rijdende en geparkeerde voertuigen en toont hoeveel voertuigen het betreft."
+"AVO_OPT_GRP_DISPLAY","Weergave"
+"AVO_OPT_GRP_BEHAVIOUR","Gedrag"
+"AVO_MOD_MP148","Aanhangers verschijnen samen met hun trekkende voertuig.
+Sta verschijnen toe of verbied het bij het trekkende voertuig."
+"AVO_MOD_MP149","Lokale passagierstreinen rijden op je eigen lijnen: kies hun voertuigen in het lijnenoverzicht (klik hier).
+Intercitytreinen van externe verbindingen gebruiken ""Voertuig verschijnt in het spel""."
+"AVO_MOD_MP150","Lijnenoverzicht"
+"AVO_MOD_MP151","Caravans horen bij geen enkel trekkend voertuig: het spel koppelt ze willekeurig aan de auto's van aankomende toeristen.
+Zonder caravans gebruiken toeristen campers of gewone auto's."

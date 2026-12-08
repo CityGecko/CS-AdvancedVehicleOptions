@@ -132,9 +132,11 @@ verranno salvate immediatamente nel file di configurazione esterno."
 Tieni premuto il tasto Maiusc per ingrandire direttamente il veicolo."
 "AVO_MOD_MP56","Clicca qui per rimuovere il veicolo selezionato."
 "AVO_MOD_MP57","Conferma Ripristina Configurazione"
-"AVO_MOD_MP58","Ripristinare tutti i veicoli ai valori del gioco?
+"AVO_MOD_MP58","Riportare i veicoli ai valori del gioco?
 
-Tutte le tue modifiche ai veicoli vengono rimosse.
+""Resetta Tutto"": tutti i veicoli.
+""Resetta categoria"": solo i veicoli della categoria attuale.
+Le tue modifiche a questi veicoli vengono rimosse.
 
 Con il salvataggio automatico attivo viene sovrascritto anche lo slot 1 (Standard)."
 "AVO_MOD_MP59","Tutte le configurazioni del veicolo e le impostazioni personalizzate sono state reimpostate ai valori predefiniti del gioco."
@@ -366,3 +368,49 @@ Caricali in AVO da Importa / Esporta."
 - Opzioni della mod in tre schede, con lo stato delle mod supportate.
 - ""Contrassegna come veicolo di grandi dimensioni"" (No Big Truck) per tutti i veicoli di consegna; avviso quando si usa il No Big Truck originale.
 - Il cambio di lingua ha effetto subito; tutti i nuovi testi in 23 lingue."
+"AVO_MOD_MP133","Resetta categoria"
+"AVO_MOD_MP134","Annulla"
+"AVO_MOD_MP135","Categoria attuale: {0}"
+"AVO_MOD_MP136","I veicoli della categoria {0} sono stati riportati ai valori del gioco."
+"AVO_MOD_MP137","Scegli prima una categoria – in ""Tutti i veicoli"" è possibile solo ""Resetta Tutto""."
+"AVO_OPT_GEN_CATORDER","Ordine delle categorie"
+"AVO_OPT_GEN_CATORDER_STD","Standard AVO"
+"AVO_OPT_GEN_CATORDER_ABC","Alfabetico"
+"AVO_OPT_GEN_CATORDER_TT","Ordine delle categorie nella finestra di AVO: l'ordine proprio di AVO, oppure alfabetico secondo il nome nella tua lingua (""Tutti i veicoli"" resta in cima)."
+"AVO_MOD_MP138","Diverso dalla sua motrice: {0}"
+"AVO_MOD_MP139","Sulla motrice, ""Sincronizza la motrice con il rimorchio"" allinea i valori."
+"AVO_MOD_MP140","Resetta …"
+"AVO_MOD_MP141","Rimuovere {0} veicolo/i in circolazione del tipo '{1}'?
+
+Passeggeri e merci a bordo vanno persi.
+L'operazione non può essere annullata."
+"AVO_MOD_MP142","Rimuovere {0} veicolo/i parcheggiato/i del tipo '{1}'?
+
+L'operazione non può essere annullata."
+"AVO_MOD_MP143","Rimuovere TUTTI i {0} veicoli in circolazione della città (tutti i tipi)?
+
+Passeggeri e merci a bordo vanno persi.
+L'operazione non può essere annullata."
+"AVO_MOD_MP144","Rimuovere TUTTI i {0} veicoli parcheggiati della città (tutti i tipi)?
+
+L'operazione non può essere annullata."
+"AVO_MOD_MP145","Non ci sono veicoli in circolazione da rimuovere."
+"AVO_MOD_MP146","Non ci sono veicoli parcheggiati da rimuovere."
+"AVO_MOD_MP147","Ripristinare i valori del gioco per '{0}'?
+
+Modificato: {1}.
+
+Con il salvataggio automatico attivo viene sovrascritto anche lo slot 1 (Standard)."
+"AVO_OPT_GEN_GROUPTRAILERS","Mostra i rimorchi sotto la loro motrice (rientrati)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","I rimorchi sono elencati subito sotto la loro motrice con una linea di collegamento. Disattivato: un unico elenco alfabetico come prima."
+"AVO_OPT_GEN_ASKREMOVE","Chiedi prima di rimuovere i veicoli"
+"AVO_OPT_GEN_ASKREMOVE_TT","Chiede conferma prima di rimuovere veicoli in circolazione o parcheggiati e mostra quanti ne sono coinvolti."
+"AVO_OPT_GRP_DISPLAY","Visualizzazione"
+"AVO_OPT_GRP_BEHAVIOUR","Comportamento"
+"AVO_MOD_MP148","I rimorchi compaiono insieme alla loro motrice.
+Consenti o vieta la comparsa sulla motrice."
+"AVO_MOD_MP149","I treni passeggeri locali viaggiano sulle tue linee: scegli i loro veicoli nella panoramica delle linee (clicca qui).
+I treni intercity delle connessioni esterne usano ""Permetti a questo veicolo di essere generato""."
+"AVO_MOD_MP150","Panoramica linee"
+"AVO_MOD_MP151","Le roulotte non appartengono a nessuna motrice: il gioco le aggancia a caso alle auto dei turisti in arrivo.
+Senza roulotte, i turisti usano camper o auto normali."

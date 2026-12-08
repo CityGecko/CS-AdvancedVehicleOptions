@@ -129,9 +129,11 @@ zostaną natychmiast zapisane do zewnętrznego pliku konfiguracyjnego."
 Przytrzymaj klawisz Shift, aby zbliżyć bezpośrednio do pojazdu."
 "AVO_MOD_MP56","Kliknij tutaj, aby usunąć zaznaczony pojazd."
 "AVO_MOD_MP57","Potwierdź resetowanie konfiguracji"
-"AVO_MOD_MP58","Przywrócić wszystkim pojazdom wartości gry?
+"AVO_MOD_MP58","Przywrócić pojazdom wartości gry?
 
-Wszystkie twoje zmiany pojazdów zostaną usunięte.
+„Zresetuj wszystko”: wszystkie pojazdy.
+„Zresetuj kategorię”: tylko pojazdy bieżącej kategorii.
+Twoje zmiany tych pojazdów zostaną usunięte.
 
 Przy włączonym autozapisie nadpisane zostanie też miejsce 1 (Standard)."
 "AVO_MOD_MP59","Wszystkie konfiguracje pojazdu i dostosowane ustawienia zostały przywrócone do ustawień domyślnych gry."
@@ -363,3 +365,49 @@ Wczytaj je w AVO w Import / Eksport."
 - Opcje moda w trzech zakładkach, ze stanem obsługiwanych modów.
 - „Oznacz jako duży pojazd” (No Big Truck) dla wszystkich pojazdów dostawczych; informacja, gdy używany jest oryginalny No Big Truck.
 - Zmiana języka działa od razu; wszystkie nowe teksty w 23 językach."
+"AVO_MOD_MP133","Zresetuj kategorię"
+"AVO_MOD_MP134","Anuluj"
+"AVO_MOD_MP135","Bieżąca kategoria: {0}"
+"AVO_MOD_MP136","Pojazdom kategorii {0} przywrócono wartości gry."
+"AVO_MOD_MP137","Najpierw wybierz kategorię – w „Wszystkie pojazdy” możliwe jest tylko „Zresetuj wszystko”."
+"AVO_OPT_GEN_CATORDER","Kolejność kategorii"
+"AVO_OPT_GEN_CATORDER_STD","Standard AVO"
+"AVO_OPT_GEN_CATORDER_ABC","Alfabetycznie"
+"AVO_OPT_GEN_CATORDER_TT","Kolejność kategorii w oknie AVO: własna kolejność AVO lub alfabetycznie według nazwy w twoim języku („Wszystkie pojazdy” zostaje na górze)."
+"AVO_MOD_MP138","Różni się od pojazdu ciągnącego: {0}"
+"AVO_MOD_MP139","Na pojeździe ciągnącym „Synchronizuj silnik z przyczepą” wyrównuje wartości."
+"AVO_MOD_MP140","Resetuj …"
+"AVO_MOD_MP141","Usunąć {0} jadący(ch) pojazd(ów) typu '{1}'?
+
+Pasażerowie i ładunek w nich przepadną.
+Tego nie można cofnąć."
+"AVO_MOD_MP142","Usunąć {0} zaparkowany(ch) pojazd(ów) typu '{1}'?
+
+Tego nie można cofnąć."
+"AVO_MOD_MP143","Usunąć WSZYSTKIE {0} jadące pojazdy w mieście (wszystkie typy)?
+
+Pasażerowie i ładunek w nich przepadną.
+Tego nie można cofnąć."
+"AVO_MOD_MP144","Usunąć WSZYSTKIE {0} zaparkowane pojazdy w mieście (wszystkie typy)?
+
+Tego nie można cofnąć."
+"AVO_MOD_MP145","Nie ma jadących pojazdów do usunięcia."
+"AVO_MOD_MP146","Nie ma zaparkowanych pojazdów do usunięcia."
+"AVO_MOD_MP147","Przywrócić wartości gry dla '{0}'?
+
+Zmieniono: {1}.
+
+Przy włączonym autozapisie nadpisane zostanie też miejsce 1 (Standard)."
+"AVO_OPT_GEN_GROUPTRAILERS","Pokazuj przyczepy pod pojazdem ciągnącym (z wcięciem)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Przyczepy są wymienione tuż pod pojazdem ciągnącym z linią łączącą. Wyłączone: jedna lista alfabetyczna jak dotąd."
+"AVO_OPT_GEN_ASKREMOVE","Pytaj przed usunięciem pojazdów"
+"AVO_OPT_GEN_ASKREMOVE_TT","Pyta przed usunięciem jadących i zaparkowanych pojazdów i pokazuje, ilu pojazdów to dotyczy."
+"AVO_OPT_GRP_DISPLAY","Wyświetlanie"
+"AVO_OPT_GRP_BEHAVIOUR","Działanie"
+"AVO_MOD_MP148","Przyczepy pojawiają się razem ze swoim pojazdem ciągnącym.
+Pojawianie się włączasz lub wyłączasz w pojeździe ciągnącym."
+"AVO_MOD_MP149","Lokalne pociągi pasażerskie jeżdżą po twoich własnych liniach: ich pojazdy wybierasz w przeglądzie linii (kliknij tutaj).
+Pociągi międzymiastowe z połączeń zewnętrznych używają „Zezwól temu pojazdowi na pojawianie się”."
+"AVO_MOD_MP150","Przegląd linii"
+"AVO_MOD_MP151","Przyczepy kempingowe nie należą do żadnego pojazdu ciągnącego: gra losowo doczepia je do samochodów przyjeżdżających turystów.
+Bez przyczep kempingowych turyści używają kamperów lub zwykłych samochodów."

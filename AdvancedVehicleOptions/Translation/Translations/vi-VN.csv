@@ -132,9 +132,11 @@ sẽ được lưu ngay vào tệp cấu hình bên ngoài."
 Giữ phím Shift để phóng to thẳng đến phương tiện."
 "AVO_MOD_MP56","Nhấn vào đây để xóa phương tiện đã chọn."
 "AVO_MOD_MP57","Xác nhận đặt lại cấu hình"
-"AVO_MOD_MP58","Đặt lại tất cả xe về giá trị của trò chơi?
+"AVO_MOD_MP58","Đặt lại xe về giá trị của trò chơi?
 
-Mọi thay đổi của bạn đối với xe sẽ bị xóa.
+""Đặt lại tất cả"": tất cả xe.
+""Đặt lại danh mục"": chỉ các xe thuộc danh mục hiện tại.
+Các thay đổi của bạn đối với những xe này sẽ bị xóa.
 
 Khi bật lưu tự động, ô 1 (Chuẩn) cũng bị ghi đè."
 "AVO_MOD_MP59","Toàn bộ cấu hình phương tiện và cài đặt tùy chỉnh đã được đặt lại về mặc định của game."
@@ -366,3 +368,49 @@ Tải chúng trong AVO tại Nhập / Xuất."
 - Tùy chọn mod trong ba thẻ, kèm trạng thái của các mod được hỗ trợ.
 - ""Đánh dấu là phương tiện lớn"" (No Big Truck) cho mọi xe giao hàng; thông báo khi dùng No Big Truck bản gốc.
 - Đổi ngôn ngữ có hiệu lực ngay; mọi văn bản mới có ở 23 ngôn ngữ."
+"AVO_MOD_MP133","Đặt lại danh mục"
+"AVO_MOD_MP134","Hủy"
+"AVO_MOD_MP135","Danh mục hiện tại: {0}"
+"AVO_MOD_MP136","Các xe thuộc danh mục {0} đã được đặt lại về giá trị của trò chơi."
+"AVO_MOD_MP137","Hãy chọn danh mục trước – ở ""Tất cả phương tiện"" chỉ có thể ""Đặt lại tất cả""."
+"AVO_OPT_GEN_CATORDER","Thứ tự danh mục"
+"AVO_OPT_GEN_CATORDER_STD","Chuẩn AVO"
+"AVO_OPT_GEN_CATORDER_ABC","Theo bảng chữ cái"
+"AVO_OPT_GEN_CATORDER_TT","Thứ tự danh mục trong cửa sổ AVO: thứ tự riêng của AVO hoặc theo bảng chữ cái của tên trong ngôn ngữ của bạn (""Tất cả phương tiện"" luôn ở đầu)."
+"AVO_MOD_MP138","Khác với đầu kéo: {0}"
+"AVO_MOD_MP139","Trên đầu kéo, ""Đồng bộ đầu máy với rơ-moóc"" sẽ đồng bộ các giá trị."
+"AVO_MOD_MP140","Đặt lại …"
+"AVO_MOD_MP141","Xóa {0} xe đang chạy thuộc loại '{1}'?
+
+Hành khách và hàng hóa trên xe sẽ mất.
+Không thể hoàn tác."
+"AVO_MOD_MP142","Xóa {0} xe đang đỗ thuộc loại '{1}'?
+
+Không thể hoàn tác."
+"AVO_MOD_MP143","Xóa TẤT CẢ {0} xe đang chạy trong thành phố (mọi loại)?
+
+Hành khách và hàng hóa trên xe sẽ mất.
+Không thể hoàn tác."
+"AVO_MOD_MP144","Xóa TẤT CẢ {0} xe đang đỗ trong thành phố (mọi loại)?
+
+Không thể hoàn tác."
+"AVO_MOD_MP145","Không có xe đang chạy nào để xóa."
+"AVO_MOD_MP146","Không có xe đang đỗ nào để xóa."
+"AVO_MOD_MP147","Khôi phục giá trị của trò chơi cho '{0}'?
+
+Đã thay đổi: {1}.
+
+Khi bật lưu tự động, ô 1 (Chuẩn) cũng bị ghi đè."
+"AVO_OPT_GEN_GROUPTRAILERS","Hiện rơ-moóc bên dưới đầu kéo (thụt lề)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Rơ-moóc được liệt kê ngay dưới đầu kéo của nó kèm đường nối. Tắt: một danh sách theo bảng chữ cái như trước."
+"AVO_OPT_GEN_ASKREMOVE","Hỏi trước khi xóa xe"
+"AVO_OPT_GEN_ASKREMOVE_TT","Hỏi trước khi xóa xe đang chạy hoặc đang đỗ và cho biết số xe bị ảnh hưởng."
+"AVO_OPT_GRP_DISPLAY","Hiển thị"
+"AVO_OPT_GRP_BEHAVIOUR","Hành vi"
+"AVO_MOD_MP148","Rơ-moóc xuất hiện cùng với đầu kéo của nó.
+Cho phép hoặc cấm xuất hiện ở đầu kéo."
+"AVO_MOD_MP149","Tàu khách địa phương chạy trên tuyến của bạn: chọn phương tiện trong tổng quan tuyến (nhấp vào đây).
+Tàu liên tỉnh từ kết nối bên ngoài dùng ""Cho phép phương tiện này xuất hiện""."
+"AVO_MOD_MP150","Tổng quan tuyến"
+"AVO_MOD_MP151","Rơ-moóc cắm trại không thuộc đầu kéo nào: trò chơi gắn ngẫu nhiên vào xe của khách du lịch đến thành phố.
+Không có rơ-moóc cắm trại, khách du lịch dùng xe nhà di động hoặc xe hơi thường."

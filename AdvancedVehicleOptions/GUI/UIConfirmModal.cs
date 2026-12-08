@@ -48,6 +48,29 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UICheckBox m_dontShow;
         private Action<bool, bool> m_answerWithCheck;
 
+        // Choice (1.10.0): two action buttons and Cancel; the callback gets 1 or 2, or 0 for Cancel / (X) / Escape
+        private string m_choice1Text;
+        private string m_choice2Text;
+        private bool m_choice2Enabled;
+        private string m_choice2DisabledTooltip;
+        private int m_choice;
+        private Action<int> m_choiceCallback;
+
+        /// <summary>
+        /// Modal question with two actions and Cancel. <paramref name="choice2Enabled"/> false greys out the second one
+        /// (its tooltip says why). The callback gets 1, 2 or 0 (cancelled).
+        /// </summary>
+        public static void ShowChoice(string title, string message, string choice1, string choice2, bool choice2Enabled,
+            string choice2DisabledTooltip, Action<int> callback, bool warning = false)
+        {
+            UIConfirmModal window = Create(title, message, false, false, true, null, warning);
+            window.m_choice1Text = choice1;
+            window.m_choice2Text = choice2;
+            window.m_choice2Enabled = choice2Enabled;
+            window.m_choice2DisabledTooltip = choice2DisabledTooltip;
+            window.m_choiceCallback = callback;
+        }
+
         /// <summary>
         /// Modal question with Yes/No and a check box (unchecked); the callback gets the answer and the check box state.
         /// </summary>
@@ -180,7 +203,31 @@ namespace AdvancedVehicleOptionsUID.GUI
                 buttonsY += m_dontShow.height + MARGIN;
             }
 
-            if (m_yesNo)
+            if (m_choiceCallback != null)
+            {
+                UIButton first = UIUtils.CreateButton(this);
+                first.text = m_choice1Text;
+                FitButton(first, BUTTON_MIN_WIDTH);
+                first.relativePosition = new Vector3(MARGIN, buttonsY);
+                first.eventClick += (c, p) => { m_choice = 1; Close(true); };
+
+                UIButton second = UIUtils.CreateButton(this);
+                second.text = m_choice2Text;
+                FitButton(second, BUTTON_MIN_WIDTH);
+                second.relativePosition = new Vector3(first.relativePosition.x + first.width + 10f, buttonsY);
+                second.disabledBgSprite = "ButtonMenuDisabled";
+                second.disabledTextColor = new Color32(110, 110, 110, 255);
+                second.isEnabled = m_choice2Enabled;
+                if (!m_choice2Enabled) second.tooltip = m_choice2DisabledTooltip;
+                second.eventClick += (c, p) => { if (!m_choice2Enabled) return; m_choice = 2; Close(true); };
+
+                UIButton cancel = UIUtils.CreateButton(this);
+                cancel.text = Translations.Translate("AVO_MOD_MP134");
+                FitButton(cancel, BUTTON_MIN_WIDTH);
+                cancel.relativePosition = new Vector3(WIDTH - MARGIN - cancel.width, buttonsY);
+                cancel.eventClick += (c, p) => Close(false);
+            }
+            else if (m_yesNo)
             {
                 UIButton yes = UIUtils.CreateButton(this);
                 yes.text = Translations.Translate("AVO_MOD_OP59");
@@ -335,6 +382,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_callback?.Invoke(result);
                 m_dontShowCallback?.Invoke(m_dontShow != null && m_dontShow.isChecked);
                 m_answerWithCheck?.Invoke(result, m_dontShow != null && m_dontShow.isChecked);
+                m_choiceCallback?.Invoke(m_choice);   // 0 unless one of the two actions was clicked
             }
             catch (Exception e)
             {

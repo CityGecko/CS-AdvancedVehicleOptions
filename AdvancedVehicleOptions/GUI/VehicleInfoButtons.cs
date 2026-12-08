@@ -59,8 +59,6 @@ namespace AdvancedVehicleOptionsUID.GUI
                 UIComponent leftover = root.Find(BUTTON_NAME);
                 if (leftover != null) UnityEngine.Object.Destroy(leftover.gameObject);
 
-                LogLayout(typeof(TPanel).Name, root);
-
                 UIButton button = root.AddUIComponent<InfoButton>();
                 button.name = BUTTON_NAME;
                 button.atlas = SamsamTS.UIUtils.GetAtlas("Ingame");
@@ -150,26 +148,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             float width = button.relativePosition.x - 6f - nameX;
             if (width > 80f && width < name.width)
             {
-                Logging.Message("AVO info button: vehicle name field ", name.width.ToString("0"), " -> ", width.ToString("0"));
                 // The field is centred by its anchors - it would shrink on both sides; keep its left edge instead
                 Vector3 position = name.relativePosition;
                 name.anchor = UIAnchorStyle.Left | UIAnchorStyle.Top;
                 name.width = width;
                 name.relativePosition = position;
             }
-        }
-
-        // Debug logging only: the panel's children, to place the button next to other mods' buttons
-        private static void LogLayout(string panelName, UIComponent root)
-        {
-            StringBuilder text = new StringBuilder();
-            foreach (UIComponent child in root.components)
-            {
-                text.Append(" | ").Append(child.name).Append(' ').Append(child.GetType().Name)
-                    .Append(" @").Append(child.relativePosition.x.ToString("0")).Append('/').Append(child.relativePosition.y.ToString("0"))
-                    .Append(' ').Append(child.width.ToString("0")).Append('x').Append(child.height.ToString("0"));
-            }
-            Logging.Message("info panel ", panelName, " ", root.width.ToString("0"), "x", root.height.ToString("0"), text.ToString());
         }
 
         /// <summary>

@@ -37,6 +37,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             // Subscribe only once
             component.eventTooltipShow -= OnTooltipShow;
             component.eventTooltipShow += OnTooltipShow;
+            component.eventTooltipHide -= OnTooltipHide;
+            component.eventTooltipHide += OnTooltipHide;
             component.eventTooltipTextChanged -= OnTooltipTextChanged;
             component.eventTooltipTextChanged += OnTooltipTextChanged;
 
@@ -48,32 +50,68 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             if (string.IsNullOrEmpty(text)) return text;
 
-            StringBuilder result = new StringBuilder();
-            string[] lines = text.Split('\n');
-            for (int l = 0; l < lines.Length; l++)
+            string[] paragraphs = text.Split('\n');
+
+            // 1.10.0: balanced lines - one common width for the whole tooltip: the narrowest width that still needs
+            // no more lines than the maximum width. All paragraphs form one even block instead of full lines with
+            // a short rest (e.g. "... vehicles in" / "the Transport Line Overview ...") or paragraphs of
+            // different widths.
+            int lineCount = CountLines(paragraphs, maxLineLength);
+            int width = maxLineLength;
+            for (int w = 1; w < maxLineLength; w++)
             {
-                if (l > 0) result.Append('\n');
-
-                int lineLength = 0;
-                foreach (string word in lines[l].Split(' '))
+                if (CountLines(paragraphs, w) <= lineCount)
                 {
-                    if (lineLength > 0 && lineLength + 1 + word.Length > maxLineLength)
-                    {
-                        result.Append('\n');
-                        lineLength = 0;
-                    }
-                    else if (lineLength > 0)
-                    {
-                        result.Append(' ');
-                        lineLength++;
-                    }
-
-                    result.Append(word);
-                    lineLength += word.Length;
+                    width = w;
+                    break;
                 }
             }
 
+            StringBuilder result = new StringBuilder();
+            for (int l = 0; l < paragraphs.Length; l++)
+            {
+                if (l > 0) result.Append('\n');
+                WrapParagraph(paragraphs[l], width, result);
+            }
+
             return result.ToString();
+        }
+
+        private static int CountLines(string[] paragraphs, int width)
+        {
+            int count = 0;
+            foreach (string paragraph in paragraphs)
+            {
+                count += WrapParagraph(paragraph, width, null);
+            }
+
+            return count;
+        }
+
+        /// <summary>Greedy word wrap of one paragraph; appends to <paramref name="result"/> if given, returns the line count.</summary>
+        private static int WrapParagraph(string paragraph, int width, StringBuilder result)
+        {
+            int lines = 1;
+            int lineLength = 0;
+            foreach (string word in paragraph.Split(' '))
+            {
+                if (lineLength > 0 && lineLength + 1 + word.Length > width)
+                {
+                    result?.Append('\n');
+                    lines++;
+                    lineLength = 0;
+                }
+                else if (lineLength > 0)
+                {
+                    result?.Append(' ');
+                    lineLength++;
+                }
+
+                result?.Append(word);
+                lineLength += word.Length;
+            }
+
+            return lines;
         }
 
         private static void OnTooltipTextChanged(UIComponent component, string text) => WrapTooltip(component);
@@ -112,6 +150,25 @@ namespace AdvancedVehicleOptionsUID.GUI
             float x = Mathf.Clamp(element.x, 0f, Mathf.Max(0f, screen.x - box.width));
 
             box.absolutePosition = new Vector3(Mathf.Floor(x), Mathf.Floor(y));
+
+            // 1.10.0: AVO's tooltips with several lines left-aligned (the game centres every line); the game's own
+            // tooltips get their alignment back when ours is hidden
+            if (box is UILabel label)
+            {
+                s_previousAlignment = label.textAlignment;
+                label.textAlignment = UIHorizontalAlignment.Left;
+                s_aligned = label;
+            }
+        }
+
+        private static UILabel s_aligned;
+        private static UIHorizontalAlignment s_previousAlignment;
+
+        private static void OnTooltipHide(UIComponent component, UITooltipEventParameter p)
+        {
+            if (s_aligned == null) return;
+            s_aligned.textAlignment = s_previousAlignment;
+            s_aligned = null;
         }
     }
 }

@@ -137,9 +137,11 @@ befinden, die dem Spieler gehören. Shift Key gedrückt halten,
 um direkt zu jedem Fahrzeug zu zoomen."
 "AVO_MOD_MP56","Hier klicken, um das ausgewählte Fahrzeug aus der Spielwelt zu entfernen."
 "AVO_MOD_MP57","Bestätigung erforderlich"
-"AVO_MOD_MP58","Alle Fahrzeuge auf die Werte des Spiels zurücksetzen?
+"AVO_MOD_MP58","Fahrzeuge auf die Werte des Spiels zurücksetzen?
 
-Alle deine Änderungen an den Fahrzeugen werden entfernt.
+„Reset“: alle Fahrzeuge.
+„Kategorie zurücksetzen“: nur die Fahrzeuge der aktuellen Kategorie.
+Deine Änderungen an diesen Fahrzeugen werden entfernt.
 
 Bei aktivem Autosave wird auch Speicherplatz 1 (Standard) überschrieben."
 "AVO_MOD_MP59","Die Fahrzeugkonfiguration und alle geänderten Werte wurden auf die Standardeinstellungen der Fahrzeugeinheiten zurückgesetzt."
@@ -381,3 +383,49 @@ Das Ergebnis wird in Speicherplatz 1 (Standard) geschrieben.
 "AVO_OPT_COMP_INACTIVE","nicht aktiv"
 "AVO_OPT_COMP_RVM_TT","Stellt Fahrzeug-Presets für AVO bereit (AVO_Presets.xml).
 Laden in AVO unter Import / Export."
+"AVO_MOD_MP133","Kategorie zurücksetzen"
+"AVO_MOD_MP134","Abbrechen"
+"AVO_MOD_MP135","Aktuelle Kategorie: {0}"
+"AVO_MOD_MP136","Die Fahrzeuge der Kategorie {0} wurden auf die Werte des Spiels zurückgesetzt."
+"AVO_MOD_MP137","Wähle zuerst eine Kategorie – unter „Alle Fahrzeuge“ ist nur „Reset“ möglich."
+"AVO_OPT_GEN_CATORDER","Reihenfolge der Kategorien"
+"AVO_OPT_GEN_CATORDER_STD","AVO-Standard"
+"AVO_OPT_GEN_CATORDER_ABC","Alphabetisch"
+"AVO_OPT_GEN_CATORDER_TT","Reihenfolge der Kategorien im AVO-Fenster: AVOs eigene Reihenfolge oder alphabetisch nach dem Namen in deiner Sprache („Alle Fahrzeuge“ bleibt oben)."
+"AVO_MOD_MP138","Weicht von der Zugmaschine ab: {0}"
+"AVO_MOD_MP139","An der Zugmaschine gleicht „Synchronisierung Zugmaschine/Anhänger“ die Werte an."
+"AVO_MOD_MP140","Zurücksetzen …"
+"AVO_MOD_MP141","{0} fahrende(s) Fahrzeug(e) vom Typ „{1}“ entfernen?
+
+Fahrgäste und Fracht darin gehen verloren.
+Das lässt sich nicht rückgängig machen."
+"AVO_MOD_MP142","{0} geparkte(s) Fahrzeug(e) vom Typ „{1}“ entfernen?
+
+Das lässt sich nicht rückgängig machen."
+"AVO_MOD_MP143","ALLE {0} fahrenden Fahrzeuge der Stadt entfernen (alle Typen)?
+
+Fahrgäste und Fracht darin gehen verloren.
+Das lässt sich nicht rückgängig machen."
+"AVO_MOD_MP144","ALLE {0} geparkten Fahrzeuge der Stadt entfernen (alle Typen)?
+
+Das lässt sich nicht rückgängig machen."
+"AVO_MOD_MP145","Es gibt keine fahrenden Fahrzeuge zum Entfernen."
+"AVO_MOD_MP146","Es gibt keine geparkten Fahrzeuge zum Entfernen."
+"AVO_MOD_MP147","Die Werte des Spiels für „{0}“ wiederherstellen?
+
+Geändert: {1}.
+
+Bei aktivem Autosave wird auch Speicherplatz 1 (Standard) überschrieben."
+"AVO_OPT_GEN_GROUPTRAILERS","Anhänger unter ihrer Zugmaschine zeigen (eingerückt)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Anhänger stehen direkt unter ihrer Zugmaschine, mit einer Verbindungslinie. Aus: eine alphabetische Liste wie bisher."
+"AVO_OPT_GEN_ASKREMOVE","Vor dem Entfernen von Fahrzeugen nachfragen"
+"AVO_OPT_GEN_ASKREMOVE_TT","Fragt vor „Fahrende entfernen“ und „Parkende entfernen“ nach und zeigt, wie viele Fahrzeuge betroffen sind."
+"AVO_OPT_GRP_DISPLAY","Anzeige"
+"AVO_OPT_GRP_BEHAVIOUR","Verhalten"
+"AVO_MOD_MP148","Anhänger erscheinen zusammen mit ihrer Zugmaschine.
+Das Erscheinen wird an der Zugmaschine erlaubt oder verboten."
+"AVO_MOD_MP149","Lokale Personenzüge fahren auf deinen eigenen Linien: Ihre Fahrzeuge wählst du in der Linienübersicht (hier klicken).
+Intercity-Züge der Außenverbindungen nutzen „Fahrzeug erscheint im Spiel“."
+"AVO_MOD_MP150","Linienübersicht"
+"AVO_MOD_MP151","Wohnwagen gehören zu keiner Zugmaschine: Das Spiel hängt sie zufällig an die Autos ankommender Touristen.
+Ohne Wohnwagen nutzen Touristen Wohnmobile oder normale Autos."

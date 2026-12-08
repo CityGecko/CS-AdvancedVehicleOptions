@@ -132,9 +132,11 @@ seront enregistrées immédiatement dans le fichier de configuration externe."
 Maintenez la touche Maj enfoncée pour zoomer directement sur le véhicule."
 "AVO_MOD_MP56","Cliquez ici pour supprimer le véhicule sélectionné."
 "AVO_MOD_MP57","Confirmer la réinitialisation de la configuration"
-"AVO_MOD_MP58","Remettre tous les véhicules aux valeurs du jeu ?
+"AVO_MOD_MP58","Remettre les véhicules aux valeurs du jeu ?
 
-Toutes vos modifications des véhicules sont supprimées.
+« Remettre tout à zéro » : tous les véhicules.
+« Réinitialiser la catégorie » : seulement les véhicules de la catégorie actuelle.
+Vos modifications de ces véhicules sont supprimées.
 
 Avec la sauvegarde automatique activée, l'emplacement 1 (Standard) est aussi écrasé."
 "AVO_MOD_MP59","Toutes les configurations du véhicule et les paramètres personnalisés ont été réinitialisés aux valeurs par défaut du jeu."
@@ -366,3 +368,49 @@ Chargez-les dans AVO via Import / Export."
 - Options du mod en trois onglets, avec l'état des mods pris en charge.
 - « Marquez comme grand véhicule » (No Big Truck) pour tous les véhicules de livraison ; avertissement quand le No Big Truck original est utilisé.
 - Un changement de langue s'applique immédiatement ; tous les nouveaux textes en 23 langues."
+"AVO_MOD_MP133","Réinitialiser la catégorie"
+"AVO_MOD_MP134","Annuler"
+"AVO_MOD_MP135","Catégorie actuelle : {0}"
+"AVO_MOD_MP136","Les véhicules de la catégorie {0} ont été remis aux valeurs du jeu."
+"AVO_MOD_MP137","Choisissez d'abord une catégorie – sous « Tous les véhicules », seul « Remettre tout à zéro » est possible."
+"AVO_OPT_GEN_CATORDER","Ordre des catégories"
+"AVO_OPT_GEN_CATORDER_STD","Standard AVO"
+"AVO_OPT_GEN_CATORDER_ABC","Alphabétique"
+"AVO_OPT_GEN_CATORDER_TT","Ordre des catégories dans la fenêtre AVO : l'ordre propre à AVO, ou alphabétique selon le nom dans votre langue (« Tous les véhicules » reste en tête)."
+"AVO_MOD_MP138","Diffère de sa motrice : {0}"
+"AVO_MOD_MP139","Sur la motrice, « Synchroniser la motrice avec la remorque » aligne les valeurs."
+"AVO_MOD_MP140","Réinitialiser …"
+"AVO_MOD_MP141","Supprimer {0} véhicule(s) en circulation du type '{1}' ?
+
+Les passagers et la cargaison à bord sont perdus.
+Cette action est irréversible."
+"AVO_MOD_MP142","Supprimer {0} véhicule(s) stationné(s) du type '{1}' ?
+
+Cette action est irréversible."
+"AVO_MOD_MP143","Supprimer TOUS les {0} véhicules en circulation de la ville (tous types) ?
+
+Les passagers et la cargaison à bord sont perdus.
+Cette action est irréversible."
+"AVO_MOD_MP144","Supprimer TOUS les {0} véhicules stationnés de la ville (tous types) ?
+
+Cette action est irréversible."
+"AVO_MOD_MP145","Il n'y a aucun véhicule en circulation à supprimer."
+"AVO_MOD_MP146","Il n'y a aucun véhicule stationné à supprimer."
+"AVO_MOD_MP147","Rétablir les valeurs du jeu pour '{0}' ?
+
+Modifié : {1}.
+
+Avec la sauvegarde automatique activée, l'emplacement 1 (Standard) est aussi écrasé."
+"AVO_OPT_GEN_GROUPTRAILERS","Afficher les remorques sous leur motrice (en retrait)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Les remorques sont listées juste sous leur motrice avec une ligne de liaison. Désactivé : une liste alphabétique comme avant."
+"AVO_OPT_GEN_ASKREMOVE","Demander avant de supprimer des véhicules"
+"AVO_OPT_GEN_ASKREMOVE_TT","Demande avant de supprimer les véhicules en circulation ou stationnés et indique combien sont concernés."
+"AVO_OPT_GRP_DISPLAY","Affichage"
+"AVO_OPT_GRP_BEHAVIOUR","Comportement"
+"AVO_MOD_MP148","Les remorques apparaissent avec leur motrice.
+Autorisez ou interdisez l'apparition sur la motrice."
+"AVO_MOD_MP149","Les trains de voyageurs locaux circulent sur vos propres lignes : choisissez leurs véhicules dans l'aperçu des lignes (cliquez ici).
+Les trains interurbains des connexions extérieures utilisent « Permettre à ce véhicule d'apparaître »."
+"AVO_MOD_MP150","Aperçu des lignes"
+"AVO_MOD_MP151","Les caravanes n'appartiennent à aucune motrice : le jeu les attache au hasard aux voitures des touristes qui arrivent.
+Sans caravanes, les touristes utilisent des camping-cars ou des voitures ordinaires."

@@ -22,6 +22,11 @@ namespace AdvancedVehicleOptionsUID.GUI
         internal const float PanelWidth = 460f;
         internal const float PanelHeight = 490f;
 
+        // Vehicle action buttons and their label at the bottom; the main window's configuration buttons on the left
+        // use the same line
+        internal const float ActionButtonsY = PanelHeight - 40f;
+        internal const float ActionLabelAbove = 22f;
+
         // Layout - everything below is derived from these values.
         private const float MARGIN = 5f;                 // outer margin of the background panel
         private const float PADDING = 15f;               // inner margin of the background panel
@@ -88,6 +93,9 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIButton m_restore;
         private UIButton m_lineoverview;
         private UIButton m_userguidespawn;
+        private UIButton m_trainLines;   // 1.10.0: passenger trains - local trains are chosen per line
+        private UIButton m_trainLineOverview;
+        private UIButton m_camperInfo;   // 1.10.0: camper trailers are hitched to tourists' cars at random
         private UILabel m_removeLabel;
         private UIButton m_clearVehicles;
         private UIButton m_clearParked;
@@ -100,7 +108,6 @@ namespace AdvancedVehicleOptionsUID.GUI
         // DO NOT RENAME: No Big Truck (MacSergey, workshop 2069057130 / 2513186434) patches OnCheckChanged with a
         // Harmony postfix and injects this field by name (___m_isLargeVehicle). See docs/PLAN-1.10.0.md.
         private UICheckBox m_isLargeVehicle;
-        private UILabel m_useColorsLabel;
         internal UILabel kmhLabel;
         private UIButton m_userguidebuilding;
 
@@ -108,6 +115,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIPanel m_background;
         private readonly List<Group> m_groups = new List<Group>();
         private UIPanel m_rowDriving1;
+        private UIPanel m_rowTrailerHint;   // 1.10.0: "differs from its engine"
+        private UILabel m_trailerHint;
         private UIPanel m_rowDriving2;
         private UIPanel m_rowCapacity;
         private UIPanel m_rowStandSize;
@@ -224,6 +233,8 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_rowCapacity.isVisible = capacityAllowed && (options.hasCapacity || options.hasSpecialCapacity);
 
+            UpdateTrailerHint();
+
             // Sync trailers (passenger, cargo and metro trains)
             m_syncTrailers.isChecked = VehicleOptionsEditor.InitialSyncTrailersSetting();
             m_rowSyncTrailers.isVisible = VehicleOptionsEditor.CanSyncTrailers(options);
@@ -241,25 +252,26 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_rowCapacity.height = standInCapacityRow ? DROPDOWN_ROW_HEIGHT : FIELD_ROW_HEIGHT;
             m_rowStandSize.isVisible = capacityAllowed && hasStandSize && !standInCapacityRow;
 
-            // ----- Colour group -----
-            // Vehicle Color Expander manages colours of all vehicles: no colour controls, only a note.
-            bool vcxActive = VCXCompatibilityPatch.IsVCXActive();
-            m_useColors.enabled = !vcxActive;
-            m_useColors.isVisible = !vcxActive;
-            m_useColorsLabel.isVisible = vcxActive;
-            m_rowColors1.isVisible = !vcxActive;
-            m_rowColors2.isVisible = !vcxActive;
-
             // ----- Spawning / compatibility group -----
             // IPT, TLM and the game control spawning of public transport: the Line Overview button replaces "allow spawn".
             if (options.isPublicTransportGame == true)
             {
                 m_enabled.Hide();
                 m_userguidespawn.Show();
+                trailerLabel.text = OneParagraph(Translations.Translate("AVO_MOD_OP34"));
                 trailerLabel.isVisible = options.isTrailer;
                 m_lineoverview.isVisible = !options.isTrailer;
 
                 LineOverviewType = options.ReturnLineOverviewType;
+            }
+            else if (options.isTrailer)
+            {
+                // 1.10.0: trailers of trucks, trains, ... spawn with their engine - no own "allow spawn"
+                m_enabled.Hide();
+                m_userguidespawn.Hide();
+                m_lineoverview.Hide();
+                trailerLabel.text = Translations.Translate("AVO_MOD_MP148");
+                trailerLabel.Show();
             }
             else
             {
@@ -268,6 +280,12 @@ namespace AdvancedVehicleOptionsUID.GUI
                 m_lineoverview.Hide();
                 m_userguidespawn.Hide();
             }
+            m_trainLines.isVisible = m_enabled.isVisibleSelf && options.category == VehicleOptions.Category.TransportTrain;
+            m_trainLineOverview.isVisible = m_trainLines.isVisibleSelf;
+
+            // Camper trailers belong to no engine: the game hitches them to the car of an arriving tourist at random
+            // (TouristAI.GetVehicleInfo) - they keep their own "allow spawn", an "i" explains it
+            m_camperInfo.isVisible = m_enabled.isVisibleSelf && options.prefab.m_vehicleAI is CarTrailerAI;
 
             // User guide for city service buildings that only spawn vanilla vehicles
             ItemClass.Service service = m_options.prefab.m_class.m_service;
@@ -284,6 +302,15 @@ namespace AdvancedVehicleOptionsUID.GUI
                 ? m_enabled.label.relativePosition.x + m_enabled.label.width + FIELD_GAP
                 : CONTENT_WIDTH - BUILDING_GUIDE_SIZE;
             m_userguidespawn.relativePosition = new Vector3(guideX, -2f);
+            // the "i" icons centred on the checkbox text
+            float textCentre = m_enabled.relativePosition.y + m_enabled.label.relativePosition.y + m_enabled.label.height / 2f;
+            float infoY = Mathf.Round(textCentre - GUIDE_SIZE / 2f);
+            m_trainLines.relativePosition = new Vector3(guideX, infoY);
+            m_camperInfo.relativePosition = new Vector3(guideX, infoY);
+            // vertically centred on the "i" (same centre line as the checkbox text)
+            float iCentre = m_trainLines.relativePosition.y + m_trainLines.height / 2f;
+            m_trainLineOverview.relativePosition = new Vector3(guideX + GUIDE_SIZE + FIELD_GAP,
+                Mathf.Round(iCentre - m_trainLineOverview.height / 2f));
             m_userguidebuilding.relativePosition = new Vector3(guideX, -5f);
 
             // The trailer note has several lines (translations differ) - the row grows with it.
@@ -429,6 +456,31 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
         }
 
+        /// <summary>Hint row "differs from its engine" for the shown vehicle (hidden for engines and matching trailers).</summary>
+        private void UpdateTrailerHint()
+        {
+            System.Collections.Generic.List<string> keys = m_options != null && m_options.isTrailer ? TrailerCheck.Differences(m_options) : null;
+            m_rowTrailerHint.isVisible = keys != null;
+            if (keys == null) return;
+
+            string text = TrailerCheck.Describe(keys);
+            VehicleInfo engine = m_options.engineInfo;
+            if (engine != null && VehicleOptionsEditor.CanSyncTrailers(new VehicleOptions(engine)))
+                text += " " + Translations.Translate("AVO_MOD_MP139");
+            m_trailerHint.text = text;
+            m_rowTrailerHint.height = m_trailerHint.height + 4f;
+        }
+
+        /// <summary>After a value change (here or on the engine): update the hint and the layout.</summary>
+        internal void RefreshTrailerHint()
+        {
+            if (m_options == null || m_trailerHint == null) return;
+            bool wasVisible = m_rowTrailerHint.isVisibleSelf;
+            float oldHeight = m_rowTrailerHint.height;
+            UpdateTrailerHint();
+            if (wasVisible != m_rowTrailerHint.isVisibleSelf || oldHeight != m_rowTrailerHint.height) Relayout();
+        }
+
         private UIPanel AddRow(Group group, float rowHeight)
         {
             UIPanel row = m_background.AddUIComponent<UIPanel>();
@@ -480,6 +532,18 @@ namespace AdvancedVehicleOptionsUID.GUI
             return checkBox;
         }
 
+        /// <summary>
+        /// 1.10.0: old texts with hard line breaks from the narrow layout (e.g. the bus trailer note) - joined into one
+        /// paragraph, so the label wraps them to its width.
+        /// </summary>
+        private static string OneParagraph(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            string joined = text.Replace("\r", string.Empty).Replace("\n", " ");
+            while (joined.Contains("  ")) joined = joined.Replace("  ", " ");
+            return joined.Trim();
+        }
+
         private static UIButton AddGuideButton(UIComponent row, string sprite, float size, string tooltipKey, float x, float y)
         {
             UIButton button = UIUtils.CreateButton(row);
@@ -517,6 +581,18 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             // ===== Driving =====
             Group driving = AddGroup("AVO_MOD_GRP01");
+
+            // 1.10.0: hint above the values when this trailer differs from its engine (only then visible)
+            m_rowTrailerHint = AddRow(driving, 20f);
+            m_trailerHint = m_rowTrailerHint.AddUIComponent<UILabel>();
+            m_trailerHint.textScale = 0.75f;
+            m_trailerHint.textColor = WarningTextColor;
+            m_trailerHint.autoSize = false;
+            m_trailerHint.wordWrap = true;
+            m_trailerHint.autoHeight = true;
+            m_trailerHint.width = CONTENT_WIDTH;
+            m_trailerHint.relativePosition = Vector3.zero;
+            m_rowTrailerHint.isVisible = false;
 
             m_rowDriving1 = AddRow(driving, FIELD_ROW_HEIGHT);
 
@@ -587,12 +663,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_useColors = AddCheckBox(m_rowUseColors, "AVO_MOD_OP18", "AVO_MOD_OP19", CONTENT_WIDTH);
             m_useColors.isChecked = true;
 
-            m_useColorsLabel = m_rowUseColors.AddUIComponent<UILabel>();
-            m_useColorsLabel.Hide();
-            m_useColorsLabel.text = Translations.Translate("AVO_MOD_OP20");
-            m_useColorsLabel.relativePosition = Vector3.zero;
-            FitLabel(m_useColorsLabel, CONTENT_WIDTH);
-
             m_rowColors1 = AddRow(colors, COLOR_ROW_HEIGHT);
             AddColorPair(m_rowColors1, COLOR_INDENT, "AVO-color0", out m_color0, out m_color0_hex);
             AddColorPair(m_rowColors1, COLUMN2_X, "AVO-color2", out m_color2, out m_color2_hex);
@@ -631,11 +701,36 @@ namespace AdvancedVehicleOptionsUID.GUI
             trailerLabel.autoHeight = true;
             trailerLabel.wordWrap = true;
             trailerLabel.width = spawnWidth;
-            trailerLabel.text = Translations.Translate("AVO_MOD_OP34");
+            trailerLabel.text = OneParagraph(Translations.Translate("AVO_MOD_OP34"));
             trailerLabel.relativePosition = new Vector3(0f, 2f);
 
             m_userguidespawn = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_OP33", CONTENT_WIDTH - GUIDE_SIZE, 1f);
             m_userguidebuilding = AddGuideButton(m_rowSpawn, "InfoIconLevel", BUILDING_GUIDE_SIZE, "AVO_MOD_OP51", CONTENT_WIDTH - BUILDING_GUIDE_SIZE, -2f);
+            m_camperInfo = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_MP151", CONTENT_WIDTH - GUIDE_SIZE, -2f);
+
+            // 1.10.0: passenger trains - "i" after "allow spawn": local trains run on the player's lines (vehicles chosen
+            // in the Transport Line Overview, opened on click), intercity trains use this setting
+            m_trainLines = AddGuideButton(m_rowSpawn, "EconomyMoreInfo", GUIDE_SIZE, "AVO_MOD_MP149", CONTENT_WIDTH - GUIDE_SIZE, 1f);
+            m_trainLines.eventClick += (c, p) =>
+            {
+                LineOverviewType = 4;   // trains tab
+                OnlineoverviewClicked(c, p);
+            };
+
+            // ... and a "Line Overview" button right after it, like for buses and trams
+            m_trainLineOverview = UIUtils.CreateButton(m_rowSpawn);
+            m_trainLineOverview.Hide();
+            m_trainLineOverview.textScale = LABEL_SCALE;
+            m_trainLineOverview.height = 18;
+            m_trainLineOverview.textVerticalAlignment = UIVerticalAlignment.Bottom;
+            m_trainLineOverview.text = Translations.Translate("AVO_MOD_MP150");
+            m_trainLineOverview.width = Mathf.Ceil(ButtonRow.TextWidth(m_trainLineOverview) + 16f);
+            m_trainLineOverview.tooltip = Translations.Translate("AVO_MOD_OP32");
+            m_trainLineOverview.eventClick += (c, p) =>
+            {
+                LineOverviewType = 4;   // trains tab
+                OnlineoverviewClicked(c, p);
+            };
 
             m_rowBackEngine = AddRow(spawning, CHECKBOX_HEIGHT);
             m_addBackEngine = AddCheckBox(m_rowBackEngine, "AVO_MOD_OP23", "AVO_MOD_OP24", CONTENT_WIDTH);
@@ -650,11 +745,11 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_isLargeVehicle = AddCheckBox(m_rowLargeVehicle, "AVO_MOD_OP25", "AVO_MOD_OP26", CONTENT_WIDTH);
 
             // ===== Vehicle actions (below the background panel) =====
-            float buttonY = PanelHeight - 40f;
+            float buttonY = ActionButtonsY;
 
             m_removeLabel = AddUIComponent<UILabel>();
             m_removeLabel.text = Translations.Translate("AVO_MOD_OP37");
-            m_removeLabel.relativePosition = new Vector3(MARGIN + 5f, buttonY - 22f);
+            m_removeLabel.relativePosition = new Vector3(MARGIN + 5f, buttonY - ActionLabelAbove);
             FitLabel(m_removeLabel, BACKGROUND_WIDTH - 10f);
 
             m_clearVehicles = AddActionButton("AVO_MOD_OP38", "AVO_MOD_OP39", MARGIN, buttonY, MIN_ACTION_BUTTON);
@@ -712,13 +807,32 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_restore.eventClick += (c, p) =>
             {
-                m_initialized = false;
-                bool enabledChanged = VehicleOptionsEditor.RestoreDefaults(m_options);
+                if (m_options == null) return;
+                VehicleOptions options = m_options;
+                Action restore = () =>
+                {
+                    if (m_options != options) return;   // another vehicle chosen meanwhile
+                    m_initialized = false;
+                    bool enabledChanged = VehicleOptionsEditor.RestoreDefaults(m_options);
 
-                Show(m_options);
+                    Show(m_options);
 
-                if (enabledChanged)
-                    eventEnableCheckChanged(this, m_options.enabled);
+                    if (enabledChanged)
+                        eventEnableCheckChanged(this, m_options.enabled);
+                };
+
+                // 1.10.0: ask only if this vehicle has changed values (with autosave they are gone for good)
+                List<string> changed = DefaultOptions.ChangedGroups(options);
+                if (changed != null && changed.Count == 0)
+                {
+                    restore();
+                    return;
+                }
+                var names = new List<string>();
+                if (changed != null) foreach (string key in changed) names.Add(Translations.Translate(key));
+                UIConfirmModal.ShowQuestion(Translations.Translate("AVO_MOD_OP35"),
+                    string.Format(Translations.Translate("AVO_MOD_MP147"), options.localizedName, string.Join(", ", names.ToArray())),
+                    yes => { if (yes) restore(); }, showCopy: false);
             };
 
             m_parkposition_size.eventSelectedIndexChanged += (c, t) =>
@@ -744,6 +858,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_lineoverview.eventClick += OnlineoverviewClicked;
             m_userguidespawn.eventClick += OnUserGuideSpawnClicked;
             m_userguidespecialcapacity.eventClick += OnUserGuideSpecialCapacityClicked;
+            m_userguidecapacity.eventClick += OnUserGuideSpecialCapacityClicked;   // 1.10.0: had no click action (its tooltip promises the user guide)
             m_userguidebuilding.eventClick += OnUserGuideBuildingClicked;
         }
 
@@ -812,6 +927,10 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             if (!m_initialized || m_options == null) return;
             if (!VehicleOptionsEditor.TryParseUserFloat(text, out float value)) return;
+
+            // The field shows a rounded speed and also submits when it only loses the focus: the same number again
+            // is no change and must not replace the exact value (20 became 20.08 in mph)
+            if (value == VehicleOptionsEditor.MaxSpeedForDisplay(m_options)) return;
             m_initialized = false;
 
             VehicleOptionsEditor.SetMaxSpeedFromDisplay(m_options, value, m_syncTrailers.isChecked);
@@ -916,7 +1035,25 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (m_options == null) return;
 
             bool allVehicles = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-            VehicleOptionsEditor.RemoveVehicles(m_options, component == m_clearParked, allVehicles);
+            bool parked = component == m_clearParked;
+            VehicleOptions options = m_options;
+
+            // 1.10.0: question with the number of vehicles (can be switched off in the mod options)
+            int count = AdvancedVehicleOptions.CountVehicles(allVehicles ? null : options.prefab, parked);
+            if (count == 0)
+            {
+                UIConfirmModal.ShowMessage("Advanced Vehicle Options", Translations.Translate(parked ? "AVO_MOD_MP146" : "AVO_MOD_MP145"), showCopy: false);
+                return;
+            }
+            if (!AdvancedVehicleOptions.AskBeforeRemoving)
+            {
+                VehicleOptionsEditor.RemoveVehicles(options, parked, allVehicles);
+                return;
+            }
+            string key = allVehicles ? (parked ? "AVO_MOD_MP144" : "AVO_MOD_MP143") : (parked ? "AVO_MOD_MP142" : "AVO_MOD_MP141");
+            UIConfirmModal.ShowQuestion(Translations.Translate(parked ? "AVO_MOD_OP40" : "AVO_MOD_OP38"),
+                string.Format(Translations.Translate(key), count, options.localizedName),
+                yes => { if (yes) VehicleOptionsEditor.RemoveVehicles(options, parked, allVehicles); }, showCopy: false, warning: true);
         }
 
         protected void OnlineoverviewClicked(UIComponent component, UIMouseEventParameter p)

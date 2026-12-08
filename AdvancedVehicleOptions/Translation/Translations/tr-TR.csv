@@ -121,9 +121,11 @@ Tüm değişiklikler hemen harici konfigürasyon dosyasına kaydedilecektir."
 Doğrudan araca yakınlaştırmak için Shift tuşunu basılı tutun."
 "AVO_MOD_MP56","Seçilen aracı kaldırmak için buraya tıklayın."
 "AVO_MOD_MP57","Konfigürasyonu Sıfırlama İşlemini Onaylayın"
-"AVO_MOD_MP58","Tüm araçlar oyunun değerlerine sıfırlansın mı?
+"AVO_MOD_MP58","Araçlar oyunun değerlerine sıfırlansın mı?
 
-Araçlarda yaptığınız tüm değişiklikler kaldırılır.
+""Hepsini Sıfırla"": tüm araçlar.
+""Kategoriyi Sıfırla"": yalnızca mevcut kategorideki araçlar.
+Bu araçlarda yaptığınız değişiklikler kaldırılır.
 
 Otomatik kayıt açıksa 1. yuvanın (Standart) da üzerine yazılır."
 "AVO_MOD_MP59","Tüm araç konfigürasyonları ve özelleştirilmiş ayarlar oyun varsayılanlarına sıfırlandı."
@@ -347,3 +349,49 @@ Bunları AVO'da İçe / Dışa Aktar bölümünden yükleyin."
 - Mod seçenekleri üç sekmede, desteklenen modların durumuyla.
 - ""Büyük Araç olarak işaretle"" (No Big Truck) tüm teslimat araçları için; orijinal No Big Truck kullanılırken bildirim.
 - Dil değişikliği hemen geçerli olur; tüm yeni metinler 23 dilde."
+"AVO_MOD_MP133","Kategoriyi Sıfırla"
+"AVO_MOD_MP134","İptal"
+"AVO_MOD_MP135","Mevcut kategori: {0}"
+"AVO_MOD_MP136","{0} kategorisindeki araçlar oyunun değerlerine sıfırlandı."
+"AVO_MOD_MP137","Önce bir kategori seçin – ""Tüm Araçlar"" altında yalnızca ""Hepsini Sıfırla"" mümkündür."
+"AVO_OPT_GEN_CATORDER","Kategorilerin sırası"
+"AVO_OPT_GEN_CATORDER_STD","AVO standardı"
+"AVO_OPT_GEN_CATORDER_ABC","Alfabetik"
+"AVO_OPT_GEN_CATORDER_TT","AVO penceresindeki kategorilerin sırası: AVO'nun kendi sırası veya dilinizdeki ada göre alfabetik (""Tüm Araçlar"" en üstte kalır)."
+"AVO_MOD_MP138","Çekici araçtan farklı: {0}"
+"AVO_MOD_MP139","Çekici araçta ""Motoru römork ile senkronize et"" değerleri eşitler."
+"AVO_MOD_MP140","Sıfırla …"
+"AVO_MOD_MP141","'{1}' türündeki {0} hareketli araç kaldırılsın mı?
+
+İçlerindeki yolcular ve yük kaybolur.
+Bu işlem geri alınamaz."
+"AVO_MOD_MP142","'{1}' türündeki {0} park halindeki araç kaldırılsın mı?
+
+Bu işlem geri alınamaz."
+"AVO_MOD_MP143","Şehirdeki TÜM {0} hareketli araç kaldırılsın mı (tüm türler)?
+
+İçlerindeki yolcular ve yük kaybolur.
+Bu işlem geri alınamaz."
+"AVO_MOD_MP144","Şehirdeki TÜM {0} park halindeki araç kaldırılsın mı (tüm türler)?
+
+Bu işlem geri alınamaz."
+"AVO_MOD_MP145","Kaldırılacak hareketli araç yok."
+"AVO_MOD_MP146","Kaldırılacak park halinde araç yok."
+"AVO_MOD_MP147","'{0}' için oyunun değerleri geri yüklensin mi?
+
+Değiştirilen: {1}.
+
+Otomatik kayıt açıksa 1. yuvanın (Standart) da üzerine yazılır."
+"AVO_OPT_GEN_GROUPTRAILERS","Römorkları çekici aracın altında göster (girintili)"
+"AVO_OPT_GEN_GROUPTRAILERS_TT","Römorklar, bağlantı çizgisiyle çekici aracın hemen altında listelenir. Kapalı: eskisi gibi tek bir alfabetik liste."
+"AVO_OPT_GEN_ASKREMOVE","Araçları kaldırmadan önce sor"
+"AVO_OPT_GEN_ASKREMOVE_TT","Hareketli ve park halindeki araçları kaldırmadan önce sorar ve kaç aracın etkilendiğini gösterir."
+"AVO_OPT_GRP_DISPLAY","Görünüm"
+"AVO_OPT_GRP_BEHAVIOUR","Davranış"
+"AVO_MOD_MP148","Römorklar çekici araçlarıyla birlikte ortaya çıkar.
+Ortaya çıkmaya çekici araçta izin verin veya yasaklayın."
+"AVO_MOD_MP149","Yerel yolcu trenleri kendi hatlarınızda çalışır: araçlarını hat genel bakışında seçin (buraya tıklayın).
+Dış bağlantıların şehirlerarası trenleri ""Bu aracın ortaya çıkmasına izin ver"" ayarını kullanır."
+"AVO_MOD_MP150","Hat genel bakışı"
+"AVO_MOD_MP151","Karavanlar hiçbir çekici araca ait değildir: oyun onları rastgele gelen turistlerin arabalarına bağlar.
+Karavan olmadan turistler motokaravan veya normal araba kullanır."
