@@ -9,7 +9,7 @@ nur, wenn es mit anderen Einstellungen (DLC, Mods, Auflösung) noch nicht geprü
 - [ ] A1 Frisches Spiel ohne Settings-Datei: AVO startet mit Standardwerten, What's New erscheint einmal
 - [x] A2 Upgrade von 1.9.16: vorhandene `AdvancedVehicleOptions_Settings.xml` und `_VehicleData.xml` werden gelesen, nichts geht verloren (8.12.2026, RC3: 277/277 Fahrzeuge, alle Einstellungen)
 - [x] A3 Spielstand mit AVO-Daten aus 1.9.16 laden: Werte stimmen (8.12.2026, Spielstand vom 21.11.)
-- [ ] A4 Ohne Workshop-Mods (`--noWorkshop`) und mit Workshop-Mods je einmal starten
+- [x] A4 Ohne Workshop-Mods (`--noWorkshop`) und mit Workshop-Mods je einmal starten (8.12.2026, RC4)
 - [x] A5 Hauptmenü → Spielstand → Hauptmenü → anderer Spielstand: kein Fehler im Log, Fenster funktioniert (8.12.2026)
 
 ## B. DLC-Kombinationen (Kategorien und Felder)
@@ -34,7 +34,7 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 - [ ] C4 Auflösungen 1920×1080, 2560×1440, 3440×1440 (21:9) und UI-Skalierung 80 % / 100 % / 120 %: nichts ragt aus dem Bildschirm
 - [x] C5 Suche, (X), Tastatur in der Liste (Pfeile, Leertaste, Escape, Enter) (8.12.2026, RC3)
 - [x] C6 Vorschau drehen/zoomen, Standort-Knopf mit Statuszeile (8.12.2026, RC3)
-- [ ] C7 Workshop-Knopf in der Fahrzeugliste (nur mit Workshop-Mods, offen aus P3)
+- [x] C7 Workshop-Knopf in der Fahrzeugliste (nur mit Workshop-Mods, offen aus P3) (8.12.2026, RC4)
 
 ## D. Optionsfeld und Werte
 
@@ -53,10 +53,10 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 ## F. Mod-Kompatibilität
 
 - [ ] F1 Improved Public Transport aktiv: betroffene Felder rot, Status „aktiv“ im Reiter
-- [ ] F2 Transport Lines Manager aktiv: dito
+- [x] F2 Transport Lines Manager aktiv: dito (8.12.2026, RC4)
 - [ ] F3 Vehicle/Asset Color Expander aktiv: Farb-Option gesperrt, Status „aktiv“
 - [x] F4 No Big Truck Revisited aktiv: „Large Vehicle“-Häkchen wirkt im Spielablauf (kleine Geschäfte nur Lieferwagen, offen aus P3) (mit AVO 1.11.0 Beta 1 + NBT 2.1 bestanden, Testreihen 7.12.2026 mit NBT-DeliveryLogger; Gegentest 8.12.2026 mit RC4: nur der Hotdog Van war klein, nur er belieferte ein 1x1-Geschäft)
-- [ ] F5 Altes No Big Truck aktiv: Hinweis im Hauptmenü, „Nicht mehr anzeigen“
+- [x] F5 Altes No Big Truck aktiv: Hinweis im Hauptmenü, „Nicht mehr anzeigen“ (8.12.2026, RC4)
 - [ ] F6 TM:PE aktiv: NullProbe mit leerer Klasse ResidentialLow/Level1 (Sedan-Klasse), ohne und mit TM:PE – 0 Fehler mit AVO
 - [x] F7 Realistic Vehicle Motion aktiv: Presets-Zeile, kein Konflikt beim Laden (8.12.2026, RC4)
 
