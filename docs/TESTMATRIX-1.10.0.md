@@ -6,7 +6,7 @@ nur, wenn es mit anderen Einstellungen (DLC, Mods, Auflösung) noch nicht geprü
 
 ## A. Spielumgebung
 
-- [ ] A1 Frisches Spiel ohne Settings-Datei: AVO startet mit Standardwerten, What's New erscheint einmal
+- [x] A1 Frisches Spiel ohne Settings-Datei: AVO startet mit Standardwerten, What's New erscheint einmal (8.12.2026, RC4)
 - [x] A2 Upgrade von 1.9.16: vorhandene `AdvancedVehicleOptions_Settings.xml` und `_VehicleData.xml` werden gelesen, nichts geht verloren (8.12.2026, RC3: 277/277 Fahrzeuge, alle Einstellungen)
 - [x] A3 Spielstand mit AVO-Daten aus 1.9.16 laden: Werte stimmen (8.12.2026, Spielstand vom 21.11.)
 - [x] A4 Ohne Workshop-Mods (`--noWorkshop`) und mit Workshop-Mods je einmal starten (8.12.2026, RC4)
@@ -18,13 +18,15 @@ Regel im Code (`UIMainPanel.CategoryAvailability`): Eine Kategorie erscheint nur
 DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Paradox Launcher).
 
 - [ ] B1 Alle DLCs: alle Kategorien vorhanden, Warnzeichen nur bei leeren Klassen
-- [ ] B2 Sunset Harbor fehlt: keine Kategorien Angeln, Lokaler Luftverkehr, Trolleybus, Hubschrauber, Intercity-Bus, Müllumladung
-- [ ] B3 Mass Transit fehlt: keine Monorail, Seilbahn, Fähre, Blimp
-- [ ] B4 Industries fehlt: keine Spieler-Industrie, kein Post-Dienst; Frachtflugzeuge nur mit Industries oder Airports
-- [ ] B5 Snowfall fehlt: keine Tram; Wartung nur mit Snowfall oder Parklife
-- [ ] B6 Parklife / Financial Districts / Race Day fehlen: keine Touren / Geldtransporte / Rennwagen und Rennräder
+- [x] B2 Sunset Harbor fehlt: keine Kategorien Angeln, Lokaler Luftverkehr, Trolleybus, Hubschrauber, Intercity-Bus, Müllumladung (8.12.2026, RC4)
+- [x] B3 Mass Transit fehlt: keine Monorail, Seilbahn, Fähre, Blimp (8.12.2026, RC4)
+- [x] B4 Industries fehlt: keine Spieler-Industrie, kein Post-Dienst; Frachtflugzeuge nur mit Industries oder Airports (8.12.2026, RC4)
+- [x] B5 Snowfall fehlt: keine Tram; Wartung nur mit Snowfall oder Parklife (8.12.2026, RC4)
+- [x] B6 Parklife / Financial Districts / Race Day fehlen: keine Touren / Geldtransporte / Rennwagen und Rennräder (8.12.2026, RC4)
 - [x] B7 Frachtfähren und Frachthubschrauber nur mit dem Mod Additional Freight Transporters (8.12.2026, RC4: beide Kategorien mit dem Mod da)
-- [ ] B8 Natural Disasters fehlt: keine Katastrophen-Kategorien
+- [x] B8 Natural Disasters fehlt: keine Katastrophen-Kategorien (8.12.2026, RC4)
+
+Geprüft am 8.12.2026 in einem Durchgang mit allen neun DLCs aus (auch Airports), die Oder-Regeln (Frachtflugzeuge, Wartung) nur mit beiden aus.
 
 ## C. Hauptfenster
 
