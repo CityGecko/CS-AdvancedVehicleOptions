@@ -55,10 +55,10 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 - [ ] F1 Improved Public Transport aktiv: betroffene Felder rot, Status „aktiv“ im Reiter
 - [ ] F2 Transport Lines Manager aktiv: dito
 - [ ] F3 Vehicle/Asset Color Expander aktiv: Farb-Option gesperrt, Status „aktiv“
-- [ ] F4 No Big Truck Revisited aktiv: „Large Vehicle“-Häkchen wirkt im Spielablauf (kleine Geschäfte nur Lieferwagen, offen aus P3)
+- [ ] F4 No Big Truck Revisited aktiv: „Large Vehicle“-Häkchen wirkt im Spielablauf (kleine Geschäfte nur Lieferwagen, offen aus P3) (mit AVO 1.11.0 Beta 1 + NBT 2.1 bestanden, Testreihen 7.12.2026 mit NBT-DeliveryLogger; kurzer Gegentest mit 1.10 offen)
 - [ ] F5 Altes No Big Truck aktiv: Hinweis im Hauptmenü, „Nicht mehr anzeigen“
 - [ ] F6 TM:PE aktiv: NullProbe mit leerer Klasse ResidentialLow/Level1 (Sedan-Klasse), ohne und mit TM:PE – 0 Fehler mit AVO
-- [ ] F7 Realistic Vehicle Motion aktiv: Presets-Zeile, kein Konflikt beim Laden
+- [x] F7 Realistic Vehicle Motion aktiv: Presets-Zeile, kein Konflikt beim Laden (8.12.2026, RC4)
 
 ## G. Sprachen
 
