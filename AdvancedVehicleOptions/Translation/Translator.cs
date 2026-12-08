@@ -513,8 +513,9 @@ namespace AdvancedVehicleOptionsUID
                                 }
                                 else
                                 {
-                                    // Ignore duplicates for language name key.
-                                    if (key != Language.NameKey)
+                                    // AVO's own texts take precedence over the AlgernonCommons ones (lower directories):
+                                    // only duplicates in AVO's files are errors.
+                                    if (createNew)
                                     {
                                         Logging.Error("duplicate translation key ", key, " in file ", translationFile);
                                     }

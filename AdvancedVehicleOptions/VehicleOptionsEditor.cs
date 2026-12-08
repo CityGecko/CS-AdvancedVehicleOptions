@@ -79,8 +79,9 @@ namespace AdvancedVehicleOptionsUID
         internal static void SetDrivingValue(VehicleOptions options, Action<VehicleOptions> setter, bool syncTrailers)
         {
             setter(options);
-            Save();
+            // Trailers first: Save() writes the file and refreshes the "differs from its engine" markers
             if (syncTrailers) SyncTrailersToEngine(options);
+            Save();
         }
 
         /// <summary>

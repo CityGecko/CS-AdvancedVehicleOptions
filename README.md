@@ -32,6 +32,8 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 
 **Fixes**
 * The info button next to the capacity field opens the user guide (it did nothing before).
+* Synchronized trailers: the last change of the engine is now also saved for its trailers in the vehicle configuration file.
+* Clicking into the maximum speed field without changing the number no longer alters the exact speed by rounding.
 * Trailers of trucks, trains and other vehicles no longer show their own "Allow this vehicle to spawn" - they spawn with their engine, as noted now. Passenger trains get an info button: local trains are chosen per line (opens the Transport Line Overview), intercity trains use the spawn setting.
 
 **No Big Truck**

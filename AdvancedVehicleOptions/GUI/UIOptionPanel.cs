@@ -943,6 +943,10 @@ namespace AdvancedVehicleOptionsUID.GUI
         {
             if (!m_initialized || m_options == null) return;
             if (!VehicleOptionsEditor.TryParseUserFloat(text, out float value)) return;
+
+            // The field shows a rounded speed and also submits when it only loses the focus: the same number again
+            // is no change and must not replace the exact value (20 became 20.08 in mph)
+            if (value == VehicleOptionsEditor.MaxSpeedForDisplay(m_options)) return;
             m_initialized = false;
 
             VehicleOptionsEditor.SetMaxSpeedFromDisplay(m_options, value, m_syncTrailers.isChecked);

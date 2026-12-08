@@ -24,7 +24,7 @@ namespace AdvancedVehicleOptionsUID
         // Game version this build is made and tested for (shown in the title and in "What's New")
         public const string GameVersion = "1.21.2-f5";
 
-        public static string Version => "1.10.0 RC3 Patch " + GameVersion;   // release candidate for testers; final: "1.10.0 Patch "
+        public static string Version => "1.10.0 RC4 Patch " + GameVersion;   // release candidate for testers; final: "1.10.0 Patch "
 
         /// <summary>Build time of this DLL (from AssemblyInformationalVersion "1.10.0+yyyy-MM-dd HH:mm"), or empty.</summary>
         public static string BuildTime
