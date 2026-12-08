@@ -6,6 +6,9 @@ namespace AdvancedVehicleOptionsUID.Compatibility
 {
     public class VCXCompatibilityPatch
     {
+        /// <summary>One of the two is enough: Asset Color Expander replaces Vehicle Color Expander, they never run together.</summary>
+        public static bool IsAnyActive() => IsVCXActive() || IsACXActive();
+
         public static bool IsVCXActive()
         {
             return PluginManager.instance.GetPluginsInfo().Where(x => x.isEnabled)

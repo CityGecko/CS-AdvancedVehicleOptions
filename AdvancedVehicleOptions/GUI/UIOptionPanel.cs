@@ -254,8 +254,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_rowStandSize.isVisible = capacityAllowed && hasStandSize && !standInCapacityRow;
 
             // ----- Colour group -----
-            // Vehicle Color Expander manages colours of all vehicles: no colour controls, only a note.
-            bool vcxActive = VCXCompatibilityPatch.IsVCXActive();
+            // Vehicle / Asset Color Expander manages colours of all vehicles: no colour controls, only a note.
+            bool vcxActive = VCXCompatibilityPatch.IsAnyActive();
             m_useColors.enabled = !vcxActive;
             m_useColors.isVisible = !vcxActive;
             m_useColorsLabel.isVisible = vcxActive;
