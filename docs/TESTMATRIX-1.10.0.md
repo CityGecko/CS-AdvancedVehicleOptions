@@ -28,25 +28,25 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 
 ## C. Hauptfenster
 
-- [ ] C1 Öffnen per Knopf und per Hotkey, Schließen per X, Escape und Hotkey
+- [x] C1 Öffnen per Knopf und per Hotkey, Schließen per X, Escape und Hotkey (8.12.2026, RC3)
 - [ ] C2 „Schaltfläche ausblenden“ an: nur Hotkey öffnet das Fenster
-- [ ] C3 Fenster verschieben, Spiel neu starten: Position bleibt
+- [x] C3 Fenster verschieben, Spiel neu starten: Position bleibt (8.12.2026, RC4)
 - [ ] C4 Auflösungen 1920×1080, 2560×1440, 3440×1440 (21:9) und UI-Skalierung 80 % / 100 % / 120 %: nichts ragt aus dem Bildschirm
-- [ ] C5 Suche, (X), Tastatur in der Liste (Pfeile, Leertaste, Escape, Enter)
-- [ ] C6 Vorschau drehen/zoomen, Standort-Knopf mit Statuszeile
+- [x] C5 Suche, (X), Tastatur in der Liste (Pfeile, Leertaste, Escape, Enter) (8.12.2026, RC3)
+- [x] C6 Vorschau drehen/zoomen, Standort-Knopf mit Statuszeile (8.12.2026, RC3)
 - [ ] C7 Workshop-Knopf in der Fahrzeugliste (nur mit Workshop-Mods, offen aus P3)
 
 ## D. Optionsfeld und Werte
 
-- [ ] D1 Je ein Fahrzeug pro Fahrzeugtyp (Auto, Bus, Zug, Schiff, Flugzeug, Hubschrauber, Fahrrad): passende Felder sichtbar
-- [ ] D2 Werte ändern, Spiel speichern und laden: Werte bleiben
-- [ ] D3 „Standardwerte“, „Reset All“ (mit und ohne Autosave), „Fahrende/Parkende entfernen“
-- [ ] D4 Anhänger-Sync, Kapazität, Farben, „Erscheinen“ aus/an
-- [ ] D5 Letztes Fahrzeug einer Klasse abwählen: Warnung OP52/OP53, „trotzdem“ und „nein“
+- [x] D1 Je ein Fahrzeug pro Fahrzeugtyp (Auto, Bus, Zug, Schiff, Flugzeug, Hubschrauber, Fahrrad): passende Felder sichtbar (8.12.2026, RC3)
+- [x] D2 Werte ändern, Spiel speichern und laden: Werte bleiben (8.12.2026, RC4)
+- [x] D3 „Standardwerte“, „Reset All“ (mit und ohne Autosave), „Fahrende/Parkende entfernen“ (8.12.2026, RC4; Autosave nicht in beiden Stellungen geprüft)
+- [x] D4 Anhänger-Sync, Kapazität, Farben, „Erscheinen“ aus/an (8.12.2026, RC4)
+- [x] D5 Letztes Fahrzeug einer Klasse abwählen: Warnung OP52/OP53, „trotzdem“ und „nein“ (8.12.2026, RC4)
 
 ## E. Speicherplätze und Presets
 
-- [ ] E1 Slots 1–5: Speichern, Laden, Umbenennen, Löschen; Meldungen liegen vorn
+- [x] E1 Slots 1–5: Speichern, Laden, Umbenennen, Löschen; Meldungen liegen vorn (8.12.2026, RC4, Slots 2 und 3)
 - [ ] E2 Realistic values mittel/hoch, mit und ohne „nur aktuelle Kategorie“
 - [ ] E3 Mod-Presets (RVM) laden, Revision-Hinweis, Aufruf über AVO RVM Probe mit Rückkehr
 
@@ -72,7 +72,14 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 - [ ] H1 Nach einer normalen Spielrunde: keine Exceptions von AVO im `output_log.txt`
 - [-] H2 entfällt (Textbreiten-Messung am 4.12. entfernt)
 
-## Gefunden beim Test am 8.12.2026 (geplant für 1.11.0, harmlos)
+## Gefunden beim Test am 8.12.2026, behoben in RC4
 
-- Tempo-Feld anklicken und verlassen schreibt den gerundeten Anzeigewert zurück (20 -> 20,08 bei mph; wie in 1.9.16). Lösung: unveränderte Zahl nicht speichern (`OnMaxSpeedSubmitted`).
-- Log bei jedem Start: `duplicate translation key LANGUAGE_GAME` für 18 Dateien in `Translations/Core` (AlgernonCommons). Anzeige richtig.
+- Anhänger-Sync lief erst nach dem Speichern: Warndreieck blieb, letzte Änderung fehlte in der XML.
+- Tempo-Feld anklicken und verlassen schrieb den gerundeten Anzeigewert zurück (20 -> 20,08 bei mph; wie in 1.9.16).
+- Log bei jedem Start: `duplicate translation key LANGUAGE_GAME` für 18 Dateien in `Translations/Core`.
+
+## Wünsche aus dem Test (vorgemerkt für 1.11.0)
+
+- Waggon: Fahrwerte sperren, wenn der Anhänger-Sync aktiv ist. Der Haken gilt für alle Züge und wird nur mit „Remember Engine/Trailer Synchronisation setting“ gemerkt; nur Waggons sperren, die schon zur Lok passen. Hinweistext am Feld.
+- „Fahrende/Parkende entfernen“: aktuelle Anzahl schon im Tooltip zeigen (steht bisher in der Rückfrage).
+- Slot-Fenster: „Umbenennen“ nur aktiv, wenn der Name im Feld vom gespeicherten abweicht; nach dem Umbenennen wieder inaktiv (`UISlotWindow.RefreshRows`).
