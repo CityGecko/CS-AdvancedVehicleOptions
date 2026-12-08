@@ -29,9 +29,9 @@ DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Para
 ## C. Hauptfenster
 
 - [x] C1 Öffnen per Knopf und per Hotkey, Schließen per X, Escape und Hotkey (8.12.2026, RC3)
-- [ ] C2 „Schaltfläche ausblenden“ an: nur Hotkey öffnet das Fenster
+- [x] C2 „Schaltfläche ausblenden“ an: nur Hotkey öffnet das Fenster (8.12.2026, RC4)
 - [x] C3 Fenster verschieben, Spiel neu starten: Position bleibt (8.12.2026, RC4)
-- [ ] C4 Auflösungen 1920×1080, 2560×1440, 3440×1440 (21:9) und UI-Skalierung 80 % / 100 % / 120 %: nichts ragt aus dem Bildschirm
+- [x] C4 Auflösungen 1920×1080, 2560×1440, 3440×1440 (21:9) und UI-Skalierung 80 % / 100 % / 120 %: nichts ragt aus dem Bildschirm (8.12.2026, RC4: passt schon bei 1280×720 im Fenster, größere Auflösungen und UI-Skalierung ebenfalls gut)
 - [x] C5 Suche, (X), Tastatur in der Liste (Pfeile, Leertaste, Escape, Enter) (8.12.2026, RC3)
 - [x] C6 Vorschau drehen/zoomen, Standort-Knopf mit Statuszeile (8.12.2026, RC3)
 - [x] C7 Workshop-Knopf in der Fahrzeugliste (nur mit Workshop-Mods, offen aus P3) (8.12.2026, RC4)
