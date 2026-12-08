@@ -54,9 +54,9 @@ Geprüft am 8.12.2026 in einem Durchgang mit allen neun DLCs aus (auch Airports)
 
 ## F. Mod-Kompatibilität
 
-- [ ] F1 Improved Public Transport aktiv: betroffene Felder rot, Status „aktiv“ im Reiter
+- [ ] F1 Improved Public Transport aktiv: betroffene Felder rot, Status „aktiv“ im Reiter (ab RC5 auch IPT3, IPT4 und Preview; IPT Essentials nur „aktiv“ ohne rote Felder)
 - [x] F2 Transport Lines Manager aktiv: dito (8.12.2026, RC4)
-- [ ] F3 Vehicle/Asset Color Expander aktiv: Farb-Option gesperrt, Status „aktiv“
+- [-] F3 Vehicle/Asset Color Expander aktiv: Farb-Option gesperrt, Status „aktiv“ (entfällt: Unterstützung in RC5 entfernt)
 - [x] F4 No Big Truck Revisited aktiv: „Large Vehicle“-Häkchen wirkt im Spielablauf (kleine Geschäfte nur Lieferwagen, offen aus P3) (mit AVO 1.11.0 Beta 1 + NBT 2.1 bestanden, Testreihen 7.12.2026 mit NBT-DeliveryLogger; Gegentest 8.12.2026 mit RC4: nur der Hotdog Van war klein, nur er belieferte ein 1x1-Geschäft)
 - [x] F5 Altes No Big Truck aktiv: Hinweis im Hauptmenü, „Nicht mehr anzeigen“ (8.12.2026, RC4)
 - [x] F6 TM:PE aktiv: NullProbe mit leerer Klasse ResidentialLow/Level1 (Sedan-Klasse), ohne und mit TM:PE – 0 Fehler mit AVO (mit TM:PE 11.9.4 bestanden 8.12.2026, RC4: 0 von 10000 für Sedan- und Elektro-Klasse; TM:PE ersetzt `TouristAI.GetVehicleInfo` ganz und prüft auf null, der Finalizer wird dort nicht gebraucht. Ohne TM:PE ebenfalls 0 von 10000 für beide Klassen, AVO hat den Spielfehler abgefangen und einmal gemeldet)

@@ -27,7 +27,7 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 * The button "Reset ..." asks whether to reset all vehicles or only the current category ("Reset Category", greyed out under "All Vehicles"), and with autosave on it now also overwrites slot 1, like every other change - the old values no longer come back with the next start.
 
 **Mod options**
-* Three tabs: General, Mod Compatibility and Utilities. The Mod Compatibility tab shows which supported mods are active (Improved Public Transport, Transport Lines Manager, Vehicle Color Expander, Asset Color Expander, No Big Truck, Realistic Vehicle Motion); options for inactive mods are hidden without leaving a gap.
+* Three tabs: General, Mod Compatibility and Utilities. The Mod Compatibility tab shows which supported mods are active (Improved Public Transport, Transport Lines Manager, No Big Truck, Realistic Vehicle Motion); options for inactive mods are hidden without leaving a gap.
 * Window "What's new" once after an update, with the game version and the build date.
 
 **Fixes**
@@ -35,7 +35,7 @@ Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
 * Synchronized trailers: the last change of the engine is now also saved for its trailers in the vehicle configuration file.
 * Clicking into the maximum speed field without changing the number no longer alters the exact speed by rounding.
 * Improved Public Transport 3 and 4 are recognized like Improved Public Transport 2 (warning colours). Improved Public Transport Essentials is shown as active; it does not change vehicle values, so there are no warnings.
-* Asset Color Expander is recognized on its own: AVO leaves the vehicle colours to it, as with Vehicle Color Expander.
+* Removed: support for Vehicle Color Expander (no longer in the Workshop) and Asset Color Expander (last updated in 2021). AVO always shows its colour fields now.
 * Trailers of trucks, trains and other vehicles no longer show their own "Allow this vehicle to spawn" - they spawn with their engine, as noted now. Passenger trains get an info button: local trains are chosen per line (opens the Transport Line Overview), intercity trains use the spawn setting.
 
 **No Big Truck**

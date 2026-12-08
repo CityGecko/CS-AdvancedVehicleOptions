@@ -108,7 +108,6 @@ namespace AdvancedVehicleOptionsUID.GUI
         // DO NOT RENAME: No Big Truck (MacSergey, workshop 2069057130 / 2513186434) patches OnCheckChanged with a
         // Harmony postfix and injects this field by name (___m_isLargeVehicle). See docs/PLAN-1.10.0.md.
         private UICheckBox m_isLargeVehicle;
-        private UILabel m_useColorsLabel;
         internal UILabel kmhLabel;
         private UIButton m_userguidebuilding;
 
@@ -252,15 +251,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             PlaceStandSize(standInCapacityRow);
             m_rowCapacity.height = standInCapacityRow ? DROPDOWN_ROW_HEIGHT : FIELD_ROW_HEIGHT;
             m_rowStandSize.isVisible = capacityAllowed && hasStandSize && !standInCapacityRow;
-
-            // ----- Colour group -----
-            // Vehicle / Asset Color Expander manages colours of all vehicles: no colour controls, only a note.
-            bool vcxActive = VCXCompatibilityPatch.IsAnyActive();
-            m_useColors.enabled = !vcxActive;
-            m_useColors.isVisible = !vcxActive;
-            m_useColorsLabel.isVisible = vcxActive;
-            m_rowColors1.isVisible = !vcxActive;
-            m_rowColors2.isVisible = !vcxActive;
 
             // ----- Spawning / compatibility group -----
             // IPT, TLM and the game control spawning of public transport: the Line Overview button replaces "allow spawn".
@@ -672,12 +662,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_rowUseColors = AddRow(colors, CHECKBOX_HEIGHT);
             m_useColors = AddCheckBox(m_rowUseColors, "AVO_MOD_OP18", "AVO_MOD_OP19", CONTENT_WIDTH);
             m_useColors.isChecked = true;
-
-            m_useColorsLabel = m_rowUseColors.AddUIComponent<UILabel>();
-            m_useColorsLabel.Hide();
-            m_useColorsLabel.text = Translations.Translate("AVO_MOD_OP20");
-            m_useColorsLabel.relativePosition = Vector3.zero;
-            FitLabel(m_useColorsLabel, CONTENT_WIDTH);
 
             m_rowColors1 = AddRow(colors, COLOR_ROW_HEIGHT);
             AddColorPair(m_rowColors1, COLOR_INDENT, "AVO-color0", out m_color0, out m_color0_hex);

@@ -274,7 +274,6 @@ namespace AdvancedVehicleOptionsUID
                         AdvancedVehicleOptions.OnLoadValidateServices = true;
                         AdvancedVehicleOptions.SpeedUnitOption = false;
                         AdvancedVehicleOptions.ShowMoreVehicleOptions = false;
-                        AdvancedVehicleOptions.OverrideVCX = false;
                         AdvancedVehicleOptions.OverrideCompatibilityWarnings = true;
                         AdvancedVehicleOptions.ControlTruckDelivery = true;
 
