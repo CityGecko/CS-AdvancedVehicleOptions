@@ -17,7 +17,7 @@ nur, wenn es mit anderen Einstellungen (DLC, Mods, Auflösung) noch nicht geprü
 Regel im Code (`UIMainPanel.CategoryAvailability`): Eine Kategorie erscheint nur, wenn ihr DLC da ist. Geprüft wird je
 DLC einmal „vorhanden“ und einmal „fehlt“ (über die DLC-Auswahl im Paradox Launcher).
 
-- [ ] B1 Alle DLCs: alle Kategorien vorhanden, Warnzeichen nur bei leeren Klassen
+- [x] B1 Alle DLCs: alle Kategorien vorhanden, Warnzeichen nur bei leeren Klassen (8.12.2026, RC5)
 - [x] B2 Sunset Harbor fehlt: keine Kategorien Angeln, Lokaler Luftverkehr, Trolleybus, Hubschrauber, Intercity-Bus, Müllumladung (8.12.2026, RC4)
 - [x] B3 Mass Transit fehlt: keine Monorail, Seilbahn, Fähre, Blimp (8.12.2026, RC4)
 - [x] B4 Industries fehlt: keine Spieler-Industrie, kein Post-Dienst; Frachtflugzeuge nur mit Industries oder Airports (8.12.2026, RC4)
@@ -54,7 +54,7 @@ Geprüft am 8.12.2026 in einem Durchgang mit allen neun DLCs aus (auch Airports)
 
 ## F. Mod-Kompatibilität
 
-- [ ] F1 Improved Public Transport aktiv: betroffene Felder rot, Status „aktiv“ im Reiter (ab RC5 auch IPT3, IPT4 und Preview; IPT Essentials nur „aktiv“ ohne rote Felder)
+- [x] F1 Improved Public Transport aktiv: betroffene Felder rot, Status „aktiv“ im Reiter (ab RC5 auch IPT3, IPT4 und Preview; IPT Essentials nur „aktiv“ ohne rote Felder) (8.12.2026, RC5: IPT2, IPT3, IPT4 und Essentials)
 - [x] F2 Transport Lines Manager aktiv: dito (8.12.2026, RC4)
 - [-] F3 Vehicle/Asset Color Expander aktiv: Farb-Option gesperrt, Status „aktiv“ (entfällt: Unterstützung in RC5 entfernt)
 - [x] F4 No Big Truck Revisited aktiv: „Large Vehicle“-Häkchen wirkt im Spielablauf (kleine Geschäfte nur Lieferwagen, offen aus P3) (mit AVO 1.11.0 Beta 1 + NBT 2.1 bestanden, Testreihen 7.12.2026 mit NBT-DeliveryLogger; Gegentest 8.12.2026 mit RC4: nur der Hotdog Van war klein, nur er belieferte ein 1x1-Geschäft)
