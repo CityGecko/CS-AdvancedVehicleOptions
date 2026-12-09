@@ -476,8 +476,6 @@ namespace AdvancedVehicleOptionsUID.GUI
         }
 
         /// <summary>Hint row "differs from its engine" for the shown vehicle (hidden for engines and matching trailers).</summary>
-        private static readonly Color32 FollowsEngineColor = new Color32(185, 185, 185, 255);
-
         private void UpdateTrailerHint()
         {
             System.Collections.Generic.List<string> keys = m_options != null && m_options.isTrailer ? TrailerCheck.Differences(m_options) : null;
@@ -488,7 +486,6 @@ namespace AdvancedVehicleOptionsUID.GUI
                 field.isEnabled = !followsEngine;
 
             m_rowTrailerHint.isVisible = keys != null || followsEngine;
-            m_trailerHint.textColor = followsEngine ? FollowsEngineColor : WarningTextColor;
             if (followsEngine)
             {
                 m_trailerHint.text = Translations.Translate("AVO_MOD_FI09");
