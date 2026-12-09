@@ -33,6 +33,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float FOLLOW_STATUS_HEIGHT = 24f;
         private const float FOLLOW_STATUS_LINE = 17f;
         private const float CLEAR_SEARCH_SIZE = 18f;
+        private const float CLEAR_SEARCH_TEXT_LIFT = 2f;   // 1.11.0: visible middle of the text above the middle of its line
         internal UIButton m_import;
         internal UILabel m_autosave;
         internal UIButton m_resetall;
@@ -1172,9 +1173,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_search.relativePosition = new Vector3(fieldX, searchY);
             // 1.11.0: in the middle between "Search" and the field (the icon column is as wide as the larger warning
             // sign, so the (X) sat nearer to the field), vertically on the centre of the text "Search" (below its top
-            // padding) - the eye compares it with the text, not with the box of the field
+            // padding) - the eye compares it with the text, not with the box of the field. The line height of the font
+            // includes room for descenders below the letters, so the visible middle is a little higher.
             float searchLabelEnd = searchLabel.relativePosition.x + searchLabel.width;
-            float searchTextCentre = searchY + searchLabel.padding.top + (searchLabel.height - searchLabel.padding.vertical) / 2;
+            float searchTextCentre = searchY + searchLabel.padding.top + (searchLabel.height - searchLabel.padding.vertical) / 2 - CLEAR_SEARCH_TEXT_LIFT;
             m_clearSearch.relativePosition = new Vector3(Mathf.Round((searchLabelEnd + fieldX - CLEAR_SEARCH_SIZE) / 2),
                 Mathf.Round(searchTextCentre - CLEAR_SEARCH_SIZE / 2));
 

@@ -86,13 +86,12 @@ namespace AdvancedVehicleOptionsUID
         }
 
         /// <summary>
-        /// Copies the engine's driving values to all its trailers (passenger, cargo and metro trains only).
+        /// Copies the engine's driving values to all its trailers (see <see cref="TrailerSyncApplies"/>).
         /// </summary>
         internal static void SyncTrailersToEngine(VehicleOptions options)
         {
-            if ((options.prefab.m_vehicleType == VehicleInfo.VehicleType.Train) && IsTrailerSyncLevel(options.prefab.m_class.m_level))
+            if (TrailerSyncApplies(options.prefab))
             {
-                if ((options.engine != null) && (options.hasTrailer))
                 {
                     for (uint i = 0; i < options.prefab.m_trailers.Length; i++)
                     {
@@ -114,7 +113,32 @@ namespace AdvancedVehicleOptionsUID
         /// <summary>Whether the "sync trailers" option applies to this vehicle.</summary>
         internal static bool CanSyncTrailers(VehicleOptions options)
         {
-            return options.isTrain && IsTrailerSyncLevel(options.prefab.m_class.m_level);
+            return TrailerSyncApplies(options?.prefab);
+        }
+
+        /// <summary>
+        /// One rule for the checkbox, the synchronization and the locked wagon values: an engine with trailers -
+        /// passenger and cargo trains, and (1.11.0) trams, metros, monorails and buses / trolleybuses with trailers.
+        /// Before 1.11.0 only trains were synchronized, although metros, trams and monorails showed the checkbox.
+        /// </summary>
+        internal static bool TrailerSyncApplies(VehicleInfo engine)
+        {
+            if (engine?.m_trailers == null || engine.m_trailers.Length == 0 || engine.m_class == null) return false;
+
+            switch (engine.m_vehicleType)
+            {
+                case VehicleInfo.VehicleType.Train:
+                    return IsTrailerSyncLevel(engine.m_class.m_level);
+                case VehicleInfo.VehicleType.Tram:
+                case VehicleInfo.VehicleType.Metro:
+                case VehicleInfo.VehicleType.Monorail:
+                    return true;
+                case VehicleInfo.VehicleType.Car:
+                    return engine.m_class.m_subService == ItemClass.SubService.PublicTransportBus
+                        || engine.m_class.m_subService == ItemClass.SubService.PublicTransportTrolleybus;
+                default:
+                    return false;
+            }
         }
 
         private static bool IsTrailerSyncLevel(ItemClass.Level level)
@@ -150,8 +174,7 @@ namespace AdvancedVehicleOptionsUID
             VehicleInfo wagon = options?.prefab;
             VehicleInfo engine = options?.engineInfo;
             if (wagon == null || engine == null || engine == wagon) return false;
-            // the same condition as SyncTrailersToEngine
-            if (engine.m_vehicleType != VehicleInfo.VehicleType.Train || !IsTrailerSyncLevel(engine.m_class.m_level)) return false;
+            if (!TrailerSyncApplies(engine)) return false;
 
             float[] wagonValues = DefaultOptions.CurrentDriving(wagon);
             float[] engineValues = DefaultOptions.CurrentDriving(engine);

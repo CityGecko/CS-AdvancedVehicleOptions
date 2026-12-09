@@ -487,6 +487,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 field.isEnabled = !followsEngine;
 
             m_rowTrailerHint.isVisible = keys != null || followsEngine;
+            m_trailerHint.tooltip = string.Empty;
             if (followsEngine)
             {
                 m_trailerHint.text = Translations.Translate("AVO_MOD_FI09");
@@ -494,11 +495,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             }
             if (keys == null) return;
 
-            string text = TrailerCheck.Describe(keys);
+            // 1.11.0: how to align the values is the tooltip - in the text it made the hint up to four lines high and
+            // pushed the options area over its bottom edge
+            m_trailerHint.text = TrailerCheck.Describe(keys);
             VehicleInfo engine = m_options.engineInfo;
-            if (engine != null && VehicleOptionsEditor.CanSyncTrailers(new VehicleOptions(engine)))
-                text += "\n" + Translations.Translate("AVO_MOD_MP139");   // 1.11.0: own line (the sentence before has no full stop)
-            m_trailerHint.text = text;
+            if (engine != null && VehicleOptionsEditor.TrailerSyncApplies(engine))
+                m_trailerHint.tooltip = Translations.Translate("AVO_MOD_MP139");
             m_rowTrailerHint.height = m_trailerHint.height + 4f;
         }
 
