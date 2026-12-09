@@ -45,7 +45,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float SPEED_FIELD = 75f;
         private const float CAPACITY_FIELD = 100f;
         private const float STAND_DROPDOWN = 140f;
-        private const float TRUCK_CLASS_ICON = 24f;          // 1.11.0: symbol that opens the truck class list
+        private const float TRUCK_CLASS_ICON = 22f;          // 1.11.0: symbol that opens the truck class list
+        private const float FACTORY_ICON_NUDGE = 3f;         // generic industry symbol sits low in its sprite
         private const float TRUCK_CLASS_ROW_HEIGHT = 32f;    // room above the "Large Vehicle" checkbox
         private const int TRUCK_CLASS_LIST_WIDTH = 280;
         private const float HEX_FIELD = 80f;
@@ -132,7 +133,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private UIPanel m_rowLargeVehicle;
         private UIPanel m_rowTruckClass;      // 1.11.0: truck assigned to another industry
 
-        // 1.11.0: truck class - a symbol (opens the list; the dropdown itself stays invisible), then the current class
+        // 1.11.0: truck class - current class as text, a symbol opens the list (the dropdown itself stays invisible)
         private UILabel m_truckClassLabel;
         private UIButton m_truckClassButton;
         private UISprite m_truckClassIcon;    // category icon, fitted and centred like in the vehicle list
@@ -688,19 +689,20 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             m_truckClassIcon.spriteName = UIMainPanel.vehicleIconList[(int)m_options.category];
             if (m_truckClassIcon.spriteInfo != null) UIUtils.ResizeIcon(m_truckClassIcon, new Vector2(TRUCK_CLASS_ICON - 2f, TRUCK_CLASS_ICON - 2f));
+            // The factory symbol of generic industry has its picture in the lower part of the sprite - a little higher
+            float nudge = m_options.category == VehicleOptions.Category.IndustryGeneric ? FACTORY_ICON_NUDGE : 0f;
             m_truckClassIcon.relativePosition = new Vector3(Mathf.Floor((TRUCK_CLASS_ICON - m_truckClassIcon.width) / 2f),
-                Mathf.Floor((TRUCK_CLASS_ICON - m_truckClassIcon.height) / 2f));
+                Mathf.Floor((TRUCK_CLASS_ICON - m_truckClassIcon.height) / 2f) - nudge);
 
-            // Symbol first, at a fixed place (it moved with the length of the text before), then the text; both on
-            // the same centre line, with a little room above and below
+            // Text, then the symbol on the same centre line, with a little room above and below
             float iconY = Mathf.Round((TRUCK_CLASS_ROW_HEIGHT - TRUCK_CLASS_ICON) / 2f);
-            m_truckClass.relativePosition = new Vector3(0f, iconY);
-            m_truckClassButton.relativePosition = new Vector3(0f, iconY);
-
             m_truckClassLabel.text = Translations.Translate("AVO_MOD_TC01") + VehicleOptionsEditor.TruckClassName(m_options);
             FitLabel(m_truckClassLabel, CONTENT_WIDTH - TRUCK_CLASS_ICON - FIELD_GAP);
-            m_truckClassLabel.relativePosition = new Vector3(TRUCK_CLASS_ICON + FIELD_GAP,
-                Mathf.Round(iconY + (TRUCK_CLASS_ICON - m_truckClassLabel.height) / 2f));
+            m_truckClassLabel.relativePosition = new Vector3(0f, Mathf.Round(iconY + (TRUCK_CLASS_ICON - m_truckClassLabel.height) / 2f));
+
+            float iconX = m_truckClassLabel.width + FIELD_GAP;
+            m_truckClass.relativePosition = new Vector3(iconX, iconY);
+            m_truckClassButton.relativePosition = new Vector3(iconX, iconY);
             m_truckClassButton.BringToFront();
         }
 
