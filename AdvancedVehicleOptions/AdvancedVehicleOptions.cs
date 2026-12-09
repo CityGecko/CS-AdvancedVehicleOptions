@@ -266,6 +266,72 @@ namespace AdvancedVehicleOptionsUID
             label.eventClick += (c, p) => WorkshopLink.Open(WorkshopLink.ActiveOrFirst(workshopIDs));
         }
 
+        /// <summary>A version of a mod in the compatibility tab: short name and its Workshop IDs.</summary>
+        private struct ModVersion
+        {
+            internal string Name;
+            internal ulong[] WorkshopIDs;
+        }
+
+        /// <summary>
+        /// 1.11.0: a mod with several versions (Improved Public Transport 2, 3, 4) - the status, then one link per
+        /// version ("| IPT2 | IPT3 | IPT4"); the active version is green. The name itself is no link.
+        /// </summary>
+        private static void AddModStatus(UIHelperBase group, string modName, bool active, string tooltip, ModVersion[] versions)
+        {
+            UIComponent panel = ((UIHelper)group).self as UIComponent;
+            if (panel == null) return;
+
+            UIPanel row = panel.AddUIComponent<UIPanel>();
+            row.autoLayout = true;
+            row.autoLayoutDirection = LayoutDirection.Horizontal;
+            row.width = panel.width;
+
+            UILabel label = row.AddUIComponent<UILabel>();
+            label.text = modName + ": " + Translations.Translate(active ? "AVO_OPT_COMP_ACTIVE" : "AVO_OPT_COMP_INACTIVE");
+            label.textColor = active ? ModActiveColor : ModInactiveColor;
+            label.padding = new RectOffset(4, 0, 2, 2);
+            label.tooltip = tooltip;
+            float height = label.height;
+
+            string open = Translations.Translate("AVO_MOD_MP81");
+            foreach (ModVersion version in versions)
+            {
+                UILabel separator = row.AddUIComponent<UILabel>();
+                separator.text = "|";
+                separator.textColor = ModInactiveColor;
+                separator.padding = new RectOffset(12, 0, 2, 2);
+
+                ulong[] ids = version.WorkshopIDs;
+                bool versionActive = ids.Any(IsWorkshopModActive);
+                Color32 color = versionActive ? ModActiveColor : ModInactiveColor;
+
+                UILabel link = row.AddUIComponent<UILabel>();
+                link.text = version.Name;
+                link.textColor = color;
+                link.padding = new RectOffset(12, 0, 2, 2);
+                link.tooltip = open;
+                link.isInteractive = true;
+                link.eventMouseEnter += (c, p) => link.textColor = ModHoverColor;
+                link.eventMouseLeave += (c, p) => link.textColor = color;
+                link.eventClick += (c, p) => WorkshopLink.Open(WorkshopLink.ActiveOrFirst(ids));
+                height = Mathf.Max(height, link.height);
+            }
+            row.height = height;
+        }
+
+        private static bool IsWorkshopModActive(ulong workshopID)
+        {
+            try
+            {
+                return PluginManager.instance.GetPluginsInfo().Any(p => p.isEnabled && p.publishedFileID.AsUInt64 == workshopID);
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
         /// <summary>Is a mod with this name active (Realistic Vehicle Motion has no other check in AVO)?</summary>
         private static bool IsModActive(string name)
         {
@@ -447,7 +513,12 @@ namespace AdvancedVehicleOptionsUID
                 // 1.10.0: the mods AVO works with and whether they are active; the setting for a mod follows below
                 // only while it is active
                 Group_Compatibility.AddSpace(6);
-                AddModStatus(Group_Compatibility, "Improved Public Transport", IPTCompatibilityPatch.IsIPTActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"), 3773802930UL, 3690061052UL, 928128676UL, 2802148604UL);
+                AddModStatus(Group_Compatibility, "Improved Public Transport", IPTCompatibilityPatch.IsIPTActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"), new[]
+                {
+                    new ModVersion { Name = "IPT2", WorkshopIDs = new[] { 928128676UL, 2802148604UL } },   // with the r6.0.0 preview
+                    new ModVersion { Name = "IPT3", WorkshopIDs = new[] { 3690061052UL } },
+                    new ModVersion { Name = "IPT4", WorkshopIDs = new[] { 3773802930UL } },
+                });
                 AddModStatus(Group_Compatibility, "Improved Public Transport Essentials", IPTCompatibilityPatch.IsIPTEssentialsActive(), string.Empty, 3714961481UL);
                 AddModStatus(Group_Compatibility, "Transport Lines Manager", TLMCompatibilityPatch.IsTLMActive(), Translations.Translate("AVO_OPT_COMP_MODS_TT"), 3007903394UL, 1312767991UL);
                 AddModStatus(Group_Compatibility, "No Big Truck", NoBigTruckCompatibilityPatch.IsNBTActive() || NoBigTruckCompatibilityPatch.IsNBTBetaActive(), Translations.Translate("AVO_OPT_COMP_NBT_TT"), NoBigTruckRevisitedHint.RevisitedWorkshopID, 2069057130UL);
