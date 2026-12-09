@@ -3,7 +3,7 @@ Since version 1.9.14, parts of the code were developed with the help of an AI co
 
 # CS-AdvancedVehicleOptions 1.10.0
 A new AVO window and new ways to manage your vehicle settings. Compatible with Cities: Skylines 1.21.2-f5. Settings, vehicle configuration files and savegame data from 1.9.x are kept.
-Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.
+Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built, to Tal and Elarpi for testing, to xingweixie for pull request #48 and to roberto-naharro for Improved Public Transport Essentials and its recommendation of AVO.
 
 **New window**
 * The options are arranged in groups (Driving, Capacity, Colors, Spawning & Compatibility) with more room; long texts wrap instead of being cut off.
