@@ -497,7 +497,8 @@ namespace AdvancedVehicleOptionsUID.GUI
             string text = TrailerCheck.Describe(keys);
             VehicleInfo engine = m_options.engineInfo;
             if (engine != null && VehicleOptionsEditor.CanSyncTrailers(new VehicleOptions(engine)))
-                text += " " + Translations.Translate("AVO_MOD_MP139");
+                text += "
+" + Translations.Translate("AVO_MOD_MP139");   // 1.11.0: own line (the sentence before has no full stop)
             m_trailerHint.text = text;
             m_rowTrailerHint.height = m_trailerHint.height + 4f;
         }
