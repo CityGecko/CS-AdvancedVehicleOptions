@@ -1036,7 +1036,7 @@ namespace AdvancedVehicleOptionsUID.GUI
             // Title Bar (movable via its drag handle)
             m_title = AddUIComponent<UITitleBar>();
             m_title.iconSprite = "InfoIconTrafficCongestion";
-            m_title.title = AVOMod.ModName + " " + AVOMod.Version;
+            m_title.title = AVOMod.ModName + " " + AVOMod.VersionLabel;   // 1.11.0: without the game patch
 
             // Category DropDown
             UILabel categoryLabel = AddUIComponent<UILabel>();

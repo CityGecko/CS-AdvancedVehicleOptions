@@ -24,7 +24,10 @@ namespace AdvancedVehicleOptionsUID
         // Game version this build is made and tested for (shown in the title and in "What's New")
         public const string GameVersion = "1.21.2-f5";
 
-        public static string Version => "1.11.0 Beta 2 Patch " + GameVersion;   // beta for testers; final: "1.11.0 Patch "
+        // 1.11.0: the AVO window shows only this; the mod list (Name) adds the game patch
+        public const string VersionLabel = "1.11.0 Beta 2";   // beta for testers; final: "1.11.0"
+
+        public static string Version => VersionLabel + " Patch " + GameVersion;
 
         /// <summary>Build time of this DLL (from AssemblyInformationalVersion "1.10.0+yyyy-MM-dd HH:mm"), or empty.</summary>
         public static string BuildTime
