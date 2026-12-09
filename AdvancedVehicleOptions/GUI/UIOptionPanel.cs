@@ -47,7 +47,8 @@ namespace AdvancedVehicleOptionsUID.GUI
         private const float STAND_DROPDOWN = 140f;
         private const float TRUCK_CLASS_ICON = 22f;          // 1.11.0: symbol that opens the truck class list
         private const float FACTORY_ICON_NUDGE = 3f;         // generic industry symbol sits low in its sprite
-        private const float TRUCK_CLASS_ROW_HEIGHT = 32f;    // room above the "Large Vehicle" checkbox
+        private const float TRUCK_CLASS_ROW_HEIGHT = 32f;
+        private const float LINE_OVERVIEW_GAP = 2f;          // below the Line Overview button    // room above the "Large Vehicle" checkbox
         private const int TRUCK_CLASS_LIST_WIDTH = 280;
         private const float HEX_FIELD = 80f;
         private const float GUIDE_SIZE = 16f;            // "?" user guide buttons
@@ -327,9 +328,10 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_userguidebuilding.relativePosition = new Vector3(guideX, -5f);
 
             // The trailer note has several lines (translations differ) - the row grows with it.
+            // 1.11.0: the Line Overview button gets 2 px more room to the checkboxes below
             m_rowSpawn.height = trailerLabel.isVisibleSelf
                 ? Mathf.Max(CHECKBOX_HEIGHT, trailerLabel.relativePosition.y + trailerLabel.height + 4f)
-                : CHECKBOX_HEIGHT;
+                : CHECKBOX_HEIGHT + (m_lineoverview.isVisibleSelf ? LINE_OVERVIEW_GAP : 0f);
 
             m_rowBackEngine.isVisible = options.isTrain;
 

@@ -132,6 +132,7 @@ namespace AdvancedVehicleOptionsUID
                 case VehicleInfo.VehicleType.Tram:
                 case VehicleInfo.VehicleType.Metro:
                 case VehicleInfo.VehicleType.Monorail:
+                case VehicleInfo.VehicleType.Trolleybus:   // own vehicle type, not Car
                     return true;
                 case VehicleInfo.VehicleType.Car:
                     return engine.m_class.m_subService == ItemClass.SubService.PublicTransportBus
