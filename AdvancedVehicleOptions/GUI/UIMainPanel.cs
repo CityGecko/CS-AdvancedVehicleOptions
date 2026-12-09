@@ -1171,10 +1171,12 @@ namespace AdvancedVehicleOptionsUID.GUI
             m_search.horizontalAlignment = UIHorizontalAlignment.Left;
             m_search.relativePosition = new Vector3(fieldX, searchY);
             // 1.11.0: in the middle between "Search" and the field (the icon column is as wide as the larger warning
-            // sign, so the (X) sat nearer to the field), vertically on the field's centre
+            // sign, so the (X) sat nearer to the field), vertically on the centre of the text "Search" (below its top
+            // padding) - the eye compares it with the text, not with the box of the field
             float searchLabelEnd = searchLabel.relativePosition.x + searchLabel.width;
+            float searchTextCentre = searchY + searchLabel.padding.top + (searchLabel.height - searchLabel.padding.vertical) / 2;
             m_clearSearch.relativePosition = new Vector3(Mathf.Round((searchLabelEnd + fieldX - CLEAR_SEARCH_SIZE) / 2),
-                searchY + Mathf.Round((m_search.height - CLEAR_SEARCH_SIZE) / 2));
+                Mathf.Round(searchTextCentre - CLEAR_SEARCH_SIZE / 2));
 
             // Vehicle list (AlgernonCommons UIList): ends flush with the option area on the right (its background), and
             // its height is a whole number of rows so the last row is never cut off.
