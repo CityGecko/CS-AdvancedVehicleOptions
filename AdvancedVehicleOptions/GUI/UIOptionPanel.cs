@@ -680,6 +680,17 @@ namespace AdvancedVehicleOptionsUID.GUI
             };
         }
 
+        private static float MeasureText(string text, float textScale)
+        {
+            UILabel probe = UIView.GetAView().AddUIComponent(typeof(UILabel)) as UILabel;
+            probe.textScale = textScale;
+            probe.autoSize = true;
+            probe.text = text;
+            float width = probe.width;
+            Destroy(probe.gameObject);
+            return width;
+        }
+
         private void UpdateTruckClass()
         {
             bool visible = VehicleOptionsEditor.HasTruckClass(m_options);
@@ -688,6 +699,10 @@ namespace AdvancedVehicleOptionsUID.GUI
 
             VehicleOptionsEditor.GetTruckClassItems(m_options, m_truckClassNames, m_truckClassLabels);
             m_truckClass.items = m_truckClassLabels.ToArray();
+            // as wide as the longest entry (e.g. Russian "Industry - Animal Products" needs more than 280 px)
+            float longest = 0f;
+            foreach (string item in m_truckClassLabels) longest = Mathf.Max(longest, MeasureText(item, m_truckClass.textScale));
+            m_truckClass.listWidth = Mathf.Max(TRUCK_CLASS_LIST_WIDTH, Mathf.CeilToInt(longest + m_truckClass.itemPadding.horizontal + 16f));
             m_truckClass.listHeight = m_truckClassLabels.Count * m_truckClass.itemHeight + 10;
             m_truckClass.selectedIndex = m_truckClassNames.IndexOf(m_options.prefab.m_class?.name);
 
