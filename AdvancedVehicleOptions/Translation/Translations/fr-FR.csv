@@ -7,7 +7,6 @@ le redémarrage du jeu. (par défaut: Utiliser la langue du jeu)"
 "KEY_KEY","Raccourci clavier en jeu"
 "KEY_KEY_TT","Définir un raccourci clavier pour l'interface utilisateur AVO."
 "KEY_PRS","Appuyez sur n'importe quelle touche"
-"AVO_OPT_GEN","Réglages généraux"
 "AVO_OPT_GEN_ASAVE","Activer la sauvegarde automatique des données de configuration des véhicules"
 "AVO_OPT_GEN_ASAVE_TT","Si activé, toutes les modifications sur les véhicules seront enregistrées immédiatement
 une fois que la saisie de données dans un champ sera finalisée. (Par défaut : activé)"
@@ -19,7 +18,6 @@ accessible avec le raccourci clavier à tout moment. (par défaut: désactivé -
 "AVO_OPT_GEN_SERVICE","Activer l'avertissement pour les indisponibilités des services lors du chargement de la carte"
 "AVO_OPT_GEN_SERVICE_TT","Un avertissement est affiché lorsque le jeu est démarré et que les services de la ville
 n'ont aucun véhicule assigné. (par défaut: activé)"
-"AVO_OPT_BAL","Gameplay et équilibrage"
 "AVO_OPT_BAL_UNITS","Afficher les Miles par Heure (mph) au lieu de Kilomètre par Heure (km/h)"
 "AVO_OPT_BAL_UNITS_TT","Change l'affichage de l'unité de vitesse de mph à km/h.
 (par défaut: désactivé - utilisation km/h)"
@@ -115,9 +113,7 @@ Données du mod du véhicule - AvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Tapez le nom d'un type de véhicule"
 "AVO_MOD_MP46","Actions pour la configuration du véhicule :"
 "AVO_MOD_MP47","Importer"
-"AVO_MOD_MP48","Charger une configuration de véhicule existante"
 "AVO_MOD_MP49","Export"
-"AVO_MOD_MP50","Enregistrez la configuration actuelle du véhicule"
 "AVO_MOD_MP51","Remettre tout à zéro"
 "AVO_MOD_MP52","Réinitialisation toute la configuration"
 "AVO_MOD_MP53","Données du véhicule -
@@ -230,7 +226,6 @@ Nous recommandons de garder au moins un véhicule de cette classe activé ou de 
 "AVO_MOD_OP58","Copié dans le presse-papiers"
 "AVO_MOD_OP59","Oui"
 "AVO_MOD_OP60","Non"
-"AVO_MOD_WM01","Avertissement"
 "AVO_OPT_SYNC","Se souvenir des paramètres de synchronisation de la Motrice/Remorque"
 "AVO_OPT_SYNC_TT","Si activé, le paramètre de synchronisation entre la Motrice/Remorque sera
 mémorisé, sinon chaque synchronisation se fera en une seule fois uniquement. (par défaut: désactivée)"

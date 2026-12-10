@@ -7,7 +7,6 @@
 "KEY_KEY","遊戲內快捷鍵"
 "KEY_KEY_TT","為 AVO 介面設定快捷鍵。"
 "KEY_PRS","按下任意鍵"
-"AVO_OPT_GEN","一般設定"
 "AVO_OPT_GEN_ASAVE","自動儲存車輛設定資料"
 "AVO_OPT_GEN_ASAVE_TT","若啟用，在欄位輸入完成後，
 對車輛的所有變更都會立即儲存。（預設：啟用）"
@@ -19,7 +18,6 @@
 "AVO_OPT_GEN_SERVICE","載入地圖時警告沒有車輛的服務"
 "AVO_OPT_GEN_SERVICE_TT","遊戲開始時，若城市服務沒有指派任何車輛，
 會顯示警告。（預設：啟用）"
-"AVO_OPT_BAL","遊戲性與平衡"
 "AVO_OPT_BAL_UNITS","以英里/小時（mph）取代公里/小時（km/h）顯示"
 "AVO_OPT_BAL_UNITS_TT","將速度單位的顯示由 km/h 改為 mph。
 （預設：停用 - 使用 km/h）"
@@ -114,9 +112,7 @@
 "AVO_MOD_MP45","輸入車輛類型名稱"
 "AVO_MOD_MP46","車輛設定的操作："
 "AVO_MOD_MP47","匯入"
-"AVO_MOD_MP48","載入現有的車輛設定"
 "AVO_MOD_MP49","匯出"
-"AVO_MOD_MP50","儲存目前的車輛設定"
 "AVO_MOD_MP51","全部重設"
 "AVO_MOD_MP52","重設全部設定"
 "AVO_MOD_MP53","車輛資料 -
@@ -229,7 +225,6 @@
 "AVO_MOD_OP58","已複製到剪貼簿"
 "AVO_MOD_OP59","是"
 "AVO_MOD_OP60","否"
-"AVO_MOD_WM01","警告"
 "AVO_OPT_SYNC","記住車頭/拖車同步設定"
 "AVO_OPT_SYNC_TT","若啟用，會記住車頭與拖車之間的同步設定，
 否則每次同步僅生效一次。（預設：停用）"

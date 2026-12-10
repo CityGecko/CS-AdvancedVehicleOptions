@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using System.Runtime.ConstrainedExecution;
 using System.Text;
 using System.Xml.Serialization;
 using UnityEngine;
@@ -678,11 +677,6 @@ namespace AdvancedVehicleOptionsUID
                                                   || prefab.m_class.m_subService == ItemClass.SubService.BeautificationParks; }
         }
 
-        // Check if vehicle is in the Industry Generic group for delivery
-        public bool isDelivery
-        {
-            get { return prefab.m_class.m_subService == ItemClass.SubService.IndustrialGeneric; }
-        }
 
         // Check if vehicle is in the Public Transport Group, used for Compability Patch IPT, TLM
         public bool isPublicTransport

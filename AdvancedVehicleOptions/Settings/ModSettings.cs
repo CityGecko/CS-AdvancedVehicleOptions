@@ -75,7 +75,6 @@ namespace AdvancedVehicleOptionsUID
         /// <summary>
         /// The current hotkey settings as ColossalFramework InputKey.
         /// </summary>
-        /// </summary>
         [XmlIgnore]
         internal static InputKey CurrentHotkey
         {

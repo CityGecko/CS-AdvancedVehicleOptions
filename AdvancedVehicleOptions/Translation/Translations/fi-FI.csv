@@ -7,7 +7,6 @@ pelin uudelleenkäynnistyksen. (oletus: Käytä pelin kieltä)"
 "KEY_KEY","Pikanäppäin pelissä"
 "KEY_KEY_TT","Määritä pikanäppäin AVO-käyttöliittymälle."
 "KEY_PRS","Paina mitä tahansa näppäintä"
-"AVO_OPT_GEN","Yleiset asetukset"
 "AVO_OPT_GEN_ASAVE","Tallenna ajoneuvojen asetustiedot automaattisesti"
 "AVO_OPT_GEN_ASAVE_TT","Kun käytössä, kaikki ajoneuvoihin tehdyt muutokset tallennetaan heti,
 kun kentän syöttö on valmis. (oletus: käytössä)"
@@ -19,7 +18,6 @@ avata pikanäppäimellä milloin tahansa. (oletus: pois käytöstä - painike n�
 "AVO_OPT_GEN_SERVICE","Varoita palveluista ilman ajoneuvoja kartan latauksessa"
 "AVO_OPT_GEN_SERVICE_TT","Varoitus näytetään, kun peli käynnistyy eikä kaupungin palveluille
 ole määritetty yhtään ajoneuvoa. (oletus: käytössä)"
-"AVO_OPT_BAL","Pelattavuus ja tasapaino"
 "AVO_OPT_BAL_UNITS","Näytä mailia tunnissa (mph) kilometrien tunnissa (km/h) sijaan"
 "AVO_OPT_BAL_UNITS_TT","Vaihtaa nopeuden yksikön km/h:sta mph:ksi.
 (oletus: pois käytöstä - käytä km/h)"
@@ -115,9 +113,7 @@ Modin ajoneuvotiedot  - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Kirjoita ajoneuvotyypin nimi"
 "AVO_MOD_MP46","Toiminnot ajoneuvoasetuksille:"
 "AVO_MOD_MP47","Tuo"
-"AVO_MOD_MP48","Lataa olemassa oleva ajoneuvoasetus"
 "AVO_MOD_MP49","Vie"
-"AVO_MOD_MP50","Tallenna nykyinen ajoneuvoasetus"
 "AVO_MOD_MP51","Palauta kaikki"
 "AVO_MOD_MP52","Palauta koko asetus"
 "AVO_MOD_MP53","Ajoneuvotiedot -
@@ -230,7 +226,6 @@ Suosittelemme pitämään vähintään yhden tämän luokan ajoneuvon käytöss�
 "AVO_MOD_OP58","Kopioitu leikepöydälle"
 "AVO_MOD_OP59","Kyllä"
 "AVO_MOD_OP60","Ei"
-"AVO_MOD_WM01","Varoitus"
 "AVO_OPT_SYNC","Muista veturin/perävaunun synkronointiasetus"
 "AVO_OPT_SYNC_TT","Kun käytössä, veturin ja perävaunun välinen synkronointiasetus
 muistetaan, muuten jokainen synkronointi on kertaluonteinen. (oletus: pois käytöstä)"

@@ -7,7 +7,6 @@ il riavvio del gioco. (predefinito: Usa la lingua di gioco)"
 "KEY_KEY","Scorciatoia In-Game"
 "KEY_KEY_TT","Definisci un tasto di scelta rapida per l'interfaccia utente AVO."
 "KEY_PRS","Premi un tasto qualsiasi"
-"AVO_OPT_GEN","Impostazioni Generali"
 "AVO_OPT_GEN_ASAVE","Abilita salvataggio automatico per i dati di configurazione del veicolo"
 "AVO_OPT_GEN_ASAVE_TT","Se abilitata, tutte le modifiche sui veicoli saranno salvate immediatamente
 una volta che la voce dei dati in un campo sarà finalizzata. (predefinito: abilitato)"
@@ -19,7 +18,6 @@ accessibile con il tasto Scorciatoia in qualsiasi momento. (predefinito: disabil
 "AVO_OPT_GEN_SERVICE","Abilita avviso per nessun servizio disponibile al caricamento della mappa"
 "AVO_OPT_GEN_SERVICE_TT","Un avviso viene mostrato quando si avvia la partita e i servizi della città
 non hanno nessun veicolo assegnato. (predefinito: abilitato)"
-"AVO_OPT_BAL","Gameplay e bilanciamento"
 "AVO_OPT_BAL_UNITS","Mostra Miglia per Ora (mph) invece di Chilometri per Ora (km/h)"
 "AVO_OPT_BAL_UNITS_TT","Cambia la visualizzazione dell'unità di velocità da mph a km/h.
 (predefinito: disabilitato - usa km/h)"
@@ -115,9 +113,7 @@ Mod Vehicle Data - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Digitare il nome di un tipo di veicolo"
 "AVO_MOD_MP46","Azioni per la configurazione del veicolo:"
 "AVO_MOD_MP47","Importa"
-"AVO_MOD_MP48","Carica una configurazione del veicolo esistente"
 "AVO_MOD_MP49","Esporta"
-"AVO_MOD_MP50","Salva l'attuale configurazione del veicolo"
 "AVO_MOD_MP51","Resetta Tutto"
 "AVO_MOD_MP52","Ripristina la configurazione completa"
 "AVO_MOD_MP53","Dati del veicolo -
@@ -230,7 +226,6 @@ Ti consigliamo di lasciare abilitato almeno un veicolo di questa classe o di isc
 "AVO_MOD_OP58","Copiato negli appunti"
 "AVO_MOD_OP59","Sì"
 "AVO_MOD_OP60","No"
-"AVO_MOD_WM01","Attenzione"
 "AVO_OPT_SYNC","Ricorda le impostazioni di sincronizzazione Motrice/Rimorchio"
 "AVO_OPT_SYNC_TT","Se abilitata, l'impostazione per la sincronizzazione tra Motrice/Rimorchio sarà
 ricordata, altrimenti ogni sincronizzazione sarà valida solo una volta (predefinito: disabilitato)"

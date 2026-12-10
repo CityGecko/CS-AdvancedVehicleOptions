@@ -7,7 +7,6 @@ reiniciar el juego. (por defecto: Usar el Idioma del juego)"
 "KEY_KEY","Tecla rápida en el juego"
 "KEY_KEY_TT","Define una tecla de acceso rápido para la interfaz de usuario de AVO."
 "KEY_PRS","Pulsa cualquier tecla"
-"AVO_OPT_GEN","Opciones generales"
 "AVO_OPT_GEN_ASAVE","Habilitar guardado automático para datos de configuración del vehículo"
 "AVO_OPT_GEN_ASAVE_TT","Si está activado, todos los cambios en los vehículos se guardarán inmediatamente
 una vez que la entrada de datos en un campo esté finalizada. (por defecto: habilitado)"
@@ -19,7 +18,6 @@ con la tecla de acceso rápido en cualquier momento. (por defecto: deshabilitado
 "AVO_OPT_GEN_SERVICE","Habilitar advertencia si no hay servicios disponibles al cargar el mapa"
 "AVO_OPT_GEN_SERVICE_TT","Se muestra una advertencia cuando se inicia el juego y los servicios de la ciudad
 no tienen ningún vehículo asignado. (por defecto: habilitado)"
-"AVO_OPT_BAL","Juego y Balance"
 "AVO_OPT_BAL_UNITS","Mostrar Millas por hora (mph) en lugar de Kilómetro por hora (km/h)"
 "AVO_OPT_BAL_UNITS_TT","Cambia la visualización de la unidad de velocidad de mph a km/h.
 (por defecto: desactivado - usar km/h)"
@@ -115,9 +113,7 @@ Modificar datos del vehículo - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Escriba el nombre de un tipo de vehículo"
 "AVO_MOD_MP46","Acciones de configuración del vehículo:"
 "AVO_MOD_MP47","Importar"
-"AVO_MOD_MP48","Cargar una configuración de vehículo existente"
 "AVO_MOD_MP49","Exportar"
-"AVO_MOD_MP50","Guardar la configuración actual del vehículo"
 "AVO_MOD_MP51","Restablecer todo"
 "AVO_MOD_MP52","Restablecer la configuración completa"
 "AVO_MOD_MP53","Datos del vehículo -
@@ -229,7 +225,6 @@ Recomendamos mantener activado al menos un vehículo de esta clase o suscribirse
 "AVO_MOD_OP58","Copiado al portapapeles"
 "AVO_MOD_OP59","Sí"
 "AVO_MOD_OP60","No"
-"AVO_MOD_WM01","Advertencia"
 "AVO_OPT_SYNC","Recuerde la configuración de sincronización de motor/remolque"
 "AVO_OPT_SYNC_TT","Si está activado, se recuerda el ajuste de sincronización entre motor y remolque;
 si no, cada sincronización se aplica una sola vez. (Por defecto: desactivado)"

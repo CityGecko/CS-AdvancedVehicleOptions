@@ -7,7 +7,6 @@ restart of the game. (default: Use Game Language)"
 "KEY_KEY","In-Game Hotkey"
 "KEY_KEY_TT","Define a hotkey for the AVO user interface."
 "KEY_PRS","Press any key"
-"AVO_OPT_GEN","General Settings"
 "AVO_OPT_GEN_ASAVE","Enable Autosaving for Vehicle Configuration Data"
 "AVO_OPT_GEN_ASAVE_TT","If enabled, all changes to vehicles will be saved immediately
 once data entry in a field is finalised. (default: enabled)"
@@ -19,7 +18,6 @@ accessed with the hotkey at any time. (default: disabled - show UI button)"
 "AVO_OPT_GEN_SERVICE","Enable warning for no available services at map loading"
 "AVO_OPT_GEN_SERVICE_TT","A warning is shown when the game is started and city services
 do not have any vehicles assigned. (default: enabled)"
-"AVO_OPT_BAL","Gameplay and Balancing"
 "AVO_OPT_BAL_UNITS","Display Miles per Hour (mph) instead of Kilometres per Hour (km/h)"
 "AVO_OPT_BAL_UNITS_TT","Changes the display of the unit of speed from km/h to mph.
 (default: disabled - use km/h)"
@@ -115,9 +113,7 @@ Mod Vehicle Data - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Type the name of a vehicle type"
 "AVO_MOD_MP46","Actions for Vehicle Configuration:"
 "AVO_MOD_MP47","Import"
-"AVO_MOD_MP48","Load an existing vehicle configuration"
 "AVO_MOD_MP49","Export"
-"AVO_MOD_MP50","Save the current vehicle configuration"
 "AVO_MOD_MP51","Reset All"
 "AVO_MOD_MP52","Reset full configuration"
 "AVO_MOD_MP53","Vehicle Data -
@@ -230,7 +226,6 @@ We recommend keeping at least one vehicle of this class enabled or subscribing t
 "AVO_MOD_OP58","Copied to clipboard"
 "AVO_MOD_OP59","Yes"
 "AVO_MOD_OP60","No"
-"AVO_MOD_WM01","Warning"
 "AVO_OPT_SYNC","Remember Engine/Trailer Synchronisation setting"
 "AVO_OPT_SYNC_TT","If enabled, the setting for synchronisation between Engine/Trailer will be
 remembered, otherwise each synchronisation is one-time only. (default: disabled)"

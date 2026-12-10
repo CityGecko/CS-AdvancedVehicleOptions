@@ -51,3 +51,7 @@ Neue Keys, in allen 24 Sprachen maschinell durch Claude übersetzt:
 | `AVO_OPT_COMP_AFT_TT` | Fügt Frachtfähren und Frachthubschrauber hinzu. … | Reiter „Mod-Kompatibilität“, Additional Freight Transporters |
 
 Entfernt (seit 1.10.0 RC5 ungenutzt): `AVO_OPT_COMP_VCX`, `AVO_OPT_COMP_VCX_TT`, `AVO_MOD_OP20`.
+
+## Aufräumen (10.12.2026)
+
+Entfernt, weil der Code sie nicht mehr nutzt: `AVO_OPT_GEN`, `AVO_OPT_BAL` (alte Gruppentitel), `AVO_MOD_MP48`, `AVO_MOD_MP50` (alte Import/Export-Tooltips), `AVO_MOD_WM01` („Warnung!“). Kommen mit dem Release-Push auf master und verschwinden dann aus Crowdin.

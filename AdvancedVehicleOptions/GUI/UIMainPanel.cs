@@ -1,5 +1,4 @@
 ﻿using AlgernonCommons.UI;
-using ColossalFramework;
 using ColossalFramework.Globalization;
 using ColossalFramework.UI;
 using System;
@@ -113,11 +112,6 @@ namespace AdvancedVehicleOptionsUID.GUI
                                                             "IconPolicyAirplaneTours", "SubBarPublicTransportTours", "SubBarBeautificationRacesAndParades", "SubBarBeautificationRacesAndParades",
                                                             "ToolbarIconMonuments", "SubBarFireDepartmentDisaster"
                                                           };
-
-        public UIOptionPanel optionPanel
-        {
-            get { return m_optionPanel; }
-        }
 
         public VehicleOptions[] optionList
         {
@@ -1458,7 +1452,6 @@ namespace AdvancedVehicleOptionsUID.GUI
             if (data.m_size == 0 && m_removeVehicle != null) m_removeVehicle.Hide();
             UpdateEmptyInfo(data.m_size == 0);
             Logging.Message("Populating List");
-            //AdvancedVehicleOptions.UpdateOptionPanelInfo();
         }
 
         // ----- Hint for an empty list (1.10.0) -----
@@ -1658,7 +1651,7 @@ namespace AdvancedVehicleOptionsUID.GUI
                 }
 
                 if (instanceID.IsEmpty || !InstanceManager.IsValid(instanceID)) continue;
-                if (!InstanceManager.GetPosition(instanceID, out Vector3 targetPosition, out Quaternion quaternion, out Vector3 vector)) continue;
+                if (!InstanceManager.GetPosition(instanceID, out Vector3 targetPosition, out _, out _)) continue;
 
                 Vector3 pos = targetPosition;
                 GameAreaManager.instance.ClampPoint(ref targetPosition);
@@ -1708,7 +1701,7 @@ namespace AdvancedVehicleOptionsUID.GUI
         private static bool IsOutsideCityArea(InstanceID id)
         {
             if (!InstanceManager.IsValid(id)) return false;
-            if (!InstanceManager.GetPosition(id, out Vector3 position, out Quaternion rotation, out Vector3 size)) return false;
+            if (!InstanceManager.GetPosition(id, out Vector3 position, out _, out _)) return false;
             Vector3 clamped = position;
             GameAreaManager.instance.ClampPoint(ref clamped);
             return clamped != position;

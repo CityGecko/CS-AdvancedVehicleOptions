@@ -161,7 +161,7 @@ namespace AdvancedVehicleOptionsUID
         /// <summary>
         /// Checks to see if the given keycode is a modifier key.
         /// </summary>
-        /// <param name="code">Leycode to check</param>
+        /// <param name="keyCode">Keycode to check</param>
         /// <returns>True if the key is a modifier key, false otherwise</returns>
         private bool IsModifierKey(KeyCode keyCode)
         {

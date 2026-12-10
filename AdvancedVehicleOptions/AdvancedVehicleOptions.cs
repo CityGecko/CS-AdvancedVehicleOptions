@@ -1,5 +1,4 @@
 ﻿using AdvancedVehicleOptionsUID.Compatibility;
-using AdvancedVehicleOptionsUID.GUI;
 using ColossalFramework;
 using ColossalFramework.Globalization;
 using ColossalFramework.IO;
@@ -596,7 +595,6 @@ namespace AdvancedVehicleOptionsUID
 
                 UIButton AVOLog_Button = (UIButton)Group_Support.AddButton(Translations.Translate("AVO_OPT_SUP_SET"), () =>
                 {
-                    // Utils.OpenInFileBrowser(Application.streamingAssetsPath);
                     Utils.OpenInFileBrowser(DataLocation.localApplicationData);
                 });
                 AVOLog_Button.textScale = 0.8f;
@@ -666,7 +664,6 @@ namespace AdvancedVehicleOptionsUID
                     return;
                 }
 
-                //Singleton<GuideManager>.instance.TutorialDisabled = true;
 
                 AdvancedVehicleOptions.isGameLoaded = true;
 
@@ -723,7 +720,6 @@ namespace AdvancedVehicleOptionsUID
 
                 catch { }
 
-                // new EnumerableActionThread(BrokenAssetsFix);
             }
             catch (Exception e)
             {
@@ -1277,23 +1273,6 @@ public static void InitVehicleDataConfig()
             }
         }
 
-        private static int ParseVersion(string version)
-        {
-            if (version.IsNullOrWhiteSpace()) return 0;
-
-			int a;
-            int v = 0;
-            string[] t = version.Split('.');
-
-            for (int i = 0; i < t.Length; i++)
-            {
-                v *= 100;
-                if (int.TryParse(t[i], out a))
-                    v += a;
-            }
-
-            return v;
-        }
 
         // <summary>
         // Check if there are new vehicles and add them to the options list
@@ -1351,32 +1330,6 @@ public static void InitVehicleDataConfig()
             Logging.KeyMessage(steamIDs.ToString());
         }
 
-        private static bool IsAICustom(VehicleAI ai)
-        {
-            Type type = ai.GetType();
-            return (type != typeof(AmbulanceAI) ||
-                type != typeof(BusAI) ||
-                type != typeof(CargoTruckAI) ||
-                type != typeof(FireTruckAI) ||
-                type != typeof(GarbageTruckAI) ||
-                type != typeof(HearseAI) ||
-                type != typeof(PassengerCarAI) ||
-                type != typeof(PoliceCarAI)) ||
-				type != typeof(TaxiAI) ||
-				type != typeof(TramAI) ||
-				type != typeof(MaintenanceTruckAI) ||
-				type != typeof(WaterTruckAI) ||
-				type != typeof(ParkMaintenanceVehicleAI) ||
-				type != typeof(SnowTruckAI) ||
-				type != typeof(CableCarAI) ||
-				type != typeof(TrolleybusAI) ||
-				type != typeof(PassengerFerryAI) ||
-				type != typeof(PassengerBlimpAI) ||
-				type != typeof(PostVanAI) ||
-                type != typeof(PassengerHelicopterAI) ||
-                type != typeof(BankVanAI) ;
-
-        }
 
     }
 }

@@ -7,7 +7,6 @@ genstart af spillet. (standard: Brug spillets sprog)"
 "KEY_KEY","Genvejstast i spillet"
 "KEY_KEY_TT","Angiv en genvejstast til AVO-brugerfladen."
 "KEY_PRS","Tryk på en vilkårlig tast"
-"AVO_OPT_GEN","Generelle indstillinger"
 "AVO_OPT_GEN_ASAVE","Gem køretøjskonfigurationen automatisk"
 "AVO_OPT_GEN_ASAVE_TT","Hvis aktiveret, gemmes alle ændringer af køretøjer straks,
 så snart indtastningen i et felt er afsluttet. (standard: aktiveret)"
@@ -19,7 +18,6 @@ altid åbnes med genvejstasten. (standard: deaktiveret - vis knappen)"
 "AVO_OPT_GEN_SERVICE","Advar om tjenester uden køretøjer, når kortet indlæses"
 "AVO_OPT_GEN_SERVICE_TT","Der vises en advarsel, når spillet startes, og bytjenester
 ikke har nogen køretøjer tildelt. (standard: aktiveret)"
-"AVO_OPT_BAL","Gameplay og balance"
 "AVO_OPT_BAL_UNITS","Vis miles i timen (mph) i stedet for kilometer i timen (km/h)"
 "AVO_OPT_BAL_UNITS_TT","Skifter visningen af hastighedsenheden fra km/h til mph.
 (standard: deaktiveret - brug km/h)"
@@ -115,9 +113,7 @@ Modets køretøjsdata - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Skriv navnet på en køretøjstype"
 "AVO_MOD_MP46","Handlinger for køretøjskonfigurationen:"
 "AVO_MOD_MP47","Importér"
-"AVO_MOD_MP48","Indlæs en eksisterende køretøjskonfiguration"
 "AVO_MOD_MP49","Eksportér"
-"AVO_MOD_MP50","Gem den aktuelle køretøjskonfiguration"
 "AVO_MOD_MP51","Nulstil alt"
 "AVO_MOD_MP52","Nulstil hele konfigurationen"
 "AVO_MOD_MP53","Køretøjsdata -
@@ -230,7 +226,6 @@ Vi anbefaler at holde mindst ét køretøj i denne klasse aktiveret eller at abo
 "AVO_MOD_OP58","Kopieret til udklipsholderen"
 "AVO_MOD_OP59","Ja"
 "AVO_MOD_OP60","Nej"
-"AVO_MOD_WM01","Advarsel"
 "AVO_OPT_SYNC","Husk indstillingen for synkronisering af lokomotiv/anhænger"
 "AVO_OPT_SYNC_TT","Hvis aktiveret, huskes indstillingen for synkronisering mellem lokomotiv og anhænger,
 ellers gælder hver synkronisering kun én gang. (standard: deaktiveret)"

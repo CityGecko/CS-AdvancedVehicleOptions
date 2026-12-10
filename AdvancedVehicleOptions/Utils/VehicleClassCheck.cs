@@ -35,6 +35,9 @@ namespace AdvancedVehicleOptionsUID
     /// </summary>
     internal static class VehicleClassCheck
     {
+        /// <summary>Whether the game can pick a vehicle of this class and type.</summary>
+        /// <param name="itemClass">Class the game asks for.</param>
+        /// <param name="vehicleType">Vehicle type the game asks for.</param>
         /// <param name="exclude">1.11.0: a vehicle (with its trailers) left out - "would the class still have a
         /// vehicle without it?", asked before a truck moves to another industry.</param>
         internal static bool HasUsableVehicle(ItemClass itemClass, VehicleInfo.VehicleType vehicleType, VehicleInfo exclude = null)

@@ -7,7 +7,6 @@ restart game. (default: Gunakan bahasa game)"
 "KEY_KEY","Tombol pintas dalam game"
 "KEY_KEY_TT","Tentukan tombol pintas untuk antarmuka AVO."
 "KEY_PRS","Tekan tombol apa saja"
-"AVO_OPT_GEN","Pengaturan Umum"
 "AVO_OPT_GEN_ASAVE","Aktifkan simpan otomatis untuk data konfigurasi kendaraan"
 "AVO_OPT_GEN_ASAVE_TT","Jika aktif, semua perubahan pada kendaraan langsung disimpan
 setelah pengisian sebuah kolom selesai. (default: aktif)"
@@ -19,7 +18,6 @@ dibuka kapan saja dengan tombol pintas. (default: nonaktif - tombol ditampilkan)
 "AVO_OPT_GEN_SERVICE","Aktifkan peringatan layanan tanpa kendaraan saat memuat peta"
 "AVO_OPT_GEN_SERVICE_TT","Peringatan ditampilkan saat game dimulai dan layanan kota
 tidak memiliki kendaraan yang ditetapkan. (default: aktif)"
-"AVO_OPT_BAL","Gameplay dan Keseimbangan"
 "AVO_OPT_BAL_UNITS","Tampilkan mil per jam (mph) alih-alih kilometer per jam (km/h)"
 "AVO_OPT_BAL_UNITS_TT","Mengubah satuan kecepatan yang ditampilkan dari km/h ke mph.
 (default: nonaktif - gunakan km/h)"
@@ -115,9 +113,7 @@ Data kendaraan mod   - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Ketik nama tipe kendaraan"
 "AVO_MOD_MP46","Tindakan untuk konfigurasi kendaraan:"
 "AVO_MOD_MP47","Impor"
-"AVO_MOD_MP48","Muat konfigurasi kendaraan yang sudah ada"
 "AVO_MOD_MP49","Ekspor"
-"AVO_MOD_MP50","Simpan konfigurasi kendaraan saat ini"
 "AVO_MOD_MP51","Atur Ulang Semua"
 "AVO_MOD_MP52","Atur ulang seluruh konfigurasi"
 "AVO_MOD_MP53","Data Kendaraan -
@@ -230,7 +226,6 @@ Kami sarankan tetap mengaktifkan setidaknya satu kendaraan di kelas ini atau ber
 "AVO_MOD_OP58","Disalin ke papan klip"
 "AVO_MOD_OP59","Ya"
 "AVO_MOD_OP60","Tidak"
-"AVO_MOD_WM01","Peringatan"
 "AVO_OPT_SYNC","Ingat pengaturan sinkronisasi lokomotif/trailer"
 "AVO_OPT_SYNC_TT","Jika aktif, pengaturan sinkronisasi antara lokomotif/trailer akan
 diingat; jika tidak, setiap sinkronisasi hanya berlaku sekali. (default: nonaktif)"

@@ -18,7 +18,6 @@ namespace AdvancedVehicleOptionsUID
             patched = true;
 
             // Apply your patches here!
-            // Harmony.DEBUG = true;
             var harmony = new Harmony(HarmonyId);
             harmony.PatchAll(Assembly.GetExecutingAssembly());
         }

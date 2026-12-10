@@ -7,7 +7,6 @@
 "KEY_KEY","ゲーム内のホットキー"
 "KEY_KEY_TT","AVOのUIで使うホットキーを定義します"
 "KEY_PRS","何かキーを押してください"
-"AVO_OPT_GEN","全般設定"
 "AVO_OPT_GEN_ASAVE","車両の設定データのオートセーブを有効化"
 "AVO_OPT_GEN_ASAVE_TT","有効時はフィールドにデータ入力が完了した時点で、
 車両の設定変更がすぐに保存されます (デフォルト: 有効)"
@@ -19,7 +18,6 @@ AVOのUIはホットキーから起動できます (デフォルト: 無効 - UI
 "AVO_OPT_GEN_SERVICE","マップロード時に利用可能なサービス車両がない場合の警告を有効化"
 "AVO_OPT_GEN_SERVICE_TT","ゲーム開始時に都市サービスに車両の割り当てがない場合は、
 警告が表示されます (デフォルト: 有効)"
-"AVO_OPT_BAL","ゲームプレイとバランス"
 "AVO_OPT_BAL_UNITS","キロメートル/時 (km/h) ではなく、マイル/時 (mph) で表示"
 "AVO_OPT_BAL_UNITS_TT","速度単位の表示を、km/hからmphに変更します
 (デフォルト: 無効 - km/hを使用)"
@@ -114,9 +112,7 @@ MODの車両データ - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","車両タイプの名前を入力して検索"
 "AVO_MOD_MP46","車両設定のアクション:"
 "AVO_MOD_MP47","インポート"
-"AVO_MOD_MP48","既存の車両設定をロード"
 "AVO_MOD_MP49","エクスポート"
-"AVO_MOD_MP50","現在の車両設定をセーブ"
 "AVO_MOD_MP51","全てリセット"
 "AVO_MOD_MP52","設定を完全にリセット"
 "AVO_MOD_MP53","車両データ -
@@ -229,7 +225,6 @@ No Big Truck Revisited 2.1 では、区画の産業に原材料や中間製品�
 "AVO_MOD_OP58","クリップボードにコピーしました"
 "AVO_MOD_OP59","はい"
 "AVO_MOD_OP60","いいえ"
-"AVO_MOD_WM01","警告！"
 "AVO_OPT_SYNC","エンジン / トレーラーの同期設定を保存"
 "AVO_OPT_SYNC_TT","有効時はエンジン/トレーラー間の同期設定を記憶します
 それ以外の場合は、各同期は1回だけ行います (デフォルト: 無効)"

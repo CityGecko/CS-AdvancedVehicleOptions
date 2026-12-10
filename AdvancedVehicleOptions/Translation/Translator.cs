@@ -62,11 +62,6 @@ namespace AdvancedVehicleOptionsUID
         public string CurrentLanguage => _currentIndex < 0 ? "default" : _languages.Values[_currentIndex].Code;
 
         /// <summary>
-        /// Gets the active language code.
-        /// </summary>
-        public string ActiveLanguageCode => ActiveLanguage.Code;
-
-        /// <summary>
         /// Gets an alphabetically-sorted (by code) array of language display names, with an additional "system settings" item as the first item.
         /// </summary>
         /// <returns>Readable language names in alphabetical order by unique name (language code) as string array.</returns>

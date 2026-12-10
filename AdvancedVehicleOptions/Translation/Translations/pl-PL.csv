@@ -6,7 +6,6 @@
 "KEY_KEY","Skróty klawiszowe w grze"
 "KEY_KEY_TT","Ustaw skrót klawiszowy dla interfejsu użytkownika AVO."
 "KEY_PRS","Naciśnij dowolny klawisz"
-"AVO_OPT_GEN","Ustawienia ogólne"
 "AVO_OPT_GEN_ASAVE","Włącz automatyczny zapis dla danych konfiguracyjnych pojazdów"
 "AVO_OPT_GEN_ASAVE_TT","Jeśli opcja jest włączona, wszystkie zmiany wprowadzone w pojazdach będą zapisywane po zakończeniu wprowadzania danych w polu. (domyślnie: włączone)"
 "AVO_OPT_GEN_DEBUG","Włącz rejestrowanie błędów (debug)"
@@ -16,7 +15,6 @@
 "AVO_OPT_GEN_SERVICE","Włącz ostrzeżenie dla braku dostępnych usług podczas ładowania mapy"
 "AVO_OPT_GEN_SERVICE_TT","Ostrzeżenie jest wyświetlane, gdy gra jest uruchomiona i usługi miejskie
 nie mają przypisanych żadnych pojazdów. (domyślnie: włączone)"
-"AVO_OPT_BAL","Rozgrywka i balans"
 "AVO_OPT_BAL_UNITS","Wyświetl mile (mph) zamiast kilometrów (km/h)"
 "AVO_OPT_BAL_UNITS_TT","Zmienia wyświetlanie jednostki prędkości z mph na km/h.
 (domyślnie: wyłączona - używa km/h)"
@@ -112,9 +110,7 @@ Dane pojazdów w modyfikacji - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Wprowadź nazwę typu pojazdu"
 "AVO_MOD_MP46","Działania dla konfiguracji pojazdu:"
 "AVO_MOD_MP47","Importuj"
-"AVO_MOD_MP48","Załaduj istniejącą konfigurację pojazdu"
 "AVO_MOD_MP49","Eksportuj"
-"AVO_MOD_MP50","Zapisz aktualną konfigurację pojazdu"
 "AVO_MOD_MP51","Zresetuj wszystko"
 "AVO_MOD_MP52","Zresetuj pełną konfigurację"
 "AVO_MOD_MP53","Dane pojazdu -
@@ -227,7 +223,6 @@ Zalecamy pozostawić włączony co najmniej jeden pojazd tej klasy lub zasubskry
 "AVO_MOD_OP58","Skopiowano do schowka"
 "AVO_MOD_OP59","Tak"
 "AVO_MOD_OP60","Nie"
-"AVO_MOD_WM01","Ostrzeżenie"
 "AVO_OPT_SYNC","Zapamiętaj ustawienia synchronizacji silnika/przyczepy"
 "AVO_OPT_SYNC_TT","Jeśli opcja jest włączona, ustawienie synchronizacji pomiędzy silnikami/przyczepą zostanie zapamiętane,
 w przeciwnym razie każda synchronizacja jest tylko jednorazowa. (domyślnie: wyłączona)"

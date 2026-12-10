@@ -7,7 +7,6 @@ Benötigt einen Neustart des Spiels. (Standard: Benutze die Spielsprache)"
 "KEY_KEY","Hotkey im Spiel"
 "KEY_KEY_TT","Definiere einen Hotkey, um das AVO Interface zu aktivieren."
 "KEY_PRS","Beliebige Taste drücken"
-"AVO_OPT_GEN","Allgemeine Einstellungen"
 "AVO_OPT_GEN_ASAVE","Aktiviere automatisches Speichern für Änderungen an Fahrzeugdaten"
 "AVO_OPT_GEN_ASAVE_TT","Wenn aktiviert, werden alle Änderungen an Fahrzeugen sofort gespeichert,
 sobald die Dateneingabe in einem Feld abgeschlossen ist. (Standard: aktiviert)"
@@ -19,7 +18,6 @@ mit dem Hotkey zugegriffen werden. (Standard: deaktiviert - UI-Schaltfläche anz
 "AVO_OPT_GEN_SERVICE","Überprüfung auf Service-Verfügbarkeit bei Spielstart"
 "AVO_OPT_GEN_SERVICE_TT","Eine Warnung wird angezeigt, wenn das Spiel gestartet wird und städtischen
 Diensten keine Fahrzeuge zugewiesen wurden. (Standard: aktiviert)"
-"AVO_OPT_BAL","Spieleinstellungen"
 "AVO_OPT_BAL_UNITS","Verwende Meilen pro Stunde (mph) anstelle von Kilometer pro Stunde (km/h)"
 "AVO_OPT_BAL_UNITS_TT","Ändert die Anzeige der Einheit der Geschwindigkeit von mph auf km/h.
 (Standard: deaktiviert - Anzeige in km/h)"
@@ -117,9 +115,7 @@ Mod Vehicle Daten - AdvancedVehicleOptions_VehicleData.xml"
 "AVO_MOD_MP45","Fahrzeugname eingeben"
 "AVO_MOD_MP46","Aktionen für die Fahrzeugkonfiguration:"
 "AVO_MOD_MP47","Import"
-"AVO_MOD_MP48","Lade vorhandene Fahrzeugkonfiguration"
 "AVO_MOD_MP49","Export"
-"AVO_MOD_MP50","Sichere die aktuelle Fahrzeugkonfiguration"
 "AVO_MOD_MP51","Reset"
 "AVO_MOD_MP52","Standardeinstellungen aller Fahrzeuge wieder herstellen"
 "AVO_MOD_MP53","Fahrzeugdaten -
@@ -244,7 +240,6 @@ Es wird empfohlen, mindestens ein Fahrzeug dieser Klasse aktiv zu lassen oder ei
 "AVO_MOD_OP58","In Zwischenablage kopiert"
 "AVO_MOD_OP59","Ja"
 "AVO_MOD_OP60","Nein"
-"AVO_MOD_WM01","Warnung / Achtung"
 "AVO_OPT_SYNC","Behalte Status Anhänger-Synchronisierung"
 "AVO_OPT_SYNC_TT","Falls aktiviert, bleibt der Status für die Synchronisierung Lokomotive/Anhänger für weitere 
 Anpassungen aktiviert, ansonsten ist jede Synchronisierung einmalig. (Standard: deaktiviert)"
