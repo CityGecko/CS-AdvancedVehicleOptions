@@ -34,10 +34,6 @@ Může narušit vyvážení hry. Hodnoty nejsou dokumentovány."
 "AVO_OPT_COMP_MODS_TT","Pokud je zapnuto, nastavení, která lze měnit v Improved Public Transport (BloodyPenguin)
 a Transport Lines Manager (Klyte), budou zobrazena červenou varovnou barvou. Hodnoty
 upravujte pouze v těchto modech. Pokud je vypnuto, zvýraznění se nezobrazí. (výchozí: zapnuto)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: má přednost před barvením vozidel AVO"
-"AVO_OPT_COMP_VCX_TT","Trvalé nastavení, pokud je aktivní Vehicle Color Expander (Klyte).
-Správa barev je řízena Vehicle Color Expander. Hodnoty se
-nastavují ve Vehicle/Asset Color Expander. (výchozí: trvale zapnuto)"
 "AVO_OPT_COMP_NBT","No Big Trucks: klasifikovat vozidla obecného průmyslu jako velká vozidla"
 "AVO_OPT_COMP_NBT_TT","Pokud je zapnuto, doručovací vozy lze označit jako velká vozidla.
 Odesílání bude blokováno modem No Big Trucks (MacSergey).
@@ -176,14 +172,15 @@ Určuje, jak moc se vozidlo při brzdění nebo zrychlování naklání dopředu
 "AVO_MOD_OP18","Povolit barevné varianty:"
 "AVO_MOD_OP19","Povolí barevné varianty vozidla.
 Náhodně se vybere barva ze čtyř následujících barev."
-"AVO_MOD_OP20","Barvy jsou spravovány Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Povolit tomuto vozidlu spawn"
 "AVO_MOD_OP22","Ujistěte se, že máte alespoň jedno vozidlo
 povolené k vytvoření v této kategorii."
 "AVO_MOD_OP23","Nahradit poslední vůz lokomotivou"
 "AVO_MOD_OP24","Nastavte, aby poslední vůz tohoto vlaku byl lokomotiva."
 "AVO_MOD_OP25","Označit jako velké vozidlo"
-"AVO_MOD_OP26","Zabránit vozidlům s přívěsem doručovat do malých budov.
+"AVO_MOD_OP26","Velká vozidla nedoručují zboží do malých obchodů.
+S modem No Big Truck Revisited 2.1 nedoručují ani suroviny a meziprodukty do zónovaného průmyslu.
+Vhodná jsou obvykle vozidla s větším nákladem než běžná dodávka (6000).
 Tato funkce je řízena modem No Big Trucks."
 "AVO_MOD_OP27","Změnit kapacitu vozidla."
 "AVO_MOD_OP28","Speciální kapacity: "
@@ -414,3 +411,38 @@ Meziměstské vlaky z vnějších spojení používají „Povolit tomuto vozidl
 "AVO_MOD_MP150","Přehled linek"
 "AVO_MOD_MP151","Obytné přívěsy nepatří k žádnému tažnému vozidlu: hra je náhodně připojuje k autům přijíždějících turistů.
 Bez obytných přívěsů turisté používají obytné vozy nebo běžná auta."
+"AVO_OPT_GEN_TRUCKCLASS","Povolit přiřazení nákladních vozů k jinému průmyslu"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Zobrazí symbol v možnostech průmyslových nákladních vozů: přiřadí vůz k jinému průmyslu.
+Užitečné u assetů vytvořených ze špatné šablony, např. nákladní vůz se zbožím v zemědělství.
+Přiřazení zůstanou aktivní i po vypnutí této možnosti.
+(Výchozí: vypnuto)"
+"AVO_MOD_TC01","Dodává pro: "
+"AVO_MOD_TC02","Kliknutí: přiřadit tento nákladní vůz k jinému průmyslu.
+Jeho přívěsy ho následují.
+'Výchozí hodnoty' obnoví jeho vlastní průmysl."
+"AVO_MOD_TC03","Průmysl - Živočišné produkty"
+"AVO_MOD_TC04","Průmysl - Luxusní zboží"
+"AVO_MOD_TC05","(původní)"
+"AVO_MOD_TC06","Nákladní vůz se vrátí do: {0}"
+"AVO_MOD_TC07","Přeřazené nákladní vozy se vrátí do svého průmyslu"
+"AVO_MOD_TC08","Velikost stání se vrátí na: {0}"
+"AVO_MOD_TC09","Letadla se vrátí na svou velikost stání"
+"AVO_MOD_TC10","Přeřazené nákladní vozy a letadla se vrátí do své třídy"
+"AVO_MOD_TC11","Přesto přiřadit tento nákladní vůz k jinému průmyslu?"
+"AVO_MOD_FI01","Vše"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: zap."
+"AVO_MOD_FI05","Workshop: vyp."
+"AVO_MOD_FI06","Filtruje seznam vozidel.
+'Workshop' zahrnuje i místní assety.
+Kliknutí: další filtr
+Pravé tlačítko: předchozí filtr"
+"AVO_MOD_FI07","Filtr '{0}' je aktivní."
+"AVO_MOD_FI08","Filtr se ignoruje: obnoví se i skrytá vozidla."
+"AVO_MOD_FI09","Jízdní hodnoty se řídí lokomotivou: synchronizace je zapnutá."
+"AVO_MOD_FI10","Aktuálně ve městě: {0}"
+"AVO_OPT_COMP_AFT_TT","Přidává nákladní trajekty a nákladní vrtulníky.
+AVO je zobrazuje ve vlastních kategoriích.
+Nákladní trajekty vyžadují Mass Transit.
+Nákladní vrtulníky vyžadují Sunset Harbor."

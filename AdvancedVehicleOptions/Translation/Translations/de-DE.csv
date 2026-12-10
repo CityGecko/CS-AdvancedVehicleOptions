@@ -35,10 +35,6 @@ Die Werte sind nicht ausreichend dokumentiert."
 "AVO_OPT_COMP_MODS_TT","Falls aktiviert, zeigt AVO alle Werte in roter Warnfarbe, die durch Improved Public Transport (von BloodyPenguin)
 oder Transport Lines Manager (von Klyte) kontrolliert werden. Die Werte sollten nur in diesen Mods geändert werden.
 Falls deaktiviert, wird keine Warnfarbe angezeigt. (Standard: aktiviert)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Vorrang vor AVO Farboptionen"
-"AVO_OPT_COMP_VCX_TT","Permanente Einstellung, wenn Vehicle/Asset Color Expander (durch Klyte) aktiv ist. 
-Die Farbverwaltung wird von Vehicle/Asset Color Expander kontrolliert. Werte werden
-in Vehicle/Asset Color Expander konfiguriert. (Standard: permanent aktiviert)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Einstellung für Grosse Fahrzeuge"
 "AVO_OPT_COMP_NBT_TT","Wenn aktiviert, können Fahrzeuge mit Anhänger als grosses Fahrzeuge markiert
 werden. Die Belieferung von kleinen Gebäuden duch diese Fahrzeuge wird dann 
@@ -186,7 +182,6 @@ wippt, wenn es beschleunigt oder abbremst."
 "AVO_MOD_OP19","Aktiviere die Farbvariationen
 Eine Zufallsfarbe wird aus den vier unterhalb
 angezeigten Farben für Fahrzeuge ausgewählt."
-"AVO_MOD_OP20","Farben werden durch den Vehicle/Asset Color Expander festgelegt"
 "AVO_MOD_OP21","Fahrzeug erscheint im Spiel"
 "AVO_MOD_OP22","Stelle sicher, dass mindestens ein Fahrzeug
 in jeder Kategorie im Spiel erscheinen kann."
@@ -194,6 +189,7 @@ in jeder Kategorie im Spiel erscheinen kann."
 "AVO_MOD_OP24","Der letzte Waggon des Zuges wird mit einer Lokomotive ersetzt."
 "AVO_MOD_OP25","Als großes Fahrzeug markieren"
 "AVO_MOD_OP26","Große Fahrzeuge liefern keine Waren an kleine Geschäfte.
+Mit No Big Truck Revisited 2.1 liefern sie auch keine Rohstoffe oder Zwischenprodukte an Zonen-Industrie.
 Fahrzeuge mit mehr Ladung als ein normaler Lieferwagen (6000) sind meist Kandidaten.
 Dieses Verhalten wird durch No Big Trucks kontrolliert."
 "AVO_MOD_OP27","Kapazität des Fahrzeugs ändern."
@@ -429,3 +425,38 @@ Intercity-Züge der Außenverbindungen nutzen „Fahrzeug erscheint im Spiel“.
 "AVO_MOD_MP150","Linienübersicht"
 "AVO_MOD_MP151","Wohnwagen gehören zu keiner Zugmaschine: Das Spiel hängt sie zufällig an die Autos ankommender Touristen.
 Ohne Wohnwagen nutzen Touristen Wohnmobile oder normale Autos."
+"AVO_OPT_GEN_TRUCKCLASS","Lkw einer anderen Industrie zuordnen erlauben"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Zeigt in den Optionen von Industrie-Lkw ein Symbol: Es ordnet den Lkw einer anderen Industrie zu.
+Hilfreich bei Assets mit falscher Vorlage, z. B. einem Waren-Lkw in der Landwirtschaft.
+Zuordnungen bleiben aktiv, wenn diese Option ausgeschaltet wird.
+(Standard: deaktiviert)"
+"AVO_MOD_TC01","Liefert für: "
+"AVO_MOD_TC02","Klick: diesen Lkw einer anderen Industrie zuordnen.
+Seine Anhänger folgen ihm.
+„Standardwerte“ stellt seine eigene Industrie wieder her."
+"AVO_MOD_TC03","Industrie - Tierprodukte"
+"AVO_MOD_TC04","Industrie - Luxusgüter"
+"AVO_MOD_TC05","(Original)"
+"AVO_MOD_TC06","Lkw kehrt zurück zu: {0}"
+"AVO_MOD_TC07","Umgestellte Lkw kehren in ihre eigene Industrie zurück"
+"AVO_MOD_TC08","Parkposition kehrt zurück zu: {0}"
+"AVO_MOD_TC09","Flugzeuge kehren zu ihrer eigenen Parkposition zurück"
+"AVO_MOD_TC10","Umgestellte Lkw und Flugzeuge kehren in ihre eigene Klasse zurück"
+"AVO_MOD_TC11","Diesen Lkw trotzdem der anderen Industrie zuordnen?"
+"AVO_MOD_FI01","Alle"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop aktiv"
+"AVO_MOD_FI05","Workshop inaktiv"
+"AVO_MOD_FI06","Filtert die Fahrzeugliste.
+„Workshop“ enthält auch lokale Assets.
+Klick: nächster Filter
+Rechtsklick: vorheriger Filter"
+"AVO_MOD_FI07","Der Filter „{0}“ ist aktiv."
+"AVO_MOD_FI08","Der Filter zählt hier nicht: Auch ausgeblendete Fahrzeuge werden zurückgesetzt."
+"AVO_MOD_FI09","Die Fahrwerte folgen der Zugmaschine: Die Synchronisierung ist aktiv."
+"AVO_MOD_FI10","Derzeit in der Stadt: {0}"
+"AVO_OPT_COMP_AFT_TT","Fügt Frachtfähren und Frachthubschrauber hinzu.
+AVO zeigt sie in eigenen Kategorien.
+Frachtfähren brauchen Mass Transit.
+Frachthubschrauber brauchen Sunset Harbor."

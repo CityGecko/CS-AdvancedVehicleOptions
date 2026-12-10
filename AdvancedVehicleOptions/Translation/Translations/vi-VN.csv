@@ -34,10 +34,6 @@ Có thể làm mất cân bằng lối chơi được thiết kế. Các giá tr
 "AVO_OPT_COMP_MODS_TT","Nếu bật, các cài đặt có thể chỉnh trong Improved Public Transport (của BloodyPenguin)
 và Transport Lines Manager (của Klyte) sẽ được tô màu đỏ cảnh báo. Chỉ nên chỉnh các giá trị này
 trong các mod đó. Nếu tắt, màu cảnh báo sẽ không hiển thị. (mặc định: bật)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Ưu tiên hơn màu phương tiện của AVO"
-"AVO_OPT_COMP_VCX_TT","Cài đặt cố định nếu Vehicle Color Expander (của Klyte) đang hoạt động.
-Màu sắc do Vehicle Color Expander quản lý. Các giá trị được cấu hình
-trong Vehicle/Asset Color Expander. (mặc định: luôn bật)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Xếp phương tiện công nghiệp chung vào loại phương tiện lớn"
 "AVO_OPT_COMP_NBT_TT","Nếu bật, xe tải giao hàng có thể được đánh dấu là phương tiện lớn. Việc điều xe
 khi đó sẽ bị No Big Trucks (của MacSergey) chặn. (mặc định: bật)"
@@ -175,14 +171,15 @@ Quyết định phương tiện chúi về trước/sau bao nhiêu khi phanh ho�
 "AVO_MOD_OP18","Bật biến thể màu:"
 "AVO_MOD_OP19","Bật biến thể màu cho phương tiện.
 Một màu ngẫu nhiên được chọn trong bốn màu sau."
-"AVO_MOD_OP20","Màu sắc do Vehicle/Asset Color Expander quản lý"
 "AVO_MOD_OP21","Cho phép phương tiện này xuất hiện"
 "AVO_MOD_OP22","Hãy đảm bảo có ít nhất một phương tiện
 được phép xuất hiện trong danh mục này."
 "AVO_MOD_OP23","Thay toa cuối bằng đầu máy"
 "AVO_MOD_OP24","Biến toa cuối của đoàn tàu này thành đầu máy."
 "AVO_MOD_OP25","Đánh dấu là phương tiện lớn"
-"AVO_MOD_OP26","Ngăn phương tiện có rơ-moóc giao hàng đến các tòa nhà nhỏ.
+"AVO_MOD_OP26","Phương tiện lớn không giao hàng đến các cửa hàng nhỏ.
+Với No Big Truck Revisited 2.1, chúng cũng không giao nguyên liệu thô hoặc sản phẩm trung gian cho công nghiệp theo khu vực.
+Phương tiện chở nhiều hàng hơn xe tải van thông thường (6000) thường phù hợp.
 Tính năng này do mod No Big Trucks điều khiển."
 "AVO_MOD_OP27","Thay đổi sức chứa của phương tiện."
 "AVO_MOD_OP28","Sức chứa đặc biệt: "
@@ -414,3 +411,38 @@ Tàu liên tỉnh từ kết nối bên ngoài dùng ""Cho phép phương tiện
 "AVO_MOD_MP150","Tổng quan tuyến"
 "AVO_MOD_MP151","Rơ-moóc cắm trại không thuộc đầu kéo nào: trò chơi gắn ngẫu nhiên vào xe của khách du lịch đến thành phố.
 Không có rơ-moóc cắm trại, khách du lịch dùng xe nhà di động hoặc xe hơi thường."
+"AVO_OPT_GEN_TRUCKCLASS","Cho phép gán xe tải cho ngành công nghiệp khác"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Hiển thị một biểu tượng trong tùy chọn của xe tải công nghiệp: biểu tượng này gán xe tải cho ngành khác.
+Hữu ích cho tài sản được tạo từ mẫu sai, ví dụ xe tải chở hàng trong nông nghiệp.
+Các lần gán vẫn có hiệu lực khi tắt tùy chọn này.
+(Mặc định: tắt)"
+"AVO_MOD_TC01","Giao hàng cho: "
+"AVO_MOD_TC02","Nhấp: gán xe tải này cho ngành công nghiệp khác.
+Rơ-moóc của nó đi theo.
+'Giá trị mặc định' khôi phục ngành ban đầu của nó."
+"AVO_MOD_TC03","Công nghiệp - Sản phẩm động vật"
+"AVO_MOD_TC04","Công nghiệp - Hàng xa xỉ"
+"AVO_MOD_TC05","(gốc)"
+"AVO_MOD_TC06","Xe tải trở về: {0}"
+"AVO_MOD_TC07","Xe tải đã gán lại trở về ngành của chính nó"
+"AVO_MOD_TC08","Kích thước bãi đỗ trở về: {0}"
+"AVO_MOD_TC09","Máy bay trở về kích thước bãi đỗ của chính nó"
+"AVO_MOD_TC10","Xe tải và máy bay đã gán lại trở về lớp của chính nó"
+"AVO_MOD_TC11","Vẫn gán xe tải này cho ngành công nghiệp khác?"
+"AVO_MOD_FI01","Tất cả"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: bật"
+"AVO_MOD_FI05","Workshop: tắt"
+"AVO_MOD_FI06","Lọc danh sách phương tiện.
+'Workshop' gồm cả tài sản cục bộ.
+Nhấp: bộ lọc tiếp theo
+Nhấp phải: bộ lọc trước"
+"AVO_MOD_FI07","Bộ lọc '{0}' đang bật."
+"AVO_MOD_FI08","Bộ lọc không được áp dụng: phương tiện bị ẩn cũng được đặt lại."
+"AVO_MOD_FI09","Giá trị vận hành theo đầu máy: đồng bộ đang bật."
+"AVO_MOD_FI10","Hiện có trong thành phố: {0}"
+"AVO_OPT_COMP_AFT_TT","Thêm phà hàng hóa và trực thăng hàng hóa.
+AVO hiển thị chúng trong các danh mục riêng.
+Phà hàng hóa cần Mass Transit.
+Trực thăng hàng hóa cần Sunset Harbor."

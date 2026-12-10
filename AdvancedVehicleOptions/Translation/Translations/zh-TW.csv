@@ -33,10 +33,6 @@
 "AVO_OPT_COMP_MODS_TT","若啟用，可在 Improved Public Transport（BloodyPenguin 製作）
 和 Transport Lines Manager（Klyte 製作）中修改的設定會以紅色警告顯示。這些數值
 應只在上述模組中修改。若停用，則不顯示顏色標示。（預設：啟用）"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander：優先於 AVO 的車輛顏色"
-"AVO_OPT_COMP_VCX_TT","若 Vehicle Color Expander（Klyte 製作）啟用，此設定為永久。
-顏色由 Vehicle Color Expander 管理，數值請在
-Vehicle/Asset Color Expander 中設定。（預設：永久啟用）"
 "AVO_OPT_COMP_NBT","No Big Trucks：將一般工業車輛歸類為大型車輛"
 "AVO_OPT_COMP_NBT_TT","若啟用，可將送貨卡車標記為大型車輛，
 其派遣會由 No Big Trucks（MacSergey 製作）阻擋。（預設：啟用）"
@@ -174,14 +170,15 @@ Vehicle/Asset Color Expander 中設定。（預設：永久啟用）"
 "AVO_MOD_OP18","啟用顏色變化："
 "AVO_MOD_OP19","啟用車輛顏色變化。
 會從下列四種顏色中隨機選擇一種。"
-"AVO_MOD_OP20","顏色由 Vehicle/Asset Color Expander 管理"
 "AVO_MOD_OP21","允許此車輛出現"
 "AVO_MOD_OP22","請確保此類別中至少有一輛車
 被允許出現。"
 "AVO_MOD_OP23","將最後一節車廂換成車頭"
 "AVO_MOD_OP24","讓此列車的最後一節車廂成為車頭。"
 "AVO_MOD_OP25","標記為大型車輛"
-"AVO_MOD_OP26","禁止帶拖車的車輛送貨到小型建築。
+"AVO_MOD_OP26","大型車輛不會送貨到小型商店。
+使用 No Big Truck Revisited 2.1 時，也不會將原料或中間產品運送到分區工業。
+載貨量超過一般廂型車（6000）的車輛通常適合標記。
 此功能由 No Big Trucks 模組控制。"
 "AVO_MOD_OP27","變更車輛的容量。"
 "AVO_MOD_OP28","特殊容量： "
@@ -413,3 +410,38 @@ AdvancedVehicleOptions_VehicleData_2.xml … _5.xml"
 "AVO_MOD_MP150","路線概覽"
 "AVO_MOD_MP151","露營拖車不屬於任何牽引車：遊戲會隨機將其掛在抵達遊客的汽車上。
 沒有露營拖車時，遊客會使用露營車或一般汽車。"
+"AVO_OPT_GEN_TRUCKCLASS","允許將卡車指派到其他產業"
+"AVO_OPT_GEN_TRUCKCLASS_TT","在產業卡車的選項中顯示一個圖示：用它將卡車指派到其他產業。
+適用於使用了錯誤範本的資產，例如放在農業中的貨物卡車。
+關閉此選項後，已有的指派仍然有效。
+（預設：關閉）"
+"AVO_MOD_TC01","配送給："
+"AVO_MOD_TC02","點擊：將這輛卡車指派到其他產業。
+它的拖車隨之變更。
+「預設值」恢復它原本的產業。"
+"AVO_MOD_TC03","工業 - 動物製品"
+"AVO_MOD_TC04","工業 - 奢侈品"
+"AVO_MOD_TC05","（原始）"
+"AVO_MOD_TC06","卡車恢復為：{0}"
+"AVO_MOD_TC07","已重新指派的卡車恢復為原本的產業"
+"AVO_MOD_TC08","機位大小恢復為：{0}"
+"AVO_MOD_TC09","飛機恢復為原本的機位大小"
+"AVO_MOD_TC10","已重新指派的卡車和飛機恢復為原本的類別"
+"AVO_MOD_TC11","仍要將這輛卡車指派到其他產業嗎？"
+"AVO_MOD_FI01","全部"
+"AVO_MOD_FI02","原版"
+"AVO_MOD_FI03","工作坊"
+"AVO_MOD_FI04","工作坊：啟用"
+"AVO_MOD_FI05","工作坊：停用"
+"AVO_MOD_FI06","篩選車輛清單。
+「工作坊」也包含本機資產。
+點擊：下一個篩選
+右鍵點擊：上一個篩選"
+"AVO_MOD_FI07","篩選「{0}」已啟用。"
+"AVO_MOD_FI08","此處忽略篩選：隱藏的車輛也會被重設。"
+"AVO_MOD_FI09","行駛數值跟隨車頭：同步已啟用。"
+"AVO_MOD_FI10","目前城市中：{0}"
+"AVO_OPT_COMP_AFT_TT","新增貨運渡輪與貨運直升機。
+AVO 會在獨立的類別中顯示它們。
+貨運渡輪需要 Mass Transit。
+貨運直升機需要 Sunset Harbor。"

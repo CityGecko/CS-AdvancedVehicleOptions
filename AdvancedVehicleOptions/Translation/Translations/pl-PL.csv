@@ -31,10 +31,6 @@ Może destabilizować rozgrywkę w jej zamierzonej formie. Wartości nie są udo
 "AVO_OPT_COMP_MODS_TT","Jeśli opcja jest włączona, ustawienia, które mogą być modyfikowane w Improved Public Transport (od BloodyPenguin)
 oraz Transport Lines Manager (od Klyte) będą wyświetlane w czerwonym kolorze. Wartości powinny
 być edytowane tylko w tych modyfikacjach. Jeśli wyłączone, kolor nie zostanie wyświetlony. (domyślnie: włączone)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Priorytet nad barwą pojazdów AVO"
-"AVO_OPT_COMP_VCX_TT","Stałe ustawienie, jeśli modyfikacja Vehicle Color Expander (od Klyte) jest aktywna. 
-Zarządzanie kolorami jest sterowane przez Vehicle Color Expander. Wartości 
-zostaną skonfigurowane w Vehicle/Asset Color Expander (domyślnie: włączony)"
 "AVO_OPT_COMP_NBT","Brak dużych ciężarówek: klasyfikuj pojazdy przemysłowe jako duże pojazdy"
 "AVO_OPT_COMP_NBT_TT","Jeśli opcja jest włączona, pojazdy dostawcze mogą być oznaczone jako duże pojazdy. Wysyłka 
 zostanie zablokowana przez modyfikację No Big Trucks (od MacSergey). (domyślnie: włączone)"
@@ -172,14 +168,15 @@ Określa pochylnie pojazdu do przodu/do tyłu podczas hamowania lub przyspieszan
 "AVO_MOD_OP18","Włącz warianty kolorów:"
 "AVO_MOD_OP19","Włącz warianty kolorów dla pojazdów.
 Losowy kolor jest wybierany pomiędzy czterema poniższymi kolorami."
-"AVO_MOD_OP20","Kolory zarządzane są przez Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Zezwól temu pojazdowi na pojawianie się"
 "AVO_MOD_OP22","Upewnij się, że masz co najmniej jeden pojazd, który
 może się pojawić dla tej kategorii."
 "AVO_MOD_OP23","Zastąp ostatni wagon lokomotywą"
 "AVO_MOD_OP24","Spraw, by ostatni wagon tego pociągu był lokomotywą."
 "AVO_MOD_OP25","Oznacz jako duży pojazd"
-"AVO_MOD_OP26","Zapobiegaj dostawom do małych budynków przez pojazdy z przyczepą.
+"AVO_MOD_OP26","Duże pojazdy nie dostarczają towarów do małych sklepów.
+Z modem No Big Truck Revisited 2.1 nie dostarczają też surowców ani półproduktów do przemysłu strefowego.
+Zwykle nadają się pojazdy o ładunku większym niż zwykły furgon (6000).
 Ta funkcja jest kontrolowana przez moda No Big Trucks."
 "AVO_MOD_OP27","Zmień pojemność pojazdu."
 "AVO_MOD_OP28","Specjalna pojemność: "
@@ -411,3 +408,38 @@ Pociągi międzymiastowe z połączeń zewnętrznych używają „Zezwól temu p
 "AVO_MOD_MP150","Przegląd linii"
 "AVO_MOD_MP151","Przyczepy kempingowe nie należą do żadnego pojazdu ciągnącego: gra losowo doczepia je do samochodów przyjeżdżających turystów.
 Bez przyczep kempingowych turyści używają kamperów lub zwykłych samochodów."
+"AVO_OPT_GEN_TRUCKCLASS","Zezwalaj na przypisywanie ciężarówek do innego przemysłu"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Pokazuje symbol w opcjach ciężarówek przemysłowych: przypisuje ciężarówkę do innego przemysłu.
+Przydatne dla assetów utworzonych z niewłaściwego szablonu, np. ciężarówki z towarami w rolnictwie.
+Przypisania pozostają aktywne po wyłączeniu tej opcji.
+(Domyślnie: wyłączone)"
+"AVO_MOD_TC01","Dostarcza dla: "
+"AVO_MOD_TC02","Kliknięcie: przypisz tę ciężarówkę do innego przemysłu.
+Jej przyczepy podążają za nią.
+'Wartości domyślne' przywracają jej własny przemysł."
+"AVO_MOD_TC03","Przemysł - Produkty zwierzęce"
+"AVO_MOD_TC04","Przemysł - Towary luksusowe"
+"AVO_MOD_TC05","(oryginalny)"
+"AVO_MOD_TC06","Ciężarówka wraca do: {0}"
+"AVO_MOD_TC07","Przypisane ciężarówki wracają do własnego przemysłu"
+"AVO_MOD_TC08","Pozycja parkowania wraca do: {0}"
+"AVO_MOD_TC09","Samoloty wracają do własnej pozycji parkowania"
+"AVO_MOD_TC10","Przypisane ciężarówki i samoloty wracają do własnej klasy"
+"AVO_MOD_TC11","Mimo to przypisać tę ciężarówkę do innego przemysłu?"
+"AVO_MOD_FI01","Wszystkie"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Warsztat"
+"AVO_MOD_FI04","Warsztat: wł."
+"AVO_MOD_FI05","Warsztat: wył."
+"AVO_MOD_FI06","Filtruje listę pojazdów.
+'Warsztat' obejmuje też lokalne assety.
+Kliknięcie: następny filtr
+Prawy przycisk: poprzedni filtr"
+"AVO_MOD_FI07","Filtr '{0}' jest aktywny."
+"AVO_MOD_FI08","Filtr jest pomijany: ukryte pojazdy też zostaną zresetowane."
+"AVO_MOD_FI09","Parametry jazdy podążają za lokomotywą: synchronizacja jest włączona."
+"AVO_MOD_FI10","Obecnie w mieście: {0}"
+"AVO_OPT_COMP_AFT_TT","Dodaje promy towarowe i śmigłowce towarowe.
+AVO pokazuje je we własnych kategoriach.
+Promy towarowe wymagają Mass Transit.
+Śmigłowce towarowe wymagają Sunset Harbor."

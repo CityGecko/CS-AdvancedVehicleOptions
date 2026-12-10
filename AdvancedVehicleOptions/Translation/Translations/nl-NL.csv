@@ -32,10 +32,6 @@ voor Onderhoudsvoertuigen. (standaard: uitgeschakeld)."
 "AVO_OPT_COMP_MODS_TT","Indien ingeschakeld, zullen instellingen die gewijzigd kunnen worden in Improved Public Transport (door BloodyPenguin)
 en Transport Lines Manager (door Klyte) worden getoond met een rode waarschuwingskleur. De waarden
 mogen enkel in deze mods worden gewijzigd. Indien uitgeschakeld, wordt er geen waarschuwingskleur weergegeven. (Standaard: ingeschakeld)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Voorrang op AVO-kleuropties"
-"AVO_OPT_COMP_VCX_TT","Permanente instelling wanneer Vehicle/Asset Color Expander (door Klyte) actief is. 
-Kleurbeheer wordt geregeld door Vehicle/Asset Color Expander. De waarden zijn 
-geconfigureerd in Vehicle/Asset Color Expander. (Standaard: permanent geactiveerd)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Classificeer algemene industrie voertuigen als grote voertuigen"
 "AVO_OPT_COMP_NBT_TT","Indien ingeschakeld, kunnen bestelwagens als grote voertuigen worden beschouwd. Verzending 
 zal worden geblokkeerd door No Big Trucks (door MacSergey). (Standaard: ingeschakeld)"
@@ -173,14 +169,15 @@ Bepaalt hoeveel het voertuig voorwaarts/achterwaarts knikt bij het optrekken of 
 "AVO_MOD_OP18","Kleurvariaties inschakelen:"
 "AVO_MOD_OP19","Schakel de kleurvariaties in.
 Een willekeurige kleur wordt gekozen uit de volgende vier kleuren."
-"AVO_MOD_OP20","Kleuren worden beheerd door Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Voertuig verschijnt in het spel"
 "AVO_MOD_OP22","Zorg ervoor dat in elke categorie minstens
 één voertuig in het spel kan verschijnen."
 "AVO_MOD_OP23","Vervang de laatste wagon met een locomotief"
 "AVO_MOD_OP24","De laatste wagon van de trein wordt vervangen door een locomotief."
 "AVO_MOD_OP25","Markeer as groot voertuig"
-"AVO_MOD_OP26","Voorkom dat voertuigen met aanhanger aan kleine gebouwen kunnen leveren.
+"AVO_MOD_OP26","Grote voertuigen leveren geen goederen aan kleine winkels.
+Met No Big Truck Revisited 2.1 leveren ze ook geen grondstoffen of tussenproducten aan zone-industrie.
+Voertuigen met meer lading dan een normale bestelwagen (6000) zijn meestal kandidaten.
 Dit gedrag wordt gecontroleerd door de No Big Trucks mod."
 "AVO_MOD_OP27","Verander de capaciteit van het voertuig."
 "AVO_MOD_OP28","Speciale capaciteit: "
@@ -414,3 +411,38 @@ Intercitytreinen van externe verbindingen gebruiken ""Voertuig verschijnt in het
 "AVO_MOD_MP150","Lijnenoverzicht"
 "AVO_MOD_MP151","Caravans horen bij geen enkel trekkend voertuig: het spel koppelt ze willekeurig aan de auto's van aankomende toeristen.
 Zonder caravans gebruiken toeristen campers of gewone auto's."
+"AVO_OPT_GEN_TRUCKCLASS","Vrachtwagens aan een andere industrie toewijzen toestaan"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Toont een symbool in de opties van industrievrachtwagens: het wijst de vrachtwagen toe aan een andere industrie.
+Handig voor assets die met het verkeerde sjabloon zijn gemaakt, bijv. een goederenwagen in de landbouw.
+Toewijzingen blijven actief als deze optie wordt uitgeschakeld.
+(Standaard: uitgeschakeld)"
+"AVO_MOD_TC01","Levert voor: "
+"AVO_MOD_TC02","Klik: deze vrachtwagen aan een andere industrie toewijzen.
+Zijn aanhangers volgen hem.
+'Standaardwaarden' herstelt zijn eigen industrie."
+"AVO_MOD_TC03","Industrie - Dierlijke producten"
+"AVO_MOD_TC04","Industrie - Luxeproducten"
+"AVO_MOD_TC05","(origineel)"
+"AVO_MOD_TC06","Vrachtwagen keert terug naar: {0}"
+"AVO_MOD_TC07","Toegewezen vrachtwagens keren terug naar hun eigen industrie"
+"AVO_MOD_TC08","Standgrootte keert terug naar: {0}"
+"AVO_MOD_TC09","Vliegtuigen keren terug naar hun eigen standgrootte"
+"AVO_MOD_TC10","Toegewezen vrachtwagens en vliegtuigen keren terug naar hun eigen klasse"
+"AVO_MOD_TC11","Deze vrachtwagen toch aan de andere industrie toewijzen?"
+"AVO_MOD_FI01","Alle"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: aan"
+"AVO_MOD_FI05","Workshop: uit"
+"AVO_MOD_FI06","Filtert de voertuigenlijst.
+'Workshop' bevat ook lokale assets.
+Klik: volgend filter
+Rechtsklik: vorig filter"
+"AVO_MOD_FI07","Het filter '{0}' is actief."
+"AVO_MOD_FI08","Het filter wordt genegeerd: ook verborgen voertuigen worden hersteld."
+"AVO_MOD_FI09","De rijwaarden volgen de locomotief: synchronisatie staat aan."
+"AVO_MOD_FI10","Nu in de stad: {0}"
+"AVO_OPT_COMP_AFT_TT","Voegt vrachtveren en vrachthelikopters toe.
+AVO toont ze in eigen categorieën.
+Vrachtveren vereisen Mass Transit.
+Vrachthelikopters vereisen Sunset Harbor."

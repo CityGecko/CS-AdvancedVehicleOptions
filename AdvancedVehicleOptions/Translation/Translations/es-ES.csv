@@ -34,10 +34,6 @@ Puede desequilibrar el juego previsto. Los valores no están documentados."
 "AVO_OPT_COMP_MODS_TT","Si está habilitado, configuraciones que se pueden modificar en Transporte público mejorado (por BloodyPenguin)
 y Transport Lines Manager (por Klyte) se mostrarán con color de advertencia rojo. Los valores deben
 ser editado en estos mods solamente. Si está deshabilitado, no se mostrará el coloreado. (predeterminado: activado)"
-"AVO_OPT_COMP_VCX","Expansor de color de vehículos/activos: Prioridad sobre la coloración de vehículos AVO"
-"AVO_OPT_COMP_VCX_TT","Configuración permanente, si el Expansor de color del vehículo (de Klyte) está activo.
-La gestión del color está controlada por Vehicle Color Expander. Los valores serán
-configurarse en Expansor de color de vehículo/activo. (predeterminado: permanente habilitado)"
 "AVO_OPT_COMP_NBT","Sin camiones grandes: clasifique los vehículos de la industria genérica como vehículos grandes"
 "AVO_OPT_COMP_NBT_TT","Si está habilitado, los camiones de reparto se pueden etiquetar como vehículos grandes. Despacho
 será bloqueado por No Big Trucks (por MacSergey). (predeterminado: activado)"
@@ -175,14 +171,15 @@ Define qué tanto se puede inclinar el coche."
 "AVO_MOD_OP18","Habilitar variaciones de colores:"
 "AVO_MOD_OP19","Habilita las variaciones de color del vehículo.
 Se va a elegir un color aleatorio entre los cuatro siguientes colores."
-"AVO_MOD_OP20","Los colores son administrados por: Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Permitir que este vehículo aparezca"
 "AVO_MOD_OP22","Asegúrate de que tienes al menos un vehículo
 permitido para esa categoría."
 "AVO_MOD_OP23","Reemplazar el último vagón por un motor"
 "AVO_MOD_OP24","Haz que el último vagón de este tren sea un motor."
 "AVO_MOD_OP25","Marcar como vehículo grande"
-"AVO_MOD_OP26","Evita que los vehículos con trailer se envíen a edificios pequeños.
+"AVO_MOD_OP26","Los vehículos grandes no entregan mercancías a tiendas pequeñas.
+Con No Big Truck Revisited 2.1 tampoco entregan materias primas ni productos intermedios a la industria de zona.
+Los vehículos con más carga que una furgoneta normal (6000) suelen ser candidatos.
 Esta función está controlada por el mod No Big Trucks."
 "AVO_MOD_OP27","Modificar la capacidad del vehículo."
 "AVO_MOD_OP28","Capacidad especial: "
@@ -413,3 +410,38 @@ Los trenes interurbanos de las conexiones exteriores usan ""Permitir que este ve
 "AVO_MOD_MP150","Resumen de líneas"
 "AVO_MOD_MP151","Las caravanas no pertenecen a ningún vehículo tractor: el juego las engancha al azar a los coches de los turistas que llegan.
 Sin caravanas, los turistas usan autocaravanas o coches normales."
+"AVO_OPT_GEN_TRUCKCLASS","Permitir asignar camiones a otra industria"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Muestra un símbolo en las opciones de los camiones industriales: asigna el camión a otra industria.
+Útil para assets creados con la plantilla equivocada, p. ej. un camión de mercancías en agricultura.
+Las asignaciones siguen activas al desactivar esta opción.
+(Por defecto: desactivado)"
+"AVO_MOD_TC01","Entrega para: "
+"AVO_MOD_TC02","Clic: asignar este camión a otra industria.
+Sus remolques lo siguen.
+'Valores por defecto' restablece su propia industria."
+"AVO_MOD_TC03","Industria - Productos animales"
+"AVO_MOD_TC04","Industria - Productos de lujo"
+"AVO_MOD_TC05","(original)"
+"AVO_MOD_TC06","El camión vuelve a: {0}"
+"AVO_MOD_TC07","Los camiones reasignados vuelven a su propia industria"
+"AVO_MOD_TC08","El tamaño del soporte vuelve a: {0}"
+"AVO_MOD_TC09","Los aviones vuelven a su propio tamaño de soporte"
+"AVO_MOD_TC10","Los camiones y aviones reasignados vuelven a su propia clase"
+"AVO_MOD_TC11","¿Asignar este camión a la otra industria de todos modos?"
+"AVO_MOD_FI01","Todos"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: sí"
+"AVO_MOD_FI05","Workshop: no"
+"AVO_MOD_FI06","Filtra la lista de vehículos.
+'Workshop' incluye los assets locales.
+Clic: filtro siguiente
+Clic derecho: filtro anterior"
+"AVO_MOD_FI07","El filtro '{0}' está activo."
+"AVO_MOD_FI08","El filtro se ignora: también se restablecen los vehículos ocultos."
+"AVO_MOD_FI09","Los valores de conducción siguen a la locomotora: la sincronización está activada."
+"AVO_MOD_FI10","Actualmente en la ciudad: {0}"
+"AVO_OPT_COMP_AFT_TT","Añade ferris de carga y helicópteros de carga.
+AVO los muestra en sus propias categorías.
+Los ferris de carga requieren Mass Transit.
+Los helicópteros de carga requieren Sunset Harbor."

@@ -34,10 +34,6 @@ Kan ødelægge spillets tilsigtede balance. Værdierne er ikke dokumenteret."
 "AVO_OPT_COMP_MODS_TT","Hvis aktiveret, vises indstillinger, der kan ændres i Improved Public Transport (af BloodyPenguin)
 og Transport Lines Manager (af Klyte), med rød advarselsfarve. Værdierne bør kun
 redigeres i disse mods. Hvis deaktiveret, vises farvemarkeringen ikke. (standard: aktiveret)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Prioritet over AVO's køretøjsfarver"
-"AVO_OPT_COMP_VCX_TT","Permanent indstilling, hvis Vehicle Color Expander (af Klyte) er aktiv.
-Farverne styres af Vehicle Color Expander. Værdierne indstilles
-i Vehicle/Asset Color Expander. (standard: permanent aktiveret)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Klassificér køretøjer fra almindelig industri som store køretøjer"
 "AVO_OPT_COMP_NBT_TT","Hvis aktiveret, kan varebiler markeres som store køretøjer. Udsendelsen
 blokeres derefter af No Big Trucks (af MacSergey). (standard: aktiveret)"
@@ -175,14 +171,15 @@ Bestemmer, hvor meget køretøjet nikker frem/tilbage ved bremsning eller accele
 "AVO_MOD_OP18","Aktivér farvevariationer:"
 "AVO_MOD_OP19","Aktivér farvevariationer for køretøjet.
 Der vælges en tilfældig farve blandt de følgende fire farver."
-"AVO_MOD_OP20","Farverne styres af Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Tillad, at dette køretøj dukker op"
 "AVO_MOD_OP22","Sørg for, at mindst ét køretøj i denne
 kategori må dukke op."
 "AVO_MOD_OP23","Erstat sidste vogn med lokomotiv"
 "AVO_MOD_OP24","Gør den sidste vogn i dette tog til et lokomotiv."
 "AVO_MOD_OP25","Markér som stort køretøj"
-"AVO_MOD_OP26","Forhindrer køretøjer med anhænger i at levere til små bygninger.
+"AVO_MOD_OP26","Store køretøjer leverer ikke varer til små butikker.
+Med No Big Truck Revisited 2.1 leverer de heller ikke råvarer eller mellemprodukter til zoneindustri.
+Køretøjer med mere last end en almindelig varevogn (6000) er normalt kandidater.
 Denne funktion styres af modet No Big Trucks."
 "AVO_MOD_OP27","Ændr køretøjets kapacitet."
 "AVO_MOD_OP28","Særlig kapacitet: "
@@ -414,3 +411,38 @@ Intercitytog fra eksterne forbindelser bruger ""Tillad, at dette køretøj dukke
 "AVO_MOD_MP150","Linjeoversigt"
 "AVO_MOD_MP151","Campingvogne hører ikke til et trækkøretøj: spillet kobler dem tilfældigt på bilerne hos ankommende turister.
 Uden campingvogne bruger turister autocampere eller almindelige biler."
+"AVO_OPT_GEN_TRUCKCLASS","Tillad at tildele lastbiler til en anden industri"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Viser et symbol i indstillingerne for industrilastbiler: det tildeler lastbilen til en anden industri.
+Nyttigt for assets lavet ud fra den forkerte skabelon, f.eks. en varelastbil i landbrug.
+Tildelinger forbliver aktive, når denne indstilling slås fra.
+(Standard: deaktiveret)"
+"AVO_MOD_TC01","Leverer til: "
+"AVO_MOD_TC02","Klik: tildel denne lastbil til en anden industri.
+Dens anhængere følger med.
+'Standardværdier' gendanner dens egen industri."
+"AVO_MOD_TC03","Industri - Animalske produkter"
+"AVO_MOD_TC04","Industri - Luksusvarer"
+"AVO_MOD_TC05","(Original)"
+"AVO_MOD_TC06","Lastbilen vender tilbage til: {0}"
+"AVO_MOD_TC07","Omfordelte lastbiler vender tilbage til deres egen industri"
+"AVO_MOD_TC08","Standpladsstørrelse vender tilbage til: {0}"
+"AVO_MOD_TC09","Fly vender tilbage til deres egen standpladsstørrelse"
+"AVO_MOD_TC10","Omfordelte lastbiler og fly vender tilbage til deres egen klasse"
+"AVO_MOD_TC11","Tildel alligevel denne lastbil til den anden industri?"
+"AVO_MOD_FI01","Alle"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: til"
+"AVO_MOD_FI05","Workshop: fra"
+"AVO_MOD_FI06","Filtrerer køretøjslisten.
+'Workshop' omfatter også lokale assets.
+Klik: næste filter
+Højreklik: forrige filter"
+"AVO_MOD_FI07","Filteret '{0}' er aktivt."
+"AVO_MOD_FI08","Filteret ignoreres: skjulte køretøjer nulstilles også."
+"AVO_MOD_FI09","Køreværdierne følger lokomotivet: synkroniseringen er slået til."
+"AVO_MOD_FI10","Aktuelt i byen: {0}"
+"AVO_OPT_COMP_AFT_TT","Tilføjer godsfærger og godshelikoptere.
+AVO viser dem i egne kategorier.
+Godsfærger kræver Mass Transit.
+Godshelikoptere kræver Sunset Harbor."

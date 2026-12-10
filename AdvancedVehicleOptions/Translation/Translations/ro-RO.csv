@@ -34,10 +34,6 @@ Poate dezechilibra jocul așa cum a fost gândit. Valorile nu sunt documentate."
 "AVO_OPT_COMP_MODS_TT","Dacă este activat, setările care pot fi modificate în Improved Public Transport (de BloodyPenguin)
 și Transport Lines Manager (de Klyte) sunt afișate cu culoarea roșie de avertizare. Aceste valori ar trebui
 editate doar în modurile respective. Dacă este dezactivat, colorarea nu este afișată. (implicit: activat)"
-"AVO_OPT_COMP_VCX","Vehicle/Asset Color Expander: Prioritate față de culorile vehiculelor din AVO"
-"AVO_OPT_COMP_VCX_TT","Setare permanentă dacă Vehicle Color Expander (de Klyte) este activ.
-Culorile sunt gestionate de Vehicle Color Expander. Valorile se configurează
-în Vehicle/Asset Color Expander. (implicit: activat permanent)"
 "AVO_OPT_COMP_NBT","No Big Trucks: Clasifică vehiculele industriei generale ca vehicule mari"
 "AVO_OPT_COMP_NBT_TT","Dacă este activat, camioanele de livrare pot fi marcate ca vehicule mari. Trimiterea lor
 este apoi blocată de No Big Trucks (de MacSergey). (implicit: activat)"
@@ -175,14 +171,15 @@ Stabilește cât de mult se apleacă vehiculul înainte/înapoi la frânare sau 
 "AVO_MOD_OP18","Activează variațiile de culoare:"
 "AVO_MOD_OP19","Activează variațiile de culoare ale vehiculului.
 Se alege aleatoriu o culoare dintre următoarele patru."
-"AVO_MOD_OP20","Culorile sunt gestionate de Vehicle/Asset Color Expander"
 "AVO_MOD_OP21","Permite apariția acestui vehicul"
 "AVO_MOD_OP22","Asigură-te că cel puțin un vehicul
 are voie să apară în această categorie."
 "AVO_MOD_OP23","Înlocuiește ultimul vagon cu o locomotivă"
 "AVO_MOD_OP24","Ultimul vagon al acestui tren devine locomotivă."
 "AVO_MOD_OP25","Marchează ca vehicul mare"
-"AVO_MOD_OP26","Împiedică vehiculele cu remorcă să livreze la clădiri mici.
+"AVO_MOD_OP26","Vehiculele mari nu livrează mărfuri la magazinele mici.
+Cu No Big Truck Revisited 2.1 nu livrează nici materii prime sau produse intermediare către industria zonată.
+De obicei sunt potrivite vehiculele cu o încărcătură mai mare decât o dubă obișnuită (6000).
 Această funcție este controlată de modul No Big Trucks."
 "AVO_MOD_OP27","Modifică capacitatea vehiculului."
 "AVO_MOD_OP28","Capacitate specială: "
@@ -414,3 +411,38 @@ Trenurile interurbane ale conexiunilor externe folosesc „Permite apariția ace
 "AVO_MOD_MP150","Prezentare linii"
 "AVO_MOD_MP151","Rulotele nu aparțin niciunui vehicul tractor: jocul le atașează aleatoriu la mașinile turiștilor care sosesc.
 Fără rulote, turiștii folosesc autorulote sau mașini obișnuite."
+"AVO_OPT_GEN_TRUCKCLASS","Permite atribuirea camioanelor altei industrii"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Afișează un simbol în opțiunile camioanelor industriale: atribuie camionul altei industrii.
+Util pentru asset-urile create din șablonul greșit, de ex. un camion de mărfuri în agricultură.
+Atribuirile rămân active când această opțiune este dezactivată.
+(Implicit: dezactivat)"
+"AVO_MOD_TC01","Livrează pentru: "
+"AVO_MOD_TC02","Clic: atribuie acest camion altei industrii.
+Remorcile lui îl urmează.
+'Valori implicite' restabilește industria lui proprie."
+"AVO_MOD_TC03","Industrie - Produse animale"
+"AVO_MOD_TC04","Industrie - Produse de lux"
+"AVO_MOD_TC05","(original)"
+"AVO_MOD_TC06","Camionul revine la: {0}"
+"AVO_MOD_TC07","Camioanele reatribuite revin la propria industrie"
+"AVO_MOD_TC08","Mărimea standului revine la: {0}"
+"AVO_MOD_TC09","Avioanele revin la propria mărime a standului"
+"AVO_MOD_TC10","Camioanele și avioanele reatribuite revin la propria clasă"
+"AVO_MOD_TC11","Atribui totuși acest camion celeilalte industrii?"
+"AVO_MOD_FI01","Toate"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Workshop"
+"AVO_MOD_FI04","Workshop: active"
+"AVO_MOD_FI05","Workshop: inactive"
+"AVO_MOD_FI06","Filtrează lista de vehicule.
+'Workshop' include și asset-urile locale.
+Clic: filtrul următor
+Clic dreapta: filtrul anterior"
+"AVO_MOD_FI07","Filtrul '{0}' este activ."
+"AVO_MOD_FI08","Filtrul este ignorat: și vehiculele ascunse sunt resetate."
+"AVO_MOD_FI09","Valorile de rulare urmează locomotiva: sincronizarea este activă."
+"AVO_MOD_FI10","În prezent în oraș: {0}"
+"AVO_OPT_COMP_AFT_TT","Adaugă feriboturi de marfă și elicoptere de marfă.
+AVO le afișează în categorii proprii.
+Feriboturile de marfă necesită Mass Transit.
+Elicopterele de marfă necesită Sunset Harbor."

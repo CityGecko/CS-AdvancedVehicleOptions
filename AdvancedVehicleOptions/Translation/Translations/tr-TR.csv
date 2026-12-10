@@ -25,8 +25,6 @@
 "AVO_OPT_COMP","Uyumluluk"
 "AVO_OPT_COMP_MODS","Eklentiler için Uyumluluk Uyarılarını Görüntüle"
 "AVO_OPT_COMP_MODS_TT","Etkinleştirilirse, Improved Public Transport (BloodyPenguin tarafından) ve Transport Lines Manager'da (Klyte tarafından) değiştirilebilen ayarlar kırmızı uyarı rengiyle gösterilecektir. Değerler yalnızca bu modlarda düzenlenebilir. Devre dışı bırakılırsa renklendirme gösterilmez. (varsayılan ayar: etkin)"
-"AVO_OPT_COMP_VCX","Araç/Varlık Rengi Genişletici: AVO araç rengi ayarlarına göre öncelik"
-"AVO_OPT_COMP_VCX_TT","Vehicle Color Expander (Klyte tarafından) etkinse ayar kalıcıdır. Renk yönetimi, Vehicle Color Expander tarafından kontrol edilir. Değerler Vehicle/Asset Color Expander üstünden yapılandırılabilir. (varsayılan ayar: kalıcı olarak etkin)"
 "AVO_OPT_COMP_NBT","Büyük Kamyon Yok: Genel Endüstri araçlarını Büyük Araç olarak sınıflandırın"
 "AVO_OPT_COMP_NBT_TT","Etkinleştirilirse, teslimat kamyonları büyük araç olarak işaretlenebilir. Gönderim, 
 No Big Trucks (MacSergey) tarafından engellenir. (varsayılan: etkin)"
@@ -160,13 +158,14 @@ Frenleme veya hızlanma sırasında aracın ileri/geri ne kadar eğileceğini ta
 "AVO_MOD_OP18","Renk varyasyonlarını etkinleştir:"
 "AVO_MOD_OP19","Araç renk varyasyonlarını etkinleştirin.
 Aşağıdaki dört renk arasından rastgele bir renk seçilir."
-"AVO_MOD_OP20","Renkler Vehicle/Asset Color Expander tarafından yönetilir"
 "AVO_MOD_OP21","Bu aracın ortaya çıkmasına izin ver"
 "AVO_MOD_OP22","Bu kategori için en az bir aracın ortaya çıkmasına izin verdiğinizden emin olun."
 "AVO_MOD_OP23","Son vagonu lokomotifle değiştir"
 "AVO_MOD_OP24","Bu trenin son vagonunu lokomotif olarak ayarlayın."
 "AVO_MOD_OP25","Büyük Araç olarak işaretle"
-"AVO_MOD_OP26","Römorklu araçların küçük binalara teslimat yapmasını engelleyin.
+"AVO_MOD_OP26","Büyük araçlar küçük dükkânlara mal teslim etmez.
+No Big Truck Revisited 2.1 ile bölgelenmiş sanayiye ham madde veya ara ürün de teslim etmezler.
+Normal bir kamyonetten (6000) fazla yük taşıyan araçlar genellikle uygundur.
 Bu özellik No Big Trucks modu tarafından kontrol edilir."
 "AVO_MOD_OP27","Aracın kapasitesini değiştirin."
 "AVO_MOD_OP28","Özel Kapasite: "
@@ -395,3 +394,38 @@ Dış bağlantıların şehirlerarası trenleri ""Bu aracın ortaya çıkmasına
 "AVO_MOD_MP150","Hat genel bakışı"
 "AVO_MOD_MP151","Karavanlar hiçbir çekici araca ait değildir: oyun onları rastgele gelen turistlerin arabalarına bağlar.
 Karavan olmadan turistler motokaravan veya normal araba kullanır."
+"AVO_OPT_GEN_TRUCKCLASS","Kamyonları başka bir sanayiye atamaya izin ver"
+"AVO_OPT_GEN_TRUCKCLASS_TT","Sanayi kamyonlarının seçeneklerinde bir simge gösterir: simge kamyonu başka bir sanayiye atar.
+Yanlış şablondan yapılmış varlıklar için kullanışlıdır, ör. tarımdaki bir mal kamyonu.
+Bu seçenek kapatıldığında atamalar etkin kalır.
+(Varsayılan: kapalı)"
+"AVO_MOD_TC01","Teslim ettiği: "
+"AVO_MOD_TC02","Tıkla: bu kamyonu başka bir sanayiye ata.
+Römorkları onu izler.
+'Varsayılan Değerler' kendi sanayisini geri yükler."
+"AVO_MOD_TC03","Sanayi - Hayvansal Ürünler"
+"AVO_MOD_TC04","Sanayi - Lüks Ürünler"
+"AVO_MOD_TC05","(orijinal)"
+"AVO_MOD_TC06","Kamyon şuraya döner: {0}"
+"AVO_MOD_TC07","Yeniden atanan kamyonlar kendi sanayilerine döner"
+"AVO_MOD_TC08","Stand boyutu şuna döner: {0}"
+"AVO_MOD_TC09","Uçaklar kendi stand boyutlarına döner"
+"AVO_MOD_TC10","Yeniden atanan kamyonlar ve uçaklar kendi sınıflarına döner"
+"AVO_MOD_TC11","Bu kamyon yine de diğer sanayiye atansın mı?"
+"AVO_MOD_FI01","Tümü"
+"AVO_MOD_FI02","Vanilla"
+"AVO_MOD_FI03","Atölye"
+"AVO_MOD_FI04","Atölye: açık"
+"AVO_MOD_FI05","Atölye: kapalı"
+"AVO_MOD_FI06","Araç listesini filtreler.
+'Atölye' yerel varlıkları da içerir.
+Tıklama: sonraki filtre
+Sağ tıklama: önceki filtre"
+"AVO_MOD_FI07","'{0}' filtresi etkin."
+"AVO_MOD_FI08","Filtre dikkate alınmaz: gizli araçlar da sıfırlanır."
+"AVO_MOD_FI09","Sürüş değerleri lokomotifi izler: senkronizasyon açık."
+"AVO_MOD_FI10","Şu anda şehirde: {0}"
+"AVO_OPT_COMP_AFT_TT","Yük feribotları ve yük helikopterleri ekler.
+AVO bunları kendi kategorilerinde gösterir.
+Yük feribotları için Mass Transit gerekir.
+Yük helikopterleri için Sunset Harbor gerekir."
