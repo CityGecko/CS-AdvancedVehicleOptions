@@ -441,3 +441,10 @@ Jobb kattintás: előző szűrő"
 Az AVO külön kategóriákban mutatja őket.
 A teherkompokhoz Mass Transit kell.
 A teherhelikopterekhez Sunset Harbor kell."
+"AVO_MOD_MP152","- A teherautók másik iparágnak is szállíthatnak: kapcsold be a mod beállításaiban az Általános - Működés résznél, majd kattints a szimbólumra a teherautó beállításaiban. A pótkocsijai követik, a választás a várossal együtt mentődik.
+- Az 'Alapértékek' és a 'Minden visszaállítása' csak akkor küldi vissza az átsorolt teherautókat és a repülőgépek állóhely-méretét, ha bejelölöd a négyzetet.
+- Figyelmeztetés, mielőtt egy iparág utolsó teherautóját áthelyeznéd.
+- Szűrő a járműlistához: Mind, Vanilla, Workshop, Workshop: be, Workshop: ki.
+- 'Mozdony szinkronizálása a pótkocsikkal' buszokhoz, trolibuszokhoz, villamosokhoz, metrókhoz és egysínű vasutakhoz is; amíg meg van jegyezve, a pótkocsik menetértékei zárolva vannak.
+- Mod beállítások: Workshop-linkek a támogatott modokhoz, új az Additional Freight Transporters.
+- A kínai (egyszerűsített) szövegeket Wakamiya Eve dolgozta át; minden új szöveg 23 nyelven."

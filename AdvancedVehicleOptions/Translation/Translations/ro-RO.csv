@@ -441,3 +441,10 @@ Clic dreapta: filtrul anterior"
 AVO le afișează în categorii proprii.
 Feriboturile de marfă necesită Mass Transit.
 Elicopterele de marfă necesită Sunset Harbor."
+"AVO_MOD_MP152","- Camioanele pot livra pentru altă industrie: activează opțiunea în setările modului la General - Comportament, apoi apasă simbolul din opțiunile camionului. Remorcile îl urmează, alegerea se salvează cu orașul.
+- 'Valori implicite' și 'Resetează tot' readuc camioanele reatribuite și mărimea locului de staționare al avioanelor doar dacă bifezi caseta.
+- Avertisment înainte de a muta ultimul camion al unei industrii.
+- Filtru pentru lista de vehicule: Toate, Vanilla, Workshop, Workshop: active, Workshop: inactive.
+- 'Sincronizează locomotiva cu remorcile' și pentru autobuze, troleibuze, tramvaie, metrouri și monorailuri; cât timp este reținută, valorile de condus ale remorcilor sunt blocate.
+- Setările modului: linkuri Workshop către modurile suportate, adăugat Additional Freight Transporters.
+- Textele în chineză (simplificată) revizuite de Wakamiya Eve; toate textele noi în 23 de limbi."

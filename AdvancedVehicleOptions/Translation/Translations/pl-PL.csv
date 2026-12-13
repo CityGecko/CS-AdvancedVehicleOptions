@@ -438,3 +438,10 @@ Prawy przycisk: poprzedni filtr"
 AVO pokazuje je we własnych kategoriach.
 Promy towarowe wymagają Mass Transit.
 Śmigłowce towarowe wymagają Sunset Harbor."
+"AVO_MOD_MP152","- Ciężarówki mogą dostarczać dla innego przemysłu: włącz to w opcjach moda w sekcji Ogólne - Działanie, a potem kliknij symbol w opcjach ciężarówki. Jej przyczepy podążają za nią, wybór zapisuje się razem z miastem.
+- 'Wartości domyślne' i 'Zresetuj wszystko' przywracają przypisane ciężarówki i rozmiar stanowiska samolotów tylko wtedy, gdy zaznaczysz pole.
+- Ostrzeżenie przed przeniesieniem ostatniej ciężarówki danego przemysłu.
+- Filtr listy pojazdów: Wszystkie, Vanilla, Warsztat, Warsztat: wł., Warsztat: wył.
+- Synchronizacja silnika z przyczepą także dla autobusów, trolejbusów, tramwajów, metra i kolei jednoszynowych; dopóki jest zapamiętana, wartości jazdy przyczep są zablokowane.
+- Opcje moda: linki do Warsztatu dla obsługiwanych modów, dodano Additional Freight Transporters.
+- Teksty chińskie (uproszczone) poprawione przez Wakamiya Eve; wszystkie nowe teksty w 23 językach."

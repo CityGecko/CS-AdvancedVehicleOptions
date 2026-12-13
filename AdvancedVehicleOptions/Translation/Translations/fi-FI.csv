@@ -441,3 +441,10 @@ Oikea painike: edellinen suodatin"
 AVO näyttää ne omissa luokissaan.
 Rahtilautat vaativat Mass Transitin.
 Rahtihelikopterit vaativat Sunset Harborin."
+"AVO_MOD_MP152","- Kuorma-autot voivat toimittaa toiselle teollisuudelle: ota se käyttöön modin asetuksissa kohdassa Yleiset - Toiminta ja napsauta sitten symbolia kuorma-auton asetuksissa. Sen perävaunut seuraavat, valinta tallennetaan kaupungin mukana.
+- 'Oletusarvot' ja 'Palauta kaikki' palauttavat siirretyt kuorma-autot ja lentokoneiden seisontapaikan koon vain, jos valitset ruudun.
+- Varoitus ennen kuin teollisuuden viimeinen kuorma-auto siirretään pois.
+- Ajoneuvoluettelon suodatin: Kaikki, Vanilla, Workshop, Workshop: päällä, Workshop: pois.
+- 'Synkronoi veturi perävaunujen kanssa' myös busseille, johdinautoille, raitiovaunuille, metroille ja monorail-junille; kun se muistetaan, perävaunujen ajoarvot ovat lukittuja.
+- Modin asetukset: Workshop-linkit tuettuihin modeihin, Additional Freight Transporters lisätty.
+- Kiinankieliset (yksinkertaistetut) tekstit uudisti Wakamiya Eve; kaikki uudet tekstit 23 kielellä."

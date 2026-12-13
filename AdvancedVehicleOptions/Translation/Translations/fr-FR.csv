@@ -441,3 +441,10 @@ Clic droit : filtre précédent"
 AVO les affiche dans leurs propres catégories.
 Les ferries cargo nécessitent Mass Transit.
 Les hélicoptères cargo nécessitent Sunset Harbor."
+"AVO_MOD_MP152","- Les camions peuvent livrer pour une autre industrie : activez-le dans les options du mod sous Général - Comportement, puis cliquez sur le symbole dans les options du camion. Ses remorques le suivent, le choix est enregistré avec la ville.
+- 'Valeurs par défaut' et 'Remettre tout à zéro' ne renvoient les camions réaffectés et la taille de poste des avions que si vous cochez la case.
+- Avertissement avant de déplacer le dernier camion d'une industrie.
+- Filtre pour la liste des véhicules : Tous, Vanilla, Workshop, Workshop : actifs, Workshop : inactifs.
+- 'Synchroniser la motrice avec la remorque' aussi pour les bus, trolleybus, tramways, métros et monorails ; tant que c'est mémorisé, les valeurs de conduite des remorques sont verrouillées.
+- Options du mod : liens Workshop vers les mods pris en charge, Additional Freight Transporters ajouté.
+- Textes en chinois (simplifié) révisés par Wakamiya Eve ; tous les nouveaux textes en 23 langues."

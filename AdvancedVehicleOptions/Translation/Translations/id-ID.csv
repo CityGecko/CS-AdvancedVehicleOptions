@@ -441,3 +441,10 @@ Klik kanan: filter sebelumnya"
 AVO menampilkannya dalam kategori tersendiri.
 Feri kargo memerlukan Mass Transit.
 Helikopter kargo memerlukan Sunset Harbor."
+"AVO_MOD_MP152","- Truk dapat mengantar untuk industri lain: aktifkan di opsi mod pada Umum - Perilaku, lalu klik simbol di opsi truk. Trailernya ikut, pilihan disimpan bersama kota.
+- 'Nilai Default' dan 'Atur Ulang Semua' mengembalikan truk yang dipindahkan dan ukuran tempat parkir pesawat hanya jika kamu mencentang kotaknya.
+- Peringatan sebelum truk terakhir sebuah industri dipindahkan.
+- Filter untuk daftar kendaraan: Semua, Vanilla, Workshop, Workshop: aktif, Workshop: nonaktif.
+- 'Sinkronkan lokomotif dengan trailer' juga untuk bus, bus listrik, trem, metro, dan monorel; selama diingat, nilai mengemudi trailer dikunci.
+- Opsi mod: tautan Workshop ke mod yang didukung, Additional Freight Transporters ditambahkan.
+- Teks bahasa Tionghoa (Sederhana) direvisi oleh Wakamiya Eve; semua teks baru dalam 23 bahasa."

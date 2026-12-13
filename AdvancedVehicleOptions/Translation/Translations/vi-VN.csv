@@ -441,3 +441,10 @@ Nhấp phải: bộ lọc trước"
 AVO hiển thị chúng trong các danh mục riêng.
 Phà hàng hóa cần Mass Transit.
 Trực thăng hàng hóa cần Sunset Harbor."
+"AVO_MOD_MP152","- Xe tải có thể giao hàng cho ngành công nghiệp khác: bật trong tùy chọn mod tại Chung - Hành vi, rồi bấm vào biểu tượng trong tùy chọn của xe tải. Rơ-moóc đi theo nó, lựa chọn được lưu cùng thành phố.
+- 'Giá trị mặc định' và 'Đặt lại tất cả' chỉ đưa xe tải đã chuyển và kích thước bãi đỗ của máy bay về lại khi bạn đánh dấu ô.
+- Cảnh báo trước khi chuyển chiếc xe tải cuối cùng của một ngành công nghiệp.
+- Bộ lọc danh sách xe: Tất cả, Vanilla, Workshop, Workshop: bật, Workshop: tắt.
+- 'Đồng bộ đầu máy với rơ-moóc' cũng cho xe buýt, xe buýt điện, xe điện, tàu điện ngầm và tàu một ray; khi được ghi nhớ, giá trị lái của rơ-moóc bị khóa.
+- Tùy chọn mod: liên kết Workshop tới các mod được hỗ trợ, thêm Additional Freight Transporters.
+- Văn bản tiếng Trung (Giản thể) được Wakamiya Eve chỉnh sửa; tất cả văn bản mới có 23 ngôn ngữ."

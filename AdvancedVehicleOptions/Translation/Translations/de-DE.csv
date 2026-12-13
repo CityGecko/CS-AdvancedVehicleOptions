@@ -455,3 +455,10 @@ Rechtsklick: vorheriger Filter"
 AVO zeigt sie in eigenen Kategorien.
 Frachtfähren brauchen Mass Transit.
 Frachthubschrauber brauchen Sunset Harbor."
+"AVO_MOD_MP152","- Lkw können für eine andere Industrie liefern: in den Mod-Optionen unter Allgemein - Verhalten einschalten, dann auf das Symbol in den Optionen des Lkw klicken. Seine Anhänger folgen, die Wahl wird mit der Stadt gespeichert.
+- „Standardwerte“ und „Reset“ schicken umgehängte Lkw und die Standgröße von Flugzeugen nur zurück, wenn du das Kästchen ankreuzt.
+- Warnung, bevor der letzte Lkw einer Industrie umgehängt wird.
+- Filter für die Fahrzeugliste: Alle, Vanilla, Workshop, Workshop aktiv, Workshop inaktiv.
+- „Synchronisierung Zugmaschine/Anhänger“ auch für Busse, Oberleitungsbusse, Straßenbahnen, U-Bahnen und Einschienenbahnen; solange sie gemerkt wird, sind die Fahrwerte der Anhänger gesperrt.
+- Mod-Optionen: Workshop-Links zu den unterstützten Mods, Additional Freight Transporters neu dabei.
+- Chinesische Texte (vereinfacht) überarbeitet von Wakamiya Eve; alle neuen Texte in 23 Sprachen."

@@ -441,3 +441,10 @@ Rechtsklik: vorig filter"
 AVO toont ze in eigen categorieën.
 Vrachtveren vereisen Mass Transit.
 Vrachthelikopters vereisen Sunset Harbor."
+"AVO_MOD_MP152","- Vrachtwagens kunnen voor een andere industrie leveren: zet het aan in de mod-opties onder Algemeen - Gedrag en klik dan op het symbool in de opties van de vrachtwagen. Zijn aanhangers volgen, de keuze wordt met de stad opgeslagen.
+- 'Standaardwaarden' en 'Reset Alles' sturen verplaatste vrachtwagens en de standplaatsgrootte van vliegtuigen alleen terug als je het vakje aanvinkt.
+- Waarschuwing voordat de laatste vrachtwagen van een industrie wordt verplaatst.
+- Filter voor de voertuiglijst: Alle, Vanilla, Workshop, Workshop: aan, Workshop: uit.
+- Synchronisatie van locomotief en aanhanger ook voor bussen, trolleybussen, trams, metro's en monorails; zolang die onthouden wordt, zijn de rijwaarden van de aanhangers vergrendeld.
+- Mod-opties: Workshop-links naar de ondersteunde mods, Additional Freight Transporters toegevoegd.
+- Chinese (vereenvoudigde) teksten herzien door Wakamiya Eve; alle nieuwe teksten in 23 talen."

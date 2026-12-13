@@ -441,3 +441,10 @@ Højreklik: forrige filter"
 AVO viser dem i egne kategorier.
 Godsfærger kræver Mass Transit.
 Godshelikoptere kræver Sunset Harbor."
+"AVO_MOD_MP152","- Lastbiler kan levere for en anden industri: slå det til i mod-indstillingerne under Generelt - Adfærd, og klik derefter på symbolet i lastbilens indstillinger. Dens anhængere følger med, valget gemmes med byen.
+- 'Standardværdier' og 'Nulstil alt' sender omfordelte lastbiler og flyenes standpladsstørrelse tilbage, kun når du sætter kryds i feltet.
+- Advarsel, før den sidste lastbil i en industri flyttes væk.
+- Filter til køretøjslisten: Alle, Vanilla, Workshop, Workshop: til, Workshop: fra.
+- 'Synkronisér lokomotiv med anhænger' også for busser, trolleybusser, sporvogne, metroer og monorails; så længe den huskes, er anhængernes køreværdier låst.
+- Mod-indstillinger: Workshop-links til de understøttede mods, Additional Freight Transporters tilføjet.
+- Kinesiske (forenklede) tekster revideret af Wakamiya Eve; alle nye tekster på 23 sprog."

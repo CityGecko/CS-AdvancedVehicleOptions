@@ -1,6 +1,39 @@
 ## Note on AI assistance
 Since version 1.9.14, parts of the code were developed with the help of an AI coding assistant (Claude Code by Anthropic). All changes were reviewed and tested in-game by the maintainer, who decides what is included in a release. Commits with AI contributions are marked with a `Co-Authored-By: Claude` line.
 
+# CS-AdvancedVehicleOptions 1.11.0
+Trucks can deliver for another industry, plus a filter for the vehicle list. Compatible with Cities: Skylines 1.21.2-f5. Settings, vehicle configuration files and savegames from 1.10.0 are kept; a city saved with 1.11.0 still loads in 1.10.0 (the trucks then deliver for their own industry again).
+Thanks to Wakamiya Eve for the revised Chinese (Simplified) translation.
+
+**Trucks for another industry**
+* Some Workshop trucks were set up by their creator for the wrong industry, e.g. a goods truck that delivers for farming. Switch on "Allow assigning trucks to another industry" in the mod options (General - Behavior), then click the symbol in the truck's options and choose the industry: Industry - Generic, Farming, Forestry, Ore or Oil, and with the Industries DLC Animal Products and Luxury Products.
+* Its trailers follow, the vehicle list moves with the truck, and the choice is saved with the city. If the asset creator changes the asset's own industry later, AVO drops the assignment.
+* AVO asks before the last truck of an industry is moved away.
+* "Default Values", "Reset Category" and "Reset All" return reassigned trucks and the stand size of planes only when you tick the box in the question (off by default).
+* Switching the option off only hides the symbol; assignments stay active.
+* "Large Vehicle" (No Big Truck) is shown for all industry trucks, not only for generic industry.
+
+**Vehicle list**
+* Filter button next to the category: All, Vanilla, Workshop, Workshop: on, Workshop: off. Trailers follow their engine. Selecting a hidden vehicle (e.g. with the AVO button in a vehicle info panel) switches the filter back to All; resetting with a filter on mentions that hidden vehicles are reset too.
+* The category list has a scrollbar.
+* The search (X) is aligned with the text.
+
+**Trailers**
+* "Synchronize Engine with Trailer" also for buses, trolleybuses, trams, metros and monorails, not only for trains.
+* While the synchronization is remembered, the driving values of the trailers are locked and a yellow hint says so.
+
+**Smaller changes**
+* "Remove Driving" and "Remove Parked" show the number of vehicles in the city in their tooltip.
+* Save slots: "Rename" is only enabled when the name was changed.
+* Mod Compatibility tab: each supported mod has a link to its Workshop page (opens Steam, otherwise the browser). Improved Public Transport has one link per version (IPT2, IPT3, IPT4). New line for Additional Freight Transporters.
+* The AVO window title shows the mod version without the game patch (the mod list keeps it).
+* Clean-up: unused code and texts removed.
+
+**Translations**
+* All new texts in all 23 languages (machine translated except English, German and Chinese (Simplified) - corrections are welcome on Crowdin).
+
+AI Disclaimer: With release of Advanced Vehicle Options 1.11.0, parts of this mod have been co-authored by Anthropic Claude. All commits are reviewed, confirmed and tested by myself on my own machine/in my local environment.
+
 # CS-AdvancedVehicleOptions 1.10.0
 A new AVO window and new ways to manage your vehicle settings. Compatible with Cities: Skylines 1.21.2-f5. Settings, vehicle configuration files and savegame data from 1.9.x are kept.
 Thanks to Algernon for AlgernonCommons (MIT), on which the new window is built.

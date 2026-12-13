@@ -441,3 +441,10 @@ Right click: previous filter"
 AVO lists them in their own categories.
 Cargo ferries need Mass Transit.
 Cargo helicopters need Sunset Harbor."
+"AVO_MOD_MP152","- Trucks can deliver for another industry: switch it on in the mod options under General - Behavior, then click the symbol in the truck's options. Its trailers follow, the choice is saved with the city.
+- 'Default Values' and 'Reset All' return reassigned trucks and plane stand sizes only when you tick the box.
+- Warning before the last truck of an industry is moved away.
+- Filter for the vehicle list: All, Vanilla, Workshop, Workshop: on, Workshop: off.
+- 'Synchronize Engine with Trailer' also for buses, trolleybuses, trams, metros and monorails; while it is remembered, the trailers' driving values are locked.
+- Mod options: Workshop links for the supported mods, Additional Freight Transporters added.
+- Chinese (Simplified) texts revised by Wakamiya Eve; all new texts in 23 languages."

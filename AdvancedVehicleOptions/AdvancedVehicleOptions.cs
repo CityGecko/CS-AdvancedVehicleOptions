@@ -24,7 +24,7 @@ namespace AdvancedVehicleOptionsUID
         public const string GameVersion = "1.21.2-f5";
 
         // 1.11.0: the AVO window shows only this; the mod list (Name) adds the game patch
-        public const string VersionLabel = "1.11.0 Beta 2";   // beta for testers; final: "1.11.0"
+        public const string VersionLabel = "1.11.0";
 
         public static string Version => VersionLabel + " Patch " + GameVersion;
 

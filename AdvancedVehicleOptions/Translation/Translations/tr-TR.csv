@@ -424,3 +424,10 @@ Sağ tıklama: önceki filtre"
 AVO bunları kendi kategorilerinde gösterir.
 Yük feribotları için Mass Transit gerekir.
 Yük helikopterleri için Sunset Harbor gerekir."
+"AVO_MOD_MP152","- Kamyonlar başka bir sanayi için teslimat yapabilir: mod seçeneklerinde Genel - Davranış altında açın, ardından kamyonun seçeneklerindeki simgeye tıklayın. Römorkları onu izler, seçim şehirle birlikte kaydedilir.
+- 'Varsayılan Değerler' ve 'Hepsini Sıfırla', yeniden atanan kamyonları ve uçakların park yeri boyutunu yalnızca kutuyu işaretlerseniz geri getirir.
+- Bir sanayinin son kamyonu taşınmadan önce uyarı.
+- Araç listesi için filtre: Tümü, Vanilla, Atölye, Atölye: açık, Atölye: kapalı.
+- 'Motoru römork ile senkronize et' otobüs, troleybüs, tramvay, metro ve monoraylar için de; hatırlandığı sürece römorkların sürüş değerleri kilitlidir.
+- Mod seçenekleri: desteklenen modlar için Atölye bağlantıları, Additional Freight Transporters eklendi.
+- Çince (Basitleştirilmiş) metinler Wakamiya Eve tarafından düzenlendi; tüm yeni metinler 23 dilde."

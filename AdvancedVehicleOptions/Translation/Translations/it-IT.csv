@@ -441,3 +441,10 @@ Clic destro: filtro precedente"
 AVO li mostra in categorie proprie.
 I traghetti merci richiedono Mass Transit.
 Gli elicotteri merci richiedono Sunset Harbor."
+"AVO_MOD_MP152","- I camion possono consegnare per un'altra industria: attivalo nelle opzioni della mod in Generale - Comportamento, poi clicca sul simbolo nelle opzioni del camion. I suoi rimorchi lo seguono, la scelta viene salvata con la città.
+- 'Valori predefiniti' e 'Resetta Tutto' riportano indietro i camion riassegnati e la dimensione della piazzola degli aerei solo se spunti la casella.
+- Avviso prima di spostare l'ultimo camion di un'industria.
+- Filtro per l'elenco dei veicoli: Tutti, Vanilla, Workshop, Workshop: attivi, Workshop: inattivi.
+- 'Sincronizza la motrice con il rimorchio' anche per autobus, filobus, tram, metro e monorotaie; finché è memorizzato, i valori di guida dei rimorchi sono bloccati.
+- Opzioni della mod: link al Workshop per le mod supportate, aggiunto Additional Freight Transporters.
+- Testi in cinese (semplificato) rivisti da Wakamiya Eve; tutti i nuovi testi in 23 lingue."

@@ -446,3 +446,10 @@ Clique direito: filtro anterior"
 O AVO mostra-os em categorias próprias.
 Os ferries de carga requerem Mass Transit.
 Os helicópteros de carga requerem Sunset Harbor."
+"AVO_MOD_MP152","- Os camiões podem entregar para outra indústria: ativa-o nas opções do mod em Geral - Comportamento e depois clica no símbolo nas opções do camião. Os seus atrelados seguem-no, a escolha é guardada com a cidade.
+- 'Valores Default' e 'Redefinir Tudo' só devolvem os camiões reatribuídos e o tamanho do lugar dos aviões se marcares a caixa.
+- Aviso antes de mover o último camião de uma indústria.
+- Filtro para a lista de veículos: Todos, Vanilla, Workshop, Workshop: ativos, Workshop: inativos.
+- 'Sincronizar Motor com Trailer' também para autocarros, troleicarros, elétricos, metros e monocarris; enquanto estiver memorizado, os valores de condução dos atrelados ficam bloqueados.
+- Opções do mod: ligações ao Workshop para os mods suportados, Additional Freight Transporters adicionado.
+- Textos em chinês (simplificado) revistos por Wakamiya Eve; todos os textos novos em 23 idiomas."

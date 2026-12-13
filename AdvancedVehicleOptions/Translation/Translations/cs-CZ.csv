@@ -441,3 +441,10 @@ Pravé tlačítko: předchozí filtr"
 AVO je zobrazuje ve vlastních kategoriích.
 Nákladní trajekty vyžadují Mass Transit.
 Nákladní vrtulníky vyžadují Sunset Harbor."
+"AVO_MOD_MP152","- Nákladní vozy mohou vozit pro jiný průmysl: zapněte to v nastavení modu v části Obecné - Chování a pak klikněte na symbol ve volbách vozu. Jeho přívěsy ho následují, volba se uloží s městem.
+- 'Výchozí hodnoty' a 'Resetovat vše' vrátí přeřazené nákladní vozy a velikost stání letadel jen tehdy, když zaškrtnete políčko.
+- Varování před přeřazením posledního nákladního vozu průmyslu.
+- Filtr seznamu vozidel: Vše, Vanilla, Workshop, Workshop: zap., Workshop: vyp.
+- 'Synchronizovat motor s přívěsem' také pro autobusy, trolejbusy, tramvaje, metro a monoraily; dokud je zapamatováno, jízdní hodnoty přívěsů jsou zamčené.
+- Nastavení modu: odkazy na Workshop pro podporované mody, nově Additional Freight Transporters.
+- Čínské (zjednodušené) texty přepracovala Wakamiya Eve; všechny nové texty ve 23 jazycích."

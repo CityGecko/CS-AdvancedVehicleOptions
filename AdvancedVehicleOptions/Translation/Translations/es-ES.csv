@@ -440,3 +440,10 @@ Clic derecho: filtro anterior"
 AVO los muestra en sus propias categorías.
 Los ferris de carga requieren Mass Transit.
 Los helicópteros de carga requieren Sunset Harbor."
+"AVO_MOD_MP152","- Los camiones pueden repartir para otra industria: actívalo en las opciones del mod en General - Comportamiento y luego haz clic en el símbolo de las opciones del camión. Sus remolques lo siguen y la elección se guarda con la ciudad.
+- 'Valores por defecto' y 'Restablecer todo' devuelven los camiones reasignados y el tamaño de puesto de los aviones solo si marcas la casilla.
+- Aviso antes de mover el último camión de una industria.
+- Filtro para la lista de vehículos: Todos, Vanilla, Workshop, Workshop: sí, Workshop: no.
+- 'Sincronizar motor con remolque' también para autobuses, trolebuses, tranvías, metros y monorraíles; mientras se recuerde, los valores de conducción de los remolques quedan bloqueados.
+- Opciones del mod: enlaces al Workshop de los mods compatibles; se añade Additional Freight Transporters.
+- Textos en chino (simplificado) revisados por Wakamiya Eve; todos los textos nuevos en 23 idiomas."
